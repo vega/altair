@@ -2851,6 +2851,20 @@ def test_inline_calc_explicit_title_override_respected():
     assert spec["encoding"]["x"]["title"] == "X plus Y"
 
 
+def test_inline_calc_title_none_respected_for_variable_parameter():
+    """Explicit title(None) should be preserved for inline variable-parameter channels."""
+    xcol_param = alt.param(name="xcol", value="x")
+    chart = (
+        alt.Chart(pd.DataFrame({"x": [1, 2, 3]}))
+        .mark_point()
+        .encode(x=alt.X(xcol_param).type("quantitative").title(None))
+        .add_params(xcol_param)
+    )
+
+    spec = chart.to_dict()
+    assert spec["encoding"]["x"]["title"] is None
+
+
 def test_inline_calc_preserves_channel_options():
     chart = (
         alt.Chart({"values": [{"x": 1}]})
