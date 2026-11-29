@@ -63,3 +63,14 @@ def test_display_options():
     # check that above options do not persist
     with check_render_options():
         chart.display()
+
+
+def test_display_options_none_embed_options():
+    chart = alt.Chart("data.csv").mark_point().encode(x="foo:Q")
+
+    # check that embed_options=None is treated like an empty dict
+    with (
+        alt.renderers.enable(embed_options=None),
+        check_render_options(embed_options={"renderer": "canvas"}),
+    ):
+        chart.display("canvas")
