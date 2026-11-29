@@ -24,7 +24,8 @@ highlight = bars.mark_bar(color="#e45755").encode(
     alt.datum.Value > threshold
 )
 
-rule = alt.Chart().mark_rule().encode(
+# Use one row so the rule and label are drawn once.
+rule = alt.Chart(alt.Data(values=[{}])).mark_rule().encode(
     y=alt.Y(datum=threshold)
 )
 
