@@ -10,6 +10,11 @@ html[data-theme="dark"] {
   --pst-color-secondary-bg: rgb(33, 45, 51);
 }
 
+/* Keep the hovered row distinguishable without a strong background change. */
+html[data-theme] {
+  --pst-color-table-row-hover-bg: color-mix(in srgb, var(--pst-color-secondary) 10%, transparent);
+}
+
 .wy-nav-side p.caption {
   color: #F5F5F5;
 }
