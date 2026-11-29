@@ -174,6 +174,13 @@ class _WarningsMonitor:
         with self._lock:
             self._warned[key] = True
 
+    def check_and_hit(self, key: LiteralString, /) -> bool:
+        with self._lock:
+            if key in self._warned:
+                return True
+            self._warned[key] = True
+            return False
+
     def clear(self) -> None:
         with self._lock:
             self._warned.clear()
@@ -186,8 +193,7 @@ def _warn_once(
     msg: LiteralString, /, *, category: type[AltairDeprecationWarning], stacklevel: int
 ) -> None:
     global _warnings_monitor
-    if msg in _warnings_monitor:
+    if _warnings_monitor.check_and_hit(msg):
         return
     else:
-        _warnings_monitor.hit(msg)
         warnings.warn(msg, category=category, stacklevel=stacklevel + 1)

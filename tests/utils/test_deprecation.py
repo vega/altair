@@ -1,8 +1,10 @@
 # ruff: noqa: B018
 import re
+import threading
 
 import pytest
 
+from altair.utils import deprecation
 from altair.utils.deprecation import (
     AltairDeprecationWarning,
     _warnings_monitor,
@@ -62,3 +64,39 @@ def test_deprecated_import():
 
     assert alt.themes == alt.theme._themes
     _warnings_monitor.clear()
+
+
+def test_warn_once_is_thread_safe(monkeypatch: pytest.MonkeyPatch) -> None:
+    _warnings_monitor.clear()
+    original_hit = deprecation._WarningsMonitor.hit
+    both_checked = threading.Barrier(2)
+    warned: list[str] = []
+
+    def paced_hit(self: deprecation._WarningsMonitor, key: str) -> None:
+        try:
+            both_checked.wait(timeout=2)
+        except threading.BrokenBarrierError:
+            pass
+        original_hit(self, key)
+
+    def record_warn(message: str, /, *args: object, **kwargs: object) -> None:
+        warned.append(str(message))
+
+    monkeypatch.setattr(deprecation._WarningsMonitor, "hit", paced_hit)
+    monkeypatch.setattr(deprecation.warnings, "warn", record_warn)
+
+    threads = [
+        threading.Thread(
+            target=lambda: deprecation.deprecated_warn(
+                "concurrent once", version="999", action="once"
+            )
+        )
+        for _ in range(2)
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=3)
+
+    _warnings_monitor.clear()
+    assert sum("concurrent once" in message for message in warned) == 1
