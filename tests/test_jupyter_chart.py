@@ -312,3 +312,71 @@ def test_param_updates(transformer):
         widget.params.size = 50
         assert widget.params.size == 50
 
+
+@jupyter_marks
+def test_boolean_param_updates(transformer):
+    with alt.data_transformers.enable(transformer):
+        source = data.cars()
+        show_param = alt.param(
+            name="show", value=False, bind=alt.binding_checkbox(name="Show")
+        )
+        chart = (
+            alt.Chart(source)
+            .mark_point()
+            .encode(
+                x="Horsepower:Q",
+                y="Miles_per_Gallon:Q",
+                opacity=alt.when(show_param).then(alt.value(1)).otherwise(alt.value(0)),
+            )
+            .add_params(show_param)
+        )
+
+        widget = alt.JupyterChart(chart)
+
+        # The initial value should stay a boolean
+        assert widget.params.show is False
+
+        # Simulate a checkbox update from Vega
+        widget._params = {"show": True}
+        assert widget.params.show is True
+
+        # Update param from python, the value sent to Vega should stay a boolean
+        widget.params.show = False
+        assert widget.params.show is False
+        assert widget._params["show"] is False
+
+
+@jupyter_marks
+def test_param_updates_to_null(transformer):
+    with alt.data_transformers.enable(transformer):
+        source = data.cars()
+        origin_param = alt.param(
+            name="origin",
+            value="USA",
+            bind=alt.binding_select(
+                options=[None, "Europe", "Japan", "USA"],
+                labels=["All", "Europe", "Japan", "USA"],
+            ),
+        )
+        chart = (
+            alt.Chart(source)
+            .mark_point()
+            .encode(x="Horsepower:Q", y="Miles_per_Gallon:Q")
+            .transform_filter(
+                (alt.datum.Origin == origin_param) | (origin_param == None)  # noqa: E711
+            )
+            .add_params(origin_param)
+        )
+
+        widget = alt.JupyterChart(chart)
+        assert widget.params.origin == "USA"
+
+        # Simulate the "All" option being picked, which sets the signal to null
+        widget._params = {"origin": None}
+        assert widget.params.origin is None
+
+        # A param can be set back to null from python too
+        widget.params.origin = "Japan"
+        assert widget.params.origin == "Japan"
+        widget.params.origin = None
+        assert widget._params["origin"] is None
