@@ -684,7 +684,7 @@ def parse_shorthand(  # noqa: C901
 
     # find matches depending on valid fields passed
     if isinstance(shorthand, dict):
-        attrs = shorthand
+        attrs = shorthand.copy()
     else:
         attrs = next(
             exp.match(shorthand).groupdict()  # type: ignore
