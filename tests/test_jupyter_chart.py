@@ -35,16 +35,23 @@ except ImportError:
 param_transformers = pytest.mark.parametrize("transformer", transformers)
 
 
+_jupyter_marks = [skip_requires_anywidget, param_transformers]
 if Version(importlib_version("ipywidgets")) < Version("8.1.4"):
     # See https://github.com/vega/altair/issues/3234#issuecomment-2268515312
-    _filterwarn = pytest.mark.filterwarnings(
-        "ignore:Deprecated in traitlets 4.1.*:DeprecationWarning"
+    _jupyter_marks.append(
+        pytest.mark.filterwarnings(
+            "ignore:Deprecated in traitlets 4.1.*:DeprecationWarning"
+        )
     )
-    jupyter_marks: pytest.MarkDecorator = skip_requires_anywidget(
-        _filterwarn(param_transformers)
-    )
-else:
-    jupyter_marks = skip_requires_anywidget(param_transformers)
+
+
+def jupyter_marks(fn):
+    # Apply each mark to the test function on its own. Calling one mark
+    # decorator with another one passes it as an extra ``skipif`` condition,
+    # which is always truthy and skips the test.
+    for mark in _jupyter_marks:
+        fn = mark(fn)
+    return fn
 
 
 @pytest.mark.skipif(has_anywidget, reason="anywidget is importable")
@@ -284,7 +291,11 @@ def test_param_updates(transformer):
         chart = (
             alt.Chart(source)
             .mark_point()
-            .encode(x="Horsepower:Q", y="Miles_per_Gallon:Q", size=size_param)
+            .encode(
+                x="Horsepower:Q",
+                y="Miles_per_Gallon:Q",
+                size=alt.value(size_param),
+            )
             .add_params(size_param)
         )
 
@@ -300,3 +311,4 @@ def test_param_updates(transformer):
         # Update param from python
         widget.params.size = 50
         assert widget.params.size == 50
+
