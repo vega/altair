@@ -286,8 +286,8 @@ def test_simple_type():
 
 
 def test_simple_array():
-    assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
     assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore  # ty: ignore
+    assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
 
 
 def test_definition_union():
