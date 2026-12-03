@@ -87,7 +87,7 @@ _FIELD_TO_DTYPE: Mapping[FlFieldStr, type[DType]] = {
 }
 
 
-def _iter_metadata(df: nw.DataFrame[Any], /) -> Iterator[Metadata]:
+def _iter_metadata(df: nw.DataFrame, /) -> Iterator[Metadata]:
     """
     Yield rows from ``df``, where each represents a dataset.
 
