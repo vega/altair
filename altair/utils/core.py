@@ -706,7 +706,8 @@ def parse_shorthand(  # noqa: C901
 
     # if data is specified and type is not, infer type from data
     if "type" not in attrs and is_data_type(data):
-        unescaped_field = attrs["field"].replace("\\", "")
+        # Consume escape pairs so an escaped backslash stays in the column name.
+        unescaped_field = re.sub(r"\\(.)", r"\1", attrs["field"], flags=re.DOTALL)
         data_nw = nw.from_native(data, eager_or_interchange_only=True)
         schema = data_nw.schema
         if unescaped_field in schema:
