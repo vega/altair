@@ -69,6 +69,60 @@ Color Properties
 .. altair-object-table:: altair.MarkDef
    :properties: filled color fill stroke blend opacity fillOpacity strokeOpacity
 
+Opacity and Blending
+^^^^^^^^^^^^^^^^^^^^
+
+When marks overlap, their appearance depends on the layer order,
+opacity, and blend mode.
+
+The ``opacity`` property controls the transparency of the entire
+mark, while ``fillOpacity`` controls only its interior.
+Setting ``fillOpacity=1`` does not override the overall opacity.
+
+The ``blend`` property controls how a mark's color combines with
+the background and previously drawn marks. For example,
+``blend="multiply"`` can keep a black line visible beneath
+a colored mark even when its opacity is 1.
+
+In layered charts, later layers are drawn above earlier layers.
+To place a line behind point markers, add the line layer first.
+
+The following example compares default opacity, full opacity,
+and multiply blending for overlapping lines and circles.
+
+.. altair-plot::
+
+    import altair as alt
+    import pandas as pd
+
+    source = pd.DataFrame({
+        "x": [1, 2, 3],
+        "y": [1, 1, 1]
+    })
+
+    base = alt.Chart(source).encode(
+        x=alt.X("x:Q", scale=alt.Scale(domain=[0, 4]), axis=None),
+        y=alt.Y("y:Q", scale=alt.Scale(domain=[0, 2]), axis=None)
+    ).properties(width=180, height=100)
+
+    line = base.mark_line(color="black", strokeWidth=3)
+
+    default = line + base.mark_circle(size=900, fill="red")
+
+    opaque = line + base.mark_circle(
+        size=900, fill="red", opacity=1
+    )
+
+    multiply = line + base.mark_circle(
+        size=900, fill="red", opacity=1, blend="multiply"
+    )
+
+    alt.hconcat(
+        default.properties(title="Default opacity"),
+        opaque.properties(title="Full opacity"),
+        multiply.properties(title="Multiply blending")
+    ).configure_view(stroke=None)
+
 Stroke Style Properties
 ^^^^^^^^^^^^^^^^^^^^^^^
 
