@@ -12,56 +12,72 @@ Layered Bar Chart
 This example shows a segmented bar chart that is layered rather than stacked.  
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlwI1HXKIIBLAwFCIaQoMjTF6LdZcADClEcKBqUHe-i69kcAGsgtFHDVqPoIWQGAAGLgAdkx4hg1BENV2rwWAA8GAByMhYRwzADy7O0TOZpLhAE0auzaNcggBzcRYOAXP60GYARXZmKgGhg2JqADk6FguoLmYs6apsi00XgPokTYseq9sCgbbReggJkEgrRlHYsF7GExmF6HAhaF7mHNXoMuHA8LRoUA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.iowa_electricity()
+        source = data.iowa_electricity()
 
-    alt.Chart(source).mark_bar(opacity=0.7).encode(
-        x='year:O',
-        y=alt.Y('net_generation:Q', stack=None),
-        color="source",
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar(opacity=0.7).encode(
+            x='year:O',
+            y=alt.Y('net_generation:Q', stack=None),
+            color="source",
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.iowa_electricity()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar(opacity=0.7).encode(
-                x='year:O',
-                y=alt.Y('net_generation:Q').stack(None),
-                color="source",
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.iowa_electricity()
+
+                alt.Chart(source).mark_bar(opacity=0.7).encode(
+                    x='year:O',
+                    y=alt.Y('net_generation:Q').stack(None),
+                    color="source",
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.iowa_electricity()
+            .. code:: python
 
-            alt.Chart(source).mark_bar(opacity=0.7).encode(
-                x='year:O',
-                y=alt.Y('net_generation:Q', stack=None),
-                color="source",
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.iowa_electricity()
+
+                alt.Chart(source).mark_bar(opacity=0.7).encode(
+                    x='year:O',
+                    y=alt.Y('net_generation:Q', stack=None),
+                    color="source",
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

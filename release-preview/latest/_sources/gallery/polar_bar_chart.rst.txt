@@ -15,187 +15,203 @@ but is more commonly referred to as a polar bar chart.
 The axis lines are created using pie charts with only the stroke visible.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOXnKVPOLy9m5ahqEIEaH6psL26v6hnJHSEJpi9ChcP7yt1wAIuvKAGJwynZYGoAb1ODxYNDwcGYMxAf1oAHNAQAmAAsXW0oIezGo0SgWDgcXWCDoxhhCiRugpICpNN0HF0KIZugAHCzdABOXQAdl0AFZdAA2NkgVkgHlipkgelSymy6lmB4AXx6oKyXjgQWijjkTD2XAAwpRHCgalAnv4uvZHABrIKOGCmlBwajWrAMADkdUoCBQWHduisNhQyAYABU4HgsJbxDBqCIapjFlQsBoGHrQ5QU8oaswIXAZgB5boYsGLP5uPBQNPqLgAJWUFagNXdOLxBKJJPdltgakBKDIYg9qgQtCwji7JdLsIbCErSOrKFc6zwdhqPHRoJVD1A+uw6ywIGTIGkzw6jkOAA93CBh6O5K1sofMyBaCvoviQNQJq38YTgyTQWUK8oCCRAER1Y5F0NY0ajeT4NF+f5ASBZgwPhaFpwRZFdD4SkumVS18lte1HWdV0hwQeFKBQeFsDIf0QFaBBAgYAA5Ogoy4GM40BRMFmTVM9UJVRIxqJEQAAKjWKguCQBANynadGwXOsZ0rZs0K7LgoA0GBrRqb41DxHoHhMxYgPcUCR3hECvHfVQIIskC0KgK04FtX0LxNWNVGyD1aKwejdHLWcoALVpWjxFAGH5Y5KNoIcsFaFAtO4+M+MPLAvJaNCdAygTlBU4TRIcGS5PAEA0U3e5Fh3PdfSfA8dL+SjqMva9b1kRjHyPYMAU-CYjyEbxAOAoJOscmtoJyWChA+L5EIBYEMtQtTSRAHgAAZJ1LZgCow0rKFkhAKopDL3Tzd0yXdTbNpmW6GJugV7s2x6eCRF63uZT6FUWAi3OI55SJdN13WHKiaLohimJY9jR2jKQeITRSCpUjMs2bAqtJ05Q9JqcNIwUqcQsrFT60bDS1onDKSagec9WGlAVzXImFjMhYnPGkdZHG5R7McsaJoBoJPJNDKHh8vz3QCoLxbLNbwsilMYp2xTGo0RWooYYhDuOirGTlhZQHRvFDiEAArSsUABWgUDkWMOiEEB3xvJLclCXIGioQ4b0cRE4CU0KBqVlBdGiSJkzINZXUa337JALIoB9YlaGsn3oh9Y9VDHUc4ENuL4QSvUsqQOBm0ZlcuDzRgmGYHhvtu5gQAAfhYRAIabmEK7sKunhrlhNuexuW5YbPks7lh-Ft-FmGptXFi1PFOpUkuy-dbve8hfvmFul6m9b5hYhQKw7Anjfq4YWv3r3ke9uoJAJ+YOxGiEbPZ9ZsEEdjeNRZaPNuhqhzGsXgyD4mRlOTmLlVYPDVI4TU2poHmTGi5Xm-NEEc0FtzKA6D2q2SwaggI2D8o+mzgwBQ7oCy4l-B2WgcgqDOjwFRD2sdhpBRAO6d0v02agmwEzOAtBegIAmEEIItAkIiO3iIhwI4RHQkAiULgEZaDTDQEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
 
-    import math
-    import altair as alt
-    import pandas as pd
+        import math
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame({
-        "hour": range(24),
-        "observations": [2, 2, 2, 2, 2, 3, 4, 4, 8, 8, 9, 7, 5, 6, 8, 8, 7, 7, 4, 3, 3, 2, 2, 2]
-    })
+        source = pd.DataFrame({
+            "hour": range(24),
+            "observations": [2, 2, 2, 2, 2, 3, 4, 4, 8, 8, 9, 7, 5, 6, 8, 8, 7, 7, 4, 3, 3, 2, 2, 2]
+        })
 
-    polar_bars = alt.Chart(source).mark_arc(stroke='white', tooltip=True).encode(
-        theta=alt.Theta("hour:O"),
-        radius=alt.Radius('observations', scale=alt.Scale(type='linear')),
-        radius2=alt.datum(1),
-    )
+        polar_bars = alt.Chart(source).mark_arc(stroke='white', tooltip=True).encode(
+            theta=alt.Theta("hour:O"),
+            radius=alt.Radius('observations', scale=alt.Scale(type='linear')),
+            radius2=alt.datum(1),
+        )
 
-    # Create the circular axis lines for the number of observations
-    axis_rings = alt.Chart(pd.DataFrame({"ring": range(2, 11, 2)})).mark_arc(stroke='lightgrey', fill=None).encode(
-        theta=alt.value(2 * math.pi),
-        radius=alt.Radius('ring', stack=False)
-    )
-    axis_rings_labels = axis_rings.mark_text(color='grey', radiusOffset=5, align='left').encode(
-        text="ring",
-        theta=alt.value(math.pi / 4)
-    )
+        # Create the circular axis lines for the number of observations
+        axis_rings = alt.Chart(pd.DataFrame({"ring": range(2, 11, 2)})).mark_arc(stroke='lightgrey', fill=None).encode(
+            theta=alt.value(2 * math.pi),
+            radius=alt.Radius('ring', stack=False)
+        )
+        axis_rings_labels = axis_rings.mark_text(color='grey', radiusOffset=5, align='left').encode(
+            text="ring",
+            theta=alt.value(math.pi / 4)
+        )
 
-    # Create the straight axis lines for the time of the day
-    axis_lines = alt.Chart(pd.DataFrame({
-        "radius": 10,
-        "theta": math.pi / 2,
-        'hour': ['00:00', '06:00', '12:00', '18:00']
-    })).mark_arc(stroke='lightgrey', fill=None).encode(
-        theta=alt.Theta('theta', stack=True),
-        radius=alt.Radius('radius'),
-        radius2=alt.datum(1),
-    )
-    axis_lines_labels = axis_lines.mark_text(
-            color='grey',
-            radiusOffset=5,
-            thetaOffset=-math.pi / 4,
-            # These adjustments could be left out with a larger radius offset, but they make the label positioning a bit cleaner
-            align=alt.expr('datum.hour == "18:00" ? "right" : datum.hour == "06:00" ? "left" : "center"'),
-            baseline=alt.expr('datum.hour == "00:00" ? "bottom" : datum.hour == "12:00" ? "top" : "middle"'),
-        ).encode(text="hour")
+        # Create the straight axis lines for the time of the day
+        axis_lines = alt.Chart(pd.DataFrame({
+            "radius": 10,
+            "theta": math.pi / 2,
+            'hour': ['00:00', '06:00', '12:00', '18:00']
+        })).mark_arc(stroke='lightgrey', fill=None).encode(
+            theta=alt.Theta('theta', stack=True),
+            radius=alt.Radius('radius'),
+            radius2=alt.datum(1),
+        )
+        axis_lines_labels = axis_lines.mark_text(
+                color='grey',
+                radiusOffset=5,
+                thetaOffset=-math.pi / 4,
+                # These adjustments could be left out with a larger radius offset, but they make the label positioning a bit cleaner
+                align=alt.expr('datum.hour == "18:00" ? "right" : datum.hour == "06:00" ? "left" : "center"'),
+                baseline=alt.expr('datum.hour == "00:00" ? "bottom" : datum.hour == "12:00" ? "top" : "middle"'),
+            ).encode(text="hour")
 
-    alt.layer(
-        axis_rings,
-        polar_bars,
-        axis_rings_labels,
-        axis_lines,
-        axis_lines_labels,
-        title=['Observations throughout the day', '']
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(
+            axis_rings,
+            polar_bars,
+            axis_rings_labels,
+            axis_lines,
+            axis_lines_labels,
+            title=['Observations throughout the day', '']
+        )
 
 
+    .. tab-set::
 
-            import math
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pd.DataFrame({
-                "hour": range(24),
-                "observations": [2, 2, 2, 2, 2, 3, 4, 4, 8, 8, 9, 7, 5, 6, 8, 8, 7, 7, 4, 3, 3, 2, 2, 2]
-            })
-
-            polar_bars = alt.Chart(source).mark_arc(stroke='white', tooltip=True).encode(
-                theta=alt.Theta("hour:O"),
-                radius=alt.Radius('observations').scale(type='linear'),
-                radius2=alt.datum(1),
-            )
-
-            # Create the circular axis lines for the number of observations
-            axis_rings = alt.Chart(pd.DataFrame({"ring": range(2, 11, 2)})).mark_arc(stroke='lightgrey', fill=None).encode(
-                theta=alt.value(2 * math.pi),
-                radius=alt.Radius('ring').stack(False)
-            )
-            axis_rings_labels = axis_rings.mark_text(color='grey', radiusOffset=5, align='left').encode(
-                text="ring",
-                theta=alt.value(math.pi / 4)
-            )
-
-            # Create the straight axis lines for the time of the day
-            axis_lines = alt.Chart(pd.DataFrame({
-                "radius": 10,
-                "theta": math.pi / 2,
-                'hour': ['00:00', '06:00', '12:00', '18:00']
-            })).mark_arc(stroke='lightgrey', fill=None).encode(
-                theta=alt.Theta('theta').stack(True),
-                radius=alt.Radius('radius'),
-                radius2=alt.datum(1),
-            )
-            axis_lines_labels = axis_lines.mark_text(
-                    color='grey',
-                    radiusOffset=5,
-                    thetaOffset=-math.pi / 4,
-                    # These adjustments could be left out with a larger radius offset, but they make the label positioning a bit cleaner
-                    align=alt.expr('datum.hour == "18:00" ? "right" : datum.hour == "06:00" ? "left" : "center"'),
-                    baseline=alt.expr('datum.hour == "00:00" ? "bottom" : datum.hour == "12:00" ? "top" : "middle"'),
-                ).encode(text="hour")
-
-            alt.layer(
-                axis_rings,
-                polar_bars,
-                axis_rings_labels,
-                axis_lines,
-                axis_lines_labels,
-                title=['Observations throughout the day', '']
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
+                import math
+                import altair as alt
+                import pandas as pd
 
-            import math
-            import altair as alt
-            import pandas as pd
+                source = pd.DataFrame({
+                    "hour": range(24),
+                    "observations": [2, 2, 2, 2, 2, 3, 4, 4, 8, 8, 9, 7, 5, 6, 8, 8, 7, 7, 4, 3, 3, 2, 2, 2]
+                })
 
-            source = pd.DataFrame({
-                "hour": range(24),
-                "observations": [2, 2, 2, 2, 2, 3, 4, 4, 8, 8, 9, 7, 5, 6, 8, 8, 7, 7, 4, 3, 3, 2, 2, 2]
-            })
+                polar_bars = alt.Chart(source).mark_arc(stroke='white', tooltip=True).encode(
+                    theta=alt.Theta("hour:O"),
+                    radius=alt.Radius('observations').scale(type='linear'),
+                    radius2=alt.datum(1),
+                )
 
-            polar_bars = alt.Chart(source).mark_arc(stroke='white', tooltip=True).encode(
-                theta=alt.Theta("hour:O"),
-                radius=alt.Radius('observations', scale=alt.Scale(type='linear')),
-                radius2=alt.datum(1),
-            )
+                # Create the circular axis lines for the number of observations
+                axis_rings = alt.Chart(pd.DataFrame({"ring": range(2, 11, 2)})).mark_arc(stroke='lightgrey', fill=None).encode(
+                    theta=alt.value(2 * math.pi),
+                    radius=alt.Radius('ring').stack(False)
+                )
+                axis_rings_labels = axis_rings.mark_text(color='grey', radiusOffset=5, align='left').encode(
+                    text="ring",
+                    theta=alt.value(math.pi / 4)
+                )
 
-            # Create the circular axis lines for the number of observations
-            axis_rings = alt.Chart(pd.DataFrame({"ring": range(2, 11, 2)})).mark_arc(stroke='lightgrey', fill=None).encode(
-                theta=alt.value(2 * math.pi),
-                radius=alt.Radius('ring', stack=False)
-            )
-            axis_rings_labels = axis_rings.mark_text(color='grey', radiusOffset=5, align='left').encode(
-                text="ring",
-                theta=alt.value(math.pi / 4)
-            )
+                # Create the straight axis lines for the time of the day
+                axis_lines = alt.Chart(pd.DataFrame({
+                    "radius": 10,
+                    "theta": math.pi / 2,
+                    'hour': ['00:00', '06:00', '12:00', '18:00']
+                })).mark_arc(stroke='lightgrey', fill=None).encode(
+                    theta=alt.Theta('theta').stack(True),
+                    radius=alt.Radius('radius'),
+                    radius2=alt.datum(1),
+                )
+                axis_lines_labels = axis_lines.mark_text(
+                        color='grey',
+                        radiusOffset=5,
+                        thetaOffset=-math.pi / 4,
+                        # These adjustments could be left out with a larger radius offset, but they make the label positioning a bit cleaner
+                        align=alt.expr('datum.hour == "18:00" ? "right" : datum.hour == "06:00" ? "left" : "center"'),
+                        baseline=alt.expr('datum.hour == "00:00" ? "bottom" : datum.hour == "12:00" ? "top" : "middle"'),
+                    ).encode(text="hour")
 
-            # Create the straight axis lines for the time of the day
-            axis_lines = alt.Chart(pd.DataFrame({
-                "radius": 10,
-                "theta": math.pi / 2,
-                'hour': ['00:00', '06:00', '12:00', '18:00']
-            })).mark_arc(stroke='lightgrey', fill=None).encode(
-                theta=alt.Theta('theta', stack=True),
-                radius=alt.Radius('radius'),
-                radius2=alt.datum(1),
-            )
-            axis_lines_labels = axis_lines.mark_text(
-                    color='grey',
-                    radiusOffset=5,
-                    thetaOffset=-math.pi / 4,
-                    # These adjustments could be left out with a larger radius offset, but they make the label positioning a bit cleaner
-                    align=alt.expr('datum.hour == "18:00" ? "right" : datum.hour == "06:00" ? "left" : "center"'),
-                    baseline=alt.expr('datum.hour == "00:00" ? "bottom" : datum.hour == "12:00" ? "top" : "middle"'),
-                ).encode(text="hour")
+                alt.layer(
+                    axis_rings,
+                    polar_bars,
+                    axis_rings_labels,
+                    axis_lines,
+                    axis_lines_labels,
+                    title=['Observations throughout the day', '']
+                )
 
-            alt.layer(
-                axis_rings,
-                polar_bars,
-                axis_rings_labels,
-                axis_lines,
-                axis_lines_labels,
-                title=['Observations throughout the day', '']
-            )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+
+                import math
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame({
+                    "hour": range(24),
+                    "observations": [2, 2, 2, 2, 2, 3, 4, 4, 8, 8, 9, 7, 5, 6, 8, 8, 7, 7, 4, 3, 3, 2, 2, 2]
+                })
+
+                polar_bars = alt.Chart(source).mark_arc(stroke='white', tooltip=True).encode(
+                    theta=alt.Theta("hour:O"),
+                    radius=alt.Radius('observations', scale=alt.Scale(type='linear')),
+                    radius2=alt.datum(1),
+                )
+
+                # Create the circular axis lines for the number of observations
+                axis_rings = alt.Chart(pd.DataFrame({"ring": range(2, 11, 2)})).mark_arc(stroke='lightgrey', fill=None).encode(
+                    theta=alt.value(2 * math.pi),
+                    radius=alt.Radius('ring', stack=False)
+                )
+                axis_rings_labels = axis_rings.mark_text(color='grey', radiusOffset=5, align='left').encode(
+                    text="ring",
+                    theta=alt.value(math.pi / 4)
+                )
+
+                # Create the straight axis lines for the time of the day
+                axis_lines = alt.Chart(pd.DataFrame({
+                    "radius": 10,
+                    "theta": math.pi / 2,
+                    'hour': ['00:00', '06:00', '12:00', '18:00']
+                })).mark_arc(stroke='lightgrey', fill=None).encode(
+                    theta=alt.Theta('theta', stack=True),
+                    radius=alt.Radius('radius'),
+                    radius2=alt.datum(1),
+                )
+                axis_lines_labels = axis_lines.mark_text(
+                        color='grey',
+                        radiusOffset=5,
+                        thetaOffset=-math.pi / 4,
+                        # These adjustments could be left out with a larger radius offset, but they make the label positioning a bit cleaner
+                        align=alt.expr('datum.hour == "18:00" ? "right" : datum.hour == "06:00" ? "left" : "center"'),
+                        baseline=alt.expr('datum.hour == "00:00" ? "bottom" : datum.hour == "12:00" ? "top" : "middle"'),
+                    ).encode(text="hour")
+
+                alt.layer(
+                    axis_rings,
+                    polar_bars,
+                    axis_rings_labels,
+                    axis_lines,
+                    axis_lines_labels,
+                    title=['Observations throughout the day', '']
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

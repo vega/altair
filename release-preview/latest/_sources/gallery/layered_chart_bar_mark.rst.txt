@@ -12,108 +12,124 @@ Bar and Tick Chart
 How to layer a tick chart on top of a bar chart.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1AN67lwsAciQcGoACssDAUACZooAcoAboAdEESAATAUQChBisBjWhiAOYAkzaP7-AGwbI4mEKABMAFZdHSAOy6GkcXQ8ACcugAHLoACwskA84mky4A-HUNTQxT0gVCjgABlZCr5IC5ArMlwAvj1SdFHPJ1lwAMKURwoGpQa7+Lr2RwAayCBrg0y44hg1BENTFiwAHgwgSDwZCEb6FmRAxTsADSXbgdQxDkZFAff9Fg0mpQGMaAMooUQ1fmKroLPx0FAg1RyTNUEDUCYurhxi6LFAIGAOo3qU3mnJWm1YO35J3tztp9MgT2qbKB7BYkmTkBUDsO2iyKAMGmLydQBAALywDGLIAAVCBFVxuWWpxWqzXGnWG8vV83LnaPV6vuGQAGg2CIShHd00jCUpVUWN31bBYXRAABqF9O1JbAUDwOBaF6BAJiCIJaA+LAcMYJhmBwhwEFoHDmDmS5Bi4OA8FoaY0CAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame({
-        'project': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
-        'score': [25, 57, 23, 19, 8, 47, 8],
-        'goal': [25, 47, 30, 27, 38, 19, 4]
-    })
+        source = pd.DataFrame({
+            'project': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+            'score': [25, 57, 23, 19, 8, 47, 8],
+            'goal': [25, 47, 30, 27, 38, 19, 4]
+        })
 
-    bar = alt.Chart(source).mark_bar().encode(
-        x='project',
-        y='score'
-    ).properties(
-        width=alt.Step(40)  # controls width of bar.
-    )
+        bar = alt.Chart(source).mark_bar().encode(
+            x='project',
+            y='score'
+        ).properties(
+            width=alt.Step(40)  # controls width of bar.
+        )
 
-    tick = alt.Chart(source).mark_tick(
-        color='red',
-        thickness=2,
-        size=40 * 0.9,  # controls width of tick.
-    ).encode(
-        x='project',
-        y='goal'
-    )
+        tick = alt.Chart(source).mark_tick(
+            color='red',
+            thickness=2,
+            size=40 * 0.9,  # controls width of tick.
+        ).encode(
+            x='project',
+            y='goal'
+        )
 
-    bar + tick
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        bar + tick
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame({
-                'project': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
-                'score': [25, 57, 23, 19, 8, 47, 8],
-                'goal': [25, 47, 30, 27, 38, 19, 4]
-            })
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bar = alt.Chart(source).mark_bar().encode(
-                x='project',
-                y='score'
-            ).properties(
-                width=alt.Step(40)  # controls width of bar.
-            )
-
-            tick = alt.Chart(source).mark_tick(
-                color='red',
-                thickness=2,
-                size=40 * 0.9,  # controls width of tick.
-            ).encode(
-                x='project',
-                y='goal'
-            )
-
-            bar + tick
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame({
+                    'project': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+                    'score': [25, 57, 23, 19, 8, 47, 8],
+                    'goal': [25, 47, 30, 27, 38, 19, 4]
+                })
+
+                bar = alt.Chart(source).mark_bar().encode(
+                    x='project',
+                    y='score'
+                ).properties(
+                    width=alt.Step(40)  # controls width of bar.
+                )
+
+                tick = alt.Chart(source).mark_tick(
+                    color='red',
+                    thickness=2,
+                    size=40 * 0.9,  # controls width of tick.
+                ).encode(
+                    x='project',
+                    y='goal'
+                )
+
+                bar + tick
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame({
-                'project': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
-                'score': [25, 57, 23, 19, 8, 47, 8],
-                'goal': [25, 47, 30, 27, 38, 19, 4]
-            })
+            .. code:: python
 
-            bar = alt.Chart(source).mark_bar().encode(
-                x='project',
-                y='score'
-            ).properties(
-                width=alt.Step(40)  # controls width of bar.
-            )
 
-            tick = alt.Chart(source).mark_tick(
-                color='red',
-                thickness=2,
-                size=40 * 0.9,  # controls width of tick.
-            ).encode(
-                x='project',
-                y='goal'
-            )
+                import altair as alt
+                import pandas as pd
 
-            bar + tick
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                source = pd.DataFrame({
+                    'project': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+                    'score': [25, 57, 23, 19, 8, 47, 8],
+                    'goal': [25, 47, 30, 27, 38, 19, 4]
+                })
+
+                bar = alt.Chart(source).mark_bar().encode(
+                    x='project',
+                    y='score'
+                ).properties(
+                    width=alt.Step(40)  # controls width of bar.
+                )
+
+                tick = alt.Chart(source).mark_tick(
+                    color='red',
+                    thickness=2,
+                    size=40 * 0.9,  # controls width of tick.
+                ).encode(
+                    x='project',
+                    y='goal'
+                )
+
+                bar + tick
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

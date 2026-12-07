@@ -17,77 +17,93 @@ suitable representation.
 This example shows a parallel coordinates chart with the Penguins dataset.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxitADmBFoUGmL0W6y4AGFKI4UDUoO9-LoGk1KAwAKwABkxXS4KDgBigrWydiCDQk1DqNV2rwWCAkWAAHgwAOQwUK0OFdFk0kC4-GE4lwUnE1RCam0xYKFkAISwygA1iAADLif5UEA1Ox2bm6WXypUAEVEGq1OpZeoAYqpkGI4Cq1abtdyzK9cfkFUEbbQsNMuOJ2SIJZKQMyWQqsGQZgA5C2815kVlxNR4LAzACKcZDIHZqmyrIAymJpLIY1mQyINqpWfSRIyy9p44tqPppChExDk6pUzVMVx0T03bzsCg8HBaL0EBMgkFaMo7FgZ4wmMwZw56TPmHNXoMuHA8LRQUA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.penguins()
+        source = data.penguins()
 
-    alt.Chart(source).transform_window(
-        index='count()'  
-    ).transform_fold(
-        ['Beak Length (mm)', 'Beak Depth (mm)', 'Flipper Length (mm)']
-    ).mark_line().encode(
-        x='key:N',
-        y='value:Q',
-        color='Species:N',
-        detail='index:N',
-        opacity=alt.value(0.5)
-    ).properties(width=500)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_window(
+            index='count()'  
+        ).transform_fold(
+            ['Beak Length (mm)', 'Beak Depth (mm)', 'Flipper Length (mm)']
+        ).mark_line().encode(
+            x='key:N',
+            y='value:Q',
+            color='Species:N',
+            detail='index:N',
+            opacity=alt.value(0.5)
+        ).properties(width=500)
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.penguins()
-
-            alt.Chart(source, width=500).transform_window(
-                index='count()'
-            ).transform_fold(
-                ['Beak Length (mm)', 'Beak Depth (mm)', 'Flipper Length (mm)']
-            ).mark_line().encode(
-                x='key:N',
-                y='value:Q',
-                color='Species:N',
-                detail='index:N',
-                opacity=alt.value(0.5)
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.penguins()
+                source = data.penguins()
 
-            alt.Chart(source).transform_window(
-                index='count()'  
-            ).transform_fold(
-                ['Beak Length (mm)', 'Beak Depth (mm)', 'Flipper Length (mm)']
-            ).mark_line().encode(
-                x='key:N',
-                y='value:Q',
-                color='Species:N',
-                detail='index:N',
-                opacity=alt.value(0.5)
-            ).properties(width=500)
+                alt.Chart(source, width=500).transform_window(
+                    index='count()'
+                ).transform_fold(
+                    ['Beak Length (mm)', 'Beak Depth (mm)', 'Flipper Length (mm)']
+                ).mark_line().encode(
+                    x='key:N',
+                    y='value:Q',
+                    color='Species:N',
+                    detail='index:N',
+                    opacity=alt.value(0.5)
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.penguins()
+
+                alt.Chart(source).transform_window(
+                    index='count()'  
+                ).transform_fold(
+                    ['Beak Length (mm)', 'Beak Depth (mm)', 'Flipper Length (mm)']
+                ).mark_line().encode(
+                    x='key:N',
+                    y='value:Q',
+                    color='Species:N',
+                    detail='index:N',
+                    opacity=alt.value(0.5)
+                ).properties(width=500)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

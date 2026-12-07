@@ -12,56 +12,72 @@
 This example shows how to make a heatmap from binned quantitative data.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRbrLgAYUojhQNSg738XXsjgA1kFsDBYUjxDBqCIartXgtwQANGoAcgAkgBZAAiACEQAAlC4IWgAcxmAEVyUjomyag4AB782hQBgANgADF1tISieCAJoUpnUFAocQgAAqhwu1FkzNZHO5vK4osFyhFbPFABYZXKiWD1JCbNkKbi8LQsSakbA1Fg4TBKFg7FgGOT2dhxNFVHgsLz5T1XtgUEDaL0EBMgkFaMpQ9nGExmNmHGzs8w5q9Blw4J7pmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    alt.Chart(source).mark_rect().encode(
-        alt.X('IMDB Rating:Q', bin=alt.Bin(maxbins=60)),
-        alt.Y('Rotten Tomatoes Rating:Q', bin=alt.Bin(maxbins=40)),
-        alt.Color('count():Q', scale=alt.Scale(scheme='greenblue'))
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_rect().encode(
+            alt.X('IMDB Rating:Q', bin=alt.Bin(maxbins=60)),
+            alt.Y('Rotten Tomatoes Rating:Q', bin=alt.Bin(maxbins=40)),
+            alt.Color('count():Q', scale=alt.Scale(scheme='greenblue'))
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_rect().encode(
-                alt.X('IMDB Rating:Q').bin(maxbins=60),
-                alt.Y('Rotten Tomatoes Rating:Q').bin(maxbins=40),
-                alt.Color('count():Q').scale(scheme='greenblue')
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.movies.url
+
+                alt.Chart(source).mark_rect().encode(
+                    alt.X('IMDB Rating:Q').bin(maxbins=60),
+                    alt.Y('Rotten Tomatoes Rating:Q').bin(maxbins=40),
+                    alt.Color('count():Q').scale(scheme='greenblue')
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.movies.url
+            .. code:: python
 
-            alt.Chart(source).mark_rect().encode(
-                alt.X('IMDB Rating:Q', bin=alt.Bin(maxbins=60)),
-                alt.Y('Rotten Tomatoes Rating:Q', bin=alt.Bin(maxbins=40)),
-                alt.Color('count():Q', scale=alt.Scale(scheme='greenblue'))
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                alt.Chart(source).mark_rect().encode(
+                    alt.X('IMDB Rating:Q', bin=alt.Bin(maxbins=60)),
+                    alt.Y('Rotten Tomatoes Rating:Q', bin=alt.Bin(maxbins=40)),
+                    alt.Color('count():Q', scale=alt.Scale(scheme='greenblue'))
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

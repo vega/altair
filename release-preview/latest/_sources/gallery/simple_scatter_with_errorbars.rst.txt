@@ -12,137 +12,153 @@ Simple Scatter Plot with Errorbars
 A simple scatter plot of a data set with errorbars.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrIKAA5uJYODKFBYaDUAygoTA5TnagIWgoOStKggPBSQG7BEyKB3J7jIEScFcKBYLBCRoABkG3wAHvIFDxdAAmXQcXQAFl0AFZbN9XkwPlwCUIibQCm5VI0eBTdBSuFzdFAEAAvLAMVTiRo0-rUtZkQFweRyplfNagElFPBVKEaEBdIEQ3FQaJwULyG5cAAi0IAYg6sI0AN7MGnMRYgGm6ZhkMMgMhR-VwOCxxNwAC+g1xoCooMSllBMEo7nQ3zzJPkOy4AGEi4VGs68K6sP0uCgCVAuuKIjA1DBesCA7i+QZ4Z0bYYuGRiOODJODToh3q3DSx8CJ2QANQzudJgTfTPfP4AoEgkA52HwxG4zaXuRMMtYVzuADWERvCMai9WXQQ4TJDAAFTgPAsG0L9oBVNUuRlcCYGcAoGAAckSAIYGfRDcRbcQ4JET9vm+SsAA1GkQmlEJbWA1ADEU3FHSldAANh1MD8LWSsAE0SLIcjiR7DVGlVOBqAYH01BJXVVgPM0QH+WhAQHM9KFBA0ChAPM4Bxb4VLgdS7zU-MnzgV9tPUhYuGw6hcPAlcQwXVjVjIToyBHWhFgARTs+yyCZJzl3cvc1ik1Z30REANxAEz3E0tZsBQRtaCGBBZgiCJaGUCEUsYJhmBS2jaBSsNcTGIU0QWNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    # generate some data points with uncertainties
-    np.random.seed(0)
-    x = [1, 2, 3, 4, 5]
-    y = np.random.normal(10, 0.5, size=len(x))
-    yerr = 0.2
+        # generate some data points with uncertainties
+        np.random.seed(0)
+        x = [1, 2, 3, 4, 5]
+        y = np.random.normal(10, 0.5, size=len(x))
+        yerr = 0.2
 
-    # set up data frame
-    source = pd.DataFrame({"x": x, "y": y, "yerr": yerr})
+        # set up data frame
+        source = pd.DataFrame({"x": x, "y": y, "yerr": yerr})
 
-    # the base chart
-    base = alt.Chart(source).transform_calculate(
-        ymin="datum.y-datum.yerr",
-        ymax="datum.y+datum.yerr"
-    )
+        # the base chart
+        base = alt.Chart(source).transform_calculate(
+            ymin="datum.y-datum.yerr",
+            ymax="datum.y+datum.yerr"
+        )
 
-    # generate the points
-    points = base.mark_point(
-        filled=True,
-        size=50,
-        color='black'
-    ).encode(
-        x=alt.X('x', scale=alt.Scale(domain=(0, 6))),
-        y=alt.Y('y', scale=alt.Scale(zero=False))
-    )
+        # generate the points
+        points = base.mark_point(
+            filled=True,
+            size=50,
+            color='black'
+        ).encode(
+            x=alt.X('x', scale=alt.Scale(domain=(0, 6))),
+            y=alt.Y('y', scale=alt.Scale(zero=False))
+        )
 
-    # generate the error bars
-    errorbars = base.mark_errorbar().encode(
-        x="x",
-        y="ymin:Q",
-        y2="ymax:Q"
-    )
+        # generate the error bars
+        errorbars = base.mark_errorbar().encode(
+            x="x",
+            y="ymin:Q",
+            y2="ymax:Q"
+        )
 
-    points + errorbars
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        points + errorbars
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+    .. tab-set::
 
-            # generate some data points with uncertainties
-            np.random.seed(0)
-            x = [1, 2, 3, 4, 5]
-            y = np.random.normal(10, 0.5, size=len(x))
-            yerr = 0.2
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # set up data frame
-            source = pd.DataFrame({"x": x, "y": y, "yerr": yerr})
-
-            # the base chart
-            base = alt.Chart(source).transform_calculate(
-                ymin="datum.y-datum.yerr",
-                ymax="datum.y+datum.yerr"
-            )
-
-            # generate the points
-            points = base.mark_point(
-                filled=True,
-                size=50,
-                color='black'
-            ).encode(
-                alt.X('x').scale(domain=(0, 6)),
-                alt.Y('y').scale(zero=False)
-            )
-
-            # generate the error bars
-            errorbars = base.mark_errorbar().encode(
-                x="x",
-                y="ymin:Q",
-                y2="ymax:Q"
-            )
-
-            points + errorbars
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-        .. code:: python
+                # generate some data points with uncertainties
+                np.random.seed(0)
+                x = [1, 2, 3, 4, 5]
+                y = np.random.normal(10, 0.5, size=len(x))
+                yerr = 0.2
+
+                # set up data frame
+                source = pd.DataFrame({"x": x, "y": y, "yerr": yerr})
+
+                # the base chart
+                base = alt.Chart(source).transform_calculate(
+                    ymin="datum.y-datum.yerr",
+                    ymax="datum.y+datum.yerr"
+                )
+
+                # generate the points
+                points = base.mark_point(
+                    filled=True,
+                    size=50,
+                    color='black'
+                ).encode(
+                    alt.X('x').scale(domain=(0, 6)),
+                    alt.Y('y').scale(zero=False)
+                )
+
+                # generate the error bars
+                errorbars = base.mark_errorbar().encode(
+                    x="x",
+                    y="ymin:Q",
+                    y2="ymax:Q"
+                )
+
+                points + errorbars
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # generate some data points with uncertainties
-            np.random.seed(0)
-            x = [1, 2, 3, 4, 5]
-            y = np.random.normal(10, 0.5, size=len(x))
-            yerr = 0.2
+            .. code:: python
 
-            # set up data frame
-            source = pd.DataFrame({"x": x, "y": y, "yerr": yerr})
 
-            # the base chart
-            base = alt.Chart(source).transform_calculate(
-                ymin="datum.y-datum.yerr",
-                ymax="datum.y+datum.yerr"
-            )
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            # generate the points
-            points = base.mark_point(
-                filled=True,
-                size=50,
-                color='black'
-            ).encode(
-                x=alt.X('x', scale=alt.Scale(domain=(0, 6))),
-                y=alt.Y('y', scale=alt.Scale(zero=False))
-            )
+                # generate some data points with uncertainties
+                np.random.seed(0)
+                x = [1, 2, 3, 4, 5]
+                y = np.random.normal(10, 0.5, size=len(x))
+                yerr = 0.2
 
-            # generate the error bars
-            errorbars = base.mark_errorbar().encode(
-                x="x",
-                y="ymin:Q",
-                y2="ymax:Q"
-            )
+                # set up data frame
+                source = pd.DataFrame({"x": x, "y": y, "yerr": yerr})
 
-            points + errorbars
+                # the base chart
+                base = alt.Chart(source).transform_calculate(
+                    ymin="datum.y-datum.yerr",
+                    ymax="datum.y+datum.yerr"
+                )
+
+                # generate the points
+                points = base.mark_point(
+                    filled=True,
+                    size=50,
+                    color='black'
+                ).encode(
+                    x=alt.X('x', scale=alt.Scale(domain=(0, 6))),
+                    y=alt.Y('y', scale=alt.Scale(zero=False))
+                )
+
+                # generate the error bars
+                errorbars = base.mark_errorbar().encode(
+                    x="x",
+                    y="ymin:Q",
+                    y2="ymax:Q"
+                )
+
+                points + errorbars
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

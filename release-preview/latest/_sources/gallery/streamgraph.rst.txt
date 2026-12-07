@@ -12,64 +12,80 @@ Streamgraph
 This example shows the streamgraph from vega-lite examples.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlx4tFiZVTUMh2cQoILKeDUKBQIIICR4KAoRCyX5wVQvRbrLgAYUojhQNSg738XXsjgA1hDsMpplxxDBqCIartXgtsQANGoAcjIWEczloVBq3ywswAKtyycoAB7uGqtbIOFAMbkAUgAmtzdEJDppaAwAGJqK66FAIGAUgDKCAAXlgGAAGLraVls7EanlQPB2GqMv4oWYARSlXCRkIpPP8QqwcFDsvlADk6GLXWysepcTZsl7YzIoDNE6HYGosESYJQAQ7uTALlgAObZMgAJkd0SlbrJ8JQsch5oS0zd2BQeDgtF6CAmQSCtGUoOnjCYzGnDnh0+Yc1egy4cD+g6AA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.unemployment_across_industries.url
+        source = data.unemployment_across_industries.url
 
-    alt.Chart(source).mark_area().encode(
-        alt.X('yearmonth(date):T',
-            axis=alt.Axis(format='%Y', domain=False, tickSize=0)
-        ),
-        alt.Y('sum(count):Q', stack='center', axis=None),
-        alt.Color('series:N',
-            scale=alt.Scale(scheme='category20b')
-        )
-    ).interactive()
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_area().encode(
+            alt.X('yearmonth(date):T',
+                axis=alt.Axis(format='%Y', domain=False, tickSize=0)
+            ),
+            alt.Y('sum(count):Q', stack='center', axis=None),
+            alt.Color('series:N',
+                scale=alt.Scale(scheme='category20b')
+            )
+        ).interactive()
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.unemployment_across_industries.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_area().encode(
-                alt.X('yearmonth(date):T').axis(format='%Y', domain=False, tickSize=0),
-                alt.Y('sum(count):Q').stack('center').axis(None),
-                alt.Color('series:N').scale(scheme='category20b')
-            ).interactive()
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.unemployment_across_industries.url
+
+                alt.Chart(source).mark_area().encode(
+                    alt.X('yearmonth(date):T').axis(format='%Y', domain=False, tickSize=0),
+                    alt.Y('sum(count):Q').stack('center').axis(None),
+                    alt.Color('series:N').scale(scheme='category20b')
+                ).interactive()
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.unemployment_across_industries.url
+            .. code:: python
 
-            alt.Chart(source).mark_area().encode(
-                alt.X('yearmonth(date):T',
-                    axis=alt.Axis(format='%Y', domain=False, tickSize=0)
-                ),
-                alt.Y('sum(count):Q', stack='center', axis=None),
-                alt.Color('series:N',
-                    scale=alt.Scale(scheme='category20b')
-                )
-            ).interactive()
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.unemployment_across_industries.url
+
+                alt.Chart(source).mark_area().encode(
+                    alt.X('yearmonth(date):T',
+                        axis=alt.Axis(format='%Y', domain=False, tickSize=0)
+                    ),
+                    alt.Y('sum(count):Q', stack='center', axis=None),
+                    alt.Color('series:N',
+                        scale=alt.Scale(scheme='category20b')
+                    )
+                ).interactive()
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

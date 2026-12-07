@@ -12,74 +12,90 @@ Line Chart with Confidence Interval Band
 How to make a line chart with a bootstrapped 95% confidence interval band.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsOOUNMvRaqBC0LDydZcADClEcKBqUHe-i69kcAGsgsDQdMuOIYNQRDVdq8FgAPBgAcgAmlhHOTtETiWQKXYabQagBZBCqWRBMRwIIAcTUqjoXXJDJ6DOiBiE4PUUJhOXhiKwyPy6KwcAOcGlEhqWBJKHEKAp0nJyNx+KwhOJizJVJpcDpDNeTIhlJq5M53KgvM1guFdHNXBQCBQ3M93tkYCFgSDXXpr0lr11soA1CBMVgGdgUHg4LReggJkEgrRlCzS4wmMxSw4QaXmHNXoMuHA8GyekA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.cars()
+        source = data.cars()
 
-    line = alt.Chart(source).mark_line().encode(
-        x='Year',
-        y='mean(Miles_per_Gallon)'
-    )
+        line = alt.Chart(source).mark_line().encode(
+            x='Year',
+            y='mean(Miles_per_Gallon)'
+        )
 
-    band = alt.Chart(source).mark_errorband(extent='ci').encode(
-        x='Year',
-        y=alt.Y('Miles_per_Gallon', title='Miles/Gallon'),
-    )
+        band = alt.Chart(source).mark_errorband(extent='ci').encode(
+            x='Year',
+            y=alt.Y('Miles_per_Gallon', title='Miles/Gallon'),
+        )
 
-    band + line
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        band + line
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.cars()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            line = alt.Chart(source).mark_line().encode(
-                x='Year',
-                y='mean(Miles_per_Gallon)'
-            )
-
-            band = alt.Chart(source).mark_errorband(extent='ci').encode(
-                x='Year',
-                y=alt.Y('Miles_per_Gallon').title('Miles/Gallon'),
-            )
-
-            band + line
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.cars()
+
+                line = alt.Chart(source).mark_line().encode(
+                    x='Year',
+                    y='mean(Miles_per_Gallon)'
+                )
+
+                band = alt.Chart(source).mark_errorband(extent='ci').encode(
+                    x='Year',
+                    y=alt.Y('Miles_per_Gallon').title('Miles/Gallon'),
+                )
+
+                band + line
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.cars()
+            .. code:: python
 
-            line = alt.Chart(source).mark_line().encode(
-                x='Year',
-                y='mean(Miles_per_Gallon)'
-            )
 
-            band = alt.Chart(source).mark_errorband(extent='ci').encode(
-                x='Year',
-                y=alt.Y('Miles_per_Gallon', title='Miles/Gallon'),
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            band + line
+                source = data.cars()
+
+                line = alt.Chart(source).mark_line().encode(
+                    x='Year',
+                    y='mean(Miles_per_Gallon)'
+                )
+
+                band = alt.Chart(source).mark_errorband(extent='ci').encode(
+                    x='Year',
+                    y=alt.Y('Miles_per_Gallon', title='Miles/Gallon'),
+                )
+
+                band + line
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

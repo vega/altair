@@ -11,73 +11,89 @@ Annual Weather Heatmap
 ----------------------
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRbrLgAYUojhQNSg738uhQCABWBaABFNKoyCAALLKAAeIAAKlhMhCLngiCAanCukt6ABlUEobG6ADqlW69kcAGsgtgYMiulxxDBqCIartXgtYQANGrMb5YGqa2YAeUFmOx6vxZEF5PcNVa2QcKBaAFJErovNEApVaABzQEMAAMXW0iqVsIAmurnLQqNqLlg9QasYD1cS6FRuv6lTD1PCbNlQ+SaigaUggg4yV1Y0aAHJ0aOptMgKw2TFIBgKAO144oLiU6zqZChpOUTWR-OljFxnHMfH5lOt2uwrsN3vMYt5gtF8kjutjlqkinUzLTtsmGsLKWy2itBDuhlAuIyOoKttQfNNngcY9Kp8HYVYXmNZregNTzoC8r2wIJzSgB9ayEQ5NFoBgADE1CuQCA2wFAGVoXoEAmIIgloZQ7CBIJGCYZg8IcBBaDw5g5leQYuDgPBaChIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    alt.Chart(source, title="Daily Max Temperatures (C) in Seattle, WA").mark_rect().encode(
-        x=alt.X("date(date):O", title="Day", axis=alt.Axis(format="%e", labelAngle=0)),
-        y=alt.Y("month(date):O", title="Month"),
-        color=alt.Color("max(temp_max)", legend=alt.Legend(title=None)),
-        tooltip=[
-            alt.Tooltip("monthdate(date)", title="Date"),
-            alt.Tooltip("max(temp_max)", title="Max Temp"),
-        ],
-    ).configure_view(step=13, strokeWidth=0).configure_axis(domain=False)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source, title="Daily Max Temperatures (C) in Seattle, WA").mark_rect().encode(
+            x=alt.X("date(date):O", title="Day", axis=alt.Axis(format="%e", labelAngle=0)),
+            y=alt.Y("month(date):O", title="Month"),
+            color=alt.Color("max(temp_max)", legend=alt.Legend(title=None)),
+            tooltip=[
+                alt.Tooltip("monthdate(date)", title="Date"),
+                alt.Tooltip("max(temp_max)", title="Max Temp"),
+            ],
+        ).configure_view(step=13, strokeWidth=0).configure_axis(domain=False)
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.seattle_weather()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source, title="Daily Max Temperatures (C) in Seattle, WA").mark_rect().encode(
-                alt.X("date(date):O").title("Day").axis(format="%e", labelAngle=0),
-                alt.Y("month(date):O").title("Month"),
-                alt.Color("max(temp_max)").title(None),
-                tooltip=[
-                    alt.Tooltip("monthdate(date)", title="Date"),
-                    alt.Tooltip("max(temp_max)", title="Max Temp"),
-                ],
-            ).configure_view(
-                step=13,
-                strokeWidth=0
-            ).configure_axis(
-                domain=False
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.seattle_weather()
+
+                alt.Chart(source, title="Daily Max Temperatures (C) in Seattle, WA").mark_rect().encode(
+                    alt.X("date(date):O").title("Day").axis(format="%e", labelAngle=0),
+                    alt.Y("month(date):O").title("Month"),
+                    alt.Color("max(temp_max)").title(None),
+                    tooltip=[
+                        alt.Tooltip("monthdate(date)", title="Date"),
+                        alt.Tooltip("max(temp_max)", title="Max Temp"),
+                    ],
+                ).configure_view(
+                    step=13,
+                    strokeWidth=0
+                ).configure_axis(
+                    domain=False
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.seattle_weather()
+            .. code:: python
 
-            alt.Chart(source, title="Daily Max Temperatures (C) in Seattle, WA").mark_rect().encode(
-                x=alt.X("date(date):O", title="Day", axis=alt.Axis(format="%e", labelAngle=0)),
-                y=alt.Y("month(date):O", title="Month"),
-                color=alt.Color("max(temp_max)", legend=alt.Legend(title=None)),
-                tooltip=[
-                    alt.Tooltip("monthdate(date)", title="Date"),
-                    alt.Tooltip("max(temp_max)", title="Max Temp"),
-                ],
-            ).configure_view(step=13, strokeWidth=0).configure_axis(domain=False)
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather()
+
+                alt.Chart(source, title="Daily Max Temperatures (C) in Seattle, WA").mark_rect().encode(
+                    x=alt.X("date(date):O", title="Day", axis=alt.Axis(format="%e", labelAngle=0)),
+                    y=alt.Y("month(date):O", title="Month"),
+                    color=alt.Color("max(temp_max)", legend=alt.Legend(title=None)),
+                    tooltip=[
+                        alt.Tooltip("monthdate(date)", title="Date"),
+                        alt.Tooltip("max(temp_max)", title="Max Temp"),
+                    ],
+                ).configure_view(step=13, strokeWidth=0).configure_axis(domain=False)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

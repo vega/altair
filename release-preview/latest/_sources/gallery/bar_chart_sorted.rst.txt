@@ -12,53 +12,69 @@ Sorted Bar Chart
 This example shows a bar chart sorted by a calculated value.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMjTF6LdZcADClEcKBqUHe-i69kcAGsgn84NMuOIYNQRDVdq8FgAPBgAcigeDsNTIMlUQlmAEVSdoCYSyAwwQBNGrkhAoLAzABypMRcJyPOIRJFrJ6r2wKDwcFovQQEyCQVoyjsWHVjCYzHVDgQtHVzDmr0GXDgeFowKAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley()
+        source = data.barley()
 
-    alt.Chart(source).mark_bar().encode(
-        x='sum(yield):Q',
-        y=alt.Y('site:N', sort='-x')
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x='sum(yield):Q',
+            y=alt.Y('site:N', sort='-x')
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.barley()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar().encode(
-                x='sum(yield):Q',
-                y=alt.Y('site:N').sort('-x')
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.barley()
+
+                alt.Chart(source).mark_bar().encode(
+                    x='sum(yield):Q',
+                    y=alt.Y('site:N').sort('-x')
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.barley()
+            .. code:: python
 
-            alt.Chart(source).mark_bar().encode(
-                x='sum(yield):Q',
-                y=alt.Y('site:N', sort='-x')
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.barley()
+
+                alt.Chart(source).mark_bar().encode(
+                    x='sum(yield):Q',
+                    y=alt.Y('site:N', sort='-x')
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

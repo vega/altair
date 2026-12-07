@@ -14,182 +14,198 @@ course of the year. It includes a one-axis brush selection to easily
 see the distribution of weather types in a particular date range.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRYwGzZeTrLgAYThkIA5CCwRCZgA5NFdX4wNRYGq7V4LISHTS0BgKNFQPC0NG6NGtagAc2ZIDRQkQAC8+YCuWi4NThVBaNQ6miTNoyeTRbR2VhaWjgFgAOzRZQAVgATMLgMoNcbjYblFgYBqsAAOQ08VoarUAFkNAE5nQA2LVCGXynry0AAdSwIHgoJQoZQdWo0AClpQCDoUDmr1AxDWIGicDwUEoICoFyW2xgiYSIDoBfBBeopX0tACgZAGeUeQ6ieIMFUCBgAGsq0X3GtSwhy5WqKHYigrEd643Xtnc-mmIiroCR3QgghaJG4HE1DVxLC3EqoKqAB4ynqvLs9-sr9S-eMb2hBLLblCHqTUE-ss902FVGyK9oQWUAABVaxAOdVGLaAiWnCFoKA3JqAmSNMghC48GwEA4jkRM7CweV3x3OQHxQZFKEcT8CXyXs32oD9pi4I8fxJeVXkRAANGo0WcHdKG+ElhNmcD8S4RMARJNEABELiwfE5XJRZEQATT4jCkCCBxzxmABFfFOJUkBJIQaS+IAWWUc8MjwI55IQVQyBAcCsEw0UUBw0MaiRLojJM8lCWJGpKQcbdaWIHVdGdAAGEwumUkzEQAZQQPkZKQbBpCQcyLiTWgDIk2AQsVZVaWikA9Vi+LEuMhZAOyBhETqcFaBqRc8wJCd2sauACWoCc4AaK4akRfdVDwElmG7dlKBQdlRTIbo6teAkstrCFE1kUlAoaJpKAYHUdVipKVPBBA5pQTgav9LhlCEIQ30cZQ7CgXaTM6yg7pQRUoDZOA7CCVonN3D6VNvPt-VAkBQAAIUGmdoIMAI4NbbU4DDajVjQkBMSGgsyDEeUMfI45KKRbHaPsRwGIxli2JEcHyXPBg0VhRlaOZeqQDINn8fBOBcW5wK+uax9WvEGpId7bq2ul1EBqGkaSXGtQppqGbLvmxbvBWs6QG6v6AaBkH1AhZmFxzPM7o2sQchkd6ef25pjtOu6Hqe-RRTey2YW7KG1ph8bYSkC4-YWUibgNhdHCgGPFm+ZQGCgd5-AThYpMBFoUojaSQBDLEhaq2KeD1Yhqp4HUBCD15sC8uBaF6BAJiCIJaFeoEgkYJhmDb8LXyCZhU1UkouBzdqeiAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    scale = alt.Scale(domain=['sun', 'fog', 'drizzle', 'rain', 'snow'],
-                      range=['#e7ba52', '#a7a7a7', '#aec7e8', '#1f77b4', '#9467bd'])
-    color = alt.Color('weather:N', scale=scale)
+        scale = alt.Scale(domain=['sun', 'fog', 'drizzle', 'rain', 'snow'],
+                          range=['#e7ba52', '#a7a7a7', '#aec7e8', '#1f77b4', '#9467bd'])
+        color = alt.Color('weather:N', scale=scale)
 
-    # We create two selections:
-    # - a brush that is active on the top panel
-    # - a multi-click that is active on the bottom panel
-    brush = alt.selection_interval(encodings=['x'])
-    click = alt.selection_point(encodings=['color'])
+        # We create two selections:
+        # - a brush that is active on the top panel
+        # - a multi-click that is active on the bottom panel
+        brush = alt.selection_interval(encodings=['x'])
+        click = alt.selection_point(encodings=['color'])
 
-    # Top panel is scatter plot of temperature vs time
-    points = alt.Chart().mark_point().encode(
-        alt.X('monthdate(date):T', title='Date'),
-        alt.Y('temp_max:Q',
-            title='Maximum Daily Temperature (C)',
-            scale=alt.Scale(domain=[-5, 40])
-        ),
-        color=alt.when(brush).then(color).otherwise(alt.value("lightgray")),
-        size=alt.Size('precipitation:Q', scale=alt.Scale(range=[5, 200]))
-    ).properties(
-        width=550,
-        height=300
-    ).add_params(
-        brush
-    ).transform_filter(
-        click
-    )
+        # Top panel is scatter plot of temperature vs time
+        points = alt.Chart().mark_point().encode(
+            alt.X('monthdate(date):T', title='Date'),
+            alt.Y('temp_max:Q',
+                title='Maximum Daily Temperature (C)',
+                scale=alt.Scale(domain=[-5, 40])
+            ),
+            color=alt.when(brush).then(color).otherwise(alt.value("lightgray")),
+            size=alt.Size('precipitation:Q', scale=alt.Scale(range=[5, 200]))
+        ).properties(
+            width=550,
+            height=300
+        ).add_params(
+            brush
+        ).transform_filter(
+            click
+        )
 
-    # Bottom panel is a bar chart of weather type
-    bars = alt.Chart().mark_bar().encode(
-        x='count()',
-        y='weather:N',
-        color=alt.when(click).then(color).otherwise(alt.value("lightgray")),
-    ).transform_filter(
-        brush
-    ).properties(
-        width=550,
-    ).add_params(
-        click
-    )
+        # Bottom panel is a bar chart of weather type
+        bars = alt.Chart().mark_bar().encode(
+            x='count()',
+            y='weather:N',
+            color=alt.when(click).then(color).otherwise(alt.value("lightgray")),
+        ).transform_filter(
+            brush
+        ).properties(
+            width=550,
+        ).add_params(
+            click
+        )
 
-    alt.vconcat(
-        points,
-        bars,
-        data=source,
-        title="Seattle Weather: 2012-2015"
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.vconcat(
+            points,
+            bars,
+            data=source,
+            title="Seattle Weather: 2012-2015"
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.seattle_weather()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            color = alt.Color('weather:N').scale(
-                domain=['sun', 'fog', 'drizzle', 'rain', 'snow'],
-                range=['#e7ba52', '#a7a7a7', '#aec7e8', '#1f77b4', '#9467bd']
-            )
-
-            # We create two selections:
-            # - a brush that is active on the top panel
-            # - a multi-click that is active on the bottom panel
-            brush = alt.selection_interval(encodings=['x'])
-            click = alt.selection_point(encodings=['color'])
-
-            # Top panel is scatter plot of temperature vs time
-            points = alt.Chart().mark_point().encode(
-                alt.X('monthdate(date):T').title('Date'),
-                alt.Y('temp_max:Q')
-                    .title('Maximum Daily Temperature (C)')
-                    .scale(domain=[-5, 40]),
-                alt.Size('precipitation:Q').scale(range=[5, 200]),
-                color=alt.when(brush).then(color).otherwise(alt.value("lightgray")),
-            ).properties(
-                width=550,
-                height=300
-            ).add_params(
-                brush
-            ).transform_filter(
-                click
-            )
-
-            # Bottom panel is a bar chart of weather type
-            bars = alt.Chart().mark_bar().encode(
-                x='count()',
-                y='weather:N',
-                color=alt.when(click).then(color).otherwise(alt.value("lightgray")),
-            ).transform_filter(
-                brush
-            ).properties(
-                width=550,
-            ).add_params(
-                click
-            )
-
-            alt.vconcat(
-                points,
-                bars,
-                data=source,
-                title="Seattle Weather: 2012-2015"
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.seattle_weather()
+
+                color = alt.Color('weather:N').scale(
+                    domain=['sun', 'fog', 'drizzle', 'rain', 'snow'],
+                    range=['#e7ba52', '#a7a7a7', '#aec7e8', '#1f77b4', '#9467bd']
+                )
+
+                # We create two selections:
+                # - a brush that is active on the top panel
+                # - a multi-click that is active on the bottom panel
+                brush = alt.selection_interval(encodings=['x'])
+                click = alt.selection_point(encodings=['color'])
+
+                # Top panel is scatter plot of temperature vs time
+                points = alt.Chart().mark_point().encode(
+                    alt.X('monthdate(date):T').title('Date'),
+                    alt.Y('temp_max:Q')
+                        .title('Maximum Daily Temperature (C)')
+                        .scale(domain=[-5, 40]),
+                    alt.Size('precipitation:Q').scale(range=[5, 200]),
+                    color=alt.when(brush).then(color).otherwise(alt.value("lightgray")),
+                ).properties(
+                    width=550,
+                    height=300
+                ).add_params(
+                    brush
+                ).transform_filter(
+                    click
+                )
+
+                # Bottom panel is a bar chart of weather type
+                bars = alt.Chart().mark_bar().encode(
+                    x='count()',
+                    y='weather:N',
+                    color=alt.when(click).then(color).otherwise(alt.value("lightgray")),
+                ).transform_filter(
+                    brush
+                ).properties(
+                    width=550,
+                ).add_params(
+                    click
+                )
+
+                alt.vconcat(
+                    points,
+                    bars,
+                    data=source,
+                    title="Seattle Weather: 2012-2015"
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.seattle_weather()
+            .. code:: python
 
-            scale = alt.Scale(domain=['sun', 'fog', 'drizzle', 'rain', 'snow'],
-                              range=['#e7ba52', '#a7a7a7', '#aec7e8', '#1f77b4', '#9467bd'])
-            color = alt.Color('weather:N', scale=scale)
 
-            # We create two selections:
-            # - a brush that is active on the top panel
-            # - a multi-click that is active on the bottom panel
-            brush = alt.selection_interval(encodings=['x'])
-            click = alt.selection_point(encodings=['color'])
+                import altair as alt
+                from altair.datasets import data
 
-            # Top panel is scatter plot of temperature vs time
-            points = alt.Chart().mark_point().encode(
-                alt.X('monthdate(date):T', title='Date'),
-                alt.Y('temp_max:Q',
-                    title='Maximum Daily Temperature (C)',
-                    scale=alt.Scale(domain=[-5, 40])
-                ),
-                color=alt.when(brush).then(color).otherwise(alt.value("lightgray")),
-                size=alt.Size('precipitation:Q', scale=alt.Scale(range=[5, 200]))
-            ).properties(
-                width=550,
-                height=300
-            ).add_params(
-                brush
-            ).transform_filter(
-                click
-            )
+                source = data.seattle_weather()
 
-            # Bottom panel is a bar chart of weather type
-            bars = alt.Chart().mark_bar().encode(
-                x='count()',
-                y='weather:N',
-                color=alt.when(click).then(color).otherwise(alt.value("lightgray")),
-            ).transform_filter(
-                brush
-            ).properties(
-                width=550,
-            ).add_params(
-                click
-            )
+                scale = alt.Scale(domain=['sun', 'fog', 'drizzle', 'rain', 'snow'],
+                                  range=['#e7ba52', '#a7a7a7', '#aec7e8', '#1f77b4', '#9467bd'])
+                color = alt.Color('weather:N', scale=scale)
 
-            alt.vconcat(
-                points,
-                bars,
-                data=source,
-                title="Seattle Weather: 2012-2015"
-            )
+                # We create two selections:
+                # - a brush that is active on the top panel
+                # - a multi-click that is active on the bottom panel
+                brush = alt.selection_interval(encodings=['x'])
+                click = alt.selection_point(encodings=['color'])
+
+                # Top panel is scatter plot of temperature vs time
+                points = alt.Chart().mark_point().encode(
+                    alt.X('monthdate(date):T', title='Date'),
+                    alt.Y('temp_max:Q',
+                        title='Maximum Daily Temperature (C)',
+                        scale=alt.Scale(domain=[-5, 40])
+                    ),
+                    color=alt.when(brush).then(color).otherwise(alt.value("lightgray")),
+                    size=alt.Size('precipitation:Q', scale=alt.Scale(range=[5, 200]))
+                ).properties(
+                    width=550,
+                    height=300
+                ).add_params(
+                    brush
+                ).transform_filter(
+                    click
+                )
+
+                # Bottom panel is a bar chart of weather type
+                bars = alt.Chart().mark_bar().encode(
+                    x='count()',
+                    y='weather:N',
+                    color=alt.when(click).then(color).otherwise(alt.value("lightgray")),
+                ).transform_filter(
+                    brush
+                ).properties(
+                    width=550,
+                ).add_params(
+                    click
+                )
+
+                alt.vconcat(
+                    points,
+                    bars,
+                    data=source,
+                    title="Seattle Weather: 2012-2015"
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

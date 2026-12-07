@@ -19,197 +19,213 @@ can handle. We do this by merging the data into a "long form" dataframe, and
 aggregating identical metadata for the final plot.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrT+Nw5kLUAxcKBYLBCRoABkGdyeUUSACssDAUHImAAmCEw2gRFB5WTyACsmJhoAAwthlCgsCA6NTGgAPXRkfrnTRwGmzAxYDRCSnKc5YdnUBFI9DfVTUGCUhB0VHnIRcAAifIAYn8uY0AN4w74AcjausWID+tAA5lhGtjhYjkVB+todWtdfTDT8uCaAUCPbRLXCbSj7Y7VrqyK6Pu7-oCIxIfVaRbbBt8AL7Q75kilU-YgInEMJYLm0Iq4rnEEGIfFdAogLDKGCUGnxsVrYuyQUyOU3JWq9UW8MeqPe30tqC6OP+u0TQxQQyQwPfecLxdLmDOQy0KAMCVS3GyhT6oS66wOpcn08nCRYekMTsAJXM5oAkhf6ZDRzi8SOnsouQxdS3df0qZrKAACyYRFpQ1KtCIxCVnABggMObb4gghbUFmEpmrBBQISkMjNDCSHlnKRHtu6rYoBEqEiC+-SuOBjR-niAFfMBIBgXA5qIZBIAMkyLJcjyfLrGh3HUphprYfBIB4VgBHfKRsh7ga1jyIpUDKQe1hcJYKBkGIjSoSgLIgKAbgANbUlynHUrQ1BFCuRgBKhMK8ho8idtZ5qNOpuhbtKsq6HQv4GkBqygMq7m+Oc2BmNgQijtQzTFMollZnW7joDCIKqKKVZMDswJ5siMrYpsRmNF0MiqEIG6aYeiZrCuErskwjRBocKBcM0kE+jleVwI1C5cFQ4iNIVpLOAUjTMG0iwAPIDFwuXmhIjQAHK0oBHVcPZkFwK0ILjeoXApGoeAWswqgIKalAoKafxkAMQ0gGFICJJY1IFSdpKUJljRucodFIHA1BiIU7btUu0EdGiRLHoukE3XdDBw5i3x0coQhCBEcXflAjT9ciBRveVhZyh9IKuO45m49QFVVeEYIMAAKnAF26FACAAF5YKjEJQlw4griIUOLleupcuYDL9LqCMLmQv5Sz6zJyx1zUFAwGtwPLr2sas120F972fdTcC04bFp0cL1Cix1Ev-rr3yK4VACajFnaoF0AcCUq5QDgKaLQDCNMQPAEro4eAU7TVTXADATXHjFzfNPsreI4KbUbL10SgJpQHBBgRIzVJwGLC5E44cAwqT9PkyAAA+ICWzC2AoHgcC0EMCCzBEES0N+WB94wTDMH3bioX3zDLN8YzungPqDEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    np.random.seed(0)
+        np.random.seed(0)
 
-    n_objects = 20
-    n_times = 50
+        n_objects = 20
+        n_times = 50
 
-    # Create one (x, y) pair of metadata per object
-    locations = pd.DataFrame({
-        'id': range(n_objects),
-        'x': np.random.randn(n_objects),
-        'y': np.random.randn(n_objects)
-    })
+        # Create one (x, y) pair of metadata per object
+        locations = pd.DataFrame({
+            'id': range(n_objects),
+            'x': np.random.randn(n_objects),
+            'y': np.random.randn(n_objects)
+        })
 
-    # Create a 50-element time-series for each object
-    timeseries = pd.DataFrame(np.random.randn(n_times, n_objects).cumsum(0),
-                              columns=locations['id'],
-                              index=pd.RangeIndex(0, n_times, name='time'))
+        # Create a 50-element time-series for each object
+        timeseries = pd.DataFrame(np.random.randn(n_times, n_objects).cumsum(0),
+                                  columns=locations['id'],
+                                  index=pd.RangeIndex(0, n_times, name='time'))
 
-    # Melt the wide-form timeseries into a long-form view
-    timeseries = timeseries.reset_index().melt('time')
+        # Melt the wide-form timeseries into a long-form view
+        timeseries = timeseries.reset_index().melt('time')
 
-    # Merge the (x, y) metadata into the long-form view
-    timeseries['id'] = timeseries['id'].astype(int)  # make merge not complain
-    data = pd.merge(timeseries, locations, on='id')
+        # Merge the (x, y) metadata into the long-form view
+        timeseries['id'] = timeseries['id'].astype(int)  # make merge not complain
+        data = pd.merge(timeseries, locations, on='id')
 
-    # Data is prepared, now make a chart
+        # Data is prepared, now make a chart
 
-    selector = alt.selection_point(fields=['id'])
-    color = (
-        alt.when(selector)
-        .then(alt.Color("id:O", legend=None))
-        .otherwise(alt.value("lightgray"))
-    )
+        selector = alt.selection_point(fields=['id'])
+        color = (
+            alt.when(selector)
+            .then(alt.Color("id:O", legend=None))
+            .otherwise(alt.value("lightgray"))
+        )
 
-    base = alt.Chart(data).properties(
-        width=250,
-        height=250
-    ).add_params(selector)
+        base = alt.Chart(data).properties(
+            width=250,
+            height=250
+        ).add_params(selector)
 
-    points = base.mark_point(filled=True, size=200).encode(
-        x='mean(x)',
-        y='mean(y)',
-        color=color,
-    )
+        points = base.mark_point(filled=True, size=200).encode(
+            x='mean(x)',
+            y='mean(y)',
+            color=color,
+        )
 
-    line = base.mark_line().encode(
-        x='time',
-        y=alt.Y('value', scale=alt.Scale(domain=(-15, 15))),
-        color=alt.Color('id:O', legend=None)
-    ).transform_filter(
-        selector
-    )
+        line = base.mark_line().encode(
+            x='time',
+            y=alt.Y('value', scale=alt.Scale(domain=(-15, 15))),
+            color=alt.Color('id:O', legend=None)
+        ).transform_filter(
+            selector
+        )
 
-    points | line
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        points | line
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+    .. tab-set::
 
-            np.random.seed(0)
+        .. tab-item:: Method syntax
+            :sync: method
 
-            n_objects = 20
-            n_times = 50
-
-            # Create one (x, y) pair of metadata per object
-            locations = pd.DataFrame({
-                'id': range(n_objects),
-                'x': np.random.randn(n_objects),
-                'y': np.random.randn(n_objects)
-            })
-
-            # Create a 50-element time-series for each object
-            timeseries = pd.DataFrame(np.random.randn(n_times, n_objects).cumsum(0),
-                                      columns=locations['id'],
-                                      index=pd.RangeIndex(0, n_times, name='time'))
-
-            # Melt the wide-form timeseries into a long-form view
-            timeseries = timeseries.reset_index().melt('time')
-
-            # Merge the (x, y) metadata into the long-form view
-            timeseries['id'] = timeseries['id'].astype(int)  # make merge not complain
-            data = pd.merge(timeseries, locations, on='id')
-
-            # Data is prepared, now make a chart
-
-            selector = alt.selection_point(fields=['id'])
-            color = (
-                alt.when(selector)
-                .then(alt.Color("id:O").legend(None))
-                .otherwise(alt.value("lightgray"))
-            )
-
-            base = alt.Chart(data).properties(
-                width=250,
-                height=250
-            ).add_params(selector)
-
-            points = base.mark_point(filled=True, size=200).encode(
-                x='mean(x)',
-                y='mean(y)',
-                color=color,
-            )
-
-            line = base.mark_line().encode(
-                x='time',
-                y=alt.Y('value').scale(domain=(-15, 15)),
-                color=alt.Color('id:O').legend(None)
-            ).transform_filter(
-                selector
-            )
-
-            points | line
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-        .. code:: python
+                np.random.seed(0)
+
+                n_objects = 20
+                n_times = 50
+
+                # Create one (x, y) pair of metadata per object
+                locations = pd.DataFrame({
+                    'id': range(n_objects),
+                    'x': np.random.randn(n_objects),
+                    'y': np.random.randn(n_objects)
+                })
+
+                # Create a 50-element time-series for each object
+                timeseries = pd.DataFrame(np.random.randn(n_times, n_objects).cumsum(0),
+                                          columns=locations['id'],
+                                          index=pd.RangeIndex(0, n_times, name='time'))
+
+                # Melt the wide-form timeseries into a long-form view
+                timeseries = timeseries.reset_index().melt('time')
+
+                # Merge the (x, y) metadata into the long-form view
+                timeseries['id'] = timeseries['id'].astype(int)  # make merge not complain
+                data = pd.merge(timeseries, locations, on='id')
+
+                # Data is prepared, now make a chart
+
+                selector = alt.selection_point(fields=['id'])
+                color = (
+                    alt.when(selector)
+                    .then(alt.Color("id:O").legend(None))
+                    .otherwise(alt.value("lightgray"))
+                )
+
+                base = alt.Chart(data).properties(
+                    width=250,
+                    height=250
+                ).add_params(selector)
+
+                points = base.mark_point(filled=True, size=200).encode(
+                    x='mean(x)',
+                    y='mean(y)',
+                    color=color,
+                )
+
+                line = base.mark_line().encode(
+                    x='time',
+                    y=alt.Y('value').scale(domain=(-15, 15)),
+                    color=alt.Color('id:O').legend(None)
+                ).transform_filter(
+                    selector
+                )
+
+                points | line
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            np.random.seed(0)
+            .. code:: python
 
-            n_objects = 20
-            n_times = 50
 
-            # Create one (x, y) pair of metadata per object
-            locations = pd.DataFrame({
-                'id': range(n_objects),
-                'x': np.random.randn(n_objects),
-                'y': np.random.randn(n_objects)
-            })
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            # Create a 50-element time-series for each object
-            timeseries = pd.DataFrame(np.random.randn(n_times, n_objects).cumsum(0),
-                                      columns=locations['id'],
-                                      index=pd.RangeIndex(0, n_times, name='time'))
+                np.random.seed(0)
 
-            # Melt the wide-form timeseries into a long-form view
-            timeseries = timeseries.reset_index().melt('time')
+                n_objects = 20
+                n_times = 50
 
-            # Merge the (x, y) metadata into the long-form view
-            timeseries['id'] = timeseries['id'].astype(int)  # make merge not complain
-            data = pd.merge(timeseries, locations, on='id')
+                # Create one (x, y) pair of metadata per object
+                locations = pd.DataFrame({
+                    'id': range(n_objects),
+                    'x': np.random.randn(n_objects),
+                    'y': np.random.randn(n_objects)
+                })
 
-            # Data is prepared, now make a chart
+                # Create a 50-element time-series for each object
+                timeseries = pd.DataFrame(np.random.randn(n_times, n_objects).cumsum(0),
+                                          columns=locations['id'],
+                                          index=pd.RangeIndex(0, n_times, name='time'))
 
-            selector = alt.selection_point(fields=['id'])
-            color = (
-                alt.when(selector)
-                .then(alt.Color("id:O", legend=None))
-                .otherwise(alt.value("lightgray"))
-            )
+                # Melt the wide-form timeseries into a long-form view
+                timeseries = timeseries.reset_index().melt('time')
 
-            base = alt.Chart(data).properties(
-                width=250,
-                height=250
-            ).add_params(selector)
+                # Merge the (x, y) metadata into the long-form view
+                timeseries['id'] = timeseries['id'].astype(int)  # make merge not complain
+                data = pd.merge(timeseries, locations, on='id')
 
-            points = base.mark_point(filled=True, size=200).encode(
-                x='mean(x)',
-                y='mean(y)',
-                color=color,
-            )
+                # Data is prepared, now make a chart
 
-            line = base.mark_line().encode(
-                x='time',
-                y=alt.Y('value', scale=alt.Scale(domain=(-15, 15))),
-                color=alt.Color('id:O', legend=None)
-            ).transform_filter(
-                selector
-            )
+                selector = alt.selection_point(fields=['id'])
+                color = (
+                    alt.when(selector)
+                    .then(alt.Color("id:O", legend=None))
+                    .otherwise(alt.value("lightgray"))
+                )
 
-            points | line
+                base = alt.Chart(data).properties(
+                    width=250,
+                    height=250
+                ).add_params(selector)
+
+                points = base.mark_point(filled=True, size=200).encode(
+                    x='mean(x)',
+                    y='mean(y)',
+                    color=color,
+                )
+
+                line = base.mark_line().encode(
+                    x='time',
+                    y=alt.Y('value', scale=alt.Scale(domain=(-15, 15))),
+                    color=alt.Color('id:O', legend=None)
+                ).transform_filter(
+                    selector
+                )
+
+                points | line
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

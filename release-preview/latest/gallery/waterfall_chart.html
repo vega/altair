@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Waterfall Chart &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Waterfall Chart &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -455,6 +456,12 @@
 <span id="gallery-waterfall-chart"></span><h1>Waterfall Chart<a class="headerlink" href="#waterfall-chart" title="Link to this heading">#</a></h1>
 <p>This example shows how to recreate a Vega-Lite implementation of a waterfall chart.
 Original inspiration is from <a class="reference external" href="https://vega.github.io/vega-lite/examples/waterfall_chart.html">https://vega.github.io/vega-lite/examples/waterfall_chart.html</a></p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmLwsoa8gq7lwsA3sxe0QHMMywAQlgA5gi0HQsZTOPC0FAfEAAFgADHCAL7ae4PZ6vd6fZgAKQMQJUoPBkJ4AHYYUTEcjLqjlG9VJDmAAxLDRXEg0IEz7EHhQgBMAFZyQ9FlSaXSALKOFn4iEcngwjgwgWCkDC9EsapwSVs6UgHgADh43MVgpVtIx4rImrB2s5MIAbGSkUrlS9qaqsWDLeyQJyofqjSiXSKMZiOp7tQbubr-ZTA27KnhfmHCcTbdGhbHTSwAMqiJOfPhQ1OOpUmukAeRgEN0eK1hO5MP5xeNGbpADl4nnvTwOLqo02A2jM8wACJYGCdrkATkN-Zjg7pAFEJJ2Ff2zJcoKE4P55GcuMPrsp6XAQVgakJDz1kaBR60AVgQK1sPhxChVGQQNhWlhsFIsEJHxkVQhCgZFWSteR1lca48DsLhwPBZFB0g9RoJQWCuEHZEGgkag6iCVQsGUIQCNdVQUJQNCMJwoQ8IIoiSKwy4aLoqBYKCBDciYKCL3QuCWPwti7A4qULkWG8sDvWgHyfXA8Ffd9P0kn9xH8IQwFUOhfhALAAA8kCIKAEDoUDLhgNQYCCAysDiIIhIorg9IMrgEFaKZkIYJhmCXIQgRhXQBLs9jOO9NYpR6MyLJErUHKcuAXLcmoPK8nygUCoToqtXROIixZzNUSyUD0lBMvBeQagpRYoLihKpiSsiQAAQi8n5-kBLoQAAMhAeqaSalLlw67r8sskLWBAfyWAAalxbpKoWKaQBG0r0EuK9LlAAAVSgH2YaIjCwIIYEoRwIWEST7zkKgHxQE9aCgVpsmEgTdFugwHqeo6LI6a4sGyiQQAADTWXT3GRfaoEO47TocgBhE6chqTc8G3LAui4N77seuBnoBWi6gqp10uCqUWiEmocp0eaQECwjiNImkWjpoReoCLoqbWjG7o+nGvoKn6isJpVluZhhqv0+LXLq2mGIZgJGCYdtpK6XRBwCvG6OZuXVBV6nlus2yhIYfXsEN2DZzyqLOONq2pQthZlqK3SSutx3ipW+2lqi-xwR-Bh6g1wSSZixaTZsoK7A6sAQG5T3loykQYDF1CaqlgPcKD4SQoAHi9gqrNNiP1YziOPZYbo46ijKAST8XnLT4ms6lEBxrDs27GL-HS846sK+RdHVOoEQhcFXTk8owGagzGYyyBZRQagceuEqBeahQBA3ywFpRToKhjFVsjKloX5CIYGEVegA4GCVtH+7Eh2bGyI6h4BbSmBHh4oLqHbaBqVnyM8t8P4AJuggAAD49WSiwVKXRcqCgxj-CmqE4hqHklPYAuoiS6iEJOW03Q4EPC4N-cQNRlo5wmgQy4CCSFQRQaoNBzBgCtGUFCIQvI8GwOplwag104ANEhkgyidCGHAG5FCZQXJdT4LvuDRw8gIZQwRpRfIABrII+04BIwQAALy3lCXkA8pBDzPNTMgS8ACaU824RxmAARSBOvTeLRKhSj7k6Mg3ILHcino3Fadi3HC0fnAY2QTn5uGPv2da4kQDbV2nADoiQlpKKWHIbGIBrogBoIgbRu81AgFUJddJJ1cgwDoNJSsRSHwaNMoseJhF5EHSOko+wjg1F1LPLpMsrRWiQxQAwYg3JuRcF5LoXS3Iuk9KwH0wZwzDGlOHqYlovjOL+M9mMloIsGIc0WFEhYoBKhCAAsI2QWx0nFWRE7EqWQoBBGOTcqwSAQhuQ0Q0yGTTTotLgGoy5NQFEFOki0WIKArB2CBEIMxxAoRzOMR-S4lyl6bWKlYqu7Ea4zFbAEwUZjmDx1RVIVZd84Xu2kr8W5qDZDqJ4U89RcimAKPeTkT53ykV-PvC0B5YKzFQsckYhZTp4VQURc7ZF+cE5jnRZih42LcXCUTgStaFz3YaLJfQildhGjUpeXSxp0NGWqKCD81lALmDqsOYRboPL5kmP5cVBFSKcVRUuX4jFut3EbO9q+H88rAmaWCbQ8lPjKAb0SK6nZ981ioS8GQH8sLFgaM9u0z2Trrkqvkvc6gjzqDPMcEm4lfxU0UqBZqnN1MnXKruUEU1xa4D9y4AZDNP516yFjQsBoTRKAMF1HCT2O0EC-EoH0-RMJCW1KmSjWgvRXKTCCLQU8QQggKxYPOhwAJ50fDAiULg8Tf49CAA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="waterfall_chart-rst-altair-plot-0">
 <script>
@@ -677,7 +684,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

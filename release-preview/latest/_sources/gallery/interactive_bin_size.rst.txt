@@ -15,129 +15,145 @@ we draw one layer per available bin count and only show the layer that matches
 the slider value.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRYOAAe0QQtCgIVQCDociYCh4AAZdAAmdEgDjYgAs2IArNiAGyosy7BZQVSNLBweTrLhQiTQgDmQTgBlZWBqlNeeWhDDs0JqEOZsOo8MRXW0fNeEKFynBoqV4rhKARMJlcsWUBQogYaNl-MWtGUdiwLQAskqQOKWMbFj15aroUjjiguPpOXYamaLS0xW6dCA4mo8JbcbpmUIGNTaXAenyvGQ6e6FDqFoyAMKURwoGpQd7+Z0mkD2RwAaw5WBgBdLJq44hg1BEvLL-MZAA0aswAJJWgAiACEQAAlC5smYARW6mf5TJFQZhDFoDY75dgah5AC86dQGAAVOAR9cdrhK9w1VrZBwoFpCEMalCqS39oejica2is7qOjcelwACavZjtQKD6vQh6HBc1CyOOk4-jOc4AQsi60CqkJuquZ5lhe4JXjecB3g+T4IC+b5gRB4ggNBd5wXIX5sn+86vDmNjZL2LZ4LQ9bIV0XBbq+hYwJQWABswrLYOI0SqBGLEdrhaEoJyMJEXYQStAg6h0tezDLkiDBMAA3rQAC+KFlkRID0NCeSujC6qalAfIUmx6hcCmukAFReXAUACcoQhCEE3rmlAmHiuu2AoECtC9AgExBEE-pYMljBMMwyUONCyXMHMbElFwJ4YT0QA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    maxbins_options = [10, 20, 30, 40, 50, 60]
+        maxbins_options = [10, 20, 30, 40, 50, 60]
 
-    slider = alt.binding_range(
-        min=min(maxbins_options),
-        max=max(maxbins_options),
-        step=10,
-        name="Max bins ",
-    )
-    maxbins = alt.param(name="maxbins", value=30, bind=slider)
+        slider = alt.binding_range(
+            min=min(maxbins_options),
+            max=max(maxbins_options),
+            step=10,
+            name="Max bins ",
+        )
+        maxbins = alt.param(name="maxbins", value=30, bind=slider)
 
-    layers = [
-        alt.Chart(source).mark_rect().encode(
-            x=alt.X(
-                "IMDB Rating:Q",
-                bin=alt.Bin(maxbins=n),
-                scale=alt.Scale(zero=True),
-                axis=alt.Axis(format="d", title="IMDB Rating"),
-            ),
-            y=alt.Y(
-                "Rotten Tomatoes Rating:Q",
-                bin=alt.Bin(maxbins=n),
-                axis=alt.Axis(format="d", title="Rotten Tomatoes Rating"),
-            ),
-            color=alt.Color("count():Q", scale=alt.Scale(scheme="greenblue")),
-        ).transform_filter(f"maxbins === {n}")
-        for n in maxbins_options
-    ]
+        layers = [
+            alt.Chart(source).mark_rect().encode(
+                x=alt.X(
+                    "IMDB Rating:Q",
+                    bin=alt.Bin(maxbins=n),
+                    scale=alt.Scale(zero=True),
+                    axis=alt.Axis(format="d", title="IMDB Rating"),
+                ),
+                y=alt.Y(
+                    "Rotten Tomatoes Rating:Q",
+                    bin=alt.Bin(maxbins=n),
+                    axis=alt.Axis(format="d", title="Rotten Tomatoes Rating"),
+                ),
+                color=alt.Color("count():Q", scale=alt.Scale(scheme="greenblue")),
+            ).transform_filter(f"maxbins === {n}")
+            for n in maxbins_options
+        ]
 
-    alt.layer(*layers).add_params(maxbins)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(*layers).add_params(maxbins)
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            maxbins_options = [10, 20, 30, 40, 50, 60]
+            .. code:: python
 
-            slider = alt.binding_range(
-                min=min(maxbins_options),
-                max=max(maxbins_options),
-                step=10,
-                name="Max bins ",
-            )
-            maxbins = alt.param(name="maxbins", value=30, bind=slider)
 
-            layers = [
-                alt.Chart(source)
-                .mark_rect()
-                .encode(
-                    alt.X("IMDB Rating:Q")
-                    .bin(maxbins=n)
-                    .scale(zero=True)
-                    .axis(format="d", title="IMDB Rating"),
-                    alt.Y("Rotten Tomatoes Rating:Q")
-                    .bin(maxbins=n)
-                    .axis(format="d", title="Rotten Tomatoes Rating"),
-                    alt.Color("count():Q").scale(scheme="greenblue"),
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                maxbins_options = [10, 20, 30, 40, 50, 60]
+
+                slider = alt.binding_range(
+                    min=min(maxbins_options),
+                    max=max(maxbins_options),
+                    step=10,
+                    name="Max bins ",
                 )
-                .transform_filter(f"maxbins === {n}")
-                for n in maxbins_options
-            ]
+                maxbins = alt.param(name="maxbins", value=30, bind=slider)
 
-            alt.layer(*layers).add_params(maxbins)
+                layers = [
+                    alt.Chart(source)
+                    .mark_rect()
+                    .encode(
+                        alt.X("IMDB Rating:Q")
+                        .bin(maxbins=n)
+                        .scale(zero=True)
+                        .axis(format="d", title="IMDB Rating"),
+                        alt.Y("Rotten Tomatoes Rating:Q")
+                        .bin(maxbins=n)
+                        .axis(format="d", title="Rotten Tomatoes Rating"),
+                        alt.Color("count():Q").scale(scheme="greenblue"),
+                    )
+                    .transform_filter(f"maxbins === {n}")
+                    for n in maxbins_options
+                ]
+
+                alt.layer(*layers).add_params(maxbins)
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.movies.url
+                source = data.movies.url
 
-            maxbins_options = [10, 20, 30, 40, 50, 60]
+                maxbins_options = [10, 20, 30, 40, 50, 60]
 
-            slider = alt.binding_range(
-                min=min(maxbins_options),
-                max=max(maxbins_options),
-                step=10,
-                name="Max bins ",
-            )
-            maxbins = alt.param(name="maxbins", value=30, bind=slider)
+                slider = alt.binding_range(
+                    min=min(maxbins_options),
+                    max=max(maxbins_options),
+                    step=10,
+                    name="Max bins ",
+                )
+                maxbins = alt.param(name="maxbins", value=30, bind=slider)
 
-            layers = [
-                alt.Chart(source).mark_rect().encode(
-                    x=alt.X(
-                        "IMDB Rating:Q",
-                        bin=alt.Bin(maxbins=n),
-                        scale=alt.Scale(zero=True),
-                        axis=alt.Axis(format="d", title="IMDB Rating"),
-                    ),
-                    y=alt.Y(
-                        "Rotten Tomatoes Rating:Q",
-                        bin=alt.Bin(maxbins=n),
-                        axis=alt.Axis(format="d", title="Rotten Tomatoes Rating"),
-                    ),
-                    color=alt.Color("count():Q", scale=alt.Scale(scheme="greenblue")),
-                ).transform_filter(f"maxbins === {n}")
-                for n in maxbins_options
-            ]
+                layers = [
+                    alt.Chart(source).mark_rect().encode(
+                        x=alt.X(
+                            "IMDB Rating:Q",
+                            bin=alt.Bin(maxbins=n),
+                            scale=alt.Scale(zero=True),
+                            axis=alt.Axis(format="d", title="IMDB Rating"),
+                        ),
+                        y=alt.Y(
+                            "Rotten Tomatoes Rating:Q",
+                            bin=alt.Bin(maxbins=n),
+                            axis=alt.Axis(format="d", title="Rotten Tomatoes Rating"),
+                        ),
+                        color=alt.Color("count():Q", scale=alt.Scale(scheme="greenblue")),
+                    ).transform_filter(f"maxbins === {n}")
+                    for n in maxbins_options
+                ]
 
-            alt.layer(*layers).add_params(maxbins)
+                alt.layer(*layers).add_params(maxbins)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

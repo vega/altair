@@ -14,67 +14,83 @@ This is adapted from this corresponding Vega-Lite Example:
 `Repeat and Layer to Show Different Movie Measures <https://vega.github.io/vega-lite/examples/repeat_layer.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlDTF6LdZcADClEcKBqUHe-i69kcAGsgqoELQsNMuOIYNQRDVdq8FiCABo1ZgASQAsgARABCIAAShc0QBzbpcaJomoAFTgeCwXW0BMJIIAmjUQdgxBcyV4yFg4N0eoSVSAuMoWSzsCyLhjmHYsAZusLVWqUAgUKo9ZTDfRqBMAKoAZTWEhAAHVsqohA0RCAAOIHKDGQUmxY41TZBgg754OwS9RcKWGqHMOUKpVC17w5MysMLdNwBhKZ0BoPGXTMT1wb2+rBl6jB0zC5WLbAoPBwWi9BATIJBWjKA39xhMZj9hxo-vMOavQZJvC0QFAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies()
+        source = data.movies()
 
-    alt.Chart(source).mark_line().encode(
-        x=alt.X("IMDB Rating", bin=True),
-        y=alt.Y(
-            alt.repeat("layer"), aggregate="mean", title="Mean of US and Worldwide Gross"
-        ),
-        color=alt.datum(alt.repeat("layer")),
-    ).repeat(layer=["US Gross", "Worldwide Gross"])
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line().encode(
+            x=alt.X("IMDB Rating", bin=True),
+            y=alt.Y(
+                alt.repeat("layer"), aggregate="mean", title="Mean of US and Worldwide Gross"
+            ),
+            color=alt.datum(alt.repeat("layer")),
+        ).repeat(layer=["US Gross", "Worldwide Gross"])
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.movies()
-
-            alt.Chart(source).mark_line().encode(
-                alt.X("IMDB Rating").bin(True),
-                alt.Y(alt.repeat("layer"))
-                    .aggregate("mean")
-                    .title("Mean of US and Worldwide Gross"),
-                color=alt.datum(alt.repeat("layer")),
-            ).repeat(
-                layer=["US Gross", "Worldwide Gross"]
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.movies()
+                source = data.movies()
 
-            alt.Chart(source).mark_line().encode(
-                x=alt.X("IMDB Rating", bin=True),
-                y=alt.Y(
-                    alt.repeat("layer"), aggregate="mean", title="Mean of US and Worldwide Gross"
-                ),
-                color=alt.datum(alt.repeat("layer")),
-            ).repeat(layer=["US Gross", "Worldwide Gross"])
+                alt.Chart(source).mark_line().encode(
+                    alt.X("IMDB Rating").bin(True),
+                    alt.Y(alt.repeat("layer"))
+                        .aggregate("mean")
+                        .title("Mean of US and Worldwide Gross"),
+                    color=alt.datum(alt.repeat("layer")),
+                ).repeat(
+                    layer=["US Gross", "Worldwide Gross"]
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies()
+
+                alt.Chart(source).mark_line().encode(
+                    x=alt.X("IMDB Rating", bin=True),
+                    y=alt.Y(
+                        alt.repeat("layer"), aggregate="mean", title="Mean of US and Worldwide Gross"
+                    ),
+                    color=alt.datum(alt.repeat("layer")),
+                ).repeat(layer=["US Gross", "Worldwide Gross"])
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

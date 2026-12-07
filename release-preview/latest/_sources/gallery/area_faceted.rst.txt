@@ -14,63 +14,79 @@ We also show filtering out one of the companies,
 and sorting the companies in a custom order.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xei3WXAAwpRHCgalB3v4ulwUHADFBWtk7EFWgh1Fg4DVwd88HZfmQ7LFVCAAIRMZgAcQA8oz6d17I4AUFHFhlNMuOIYNQRDVdq8FgAPFrfLAzAAqOlFYrILSQiH8MwAigqxYtBapsi0oOTKTMAHLanUgA51BjggBK1DqNWYRopNjNbPhORqSgAsgBlABi8t0zEqlQACgAZHQsACSACFfbGw76AFrmkxdbSKpGq6hiHIyYGULAIADmlBQDAArAAGXQNJqUBgAFjrdZ6r2wKDwcFovQQEyCQVoyjsWBHjDpI4cCFoI+Yc1egy4cDwtBBQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    alt.Chart(source).transform_filter(
-        alt.datum.symbol != "GOOG",
-    ).mark_area().encode(
-        x="date:T",
-        y="price:Q",
-        color="symbol:N",
-        row=alt.Row("symbol:N", sort=["MSFT", "AAPL", "IBM", "AMZN"]),
-    ).properties(height=50, width=400)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_filter(
+            alt.datum.symbol != "GOOG",
+        ).mark_area().encode(
+            x="date:T",
+            y="price:Q",
+            color="symbol:N",
+            row=alt.Row("symbol:N", sort=["MSFT", "AAPL", "IBM", "AMZN"]),
+        ).properties(height=50, width=400)
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.stocks()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).transform_filter(alt.datum.symbol != "GOOG").mark_area().encode(
-                x="date:T",
-                y="price:Q",
-                color="symbol:N",
-                row=alt.Row("symbol:N").sort(["MSFT", "AAPL", "IBM", "AMZN"]),
-            ).properties(height=50, width=400)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.stocks()
+
+                alt.Chart(source).transform_filter(alt.datum.symbol != "GOOG").mark_area().encode(
+                    x="date:T",
+                    y="price:Q",
+                    color="symbol:N",
+                    row=alt.Row("symbol:N").sort(["MSFT", "AAPL", "IBM", "AMZN"]),
+                ).properties(height=50, width=400)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.stocks()
+            .. code:: python
 
-            alt.Chart(source).transform_filter(
-                alt.datum.symbol != "GOOG",
-            ).mark_area().encode(
-                x="date:T",
-                y="price:Q",
-                color="symbol:N",
-                row=alt.Row("symbol:N", sort=["MSFT", "AAPL", "IBM", "AMZN"]),
-            ).properties(height=50, width=400)
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.stocks()
+
+                alt.Chart(source).transform_filter(
+                    alt.datum.symbol != "GOOG",
+                ).mark_area().encode(
+                    x="date:T",
+                    y="price:Q",
+                    color="symbol:N",
+                    row=alt.Row("symbol:N", sort=["MSFT", "AAPL", "IBM", "AMZN"]),
+                ).properties(height=50, width=400)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

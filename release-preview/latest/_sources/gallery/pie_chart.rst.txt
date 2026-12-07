@@ -14,56 +14,72 @@ This is adapted from a corresponding Vega-Lite Example:
 `Pie Chart <https://vega.github.io/vega-lite/examples/arc_pie.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSD6hnJGa0Lzi8vZuWoahCBbR2mL0KFw-vJIQlwAIsoaAGJwynZYNQDezDAvLAAc2yZGYM0UPF0ACZdBxdAAWXQAVl0ADYTLpmHE1HhEhCFEiQGjdDwAAxw3QAdl0AA4TABfHq7BZHLgAYUojhQNSg138XXsjgA1kFHDBplxxDBqCIaizLiAqFgNC0cao8ToFZcZapsi0AShgaCBJcepdsCg8HBaL0EBMgkFaJ8sI7GExmI6HAhaI7wQrBlw4HhaNM0EA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import pandas as pd
-    import altair as alt
+        import pandas as pd
+        import altair as alt
 
-    source = pd.DataFrame({"category": [1, 2, 3, 4, 5, 6], "value": [4, 6, 10, 3, 7, 8]})
+        source = pd.DataFrame({"category": [1, 2, 3, 4, 5, 6], "value": [4, 6, 10, 3, 7, 8]})
 
-    alt.Chart(source).mark_arc().encode(
-        theta=alt.Theta(field="value", type="quantitative"),
-        color=alt.Color(field="category", type="nominal"),
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_arc().encode(
+            theta=alt.Theta(field="value", type="quantitative"),
+            color=alt.Color(field="category", type="nominal"),
+        )
 
 
+    .. tab-set::
 
-            import pandas as pd
-            import altair as alt
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pd.DataFrame({"category": [1, 2, 3, 4, 5, 6], "value": [4, 6, 10, 3, 7, 8]})
-
-            alt.Chart(source).mark_arc().encode(
-                theta="value",
-                color="category"
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import pandas as pd
-            import altair as alt
+                import pandas as pd
+                import altair as alt
 
-            source = pd.DataFrame({"category": [1, 2, 3, 4, 5, 6], "value": [4, 6, 10, 3, 7, 8]})
+                source = pd.DataFrame({"category": [1, 2, 3, 4, 5, 6], "value": [4, 6, 10, 3, 7, 8]})
 
-            alt.Chart(source).mark_arc().encode(
-                theta=alt.Theta(field="value", type="quantitative"),
-                color=alt.Color(field="category", type="nominal"),
-            )
+                alt.Chart(source).mark_arc().encode(
+                    theta="value",
+                    color="category"
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import pandas as pd
+                import altair as alt
+
+                source = pd.DataFrame({"category": [1, 2, 3, 4, 5, 6], "value": [4, 6, 10, 3, 7, 8]})
+
+                alt.Chart(source).mark_arc().encode(
+                    theta=alt.Theta(field="value", type="quantitative"),
+                    color=alt.Color(field="category", type="nominal"),
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

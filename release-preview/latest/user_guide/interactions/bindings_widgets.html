@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Bindings &amp; Widgets &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Bindings &amp; Widgets &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../../_static/documentation_options.js?v=78387043"></script>
+    <script src="../../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
@@ -63,7 +64,7 @@
     <link rel="prev" title="Parameters, Conditions, &amp; Filters" href="parameters.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -108,7 +109,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -136,8 +137,8 @@
     
     
     
-    <img src="../../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -641,7 +642,7 @@ where a drop-down is used to highlight cars of a specific <code class="docutils 
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"condition": {"param": "param_638639e12e85af78", "field": "Origin", "legend": null, "type": "nominal"}, "value": "lightgray"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_638639e12e85af78", "select": {"type": "point", "fields": ["Origin"]}, "bind": {"input": "select", "options": ["Europe", "Japan", "USA"], "name": "Region "}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"condition": {"param": "param_638639e12e85af78", "field": "Origin", "legend": null, "type": "nominal"}, "value": "lightgray"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_638639e12e85af78", "select": {"type": "point", "fields": ["Origin"]}, "bind": {"input": "select", "options": ["Europe", "Japan", "USA"], "name": "Region "}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -699,7 +700,7 @@ after a selection has been made in a radio button or drop-down
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "scale": {"domain": ["Europe", "Japan", "USA"]}, "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_e606e3fae59ce128", "select": {"type": "point", "fields": ["Origin"]}, "bind": {"input": "radio", "options": ["Europe", "Japan", "USA", null], "labels": ["Europe ", "Japan ", "USA ", "All"], "name": "Region: "}}], "transform": [{"filter": {"param": "param_e606e3fae59ce128"}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "scale": {"domain": ["Europe", "Japan", "USA"]}, "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_e606e3fae59ce128", "select": {"type": "point", "fields": ["Origin"]}, "bind": {"input": "radio", "options": ["Europe", "Japan", "USA", null], "labels": ["Europe ", "Japan ", "USA ", "All"], "name": "Region: "}}], "transform": [{"filter": {"param": "param_e606e3fae59ce128"}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -742,7 +743,7 @@ to see the point highlighted
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point", "size": 60}, "encoding": {"opacity": {"condition": [{"param": "param_df31f3fed7d41c2d", "value": 1, "empty": false}], "value": 0.05}, "tooltip": {"field": "Name", "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_df31f3fed7d41c2d", "select": {"type": "point", "fields": ["Name"]}, "bind": {"input": "search", "name": "Search ", "placeholder": "Car model"}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point", "size": 60}, "encoding": {"opacity": {"condition": [{"param": "param_df31f3fed7d41c2d", "value": 1, "empty": false}], "value": 0.05}, "tooltip": {"field": "Name", "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_df31f3fed7d41c2d", "select": {"type": "point", "fields": ["Name"]}, "bind": {"input": "search", "name": "Search ", "placeholder": "Car model"}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -893,7 +894,7 @@ just if the value of the check box is True (checked) or False (unchecked):</p>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"size": {"condition": {"param": "param_f6d344a2a871d614", "field": "Acceleration", "type": "quantitative"}, "value": 25}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_f6d344a2a871d614", "bind": {"input": "checkbox", "name": "Scale point size by \"Acceleration\": "}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"size": {"condition": {"param": "param_f6d344a2a871d614", "field": "Acceleration", "type": "quantitative"}, "value": 25}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_f6d344a2a871d614", "bind": {"input": "checkbox", "name": "Scale point size by \"Acceleration\": "}}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -932,7 +933,7 @@ where the user can choose the colors of the chart interactively:</p>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "circle"}, "encoding": {"color": {"field": "Origin", "scale": {"domain": ["USA", "Europe", "Japan"], "range": [{"expr": "param_e9b8b82a415bb50f"}, {"expr": "param_43e45899901654e2"}, {"expr": "param_efcd7164e8af424b"}]}, "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_e9b8b82a415bb50f", "bind": {"input": "color", "name": "USA "}, "value": "#317bb4"}, {"name": "param_43e45899901654e2", "bind": {"input": "color", "name": "Europe "}, "value": "#ffb54d"}, {"name": "param_efcd7164e8af424b", "bind": {"input": "color", "name": "Japan "}, "value": "#adadad"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "circle"}, "encoding": {"color": {"field": "Origin", "scale": {"domain": ["USA", "Europe", "Japan"], "range": [{"expr": "param_e9b8b82a415bb50f"}, {"expr": "param_43e45899901654e2"}, {"expr": "param_efcd7164e8af424b"}]}, "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_e9b8b82a415bb50f", "bind": {"input": "color", "name": "USA "}, "value": "#317bb4"}, {"name": "param_43e45899901654e2", "bind": {"input": "color", "name": "Europe "}, "value": "#ffb54d"}, {"name": "param_efcd7164e8af424b", "bind": {"input": "color", "name": "Japan "}, "value": "#adadad"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -966,7 +967,7 @@ Altair provides the <code class="docutils literal notranslate"><span class="pre"
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "opacity": {"condition": [{"param": "param_7b0ea7291150acf9", "value": 0.8}], "value": 0.2}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_7b0ea7291150acf9", "select": {"type": "point", "fields": ["Origin"]}, "bind": "legend"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "opacity": {"condition": [{"param": "param_7b0ea7291150acf9", "value": 0.8}], "value": 0.2}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_7b0ea7291150acf9", "select": {"type": "point", "fields": ["Origin"]}, "bind": "legend"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -996,7 +997,7 @@ Altair provides the <code class="docutils literal notranslate"><span class="pre"
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_f268f798f41c853e", "select": {"type": "interval"}, "bind": "scales"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_f268f798f41c853e", "select": {"type": "interval"}, "bind": "scales"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -1021,7 +1022,7 @@ which creates a scale-bound selection more concisely:</p>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_1e9efca18e7a2868", "select": {"type": "interval", "encodings": ["x", "y"]}, "bind": "scales"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "point"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "x": {"field": "Horsepower", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_1e9efca18e7a2868", "select": {"type": "interval", "encodings": ["x", "y"]}, "bind": "scales"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -1079,7 +1080,7 @@ and populate the x-channel with the values from this data column.</p>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/cars.json"}, "mark": {"type": "circle"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "x": {"field": "x", "title": "", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_a3d1a96129176631", "bind": {"input": "select", "options": ["Horsepower", "Displacement", "Weight_in_lbs", "Acceleration"], "name": "X-axis column "}, "value": "Horsepower"}], "transform": [{"calculate": "datum[param_a3d1a96129176631]", "as": "x"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json"}, "mark": {"type": "circle"}, "encoding": {"color": {"field": "Origin", "type": "nominal"}, "x": {"field": "x", "title": "", "type": "quantitative"}, "y": {"field": "Miles_per_Gallon", "type": "quantitative"}}, "params": [{"name": "param_a3d1a96129176631", "bind": {"input": "select", "options": ["Horsepower", "Displacement", "Weight_in_lbs", "Acceleration"], "name": "X-axis column "}, "value": "Horsepower"}], "transform": [{"calculate": "datum[param_a3d1a96129176631]", "as": "x"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",

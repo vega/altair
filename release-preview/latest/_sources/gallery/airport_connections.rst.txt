@@ -14,212 +14,228 @@ are used to find the coordinates of each airport and connecting airports. Connec
 are displayed on pointerover via a single selection.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKAAyghSWCBUsj+PDRrbAgLDKGCUPLZH5UAwgACs2gADCiQAc6nI6lgAOSBJaZe4gfaHX6UH4AVQASgAZKC7BanFY3eSA5RcRn3KBcPBwVT0omqBAAc0oNyCHNWTFZXFagpFYolKG5vJeiygGhQsnk6y4ViyQVaYJQPKwNWleCgQR4SLsytUukNFxNLXVF1k3VVC1AAGFsG6QFkvpqDgk4NAAlgYCgEHR+VdVJGUEFpCgyNr1Fx44mY7QgoHaCgavzXnQWvng-EsHAdCBaGCiCgGAAVOB4LAOmSqIRQBhKbLCr6mXRYTKphgAMTUV35PX5oAAIlhWl8fnVKAgIWsUChENEwlqrCBVNYANZ4UrEo6KrkwKBxfnH6hnpBBVnppXU0-n+dPIuvV7XroJ5YGQLQIE8NbLgE3a9swrqajWzBeNGxoiIhx60EKCCoYkZivLOrzROCJ5CgceASO+XDepQjiFvBshdPYjgnkEQpYNQUA0WIf7-gsy6BC0cqiqR3g6MWao7k+WAtGu2GJDOXBIAcYg5DIUA8bxDRNJQDAAOzwki2jiQsZLCqKDAGUiClKdQABWiY1CoqjRFWUDklAygevyMB0HWUY5nITA6tRtE1LKZkKoQTKMfkLGtgmNTUPoKagUiXAcPCjHiD5Igaf+yHYXgIiCRchUiDMACKYm8QsGFYThgl0PVRVYJV1U1QVOEAEwlSgXVtUZNVHk1ZVYD1SF0P1VUKTuBhQK02R2EEj7PnlrwreeLT9lhtDtbxl5BAwG0vqyM1wHNC1wEtx1rYsx0tCI6pfKVdB7f+B1HV+J1PINNVGIdSj0ehFxdehk2mGdF2LQaCDqFWt0LFmUbJthZAzp6AbUEGgXHEqIU5GFQmRXA0VMXALHSHAMAJVlUjULlxlHqVDVIczLUDYzdWjY1mGjRzQ1QAgABe0k6p8IuOWRmpQG1jEJmxEg1AAcnQWCMbAaimudmHSQohkgNaKImF0v28dkIhwAwOoAPJwBbkuhNLsuZvcjmPf4EhfEK3Sm-+Vg2NGSCwdtXwzEriFS7IbV4YsjGzbQ83Q8oQqkVgQpugjaKO7ILQ+eRhZdG9rykaESDRKBfaIDtEP4bq2uJ1dy1fZn93MCHu2+68H3Ha+TyQwnl1LfxwaZzUOqAngtr0SAACETDMAACpS3QgAAZCAY8ZhPU8aj8c8sAAagAkh6tfKEIQh5o4yh2OpjNI0mKXo-yNRETAJFkRRADUIA+bQfnRjoHIH+5YoCMT-suIUJoghxBkHUGo6oDjAQYCrOsPRXjYGNHAWgvQEATCCEEWgN8sAEMYPPAhDgvgEOYHMACJQuCtloNMNAQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    # Since these data are each more than 5,000 rows we'll import from the URLs
-    airports = data.airports.url
-    flights_airport = data.flights_airport.url
+        # Since these data are each more than 5,000 rows we'll import from the URLs
+        airports = data.airports.url
+        flights_airport = data.flights_airport.url
 
-    states = alt.topo_feature(data.us_10m.url, feature="states")
+        states = alt.topo_feature(data.us_10m.url, feature="states")
 
-    # Create pointerover selection
-    select_city = alt.selection_point(
-        on="pointerover", nearest=True, fields=["origin"], empty=False
-    )
+        # Create pointerover selection
+        select_city = alt.selection_point(
+            on="pointerover", nearest=True, fields=["origin"], empty=False
+        )
 
-    # Define which attributes to lookup from airports.csv
-    lookup_data = alt.LookupData(
-        airports, key="iata", fields=["state", "latitude", "longitude"]
-    )
+        # Define which attributes to lookup from airports.csv
+        lookup_data = alt.LookupData(
+            airports, key="iata", fields=["state", "latitude", "longitude"]
+        )
 
-    background = alt.Chart(states).mark_geoshape(
-        fill="lightgray", 
-        stroke="white"
-    ).properties(
-        width=750, 
-        height=500
-    ).project("albersUsa")
+        background = alt.Chart(states).mark_geoshape(
+            fill="lightgray", 
+            stroke="white"
+        ).properties(
+            width=750, 
+            height=500
+        ).project("albersUsa")
 
-    connections = alt.Chart(flights_airport).mark_rule(opacity=0.35).encode(
-        latitude="latitude:Q",
-        longitude="longitude:Q",
-        latitude2="lat2:Q",
-        longitude2="lon2:Q"
-    ).transform_lookup(
-        lookup="origin", 
-        from_=lookup_data
-    ).transform_lookup(
-        lookup="destination", 
-        from_=lookup_data, 
-        as_=["state", "lat2", "lon2"]
-    ).transform_filter(
-        select_city
-    )
+        connections = alt.Chart(flights_airport).mark_rule(opacity=0.35).encode(
+            latitude="latitude:Q",
+            longitude="longitude:Q",
+            latitude2="lat2:Q",
+            longitude2="lon2:Q"
+        ).transform_lookup(
+            lookup="origin", 
+            from_=lookup_data
+        ).transform_lookup(
+            lookup="destination", 
+            from_=lookup_data, 
+            as_=["state", "lat2", "lon2"]
+        ).transform_filter(
+            select_city
+        )
 
-    points = alt.Chart(flights_airport).mark_circle().encode(
-        latitude="latitude:Q",
-        longitude="longitude:Q",
-        size=alt.Size("routes:Q", scale=alt.Scale(range=[0, 1000]), legend=None),
-        order=alt.Order("routes:Q", sort="descending"),
-        tooltip=["origin:N", "routes:Q"]
-    ).transform_aggregate(
-        routes="count()", 
-        groupby=["origin"]
-    ).transform_lookup(
-        lookup="origin", 
-        from_=lookup_data
-    ).transform_filter(
-        (alt.datum.state != "PR") & (alt.datum.state != "VI")
-    ).add_params(
-        select_city
-    )
+        points = alt.Chart(flights_airport).mark_circle().encode(
+            latitude="latitude:Q",
+            longitude="longitude:Q",
+            size=alt.Size("routes:Q", scale=alt.Scale(range=[0, 1000]), legend=None),
+            order=alt.Order("routes:Q", sort="descending"),
+            tooltip=["origin:N", "routes:Q"]
+        ).transform_aggregate(
+            routes="count()", 
+            groupby=["origin"]
+        ).transform_lookup(
+            lookup="origin", 
+            from_=lookup_data
+        ).transform_filter(
+            (alt.datum.state != "PR") & (alt.datum.state != "VI")
+        ).add_params(
+            select_city
+        )
 
-    (background + connections + points).configure_view(stroke=None)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (background + connections + points).configure_view(stroke=None)
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            # Since these data are each more than 5,000 rows we'll import from the URLs
-            airports = data.airports.url
-            flights_airport = data.flights_airport.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            states = alt.topo_feature(data.us_10m.url, feature="states")
-
-            # Create pointerover selection
-            select_city = alt.selection_point(
-                on="pointerover", nearest=True, fields=["origin"], empty=False
-            )
-
-            # Define which attributes to lookup from airports.csv
-            lookup_data = alt.LookupData(
-                airports, key="iata", fields=["state", "latitude", "longitude"]
-            )
-
-            background = alt.Chart(states).mark_geoshape(
-                fill="lightgray",
-                stroke="white"
-            ).properties(
-                width=750,
-                height=500
-            ).project("albersUsa")
-
-            connections = alt.Chart(flights_airport).mark_rule(opacity=0.35).encode(
-                latitude="latitude:Q",
-                longitude="longitude:Q",
-                latitude2="lat2:Q",
-                longitude2="lon2:Q"
-            ).transform_lookup(
-                lookup="origin",
-                from_=lookup_data
-            ).transform_lookup(
-                lookup="destination",
-                from_=lookup_data,
-                as_=["state", "lat2", "lon2"]
-            ).transform_filter(
-                select_city
-            )
-
-            points = alt.Chart(flights_airport).mark_circle().encode(
-                latitude="latitude:Q",
-                longitude="longitude:Q",
-                size=alt.Size("routes:Q").legend(None).scale(range=[0, 1000]),
-                order=alt.Order("routes:Q").sort("descending"),
-                tooltip=["origin:N", "routes:Q"]
-            ).transform_aggregate(
-                routes="count()",
-                groupby=["origin"]
-            ).transform_lookup(
-                lookup="origin",
-                from_=lookup_data
-            ).transform_filter(
-                (alt.datum.state != "PR") & (alt.datum.state != "VI")
-            ).add_params(
-                select_city
-            )
-
-            (background + connections + points).configure_view(stroke=None)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                # Since these data are each more than 5,000 rows we'll import from the URLs
+                airports = data.airports.url
+                flights_airport = data.flights_airport.url
+
+                states = alt.topo_feature(data.us_10m.url, feature="states")
+
+                # Create pointerover selection
+                select_city = alt.selection_point(
+                    on="pointerover", nearest=True, fields=["origin"], empty=False
+                )
+
+                # Define which attributes to lookup from airports.csv
+                lookup_data = alt.LookupData(
+                    airports, key="iata", fields=["state", "latitude", "longitude"]
+                )
+
+                background = alt.Chart(states).mark_geoshape(
+                    fill="lightgray",
+                    stroke="white"
+                ).properties(
+                    width=750,
+                    height=500
+                ).project("albersUsa")
+
+                connections = alt.Chart(flights_airport).mark_rule(opacity=0.35).encode(
+                    latitude="latitude:Q",
+                    longitude="longitude:Q",
+                    latitude2="lat2:Q",
+                    longitude2="lon2:Q"
+                ).transform_lookup(
+                    lookup="origin",
+                    from_=lookup_data
+                ).transform_lookup(
+                    lookup="destination",
+                    from_=lookup_data,
+                    as_=["state", "lat2", "lon2"]
+                ).transform_filter(
+                    select_city
+                )
+
+                points = alt.Chart(flights_airport).mark_circle().encode(
+                    latitude="latitude:Q",
+                    longitude="longitude:Q",
+                    size=alt.Size("routes:Q").legend(None).scale(range=[0, 1000]),
+                    order=alt.Order("routes:Q").sort("descending"),
+                    tooltip=["origin:N", "routes:Q"]
+                ).transform_aggregate(
+                    routes="count()",
+                    groupby=["origin"]
+                ).transform_lookup(
+                    lookup="origin",
+                    from_=lookup_data
+                ).transform_filter(
+                    (alt.datum.state != "PR") & (alt.datum.state != "VI")
+                ).add_params(
+                    select_city
+                )
+
+                (background + connections + points).configure_view(stroke=None)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Since these data are each more than 5,000 rows we'll import from the URLs
-            airports = data.airports.url
-            flights_airport = data.flights_airport.url
+            .. code:: python
 
-            states = alt.topo_feature(data.us_10m.url, feature="states")
 
-            # Create pointerover selection
-            select_city = alt.selection_point(
-                on="pointerover", nearest=True, fields=["origin"], empty=False
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            # Define which attributes to lookup from airports.csv
-            lookup_data = alt.LookupData(
-                airports, key="iata", fields=["state", "latitude", "longitude"]
-            )
+                # Since these data are each more than 5,000 rows we'll import from the URLs
+                airports = data.airports.url
+                flights_airport = data.flights_airport.url
 
-            background = alt.Chart(states).mark_geoshape(
-                fill="lightgray", 
-                stroke="white"
-            ).properties(
-                width=750, 
-                height=500
-            ).project("albersUsa")
+                states = alt.topo_feature(data.us_10m.url, feature="states")
 
-            connections = alt.Chart(flights_airport).mark_rule(opacity=0.35).encode(
-                latitude="latitude:Q",
-                longitude="longitude:Q",
-                latitude2="lat2:Q",
-                longitude2="lon2:Q"
-            ).transform_lookup(
-                lookup="origin", 
-                from_=lookup_data
-            ).transform_lookup(
-                lookup="destination", 
-                from_=lookup_data, 
-                as_=["state", "lat2", "lon2"]
-            ).transform_filter(
-                select_city
-            )
+                # Create pointerover selection
+                select_city = alt.selection_point(
+                    on="pointerover", nearest=True, fields=["origin"], empty=False
+                )
 
-            points = alt.Chart(flights_airport).mark_circle().encode(
-                latitude="latitude:Q",
-                longitude="longitude:Q",
-                size=alt.Size("routes:Q", scale=alt.Scale(range=[0, 1000]), legend=None),
-                order=alt.Order("routes:Q", sort="descending"),
-                tooltip=["origin:N", "routes:Q"]
-            ).transform_aggregate(
-                routes="count()", 
-                groupby=["origin"]
-            ).transform_lookup(
-                lookup="origin", 
-                from_=lookup_data
-            ).transform_filter(
-                (alt.datum.state != "PR") & (alt.datum.state != "VI")
-            ).add_params(
-                select_city
-            )
+                # Define which attributes to lookup from airports.csv
+                lookup_data = alt.LookupData(
+                    airports, key="iata", fields=["state", "latitude", "longitude"]
+                )
 
-            (background + connections + points).configure_view(stroke=None)
+                background = alt.Chart(states).mark_geoshape(
+                    fill="lightgray", 
+                    stroke="white"
+                ).properties(
+                    width=750, 
+                    height=500
+                ).project("albersUsa")
+
+                connections = alt.Chart(flights_airport).mark_rule(opacity=0.35).encode(
+                    latitude="latitude:Q",
+                    longitude="longitude:Q",
+                    latitude2="lat2:Q",
+                    longitude2="lon2:Q"
+                ).transform_lookup(
+                    lookup="origin", 
+                    from_=lookup_data
+                ).transform_lookup(
+                    lookup="destination", 
+                    from_=lookup_data, 
+                    as_=["state", "lat2", "lon2"]
+                ).transform_filter(
+                    select_city
+                )
+
+                points = alt.Chart(flights_airport).mark_circle().encode(
+                    latitude="latitude:Q",
+                    longitude="longitude:Q",
+                    size=alt.Size("routes:Q", scale=alt.Scale(range=[0, 1000]), legend=None),
+                    order=alt.Order("routes:Q", sort="descending"),
+                    tooltip=["origin:N", "routes:Q"]
+                ).transform_aggregate(
+                    routes="count()", 
+                    groupby=["origin"]
+                ).transform_lookup(
+                    lookup="origin", 
+                    from_=lookup_data
+                ).transform_filter(
+                    (alt.datum.state != "PR") & (alt.datum.state != "VI")
+                ).add_params(
+                    select_city
+                )
+
+                (background + connections + points).configure_view(stroke=None)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

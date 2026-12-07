@@ -14,186 +14,202 @@ This is an example of a binned bar chart on the right where the filtered overlay
 is adjusted by interacting with the map on the left.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKCq1MpCwk+7CwDmQlaQXwygA1jI5ExHhouFhHFRQWDZNM-iBAcC6tlVN9oU8uFi4DignwAAx2GpeMhYOAtGChWgoRCybovRagcYIWgIFAIOggVrZJaMmnKGC8hIgaJwPBQSho6WyyjydZcK6qLDivm0IJclA0uJqGpo17ieluWj-KAMJQfS08vAiUy6E2LLCZFBkBgAMTUVxdr1ehtUeCwDAA3sw7f8HU6ZopiABWUm6YhkkwAXzRPTRoEJOOE7jBaI8lBpWBV6i4AGFKAiaqrS+Xpl17I4wUF-lhqHLilhjYG9ghAi0mQYPI5xCgdNAmdRkS1VAh-pQUP84N4Z1A58iAOqNZo8bNshZ+BlMyFbaB1sRQNH53HHFA1us5GoYoIP1v5Dtdns3-tXQWVph1URdl1XddN10bcDgXZg6koHlEhgncsH3JpKAYUleGPXMQHhHJKCRWQryEagbhAfkHCQNESKhJ8X3rD8kUhVsx1oKBBTgOwghgNQYA6C5AMHBY7RaGE8DsLg-zsa44DIYZrDgC1hKgBRSRMHQgJALwUAki4pJk7s5KZRT6WyVT9XUngtO0bM2zgDtpDgGANRqah9GkT1sK4DhE10KwbF5JAGAAFRlLBWzNagRAHUTo1jMMozoGYAEVtNE3SLiSxcLnSzLRPpD5aVVRDxBqRU5XYstaAbKtg1DGpmH+GxJAOIRulbCiyzgBornq59Gv7ZhtywAJohDRIui6eysqgBAAC8w1VABlJaRocf4CtbWA1H7T0xBaLI6hnDdLTDBQeF0HhSTukxdHIhwuRtFMQAAdgegiAA8sloKcGAAFlmhyviEIJ9A3OwoEqmVqpPN4QHpOxoi5CsqRpORuJAKgKxotENVaFAghoytnwxuAaibbBdAfXR6NbJADgAK01FAakO5K5Nci5sm6EAEdAJDt2oKCjmoCZUdof7vkIxE8HBWQFUcBjVVrZigRBBWIVkb92yCaJHGmOEpFikTRO+hhVQADWaradq4KWaiwb79UZV7tE+kGsq9Zh6TwRkai22YMrmoqbGyK2GrUJrRv1CaptZV4c1eUAQPUctZYRYjtaV15DbgKAQgSIlvHkAuoBN81+2KyPVWG5rWpxcQOq6rgOK47JePT-VKaqygU-ZJHDil9HvExgUhWFqwxbRRAV2Jiuya4CnKpV3QK+LmkqUH08QBL3l+NUYepGE2hhLyYo1gkKUVYJrAiZJq+AB8QHn1cDbv15sBQPA4FoXoCAJhBCCOfOSIDGBMGYCA56OogjMDmK8QYXAZR1R6EAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    # load data
-    gdf_quakies = data.earthquakes()
-    gdf_world = data.world_110m(layer="countries")
+        # load data
+        gdf_quakies = data.earthquakes()
+        gdf_world = data.world_110m(layer="countries")
 
-    # definition for interactive brush
-    brush = alt.selection_interval(
-        encodings=["longitude"], 
-        empty=False, 
-        value={"longitude": [-50, -110]}
-    )
+        # definition for interactive brush
+        brush = alt.selection_interval(
+            encodings=["longitude"], 
+            empty=False, 
+            value={"longitude": [-50, -110]}
+        )
 
-    # world disk
-    sphere = alt.Chart(alt.sphere()).mark_geoshape(
-        fill="transparent", stroke="lightgray", strokeWidth=1
-    )
+        # world disk
+        sphere = alt.Chart(alt.sphere()).mark_geoshape(
+            fill="transparent", stroke="lightgray", strokeWidth=1
+        )
 
-    # countries as shapes
-    world = alt.Chart(gdf_world).mark_geoshape(
-        fill="lightgray", stroke="white", strokeWidth=0.1
-    )
+        # countries as shapes
+        world = alt.Chart(gdf_world).mark_geoshape(
+            fill="lightgray", stroke="white", strokeWidth=0.1
+        )
 
-    # earthquakes as dots on map
-    quakes = alt.Chart(gdf_quakies).transform_calculate(
-        lon="datum.geometry.coordinates[0]",
-        lat="datum.geometry.coordinates[1]",
-    ).mark_circle(opacity=0.35, tooltip=True).encode(
-        longitude="lon:Q",
-        latitude="lat:Q",
-        color=alt.when(brush).then(alt.value("goldenrod")).otherwise(alt.value("steelblue")),
-        size=alt.Size("mag:Q", scale=alt.Scale(type="pow", range=[1, 1000], domain=[0, 7], exponent=4)),
-    ).add_params(brush)
+        # earthquakes as dots on map
+        quakes = alt.Chart(gdf_quakies).transform_calculate(
+            lon="datum.geometry.coordinates[0]",
+            lat="datum.geometry.coordinates[1]",
+        ).mark_circle(opacity=0.35, tooltip=True).encode(
+            longitude="lon:Q",
+            latitude="lat:Q",
+            color=alt.when(brush).then(alt.value("goldenrod")).otherwise(alt.value("steelblue")),
+            size=alt.Size("mag:Q", scale=alt.Scale(type="pow", range=[1, 1000], domain=[0, 7], exponent=4)),
+        ).add_params(brush)
 
-    # combine layers for the map
-    left_map = alt.layer(sphere, world, quakes).project(type="mercator") 
+        # combine layers for the map
+        left_map = alt.layer(sphere, world, quakes).project(type="mercator") 
 
-    # histogram of binned earthquakes
-    bars = alt.Chart(gdf_quakies).mark_bar().encode(
-        x=alt.X("mag:Q").bin(extent=[0,7]),
-        y="count(mag):Q",
-        color=alt.value("steelblue")
-    )
+        # histogram of binned earthquakes
+        bars = alt.Chart(gdf_quakies).mark_bar().encode(
+            x=alt.X("mag:Q").bin(extent=[0,7]),
+            y="count(mag):Q",
+            color=alt.value("steelblue")
+        )
 
-    # filtered earthquakes
-    bars_overlay = bars.encode(color=alt.value("goldenrod")).transform_filter(brush)
+        # filtered earthquakes
+        bars_overlay = bars.encode(color=alt.value("goldenrod")).transform_filter(brush)
 
-    # combine layers for histogram
-    right_bars = alt.layer(bars, bars_overlay)
+        # combine layers for histogram
+        right_bars = alt.layer(bars, bars_overlay)
 
-    # vertical concatenate map and bars
-    left_map | right_bars
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # vertical concatenate map and bars
+        left_map | right_bars
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            # load data
-            gdf_quakies = data.earthquakes()
-            gdf_world = data.world_110m(layer="countries")
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # definition for interactive brush
-            brush = alt.selection_interval(
-                encodings=["longitude"], 
-                empty=False, 
-                value={"longitude": [-50, -110]}
-            )
-
-            # world disk
-            sphere = alt.Chart(alt.sphere()).mark_geoshape(
-                fill="transparent", stroke="lightgray", strokeWidth=1
-            )
-
-            # countries as shapes
-            world = alt.Chart(gdf_world).mark_geoshape(
-                fill="lightgray", stroke="white", strokeWidth=0.1
-            )
-
-            # earthquakes as dots on map
-            quakes = alt.Chart(gdf_quakies).transform_calculate(
-                lon="datum.geometry.coordinates[0]",
-                lat="datum.geometry.coordinates[1]",
-            ).mark_circle(opacity=0.35, tooltip=True).encode(
-                longitude="lon:Q",
-                latitude="lat:Q",
-                color=alt.when(brush).then(alt.value("goldenrod")).otherwise(alt.value("steelblue")),
-                size=alt.Size("mag:Q").scale(type="pow", range=[1, 1000], domain=[0, 7], exponent=4),
-            ).add_params(brush)
-
-            # combine layers for the map
-            left_map = alt.layer(sphere, world, quakes).project(type="mercator") 
-
-            # histogram of binned earthquakes
-            bars = alt.Chart(gdf_quakies).mark_bar().encode(
-                x=alt.X("mag:Q").bin(extent=[0,7]),
-                y="count(mag):Q",
-                color=alt.value("steelblue")
-            )
-
-            # filtered earthquakes
-            bars_overlay = bars.encode(color=alt.value("goldenrod")).transform_filter(brush)
-
-            # combine layers for histogram
-            right_bars = alt.layer(bars, bars_overlay)
-
-            # vertical concatenate map and bars
-            left_map | right_bars
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
+                import altair as alt
+                from altair.datasets import data
 
-            import altair as alt
-            from altair.datasets import data
+                # load data
+                gdf_quakies = data.earthquakes()
+                gdf_world = data.world_110m(layer="countries")
 
-            # load data
-            gdf_quakies = data.earthquakes()
-            gdf_world = data.world_110m(layer="countries")
+                # definition for interactive brush
+                brush = alt.selection_interval(
+                    encodings=["longitude"], 
+                    empty=False, 
+                    value={"longitude": [-50, -110]}
+                )
 
-            # definition for interactive brush
-            brush = alt.selection_interval(
-                encodings=["longitude"], 
-                empty=False, 
-                value={"longitude": [-50, -110]}
-            )
+                # world disk
+                sphere = alt.Chart(alt.sphere()).mark_geoshape(
+                    fill="transparent", stroke="lightgray", strokeWidth=1
+                )
 
-            # world disk
-            sphere = alt.Chart(alt.sphere()).mark_geoshape(
-                fill="transparent", stroke="lightgray", strokeWidth=1
-            )
+                # countries as shapes
+                world = alt.Chart(gdf_world).mark_geoshape(
+                    fill="lightgray", stroke="white", strokeWidth=0.1
+                )
 
-            # countries as shapes
-            world = alt.Chart(gdf_world).mark_geoshape(
-                fill="lightgray", stroke="white", strokeWidth=0.1
-            )
+                # earthquakes as dots on map
+                quakes = alt.Chart(gdf_quakies).transform_calculate(
+                    lon="datum.geometry.coordinates[0]",
+                    lat="datum.geometry.coordinates[1]",
+                ).mark_circle(opacity=0.35, tooltip=True).encode(
+                    longitude="lon:Q",
+                    latitude="lat:Q",
+                    color=alt.when(brush).then(alt.value("goldenrod")).otherwise(alt.value("steelblue")),
+                    size=alt.Size("mag:Q").scale(type="pow", range=[1, 1000], domain=[0, 7], exponent=4),
+                ).add_params(brush)
 
-            # earthquakes as dots on map
-            quakes = alt.Chart(gdf_quakies).transform_calculate(
-                lon="datum.geometry.coordinates[0]",
-                lat="datum.geometry.coordinates[1]",
-            ).mark_circle(opacity=0.35, tooltip=True).encode(
-                longitude="lon:Q",
-                latitude="lat:Q",
-                color=alt.when(brush).then(alt.value("goldenrod")).otherwise(alt.value("steelblue")),
-                size=alt.Size("mag:Q", scale=alt.Scale(type="pow", range=[1, 1000], domain=[0, 7], exponent=4)),
-            ).add_params(brush)
+                # combine layers for the map
+                left_map = alt.layer(sphere, world, quakes).project(type="mercator") 
 
-            # combine layers for the map
-            left_map = alt.layer(sphere, world, quakes).project(type="mercator") 
+                # histogram of binned earthquakes
+                bars = alt.Chart(gdf_quakies).mark_bar().encode(
+                    x=alt.X("mag:Q").bin(extent=[0,7]),
+                    y="count(mag):Q",
+                    color=alt.value("steelblue")
+                )
 
-            # histogram of binned earthquakes
-            bars = alt.Chart(gdf_quakies).mark_bar().encode(
-                x=alt.X("mag:Q").bin(extent=[0,7]),
-                y="count(mag):Q",
-                color=alt.value("steelblue")
-            )
+                # filtered earthquakes
+                bars_overlay = bars.encode(color=alt.value("goldenrod")).transform_filter(brush)
 
-            # filtered earthquakes
-            bars_overlay = bars.encode(color=alt.value("goldenrod")).transform_filter(brush)
+                # combine layers for histogram
+                right_bars = alt.layer(bars, bars_overlay)
 
-            # combine layers for histogram
-            right_bars = alt.layer(bars, bars_overlay)
+                # vertical concatenate map and bars
+                left_map | right_bars
 
-            # vertical concatenate map and bars
-            left_map | right_bars
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                # load data
+                gdf_quakies = data.earthquakes()
+                gdf_world = data.world_110m(layer="countries")
+
+                # definition for interactive brush
+                brush = alt.selection_interval(
+                    encodings=["longitude"], 
+                    empty=False, 
+                    value={"longitude": [-50, -110]}
+                )
+
+                # world disk
+                sphere = alt.Chart(alt.sphere()).mark_geoshape(
+                    fill="transparent", stroke="lightgray", strokeWidth=1
+                )
+
+                # countries as shapes
+                world = alt.Chart(gdf_world).mark_geoshape(
+                    fill="lightgray", stroke="white", strokeWidth=0.1
+                )
+
+                # earthquakes as dots on map
+                quakes = alt.Chart(gdf_quakies).transform_calculate(
+                    lon="datum.geometry.coordinates[0]",
+                    lat="datum.geometry.coordinates[1]",
+                ).mark_circle(opacity=0.35, tooltip=True).encode(
+                    longitude="lon:Q",
+                    latitude="lat:Q",
+                    color=alt.when(brush).then(alt.value("goldenrod")).otherwise(alt.value("steelblue")),
+                    size=alt.Size("mag:Q", scale=alt.Scale(type="pow", range=[1, 1000], domain=[0, 7], exponent=4)),
+                ).add_params(brush)
+
+                # combine layers for the map
+                left_map = alt.layer(sphere, world, quakes).project(type="mercator") 
+
+                # histogram of binned earthquakes
+                bars = alt.Chart(gdf_quakies).mark_bar().encode(
+                    x=alt.X("mag:Q").bin(extent=[0,7]),
+                    y="count(mag):Q",
+                    color=alt.value("steelblue")
+                )
+
+                # filtered earthquakes
+                bars_overlay = bars.encode(color=alt.value("goldenrod")).transform_filter(brush)
+
+                # combine layers for histogram
+                right_bars = alt.layer(bars, bars_overlay)
+
+                # vertical concatenate map and bars
+                left_map | right_bars
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

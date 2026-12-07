@@ -25,172 +25,188 @@ This example shows an Andrews curves chart of the Penguins dataset, where each
 species traces a recognizable band of curves.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRfpGZCCWILRIK2sbWyBmFnIHSEI5a+v5hfvqmnD71+onq11w1AYvDSEbzKDRQLAoORnZ5CUHKe5rGDOCIwAJQORMZgAZTE0lkAgeSNUGMU3weLAAQlhlABrEAAGXEAHMqCBGgYDP0dGSHswqbSQAARUSs9mc7nktbMABiqmQYnejNoLMobI5XO0PKlFOoQj2AFlLHJGkyNWTbA8oMojKpZPIeAAGB0I1ZQaJwULyWEaLhiZUEWhQBbeP5IWjKRpQPCJcEoBgKABURKguiJKLRUGsgweoAAKrSsPt6Fg0vQrTbC9RZtSYKq-Fg8XI3SAqIXa+4ilANGQ5HKmZQis1KAhbSAaVhRAhlWTQGpVCAmX88Eg5NgkERxCgsEIuGTftbC0w3XgPVguIvokhEmRGmnUUbdNQY1g4GkhAxc3A8Fh+lxKNShEaHgAFZfw3FAIinEQAA9GiEUMPy-H8XRbeQji4OVAzMUJGmIdCkAQXR8MI6BrX8WRszWUAADkCjcOUAC9CxrVUfAMcQoAQOgW2oNkHV0Hh+mgXiqFBQ5eM45VRyJQx6CEf4p1BO1WxAGATzSXcHhSNRvxJfd2IUZNrC4RwIh2cg4JQMgxAYLpVGoUFKNWbTVF0+RGhctziBATzZFcKdGmUaDfAYB1+iEsA2V8qBXCCwLgqgUKhO86L-NoeKQrCpyfJ0u0mFS3MULU188sOcZoi3OAPNyqAFAdawiPK2hZAiOVx0aFBwvAMquCgHBCkaAAmbKugKdZ1noOBzCZLAgN0W10ui8LlklH56CYdDJPWWYEBAABSEBBpAMJwR6pEoC1VZirSOQAGoNvKmIX2q1zZAUBAGpALp0saRpdtukBBPASLhpABMW3ClC-maEkFsafTkIefxqAg71lHkW4uEFOFpSm9jGkukAAG9Cd5FBmEWHqUBHWaUF0aGoH6TVVvJZhfIp1T1L8qa0lUBZmZZqVy3Ijn0LXakUEadD3Gm2aGaZ0iK0ZgXBdU5F73RSmxdECX4bxrBDPVjNjNM8ybwV4XbWVwmAF8yUGMk1BQLgAGFKA7RpkdRuFfxKGlWqnWbf3EJERAJlnoM6FBFgARQlVayAYJ2uAATUaNnctjgYTIQFBbUaWjmqZwmiQKWzmCJu8MxtxZqPjyURCBVROktrBa-r8lqGw3PE+T3zGgdLhQJVkBsuwFAT1oIYEFmCIzIPOfGExOe3CnOeKcdyouC-dLBiAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import numpy as np
-    import pandas as pd
+        import numpy as np
+        import pandas as pd
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    col_class = "Species"
-    cols = [
-        "Beak Length (mm)",
-        "Beak Depth (mm)",
-        "Flipper Length (mm)",
-        "Body Mass (g)",
-    ]
-    samples = 100
+        col_class = "Species"
+        cols = [
+            "Beak Length (mm)",
+            "Beak Depth (mm)",
+            "Flipper Length (mm)",
+            "Body Mass (g)",
+        ]
+        samples = 100
 
-    source = data.penguins().dropna(subset=[*cols, col_class])
-    # Take an even sample of each species so the chart stays light while keeping
-    # all groups represented.
-    frame = source.groupby(col_class, observed=True).head(15).reset_index(drop=True)
+        source = data.penguins().dropna(subset=[*cols, col_class])
+        # Take an even sample of each species so the chart stays light while keeping
+        # all groups represented.
+        frame = source.groupby(col_class, observed=True).head(15).reset_index(drop=True)
 
-    t = np.linspace(-np.pi, np.pi, samples)
-    # Normalize each dimension to (0, 1) so that no single column dominates the curve.
-    values = frame[cols].to_numpy(dtype=float)
-    values = (values - values.min(axis=0)) / (values.max(axis=0) - values.min(axis=0))
-    values = values.T
+        t = np.linspace(-np.pi, np.pi, samples)
+        # Normalize each dimension to (0, 1) so that no single column dominates the curve.
+        values = frame[cols].to_numpy(dtype=float)
+        values = (values - values.min(axis=0)) / (values.max(axis=0) - values.min(axis=0))
+        values = values.T
 
-    curves = np.outer(values[0], np.ones_like(t)) / np.sqrt(2)
-    for i in range(1, len(values)):
-        fn = np.sin if i % 2 else np.cos
-        curves += np.outer(values[i], fn(((i + 1) // 2) * t))
+        curves = np.outer(values[0], np.ones_like(t)) / np.sqrt(2)
+        for i in range(1, len(values)):
+            fn = np.sin if i % 2 else np.cos
+            curves += np.outer(values[i], fn(((i + 1) // 2) * t))
 
-    rows = len(frame)
-    plot_data = pd.DataFrame(
-        {
-            "t": np.tile(t, rows),
-            "value": curves.ravel(),
-            "sample": np.repeat(np.arange(rows), samples),
-            col_class: np.repeat(frame[col_class].to_numpy(), samples),
-        }
-    )
+        rows = len(frame)
+        plot_data = pd.DataFrame(
+            {
+                "t": np.tile(t, rows),
+                "value": curves.ravel(),
+                "sample": np.repeat(np.arange(rows), samples),
+                col_class: np.repeat(frame[col_class].to_numpy(), samples),
+            }
+        )
 
-    alt.Chart(plot_data).mark_line().encode(
-        x="t:Q",
-        y=alt.Y("value:Q", title=None),
-        color=f"{col_class}:N",
-        detail="sample:N",
-        opacity=alt.value(0.5),
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(plot_data).mark_line().encode(
+            x="t:Q",
+            y=alt.Y("value:Q", title=None),
+            color=f"{col_class}:N",
+            detail="sample:N",
+            opacity=alt.value(0.5),
+        )
 
 
-            import numpy as np
-            import pandas as pd
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            col_class = "Species"
-            cols = [
-                "Beak Length (mm)",
-                "Beak Depth (mm)",
-                "Flipper Length (mm)",
-                "Body Mass (g)",
-            ]
-            samples = 100
-
-            source = data.penguins().dropna(subset=[*cols, col_class])
-            # Take an even sample of each species so the chart stays light while keeping
-            # all groups represented.
-            frame = source.groupby(col_class, observed=True).head(15).reset_index(drop=True)
-
-            t = np.linspace(-np.pi, np.pi, samples)
-            # Normalize each dimension to (0, 1) so that no single column dominates the curve.
-            values = frame[cols].to_numpy(dtype=float)
-            values = (values - values.min(axis=0)) / (values.max(axis=0) - values.min(axis=0))
-            values = values.T
-
-            curves = np.outer(values[0], np.ones_like(t)) / np.sqrt(2)
-            for i in range(1, len(values)):
-                fn = np.sin if i % 2 else np.cos
-                curves += np.outer(values[i], fn(((i + 1) // 2) * t))
-
-            rows = len(frame)
-            plot_data = pd.DataFrame(
-                {
-                    "t": np.tile(t, rows),
-                    "value": curves.ravel(),
-                    "sample": np.repeat(np.arange(rows), samples),
-                    col_class: np.repeat(frame[col_class].to_numpy(), samples),
-                }
-            )
-
-            alt.Chart(plot_data).mark_line().encode(
-                x="t:Q",
-                y=alt.Y("value:Q").title(None),
-                color=f"{col_class}:N",
-                detail="sample:N",
-                opacity=alt.value(0.5),
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import numpy as np
+                import pandas as pd
 
-        .. code:: python
+                import altair as alt
+                from altair.datasets import data
+
+                col_class = "Species"
+                cols = [
+                    "Beak Length (mm)",
+                    "Beak Depth (mm)",
+                    "Flipper Length (mm)",
+                    "Body Mass (g)",
+                ]
+                samples = 100
+
+                source = data.penguins().dropna(subset=[*cols, col_class])
+                # Take an even sample of each species so the chart stays light while keeping
+                # all groups represented.
+                frame = source.groupby(col_class, observed=True).head(15).reset_index(drop=True)
+
+                t = np.linspace(-np.pi, np.pi, samples)
+                # Normalize each dimension to (0, 1) so that no single column dominates the curve.
+                values = frame[cols].to_numpy(dtype=float)
+                values = (values - values.min(axis=0)) / (values.max(axis=0) - values.min(axis=0))
+                values = values.T
+
+                curves = np.outer(values[0], np.ones_like(t)) / np.sqrt(2)
+                for i in range(1, len(values)):
+                    fn = np.sin if i % 2 else np.cos
+                    curves += np.outer(values[i], fn(((i + 1) // 2) * t))
+
+                rows = len(frame)
+                plot_data = pd.DataFrame(
+                    {
+                        "t": np.tile(t, rows),
+                        "value": curves.ravel(),
+                        "sample": np.repeat(np.arange(rows), samples),
+                        col_class: np.repeat(frame[col_class].to_numpy(), samples),
+                    }
+                )
+
+                alt.Chart(plot_data).mark_line().encode(
+                    x="t:Q",
+                    y=alt.Y("value:Q").title(None),
+                    color=f"{col_class}:N",
+                    detail="sample:N",
+                    opacity=alt.value(0.5),
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
 
 
 
-            import numpy as np
-            import pandas as pd
+                import numpy as np
+                import pandas as pd
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            col_class = "Species"
-            cols = [
-                "Beak Length (mm)",
-                "Beak Depth (mm)",
-                "Flipper Length (mm)",
-                "Body Mass (g)",
-            ]
-            samples = 100
+                col_class = "Species"
+                cols = [
+                    "Beak Length (mm)",
+                    "Beak Depth (mm)",
+                    "Flipper Length (mm)",
+                    "Body Mass (g)",
+                ]
+                samples = 100
 
-            source = data.penguins().dropna(subset=[*cols, col_class])
-            # Take an even sample of each species so the chart stays light while keeping
-            # all groups represented.
-            frame = source.groupby(col_class, observed=True).head(15).reset_index(drop=True)
+                source = data.penguins().dropna(subset=[*cols, col_class])
+                # Take an even sample of each species so the chart stays light while keeping
+                # all groups represented.
+                frame = source.groupby(col_class, observed=True).head(15).reset_index(drop=True)
 
-            t = np.linspace(-np.pi, np.pi, samples)
-            # Normalize each dimension to (0, 1) so that no single column dominates the curve.
-            values = frame[cols].to_numpy(dtype=float)
-            values = (values - values.min(axis=0)) / (values.max(axis=0) - values.min(axis=0))
-            values = values.T
+                t = np.linspace(-np.pi, np.pi, samples)
+                # Normalize each dimension to (0, 1) so that no single column dominates the curve.
+                values = frame[cols].to_numpy(dtype=float)
+                values = (values - values.min(axis=0)) / (values.max(axis=0) - values.min(axis=0))
+                values = values.T
 
-            curves = np.outer(values[0], np.ones_like(t)) / np.sqrt(2)
-            for i in range(1, len(values)):
-                fn = np.sin if i % 2 else np.cos
-                curves += np.outer(values[i], fn(((i + 1) // 2) * t))
+                curves = np.outer(values[0], np.ones_like(t)) / np.sqrt(2)
+                for i in range(1, len(values)):
+                    fn = np.sin if i % 2 else np.cos
+                    curves += np.outer(values[i], fn(((i + 1) // 2) * t))
 
-            rows = len(frame)
-            plot_data = pd.DataFrame(
-                {
-                    "t": np.tile(t, rows),
-                    "value": curves.ravel(),
-                    "sample": np.repeat(np.arange(rows), samples),
-                    col_class: np.repeat(frame[col_class].to_numpy(), samples),
-                }
-            )
+                rows = len(frame)
+                plot_data = pd.DataFrame(
+                    {
+                        "t": np.tile(t, rows),
+                        "value": curves.ravel(),
+                        "sample": np.repeat(np.arange(rows), samples),
+                        col_class: np.repeat(frame[col_class].to_numpy(), samples),
+                    }
+                )
 
-            alt.Chart(plot_data).mark_line().encode(
-                x="t:Q",
-                y=alt.Y("value:Q", title=None),
-                color=f"{col_class}:N",
-                detail="sample:N",
-                opacity=alt.value(0.5),
-            )
+                alt.Chart(plot_data).mark_line().encode(
+                    x="t:Q",
+                    y=alt.Y("value:Q", title=None),
+                    color=f"{col_class}:N",
+                    detail="sample:N",
+                    opacity=alt.value(0.5),
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

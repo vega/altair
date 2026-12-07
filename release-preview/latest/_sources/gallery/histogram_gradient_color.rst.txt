@@ -13,66 +13,81 @@ This example shows how to make a histogram with gradient color.
 The low-high IMDB rating is represented with the color scheme `pinkyellowgreen`.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRbrLgAYUojhQNSg738XXsjgA1kFoo5plxxDBqCIartXgtwQANGrMACSAFkACIAIRAACULghaABzGYARW6XGirJqDgAHnzaFAGAAmAAMSNgaiwNSEh00tAYCh4uh4kpMXW0hKJ4IAmjUAOS4vC0WFdY06vWvcEQmzZcnU+lMlnsrk8kUC5TC1liqUymByuEwShYOxYBjGpCslFkAKqah1NnYcTWvU9V7YFBA2i9BATIJBWjKSPFxhMZjFhys4vMOZ2kpcODm6ZoIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    alt.Chart(source).mark_bar().encode(
-        alt.X("IMDB Rating:Q", 
-            bin=alt.Bin(maxbins=20), 
-            scale=alt.Scale(domain=[1, 10])
-        ),
-        alt.Y('count()'),
-        alt.Color("IMDB Rating:Q", 
-            bin=alt.Bin(maxbins=20), 
-            scale=alt.Scale(scheme='pinkyellowgreen')
+        alt.Chart(source).mark_bar().encode(
+            alt.X("IMDB Rating:Q", 
+                bin=alt.Bin(maxbins=20), 
+                scale=alt.Scale(domain=[1, 10])
+            ),
+            alt.Y('count()'),
+            alt.Color("IMDB Rating:Q", 
+                bin=alt.Bin(maxbins=20), 
+                scale=alt.Scale(scheme='pinkyellowgreen')
+            )
         )
-    )
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.movies.url
-
-            alt.Chart(source).mark_bar().encode(
-                alt.X("IMDB Rating:Q").bin(maxbins=20).scale(domain=[1, 10]),
-                alt.Y('count()'),
-                alt.Color("IMDB Rating:Q").bin(maxbins=20).scale(scheme='pinkyellowgreen')
-            )
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.movies.url
+                source = data.movies.url
 
-            alt.Chart(source).mark_bar().encode(
-                alt.X("IMDB Rating:Q", 
-                    bin=alt.Bin(maxbins=20), 
-                    scale=alt.Scale(domain=[1, 10])
-                ),
-                alt.Y('count()'),
-                alt.Color("IMDB Rating:Q", 
-                    bin=alt.Bin(maxbins=20), 
-                    scale=alt.Scale(scheme='pinkyellowgreen')
+                alt.Chart(source).mark_bar().encode(
+                    alt.X("IMDB Rating:Q").bin(maxbins=20).scale(domain=[1, 10]),
+                    alt.Y('count()'),
+                    alt.Color("IMDB Rating:Q").bin(maxbins=20).scale(scheme='pinkyellowgreen')
                 )
-            )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                alt.Chart(source).mark_bar().encode(
+                    alt.X("IMDB Rating:Q", 
+                        bin=alt.Bin(maxbins=20), 
+                        scale=alt.Scale(domain=[1, 10])
+                    ),
+                    alt.Y('count()'),
+                    alt.Color("IMDB Rating:Q", 
+                        bin=alt.Bin(maxbins=20), 
+                        scale=alt.Scale(scheme='pinkyellowgreen')
+                    )
+                )
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

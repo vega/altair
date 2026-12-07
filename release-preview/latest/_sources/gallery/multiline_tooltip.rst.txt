@@ -18,194 +18,210 @@ cursor: we add some transparent points with only an x encoding (no y encoding)
 and tie a *nearest* selection to these, tied to the "x" field.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrT+Nw5kLUAxcKBYLBCRoAFgATINvjBnIZaHImEo6iZmAAhdEAYRsd2g0TgoXkNy4ABFlBoAGJ-AxYRr474fCaGKCGRrMv4SQFcLlCWiNHgABiFug4-V0Qv6vOiEkaMO0jLW8NUiKgDBVat0CAkWAAHgxSQAlcwAcywAEldXrBSLdLRlHTOnqBvjYWsoITiUxPXgiVhebIsCgIjqRDbpXT1I1mC7dCl3BEHU7mDBKVhTQUyCYE6qsEnHVhOtnBvjQNjsOn9tAwlgYCgEHQQFRKSAYDRqCC5FQsE8sO5ZEVNjqigAyGuqOsoOSJSxgkBNvXEXN4LD42j9ohFJg7YG1+uN2gRYe0FAczeDhgAFTgq90dE6J5QWDgqRfOiV3y-35-366MlUIR1SUF1rF0LAjBQMgGCpNQQVLb5QCvShe1nKAEBgEBVB1Ndvmwjd5F3bFKHcM9fX9SN3AAawifD6RHF9NgCZ9OjQ3wBi4cR4REBlfwNWNFgARQ-X9oOYMghJEn8VQKTo02fTM4AkgA5ARvgQtYkK5PwB1PCcpwKK54E7bsULbEjCi4EBkN8dY5GaEiimfcI5DwKAy2bMylxXXtqFmHs2z9T04HxEFJ3rQzCPULhiNIxpyNCSi4Bop8Fk4qRqB4z8QH4vVJMVX9qDMaQoIYXcfMaKUCrWaVlCEIRj3cR0oF4n8NwHKB0HU-EHPEJNNyilAuF6gV2q3DTVlAMk-mac5qBHOQmwCujdH+EBKAQU1KGwraijQ+cmzCqdD3xJ9kSwnDXGo495tPNKuMy+lsqK5QSugkb+vcLgewFcq1FXQV+mlagezgVoQUaP680qoG3S+TSQGm5RZufPUigCRIwneAaArO1aJHWzbtqJva5yEBd6COg86HxVHtwujcruSiI6chnbaE6ScuhQEwhANABWXQhGg4h+elB6st-OmGA+sbvpQgVxMk4HQfB+koYB5gWFh7qPKR2blBAW9J32JyzNUah5MPBd-LMqmGxp75jdkQaYossivSwJKaOdxoZLgTpTT+Et0u4p6+OdfK3W+7SugKAwIn-dQX1a78xsHOGPIABXiAL-zSLDAhfOQR2oat21I-YCcSMNPN7IRKWUfFdwCMgU+ylb9IiuAoF0PGjd6WRdDp6OkFfMRChkFrstadpKAYAA2O11qwEnOBFOGneDP1aCGBBZgiAs6UPxgmGYQ+3B1Q-mGWb4xl5PABUGIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    np.random.seed(42)
-    columns = ["A", "B", "C"]
-    source = pd.DataFrame(
-        np.cumsum(np.random.randn(100, 3), 0).round(2),
-        columns=columns, index=pd.RangeIndex(100, name="x")
-    )
-    source = source.reset_index().melt("x", var_name="category", value_name="y")
+        np.random.seed(42)
+        columns = ["A", "B", "C"]
+        source = pd.DataFrame(
+            np.cumsum(np.random.randn(100, 3), 0).round(2),
+            columns=columns, index=pd.RangeIndex(100, name="x")
+        )
+        source = source.reset_index().melt("x", var_name="category", value_name="y")
 
-    # Create a selection that chooses the nearest point & selects based on x-value
-    nearest = alt.selection_point(nearest=True, on="pointerover",
-                                  fields=["x"], empty=False)
+        # Create a selection that chooses the nearest point & selects based on x-value
+        nearest = alt.selection_point(nearest=True, on="pointerover",
+                                      fields=["x"], empty=False)
 
-    # The basic line
-    line = alt.Chart(source).mark_line(interpolate="basis").encode(
-        x="x:Q",
-        y="y:Q",
-        color="category:N"
-    )
+        # The basic line
+        line = alt.Chart(source).mark_line(interpolate="basis").encode(
+            x="x:Q",
+            y="y:Q",
+            color="category:N"
+        )
 
-    # Transparent selectors across the chart. This is what tells us
-    # the x-value of the cursor
-    selectors = alt.Chart(source).mark_point().encode(
-        x="x:Q",
-        opacity=alt.value(0),
-    ).add_params(
-        nearest
-    )
-    when_near = alt.when(nearest)
+        # Transparent selectors across the chart. This is what tells us
+        # the x-value of the cursor
+        selectors = alt.Chart(source).mark_point().encode(
+            x="x:Q",
+            opacity=alt.value(0),
+        ).add_params(
+            nearest
+        )
+        when_near = alt.when(nearest)
 
-    # Draw points on the line, and highlight based on selection
-    points = line.mark_point().encode(
-        opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
-    )
+        # Draw points on the line, and highlight based on selection
+        points = line.mark_point().encode(
+            opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
+        )
 
-    # Draw text labels near the points, and highlight based on selection
-    text = line.mark_text(align="left", dx=5, dy=-5).encode(
-        text=when_near.then("y:Q").otherwise(alt.value(" "))
-    )
+        # Draw text labels near the points, and highlight based on selection
+        text = line.mark_text(align="left", dx=5, dy=-5).encode(
+            text=when_near.then("y:Q").otherwise(alt.value(" "))
+        )
 
-    # Draw a rule at the location of the selection
-    rules = alt.Chart(source).mark_rule(color="gray").encode(
-        x="x:Q",
-    ).transform_filter(
-        nearest
-    )
+        # Draw a rule at the location of the selection
+        rules = alt.Chart(source).mark_rule(color="gray").encode(
+            x="x:Q",
+        ).transform_filter(
+            nearest
+        )
 
-    # Put the five layers into a chart and bind the data
-    alt.layer(
-        line, selectors, points, rules, text
-    ).properties(
-        width=600, height=300
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # Put the five layers into a chart and bind the data
+        alt.layer(
+            line, selectors, points, rules, text
+        ).properties(
+            width=600, height=300
+        )
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+    .. tab-set::
 
-            np.random.seed(42)
-            columns = ["A", "B", "C"]
-            source = pd.DataFrame(
-                np.cumsum(np.random.randn(100, 3), 0).round(2),
-                columns=columns, index=pd.RangeIndex(100, name="x")
-            )
-            source = source.reset_index().melt("x", var_name="category", value_name="y")
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # Create a selection that chooses the nearest point & selects based on x-value
-            nearest = alt.selection_point(nearest=True, on="pointerover",
-                                          fields=["x"], empty=False)
-
-            # The basic line
-            line = alt.Chart(source).mark_line(interpolate="basis").encode(
-                x="x:Q",
-                y="y:Q",
-                color="category:N"
-            )
-
-            # Transparent selectors across the chart. This is what tells us
-            # the x-value of the cursor
-            selectors = alt.Chart(source).mark_point().encode(
-                x="x:Q",
-                opacity=alt.value(0),
-            ).add_params(
-                nearest
-            )
-            when_near = alt.when(nearest)
-
-            # Draw points on the line, and highlight based on selection
-            points = line.mark_point().encode(
-                opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
-            )
-
-            # Draw text labels near the points, and highlight based on selection
-            text = line.mark_text(align="left", dx=5, dy=-5).encode(
-                text=when_near.then("y:Q").otherwise(alt.value(" "))
-            )
-
-            # Draw a rule at the location of the selection
-            rules = alt.Chart(source).mark_rule(color="gray").encode(
-                x="x:Q",
-            ).transform_filter(
-                nearest
-            )
-
-            # Put the five layers into a chart and bind the data
-            alt.layer(
-                line, selectors, points, rules, text
-            ).properties(
-                width=600, height=300
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-        .. code:: python
+                np.random.seed(42)
+                columns = ["A", "B", "C"]
+                source = pd.DataFrame(
+                    np.cumsum(np.random.randn(100, 3), 0).round(2),
+                    columns=columns, index=pd.RangeIndex(100, name="x")
+                )
+                source = source.reset_index().melt("x", var_name="category", value_name="y")
+
+                # Create a selection that chooses the nearest point & selects based on x-value
+                nearest = alt.selection_point(nearest=True, on="pointerover",
+                                              fields=["x"], empty=False)
+
+                # The basic line
+                line = alt.Chart(source).mark_line(interpolate="basis").encode(
+                    x="x:Q",
+                    y="y:Q",
+                    color="category:N"
+                )
+
+                # Transparent selectors across the chart. This is what tells us
+                # the x-value of the cursor
+                selectors = alt.Chart(source).mark_point().encode(
+                    x="x:Q",
+                    opacity=alt.value(0),
+                ).add_params(
+                    nearest
+                )
+                when_near = alt.when(nearest)
+
+                # Draw points on the line, and highlight based on selection
+                points = line.mark_point().encode(
+                    opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
+                )
+
+                # Draw text labels near the points, and highlight based on selection
+                text = line.mark_text(align="left", dx=5, dy=-5).encode(
+                    text=when_near.then("y:Q").otherwise(alt.value(" "))
+                )
+
+                # Draw a rule at the location of the selection
+                rules = alt.Chart(source).mark_rule(color="gray").encode(
+                    x="x:Q",
+                ).transform_filter(
+                    nearest
+                )
+
+                # Put the five layers into a chart and bind the data
+                alt.layer(
+                    line, selectors, points, rules, text
+                ).properties(
+                    width=600, height=300
+                )
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            np.random.seed(42)
-            columns = ["A", "B", "C"]
-            source = pd.DataFrame(
-                np.cumsum(np.random.randn(100, 3), 0).round(2),
-                columns=columns, index=pd.RangeIndex(100, name="x")
-            )
-            source = source.reset_index().melt("x", var_name="category", value_name="y")
+            .. code:: python
 
-            # Create a selection that chooses the nearest point & selects based on x-value
-            nearest = alt.selection_point(nearest=True, on="pointerover",
-                                          fields=["x"], empty=False)
 
-            # The basic line
-            line = alt.Chart(source).mark_line(interpolate="basis").encode(
-                x="x:Q",
-                y="y:Q",
-                color="category:N"
-            )
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            # Transparent selectors across the chart. This is what tells us
-            # the x-value of the cursor
-            selectors = alt.Chart(source).mark_point().encode(
-                x="x:Q",
-                opacity=alt.value(0),
-            ).add_params(
-                nearest
-            )
-            when_near = alt.when(nearest)
+                np.random.seed(42)
+                columns = ["A", "B", "C"]
+                source = pd.DataFrame(
+                    np.cumsum(np.random.randn(100, 3), 0).round(2),
+                    columns=columns, index=pd.RangeIndex(100, name="x")
+                )
+                source = source.reset_index().melt("x", var_name="category", value_name="y")
 
-            # Draw points on the line, and highlight based on selection
-            points = line.mark_point().encode(
-                opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
-            )
+                # Create a selection that chooses the nearest point & selects based on x-value
+                nearest = alt.selection_point(nearest=True, on="pointerover",
+                                              fields=["x"], empty=False)
 
-            # Draw text labels near the points, and highlight based on selection
-            text = line.mark_text(align="left", dx=5, dy=-5).encode(
-                text=when_near.then("y:Q").otherwise(alt.value(" "))
-            )
+                # The basic line
+                line = alt.Chart(source).mark_line(interpolate="basis").encode(
+                    x="x:Q",
+                    y="y:Q",
+                    color="category:N"
+                )
 
-            # Draw a rule at the location of the selection
-            rules = alt.Chart(source).mark_rule(color="gray").encode(
-                x="x:Q",
-            ).transform_filter(
-                nearest
-            )
+                # Transparent selectors across the chart. This is what tells us
+                # the x-value of the cursor
+                selectors = alt.Chart(source).mark_point().encode(
+                    x="x:Q",
+                    opacity=alt.value(0),
+                ).add_params(
+                    nearest
+                )
+                when_near = alt.when(nearest)
 
-            # Put the five layers into a chart and bind the data
-            alt.layer(
-                line, selectors, points, rules, text
-            ).properties(
-                width=600, height=300
-            )
+                # Draw points on the line, and highlight based on selection
+                points = line.mark_point().encode(
+                    opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
+                )
+
+                # Draw text labels near the points, and highlight based on selection
+                text = line.mark_text(align="left", dx=5, dy=-5).encode(
+                    text=when_near.then("y:Q").otherwise(alt.value(" "))
+                )
+
+                # Draw a rule at the location of the selection
+                rules = alt.Chart(source).mark_rule(color="gray").encode(
+                    x="x:Q",
+                ).transform_filter(
+                    nearest
+                )
+
+                # Put the five layers into a chart and bind the data
+                alt.layer(
+                    line, selectors, points, rules, text
+                ).properties(
+                    width=600, height=300
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

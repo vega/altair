@@ -12,242 +12,258 @@ Population of Falkensee from 1875 to 2014
 This example is a reproduction of the Falkensee plot found in the Vega-Lite examples.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vIKu5cLAN7MZFiOzDMsPAAcAOwAVh0emoES8KAQdE+IB4HAADABOAC+2gejxebw+X2YvwRcOBzCyYOUEKhXx4AIBPxRaMuGPecGhOIRPHxukJoI6JMhtGhABYATwAEw0x6LelY74IoVA9lErmk3lfH6-OGisUgCWM7E8BEcDgE+XgnnQiksgHqsVapm6jgIw2c41kkBCvk-V2W9GvBk2hF8gBsDuJiuhQvdgM9dO9kuZALZIODJq+QpZP2RqI1muj2ql-r5QYVSZdCJ+Ksj4uzvr+-Dlju5zqF-rhcL+5eelZ1JZrCcLDb5cJTbazmJzzJ+sp7TqVLv1-aH1s7aYLU9DQvhrYzGoXUrxy-r06FQrh-3nHZ33Y5iYbQth6dpFZHvule5DyZvcItm6tZ+ZepfRcPV0RS-L1H07P1-2vH44R4U8wJ3CdL17A8+SFP4ODgn1wMDWsrwPAE8zVECo3g38-kgg90L1TCY11EsKNDBE40-e921Iuj7Vw5DoQ4G8PWIh8sJYI9mwYr59T+FkaNHESLyNfceIBFMN1Y4chOYEShTEkAOH9HhJOkpkRINLiV3E-13TvTNtw05t81MhTxL+PlqIEtj1JExD5NfHSfg4P5-UM7ERJwydHJ0vFjyC4Tm3IhyfLtXTArctSYxEn5tLtd1YJSmyRM4sKfP7fSrK3H8j1ZbT+0FHLVLymC5LrIq4QDFjrPKmCtPiot+zxNqytIiqTMKnrhSpaLbJ4eyRudPl9L+FTLjMNEoGufwhTuOrmCgDQcl9fUCXEIRfQFQ6EloFAmQAOWUAAvBAQAAJQ6RJTx2xxLs7N1DokX0l3ZLBzs+lgAHEABFHpAGoAFEjFyEGsDgBxaDILpmE9ZaVrWrAgiECYmDOLgwZJZQADE4GUOwsBqVa8BuLAekuWn6aFXH8ZAQniY0cnKep5n1p6C5FlUBBaCweR1i4ABhSgPpp7G2a6exHAAayCEWxZqGAbGyFpgH1A0lfEbWRBqVTJYADRqbMZgAFW6LhlAAD3cGpWmyBwUBaABSABNB2IRQVRqeYX2fS6FLJd963vJNJXA+D62AAUmrjkDBcuLJRdyJgNawZW4DVrOLq1nW4D1g3uiFhZsBgHO1nUaXZZyeW6fWxWC7V2uUGmLhjeoU3VKdlp3pyO2dCHoUWiO8eUu11RdclqWy+twHxBQGYroDhAg5D6Ggary4M8WGpu5AABqEA84vjnqGzpWkDgUFEYhWQzczBOsBaFO8JAagJlJmoFW4goBYHFq0J+dgYT-ABCAKwLoYL2VUg0JolAGBxjhClSgWAEAAHNKBe3hHCNEjNFjYBQHTWgvQEATCCEEWgvM6GMCYMwOhDhRZ0M+GiQYXA4B4FoNMNAQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = [
-        {"year": "1875", "population": 1309},
-        {"year": "1890", "population": 1558},
-        {"year": "1910", "population": 4512},
-        {"year": "1925", "population": 8180},
-        {"year": "1933", "population": 15915},
-        {"year": "1939", "population": 24824},
-        {"year": "1946", "population": 28275},
-        {"year": "1950", "population": 29189},
-        {"year": "1964", "population": 29881},
-        {"year": "1971", "population": 26007},
-        {"year": "1981", "population": 24029},
-        {"year": "1985", "population": 23340},
-        {"year": "1989", "population": 22307},
-        {"year": "1990", "population": 22087},
-        {"year": "1991", "population": 22139},
-        {"year": "1992", "population": 22105},
-        {"year": "1993", "population": 22242},
-        {"year": "1994", "population": 22801},
-        {"year": "1995", "population": 24273},
-        {"year": "1996", "population": 25640},
-        {"year": "1997", "population": 27393},
-        {"year": "1998", "population": 29505},
-        {"year": "1999", "population": 32124},
-        {"year": "2000", "population": 33791},
-        {"year": "2001", "population": 35297},
-        {"year": "2002", "population": 36179},
-        {"year": "2003", "population": 36829},
-        {"year": "2004", "population": 37493},
-        {"year": "2005", "population": 38376},
-        {"year": "2006", "population": 39008},
-        {"year": "2007", "population": 39366},
-        {"year": "2008", "population": 39821},
-        {"year": "2009", "population": 40179},
-        {"year": "2010", "population": 40511},
-        {"year": "2011", "population": 40465},
-        {"year": "2012", "population": 40905},
-        {"year": "2013", "population": 41258},
-        {"year": "2014", "population": 41777},
-    ]
+        source = [
+            {"year": "1875", "population": 1309},
+            {"year": "1890", "population": 1558},
+            {"year": "1910", "population": 4512},
+            {"year": "1925", "population": 8180},
+            {"year": "1933", "population": 15915},
+            {"year": "1939", "population": 24824},
+            {"year": "1946", "population": 28275},
+            {"year": "1950", "population": 29189},
+            {"year": "1964", "population": 29881},
+            {"year": "1971", "population": 26007},
+            {"year": "1981", "population": 24029},
+            {"year": "1985", "population": 23340},
+            {"year": "1989", "population": 22307},
+            {"year": "1990", "population": 22087},
+            {"year": "1991", "population": 22139},
+            {"year": "1992", "population": 22105},
+            {"year": "1993", "population": 22242},
+            {"year": "1994", "population": 22801},
+            {"year": "1995", "population": 24273},
+            {"year": "1996", "population": 25640},
+            {"year": "1997", "population": 27393},
+            {"year": "1998", "population": 29505},
+            {"year": "1999", "population": 32124},
+            {"year": "2000", "population": 33791},
+            {"year": "2001", "population": 35297},
+            {"year": "2002", "population": 36179},
+            {"year": "2003", "population": 36829},
+            {"year": "2004", "population": 37493},
+            {"year": "2005", "population": 38376},
+            {"year": "2006", "population": 39008},
+            {"year": "2007", "population": 39366},
+            {"year": "2008", "population": 39821},
+            {"year": "2009", "population": 40179},
+            {"year": "2010", "population": 40511},
+            {"year": "2011", "population": 40465},
+            {"year": "2012", "population": 40905},
+            {"year": "2013", "population": 41258},
+            {"year": "2014", "population": 41777},
+        ]
 
-    source2 = [
-        {"start": "1933", "end": "1945", "event": "Nazi Rule"},
-        {"start": "1948", "end": "1989", "event": "GDR (East Germany)"},
-    ]
-
-
-    source_df = pd.DataFrame(source)
-    source2_df = pd.DataFrame(source2)
+        source2 = [
+            {"start": "1933", "end": "1945", "event": "Nazi Rule"},
+            {"start": "1948", "end": "1989", "event": "GDR (East Germany)"},
+        ]
 
 
-    line = alt.Chart(source_df).mark_line(color="#333").encode(
-        x=alt.X("year:T", axis=alt.Axis(format="%Y"), title="Year"),
-        y=alt.Y("population", title="Population"),
-    )
-
-    point = line.mark_point(color="#333")
-
-    rect = alt.Chart(source2_df).mark_rect().encode(
-        x="start:T",
-        x2="end:T",
-        color=alt.Color("event:N", title="Event")
-    )
-
-    (rect + line + point).properties(
-        title="Population of Falkensee from 1875 to 2014",
-        width=500,
-        height=300
-    )
+        source_df = pd.DataFrame(source)
+        source2_df = pd.DataFrame(source2)
 
 
-.. tab-set::
+        line = alt.Chart(source_df).mark_line(color="#333").encode(
+            x=alt.X("year:T", axis=alt.Axis(format="%Y"), title="Year"),
+            y=alt.Y("population", title="Population"),
+        )
 
-    .. tab-item:: Method syntax
-        :sync: method
+        point = line.mark_point(color="#333")
 
-        .. code:: python
+        rect = alt.Chart(source2_df).mark_rect().encode(
+            x="start:T",
+            x2="end:T",
+            color=alt.Color("event:N", title="Event")
+        )
 
-
-            import altair as alt
-            import pandas as pd
-
-            source = [
-                {"year": "1875", "population": 1309},
-                {"year": "1890", "population": 1558},
-                {"year": "1910", "population": 4512},
-                {"year": "1925", "population": 8180},
-                {"year": "1933", "population": 15915},
-                {"year": "1939", "population": 24824},
-                {"year": "1946", "population": 28275},
-                {"year": "1950", "population": 29189},
-                {"year": "1964", "population": 29881},
-                {"year": "1971", "population": 26007},
-                {"year": "1981", "population": 24029},
-                {"year": "1985", "population": 23340},
-                {"year": "1989", "population": 22307},
-                {"year": "1990", "population": 22087},
-                {"year": "1991", "population": 22139},
-                {"year": "1992", "population": 22105},
-                {"year": "1993", "population": 22242},
-                {"year": "1994", "population": 22801},
-                {"year": "1995", "population": 24273},
-                {"year": "1996", "population": 25640},
-                {"year": "1997", "population": 27393},
-                {"year": "1998", "population": 29505},
-                {"year": "1999", "population": 32124},
-                {"year": "2000", "population": 33791},
-                {"year": "2001", "population": 35297},
-                {"year": "2002", "population": 36179},
-                {"year": "2003", "population": 36829},
-                {"year": "2004", "population": 37493},
-                {"year": "2005", "population": 38376},
-                {"year": "2006", "population": 39008},
-                {"year": "2007", "population": 39366},
-                {"year": "2008", "population": 39821},
-                {"year": "2009", "population": 40179},
-                {"year": "2010", "population": 40511},
-                {"year": "2011", "population": 40465},
-                {"year": "2012", "population": 40905},
-                {"year": "2013", "population": 41258},
-                {"year": "2014", "population": 41777},
-            ]
-
-            source2 = [
-                {"start": "1933", "end": "1945", "event": "Nazi Rule"},
-                {"start": "1948", "end": "1989", "event": "GDR (East Germany)"},
-            ]
+        (rect + line + point).properties(
+            title="Population of Falkensee from 1875 to 2014",
+            width=500,
+            height=300
+        )
 
 
-            source_df = pd.DataFrame(source)
-            source2_df = pd.DataFrame(source2)
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
 
 
-            line = alt.Chart(source_df).mark_line(color="#333").encode(
-                alt.X("year:T").axis(format="%Y").title("Year"),
-                alt.Y("population").title("Population"),
-            )
+                import altair as alt
+                import pandas as pd
 
-            point = line.mark_point(color="#333")
+                source = [
+                    {"year": "1875", "population": 1309},
+                    {"year": "1890", "population": 1558},
+                    {"year": "1910", "population": 4512},
+                    {"year": "1925", "population": 8180},
+                    {"year": "1933", "population": 15915},
+                    {"year": "1939", "population": 24824},
+                    {"year": "1946", "population": 28275},
+                    {"year": "1950", "population": 29189},
+                    {"year": "1964", "population": 29881},
+                    {"year": "1971", "population": 26007},
+                    {"year": "1981", "population": 24029},
+                    {"year": "1985", "population": 23340},
+                    {"year": "1989", "population": 22307},
+                    {"year": "1990", "population": 22087},
+                    {"year": "1991", "population": 22139},
+                    {"year": "1992", "population": 22105},
+                    {"year": "1993", "population": 22242},
+                    {"year": "1994", "population": 22801},
+                    {"year": "1995", "population": 24273},
+                    {"year": "1996", "population": 25640},
+                    {"year": "1997", "population": 27393},
+                    {"year": "1998", "population": 29505},
+                    {"year": "1999", "population": 32124},
+                    {"year": "2000", "population": 33791},
+                    {"year": "2001", "population": 35297},
+                    {"year": "2002", "population": 36179},
+                    {"year": "2003", "population": 36829},
+                    {"year": "2004", "population": 37493},
+                    {"year": "2005", "population": 38376},
+                    {"year": "2006", "population": 39008},
+                    {"year": "2007", "population": 39366},
+                    {"year": "2008", "population": 39821},
+                    {"year": "2009", "population": 40179},
+                    {"year": "2010", "population": 40511},
+                    {"year": "2011", "population": 40465},
+                    {"year": "2012", "population": 40905},
+                    {"year": "2013", "population": 41258},
+                    {"year": "2014", "population": 41777},
+                ]
 
-            rect = alt.Chart(source2_df).mark_rect().encode(
-                x="start:T",
-                x2="end:T",
-                color=alt.Color("event:N").title("Event")
-            )
-
-            (rect + line + point).properties(
-                title="Population of Falkensee from 1875 to 2014",
-                width=500,
-                height=300
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            import pandas as pd
-
-            source = [
-                {"year": "1875", "population": 1309},
-                {"year": "1890", "population": 1558},
-                {"year": "1910", "population": 4512},
-                {"year": "1925", "population": 8180},
-                {"year": "1933", "population": 15915},
-                {"year": "1939", "population": 24824},
-                {"year": "1946", "population": 28275},
-                {"year": "1950", "population": 29189},
-                {"year": "1964", "population": 29881},
-                {"year": "1971", "population": 26007},
-                {"year": "1981", "population": 24029},
-                {"year": "1985", "population": 23340},
-                {"year": "1989", "population": 22307},
-                {"year": "1990", "population": 22087},
-                {"year": "1991", "population": 22139},
-                {"year": "1992", "population": 22105},
-                {"year": "1993", "population": 22242},
-                {"year": "1994", "population": 22801},
-                {"year": "1995", "population": 24273},
-                {"year": "1996", "population": 25640},
-                {"year": "1997", "population": 27393},
-                {"year": "1998", "population": 29505},
-                {"year": "1999", "population": 32124},
-                {"year": "2000", "population": 33791},
-                {"year": "2001", "population": 35297},
-                {"year": "2002", "population": 36179},
-                {"year": "2003", "population": 36829},
-                {"year": "2004", "population": 37493},
-                {"year": "2005", "population": 38376},
-                {"year": "2006", "population": 39008},
-                {"year": "2007", "population": 39366},
-                {"year": "2008", "population": 39821},
-                {"year": "2009", "population": 40179},
-                {"year": "2010", "population": 40511},
-                {"year": "2011", "population": 40465},
-                {"year": "2012", "population": 40905},
-                {"year": "2013", "population": 41258},
-                {"year": "2014", "population": 41777},
-            ]
-
-            source2 = [
-                {"start": "1933", "end": "1945", "event": "Nazi Rule"},
-                {"start": "1948", "end": "1989", "event": "GDR (East Germany)"},
-            ]
+                source2 = [
+                    {"start": "1933", "end": "1945", "event": "Nazi Rule"},
+                    {"start": "1948", "end": "1989", "event": "GDR (East Germany)"},
+                ]
 
 
-            source_df = pd.DataFrame(source)
-            source2_df = pd.DataFrame(source2)
+                source_df = pd.DataFrame(source)
+                source2_df = pd.DataFrame(source2)
 
 
-            line = alt.Chart(source_df).mark_line(color="#333").encode(
-                x=alt.X("year:T", axis=alt.Axis(format="%Y"), title="Year"),
-                y=alt.Y("population", title="Population"),
-            )
+                line = alt.Chart(source_df).mark_line(color="#333").encode(
+                    alt.X("year:T").axis(format="%Y").title("Year"),
+                    alt.Y("population").title("Population"),
+                )
 
-            point = line.mark_point(color="#333")
+                point = line.mark_point(color="#333")
 
-            rect = alt.Chart(source2_df).mark_rect().encode(
-                x="start:T",
-                x2="end:T",
-                color=alt.Color("event:N", title="Event")
-            )
+                rect = alt.Chart(source2_df).mark_rect().encode(
+                    x="start:T",
+                    x2="end:T",
+                    color=alt.Color("event:N").title("Event")
+                )
 
-            (rect + line + point).properties(
-                title="Population of Falkensee from 1875 to 2014",
-                width=500,
-                height=300
-            )
+                (rect + line + point).properties(
+                    title="Population of Falkensee from 1875 to 2014",
+                    width=500,
+                    height=300
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                import pandas as pd
+
+                source = [
+                    {"year": "1875", "population": 1309},
+                    {"year": "1890", "population": 1558},
+                    {"year": "1910", "population": 4512},
+                    {"year": "1925", "population": 8180},
+                    {"year": "1933", "population": 15915},
+                    {"year": "1939", "population": 24824},
+                    {"year": "1946", "population": 28275},
+                    {"year": "1950", "population": 29189},
+                    {"year": "1964", "population": 29881},
+                    {"year": "1971", "population": 26007},
+                    {"year": "1981", "population": 24029},
+                    {"year": "1985", "population": 23340},
+                    {"year": "1989", "population": 22307},
+                    {"year": "1990", "population": 22087},
+                    {"year": "1991", "population": 22139},
+                    {"year": "1992", "population": 22105},
+                    {"year": "1993", "population": 22242},
+                    {"year": "1994", "population": 22801},
+                    {"year": "1995", "population": 24273},
+                    {"year": "1996", "population": 25640},
+                    {"year": "1997", "population": 27393},
+                    {"year": "1998", "population": 29505},
+                    {"year": "1999", "population": 32124},
+                    {"year": "2000", "population": 33791},
+                    {"year": "2001", "population": 35297},
+                    {"year": "2002", "population": 36179},
+                    {"year": "2003", "population": 36829},
+                    {"year": "2004", "population": 37493},
+                    {"year": "2005", "population": 38376},
+                    {"year": "2006", "population": 39008},
+                    {"year": "2007", "population": 39366},
+                    {"year": "2008", "population": 39821},
+                    {"year": "2009", "population": 40179},
+                    {"year": "2010", "population": 40511},
+                    {"year": "2011", "population": 40465},
+                    {"year": "2012", "population": 40905},
+                    {"year": "2013", "population": 41258},
+                    {"year": "2014", "population": 41777},
+                ]
+
+                source2 = [
+                    {"start": "1933", "end": "1945", "event": "Nazi Rule"},
+                    {"start": "1948", "end": "1989", "event": "GDR (East Germany)"},
+                ]
+
+
+                source_df = pd.DataFrame(source)
+                source2_df = pd.DataFrame(source2)
+
+
+                line = alt.Chart(source_df).mark_line(color="#333").encode(
+                    x=alt.X("year:T", axis=alt.Axis(format="%Y"), title="Year"),
+                    y=alt.Y("population", title="Population"),
+                )
+
+                point = line.mark_point(color="#333")
+
+                rect = alt.Chart(source2_df).mark_rect().encode(
+                    x="start:T",
+                    x2="end:T",
+                    color=alt.Color("event:N", title="Event")
+                )
+
+                (rect + line + point).properties(
+                    title="Population of Falkensee from 1875 to 2014",
+                    width=500,
+                    height=300
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

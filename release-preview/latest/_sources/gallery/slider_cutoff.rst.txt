@@ -12,93 +12,109 @@ Slider Cutoff
 This example shows how to bind a variable parameter to a slider, and how to use the corresponding bound value to color data points.  This example is based on an example from the Altair 4 documentation for Interactions, in which the  interactivity was accomplished using a selection.  The version below has been simplified significantly through the use of a variable parameter.  Variable parameters were added in Altair 5.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrIHDmQvIfLi-CTUAxcABKf1BAGUNCgsI0ACwAJkGd2EsyYNy4ABFlBoAGK-AwIgDe6O+AHIAB4pNSUxY-cwAcwRPAADOz+toKWtKWQ6aoGUyJEC-rRGhyuRNDFBDAt0QBfNHfKCqNpYODyHZcRIICT65kRYGsxoGfUMdm6NzUhhS3RQeFIO2Db4wGLULqYw4oLhmYmNPUSBhqjVwXSCvBYBgAVi56KQ2B8MHxWG16m8+MMXFpahAAB4QO7HF6vmsdQBhSjuFCNIRdfqudwAawim31tcb4hg1BEjV5q1tNMFlJ532+ZAY-JHY-Hqx7qgKDB1zUo4kaiawydTjao651kYRzCTA0b1D3cFaUARB7UUcazESqijp9nq0byiEQjb7mUBig-ZzvOHqlt8rprNgKB4HAtBDAgswRBEtB-lgiGMEwzCIW4+qIcwyzfGMQJ4BKgxAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    rand = np.random.RandomState(42)
+        rand = np.random.RandomState(42)
 
-    df = pd.DataFrame({
-        'xval': range(100),
-        'yval': rand.randn(100).cumsum()
-    })
+        df = pd.DataFrame({
+            'xval': range(100),
+            'yval': rand.randn(100).cumsum()
+        })
 
-    slider = alt.binding_range(min=0, max=100, step=1)
-    cutoff = alt.param(bind=slider, value=50)
-    predicate = alt.datum.xval < cutoff
+        slider = alt.binding_range(min=0, max=100, step=1)
+        cutoff = alt.param(bind=slider, value=50)
+        predicate = alt.datum.xval < cutoff
 
-    alt.Chart(df).mark_point().encode(
-        x='xval',
-        y='yval',
-        color=alt.when(predicate).then(alt.value("red")).otherwise(alt.value("blue")),
-    ).add_params(
-        cutoff
-    )# No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(df).mark_point().encode(
+            x='xval',
+            y='yval',
+            color=alt.when(predicate).then(alt.value("red")).otherwise(alt.value("blue")),
+        ).add_params(
+            cutoff
+        )# No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+    .. tab-set::
 
-            rand = np.random.RandomState(42)
+        .. tab-item:: Method syntax
+            :sync: method
 
-            df = pd.DataFrame({
-                'xval': range(100),
-                'yval': rand.randn(100).cumsum()
-            })
-
-            slider = alt.binding_range(min=0, max=100, step=1)
-            cutoff = alt.param(bind=slider, value=50)
-            predicate = alt.datum.xval < cutoff
-
-            alt.Chart(df).mark_point().encode(
-                x='xval',
-                y='yval',
-                color=alt.when(predicate).then(alt.value("red")).otherwise(alt.value("blue")),
-            ).add_params(
-                cutoff
-            )
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            rand = np.random.RandomState(42)
+                rand = np.random.RandomState(42)
 
-            df = pd.DataFrame({
-                'xval': range(100),
-                'yval': rand.randn(100).cumsum()
-            })
+                df = pd.DataFrame({
+                    'xval': range(100),
+                    'yval': rand.randn(100).cumsum()
+                })
 
-            slider = alt.binding_range(min=0, max=100, step=1)
-            cutoff = alt.param(bind=slider, value=50)
-            predicate = alt.datum.xval < cutoff
+                slider = alt.binding_range(min=0, max=100, step=1)
+                cutoff = alt.param(bind=slider, value=50)
+                predicate = alt.datum.xval < cutoff
 
-            alt.Chart(df).mark_point().encode(
-                x='xval',
-                y='yval',
-                color=alt.when(predicate).then(alt.value("red")).otherwise(alt.value("blue")),
-            ).add_params(
-                cutoff
-            )# No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.Chart(df).mark_point().encode(
+                    x='xval',
+                    y='yval',
+                    color=alt.when(predicate).then(alt.value("red")).otherwise(alt.value("blue")),
+                ).add_params(
+                    cutoff
+                )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                rand = np.random.RandomState(42)
+
+                df = pd.DataFrame({
+                    'xval': range(100),
+                    'yval': rand.randn(100).cumsum()
+                })
+
+                slider = alt.binding_range(min=0, max=100, step=1)
+                cutoff = alt.param(bind=slider, value=50)
+                predicate = alt.datum.xval < cutoff
+
+                alt.Chart(df).mark_point().encode(
+                    x='xval',
+                    y='yval',
+                    color=alt.when(predicate).then(alt.value("red")).otherwise(alt.value("blue")),
+                ).add_params(
+                    cutoff
+                )# No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

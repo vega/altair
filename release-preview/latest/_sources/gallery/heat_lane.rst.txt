@@ -12,140 +12,156 @@ Heat Lane Chart
 This example shows how to make an alternative form of a histogram `designed at Google <https://www.smashingmagazine.com/2022/07/accessibility-first-approach-chart-visual-design/>`_ with the goal of increasing accessibility.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsOOUFx4OCqF6LGCURy5JjrLgAYXBORqUHe-l0KAQKFUWBaMMcIBocCuWTqWDgOjxWAQAHNKCgGDwAAz03QNJqUTiMrpccQwagiGq7V4LaEADRqzGiCFoQQAEtlCdRiXAglANDkZgBFboCwWvLhojFYMWygmiBUkrU6nVcZQAD3cNUpiCEDAAYmorl1tNrXiKAExiiVS43yxVBcRCDXdL2W44oLgATTFZBmAHluta7VAagA5OhYT3exbQ+P+5hkX1R7WclBwAxQVrZOxBQP8mNKQMyuWm0MqiFk8WSzsmokksMSUzRy2tGSqZ0AcmD3ZJc6retrtHrjaCykpjqwlIuhsLCx5eFotLnp-P0znk51jtCSGiZAY7cHi5HSt7OX7HY-ZqVcNTFXGs6wbOAmxbY9FAHKUrxQZVVRQX9B3gschAnaDpwCed4JXV5q3XTcIKCGA1BgDpD1bS0X2Yb48DsLgOzQ8MwArO9BXLFpiHoxjmNCc90LYnQQKI8CmwAK2oSUdz3A8UCPGMHBtZtUIEhDwxaZSan4s8NIkLoRIIkEFi8MgSR4eQwQhexHAAa2bRwahtFNWlaK5aR4XQbV9Vz3OuBhiC8kAeTgWgSQAJWUNw8CgThOW5XlFMtaEYRsbIxWU1S4PU9DUwtGNFj1dFMTFbMGOiEkQGoCZnBEVRjB6QqitgNRDVgSgsDsLFmFUKkaQUtRolUPBEiaxZxtM7wSV9Kz4TjfIHOiJyXLcjy6W83y1oCoLdDIPz1uIDg9q2-zaQ4BKpCS6idVS9K4ADNS9LytNqxKw1mHKuxKrgaraqShqCoWHptTMiyQAAahAMG4F9bVsBQQFaF6BAJiCIJaGUbr0cYJhmHRhxByCZg5h9EouDgM9pjQIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.cars.url
+        source = data.cars.url
 
-    chart = alt.Chart(source, title="Car horsepower", height=100, width=300).encode(
-        x=alt.X(
-            "bin_Horsepower_start:Q",
-            title="Horsepower",
-            axis=alt.Axis(grid=False)
-        ),
-        x2="bin_Horsepower_end:Q",
-        y=alt.Y("y:O", axis=None),
-        y2="y2",
-    ).transform_bin(
-        ["bin_Horsepower_start", "bin_Horsepower_end"],
-        field='Horsepower'
-    ).transform_aggregate(
-        count='count()',
-        groupby=["bin_Horsepower_start", "bin_Horsepower_end"]
-    ).transform_bin(
-        ["bin_count_start", "bin_count_end"],
-        field='count'
-    ).transform_calculate(
-        y="datum.bin_count_end/2",
-        y2="-datum.bin_count_end/2",
-    ).transform_joinaggregate(
-        max_bin_count_end="max(bin_count_end)",
-    )
+        chart = alt.Chart(source, title="Car horsepower", height=100, width=300).encode(
+            x=alt.X(
+                "bin_Horsepower_start:Q",
+                title="Horsepower",
+                axis=alt.Axis(grid=False)
+            ),
+            x2="bin_Horsepower_end:Q",
+            y=alt.Y("y:O", axis=None),
+            y2="y2",
+        ).transform_bin(
+            ["bin_Horsepower_start", "bin_Horsepower_end"],
+            field='Horsepower'
+        ).transform_aggregate(
+            count='count()',
+            groupby=["bin_Horsepower_start", "bin_Horsepower_end"]
+        ).transform_bin(
+            ["bin_count_start", "bin_count_end"],
+            field='count'
+        ).transform_calculate(
+            y="datum.bin_count_end/2",
+            y2="-datum.bin_count_end/2",
+        ).transform_joinaggregate(
+            max_bin_count_end="max(bin_count_end)",
+        )
 
-    layer1 = chart.mark_bar(xOffset=1, x2Offset=-1, cornerRadius=3).encode(
-        color=alt.Color("max_bin_count_end:O", scale=alt.Scale(scheme="lighttealblue"), title="Number of models")
-    )
-    layer2 = chart.mark_bar(xOffset=1, x2Offset=-1, yOffset=-3, y2Offset=3).encode(
-        color=alt.Color("bin_count_end:O", title="Number of models")
-    )
+        layer1 = chart.mark_bar(xOffset=1, x2Offset=-1, cornerRadius=3).encode(
+            color=alt.Color("max_bin_count_end:O", scale=alt.Scale(scheme="lighttealblue"), title="Number of models")
+        )
+        layer2 = chart.mark_bar(xOffset=1, x2Offset=-1, yOffset=-3, y2Offset=3).encode(
+            color=alt.Color("bin_count_end:O", title="Number of models")
+        )
 
-    layer1 + layer2
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        layer1 + layer2
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.cars.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            chart = alt.Chart(source, title="Car horsepower", height=100, width=300).encode(
-                alt.X("bin_Horsepower_start:Q")
-                    .title("Horsepower")
-                    .axis(grid=False),
-                alt.X2("bin_Horsepower_end:Q"),
-                alt.Y("y:O").axis(None),
-                alt.Y2("y2"),
-            ).transform_bin(
-                ["bin_Horsepower_start", "bin_Horsepower_end"],
-                field='Horsepower'
-            ).transform_aggregate(
-                count='count()',
-                groupby=["bin_Horsepower_start", "bin_Horsepower_end"]
-            ).transform_bin(
-                ["bin_count_start", "bin_count_end"],
-                field='count'
-            ).transform_calculate(
-                y="datum.bin_count_end/2",
-                y2="-datum.bin_count_end/2",
-            ).transform_joinaggregate(
-                max_bin_count_end="max(bin_count_end)",
-            )
-
-            layer1 = chart.mark_bar(xOffset=1, x2Offset=-1, cornerRadius=3).encode(
-                alt.Color("max_bin_count_end:O")
-                    .title("Number of models")
-                    .scale(scheme="lighttealblue")
-            )
-            layer2 = chart.mark_bar(xOffset=1, x2Offset=-1, yOffset=-3, y2Offset=3).encode(
-                alt.Color("bin_count_end:O").title("Number of models")
-            )
-
-            layer1 + layer2
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.cars.url
+
+                chart = alt.Chart(source, title="Car horsepower", height=100, width=300).encode(
+                    alt.X("bin_Horsepower_start:Q")
+                        .title("Horsepower")
+                        .axis(grid=False),
+                    alt.X2("bin_Horsepower_end:Q"),
+                    alt.Y("y:O").axis(None),
+                    alt.Y2("y2"),
+                ).transform_bin(
+                    ["bin_Horsepower_start", "bin_Horsepower_end"],
+                    field='Horsepower'
+                ).transform_aggregate(
+                    count='count()',
+                    groupby=["bin_Horsepower_start", "bin_Horsepower_end"]
+                ).transform_bin(
+                    ["bin_count_start", "bin_count_end"],
+                    field='count'
+                ).transform_calculate(
+                    y="datum.bin_count_end/2",
+                    y2="-datum.bin_count_end/2",
+                ).transform_joinaggregate(
+                    max_bin_count_end="max(bin_count_end)",
+                )
+
+                layer1 = chart.mark_bar(xOffset=1, x2Offset=-1, cornerRadius=3).encode(
+                    alt.Color("max_bin_count_end:O")
+                        .title("Number of models")
+                        .scale(scheme="lighttealblue")
+                )
+                layer2 = chart.mark_bar(xOffset=1, x2Offset=-1, yOffset=-3, y2Offset=3).encode(
+                    alt.Color("bin_count_end:O").title("Number of models")
+                )
+
+                layer1 + layer2
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.cars.url
+            .. code:: python
 
-            chart = alt.Chart(source, title="Car horsepower", height=100, width=300).encode(
-                x=alt.X(
-                    "bin_Horsepower_start:Q",
-                    title="Horsepower",
-                    axis=alt.Axis(grid=False)
-                ),
-                x2="bin_Horsepower_end:Q",
-                y=alt.Y("y:O", axis=None),
-                y2="y2",
-            ).transform_bin(
-                ["bin_Horsepower_start", "bin_Horsepower_end"],
-                field='Horsepower'
-            ).transform_aggregate(
-                count='count()',
-                groupby=["bin_Horsepower_start", "bin_Horsepower_end"]
-            ).transform_bin(
-                ["bin_count_start", "bin_count_end"],
-                field='count'
-            ).transform_calculate(
-                y="datum.bin_count_end/2",
-                y2="-datum.bin_count_end/2",
-            ).transform_joinaggregate(
-                max_bin_count_end="max(bin_count_end)",
-            )
 
-            layer1 = chart.mark_bar(xOffset=1, x2Offset=-1, cornerRadius=3).encode(
-                color=alt.Color("max_bin_count_end:O", scale=alt.Scale(scheme="lighttealblue"), title="Number of models")
-            )
-            layer2 = chart.mark_bar(xOffset=1, x2Offset=-1, yOffset=-3, y2Offset=3).encode(
-                color=alt.Color("bin_count_end:O", title="Number of models")
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            layer1 + layer2
+                source = data.cars.url
+
+                chart = alt.Chart(source, title="Car horsepower", height=100, width=300).encode(
+                    x=alt.X(
+                        "bin_Horsepower_start:Q",
+                        title="Horsepower",
+                        axis=alt.Axis(grid=False)
+                    ),
+                    x2="bin_Horsepower_end:Q",
+                    y=alt.Y("y:O", axis=None),
+                    y2="y2",
+                ).transform_bin(
+                    ["bin_Horsepower_start", "bin_Horsepower_end"],
+                    field='Horsepower'
+                ).transform_aggregate(
+                    count='count()',
+                    groupby=["bin_Horsepower_start", "bin_Horsepower_end"]
+                ).transform_bin(
+                    ["bin_count_start", "bin_count_end"],
+                    field='count'
+                ).transform_calculate(
+                    y="datum.bin_count_end/2",
+                    y2="-datum.bin_count_end/2",
+                ).transform_joinaggregate(
+                    max_bin_count_end="max(bin_count_end)",
+                )
+
+                layer1 = chart.mark_bar(xOffset=1, x2Offset=-1, cornerRadius=3).encode(
+                    color=alt.Color("max_bin_count_end:O", scale=alt.Scale(scheme="lighttealblue"), title="Number of models")
+                )
+                layer2 = chart.mark_bar(xOffset=1, x2Offset=-1, yOffset=-3, y2Offset=3).encode(
+                    color=alt.Color("bin_count_end:O", title="Number of models")
+                )
+
+                layer1 + layer2
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

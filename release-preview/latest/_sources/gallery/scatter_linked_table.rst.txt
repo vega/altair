@@ -13,170 +13,186 @@ A scatter plot of the cars dataset, with data tables for horsepower, MPG, and or
 The tables update to reflect the selection on the scatter plot.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsOOUNMvRagABCcDwUEoIFa2WgASwMBQCDouwW0TBEPk6y4V1U8MRdCCCFoKCwcDiagBKJAoAAyjALiS4CAAAqqajoV5ZIk3THqLgAYUojhQNSg738XXsjgA1kEucTplxxDBqCIalTXgAPBgAcgAEtkrlk6qSZgBFHXaDWLMi6gCyCFxUDlpKCAHE1GzaObLdaFiq2XAGFi6pRxDU0eDKJKqOGseTVHgsDVmFASQFoonEl1Jeyw3AGlcavG1EmUwBzbBkbo9V6S5RCIRyxzKOz-SMQnpUkFGLAgGBC1bQpnfZQgDSZ2RUuAGaVYJskzW5JhYwXC0XirCS-KyxcitQIcu0XWIcuUFA6yXK1XJv0gW1YgCaNR1BzqQVoeDs0VNAHlL1wyiau4NQAHJ0FuVIxjOtBQMOdhBK0jqMuqryvB2lBQVwKAwXB2QIQ0EjUHUqFoQsb4fl+P5Bq+xGUd+pLTDqWE4QYeFwAhSHqIxd5Yt8X5cBRn4MUyAA8IA8AArFBgILKAAAiTwgAAKsok5QFSNBwEaxGkvIMFzguWBLkqUg3jUe66ga2miLpcAzKBAFIAcYg5DI-x3oiKC4sGfLKQg3nJpZ+qGrZJpwJaxyHser6Huel4ya8mTlvps7zkEe6mSqarBQ6TounA7qenQDlOS5pKIrIpFkV5PlYv5gUWcZKD2sybqRQeR4nnFF61osfULNkh5EqltCGRlzVZeZwW-qeRKlZKznUK5lUeWRCy1VgvkoFwDW4k1S66rNw20B1qjRd1Z69Ylix7ryO2UCqUgXDUWk6eFujJboQ3lkSXTUiA-KHNERJ9qO45qU6skA8CBCqEI-aDhyixYo9dD0iKd7yjcVrreOzVYUQNgJEEuLluIQjVWhAbZC0RIiGIEjiCgAh1sMdBIeWeDYEEcQyCRd5pgcc4MOBtBYDd5HXNztC9AgExBB+rZYIrjBMMwisOESivMHMryDIJeC0ACQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.cars()
+        source = data.cars()
 
-    # Brush for selection
-    brush = alt.selection_interval()
+        # Brush for selection
+        brush = alt.selection_interval()
 
-    # Scatter Plot
-    points = alt.Chart(source).mark_point().encode(
-        x='Horsepower:Q',
-        y='Miles_per_Gallon:Q',
-        color=alt.when(brush).then(alt.value("steelblue")).otherwise(alt.value("grey"))
-    ).add_params(brush)
+        # Scatter Plot
+        points = alt.Chart(source).mark_point().encode(
+            x='Horsepower:Q',
+            y='Miles_per_Gallon:Q',
+            color=alt.when(brush).then(alt.value("steelblue")).otherwise(alt.value("grey"))
+        ).add_params(brush)
 
-    # Base chart for data tables
-    ranked_text = alt.Chart(source).mark_text(align='right').encode(
-        y=alt.Y('row_number:O', axis=None)
-    ).transform_filter(
-        brush
-    ).transform_window(
-        row_number='row_number()'
-    ).transform_filter(
-        alt.datum.row_number < 15
-    )
+        # Base chart for data tables
+        ranked_text = alt.Chart(source).mark_text(align='right').encode(
+            y=alt.Y('row_number:O', axis=None)
+        ).transform_filter(
+            brush
+        ).transform_window(
+            row_number='row_number()'
+        ).transform_filter(
+            alt.datum.row_number < 15
+        )
 
-    # Data Tables
-    horsepower = ranked_text.encode(text='Horsepower:N').properties(
-        title=alt.Title(text='Horsepower', align='right')
-    )
-    mpg = ranked_text.encode(text='Miles_per_Gallon:N').properties(
-        title=alt.Title(text='MPG', align='right')
-    )
-    origin = ranked_text.encode(text='Origin:N').properties(
-        title=alt.Title(text='Origin', align='right')
-    )
-    text = alt.hconcat(horsepower, mpg, origin) # Combine data tables
+        # Data Tables
+        horsepower = ranked_text.encode(text='Horsepower:N').properties(
+            title=alt.Title(text='Horsepower', align='right')
+        )
+        mpg = ranked_text.encode(text='Miles_per_Gallon:N').properties(
+            title=alt.Title(text='MPG', align='right')
+        )
+        origin = ranked_text.encode(text='Origin:N').properties(
+            title=alt.Title(text='Origin', align='right')
+        )
+        text = alt.hconcat(horsepower, mpg, origin) # Combine data tables
 
-    # Build chart
-    alt.hconcat(
-        points,
-        text
-    ).resolve_legend(
-        color="independent"
-    ).configure_view(
-        stroke=None
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # Build chart
+        alt.hconcat(
+            points,
+            text
+        ).resolve_legend(
+            color="independent"
+        ).configure_view(
+            stroke=None
+        )
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.cars()
-
-            # Brush for selection
-            brush = alt.selection_interval()
-
-            # Scatter Plot
-            points = alt.Chart(source).mark_point().encode(
-                x='Horsepower:Q',
-                y='Miles_per_Gallon:Q',
-                color=alt.when(brush).then(alt.value("steelblue")).otherwise(alt.value("grey"))
-            ).add_params(brush)
-
-            # Base chart for data tables
-            ranked_text = alt.Chart(source).mark_text(align='right').encode(
-                y=alt.Y('row_number:O').axis(None)
-            ).transform_filter(
-                brush
-            ).transform_window(
-                row_number='row_number()'
-            ).transform_filter(
-                alt.datum.row_number < 15
-            )
-
-            # Data Tables
-            horsepower = ranked_text.encode(text='Horsepower:N').properties(
-                title=alt.Title(text='Horsepower', align='right')
-            )
-            mpg = ranked_text.encode(text='Miles_per_Gallon:N').properties(
-                title=alt.Title(text='MPG', align='right')
-            )
-            origin = ranked_text.encode(text='Origin:N').properties(
-                title=alt.Title(text='Origin', align='right')
-            )
-            text = alt.hconcat(horsepower, mpg, origin) # Combine data tables
-
-            # Build chart
-            alt.hconcat(
-                points,
-                text
-            ).resolve_legend(
-                color="independent"
-            ).configure_view(
-                stroke=None
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.cars()
+                source = data.cars()
 
-            # Brush for selection
-            brush = alt.selection_interval()
+                # Brush for selection
+                brush = alt.selection_interval()
 
-            # Scatter Plot
-            points = alt.Chart(source).mark_point().encode(
-                x='Horsepower:Q',
-                y='Miles_per_Gallon:Q',
-                color=alt.when(brush).then(alt.value("steelblue")).otherwise(alt.value("grey"))
-            ).add_params(brush)
+                # Scatter Plot
+                points = alt.Chart(source).mark_point().encode(
+                    x='Horsepower:Q',
+                    y='Miles_per_Gallon:Q',
+                    color=alt.when(brush).then(alt.value("steelblue")).otherwise(alt.value("grey"))
+                ).add_params(brush)
 
-            # Base chart for data tables
-            ranked_text = alt.Chart(source).mark_text(align='right').encode(
-                y=alt.Y('row_number:O', axis=None)
-            ).transform_filter(
-                brush
-            ).transform_window(
-                row_number='row_number()'
-            ).transform_filter(
-                alt.datum.row_number < 15
-            )
+                # Base chart for data tables
+                ranked_text = alt.Chart(source).mark_text(align='right').encode(
+                    y=alt.Y('row_number:O').axis(None)
+                ).transform_filter(
+                    brush
+                ).transform_window(
+                    row_number='row_number()'
+                ).transform_filter(
+                    alt.datum.row_number < 15
+                )
 
-            # Data Tables
-            horsepower = ranked_text.encode(text='Horsepower:N').properties(
-                title=alt.Title(text='Horsepower', align='right')
-            )
-            mpg = ranked_text.encode(text='Miles_per_Gallon:N').properties(
-                title=alt.Title(text='MPG', align='right')
-            )
-            origin = ranked_text.encode(text='Origin:N').properties(
-                title=alt.Title(text='Origin', align='right')
-            )
-            text = alt.hconcat(horsepower, mpg, origin) # Combine data tables
+                # Data Tables
+                horsepower = ranked_text.encode(text='Horsepower:N').properties(
+                    title=alt.Title(text='Horsepower', align='right')
+                )
+                mpg = ranked_text.encode(text='Miles_per_Gallon:N').properties(
+                    title=alt.Title(text='MPG', align='right')
+                )
+                origin = ranked_text.encode(text='Origin:N').properties(
+                    title=alt.Title(text='Origin', align='right')
+                )
+                text = alt.hconcat(horsepower, mpg, origin) # Combine data tables
 
-            # Build chart
-            alt.hconcat(
-                points,
-                text
-            ).resolve_legend(
-                color="independent"
-            ).configure_view(
-                stroke=None
-            )
+                # Build chart
+                alt.hconcat(
+                    points,
+                    text
+                ).resolve_legend(
+                    color="independent"
+                ).configure_view(
+                    stroke=None
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.cars()
+
+                # Brush for selection
+                brush = alt.selection_interval()
+
+                # Scatter Plot
+                points = alt.Chart(source).mark_point().encode(
+                    x='Horsepower:Q',
+                    y='Miles_per_Gallon:Q',
+                    color=alt.when(brush).then(alt.value("steelblue")).otherwise(alt.value("grey"))
+                ).add_params(brush)
+
+                # Base chart for data tables
+                ranked_text = alt.Chart(source).mark_text(align='right').encode(
+                    y=alt.Y('row_number:O', axis=None)
+                ).transform_filter(
+                    brush
+                ).transform_window(
+                    row_number='row_number()'
+                ).transform_filter(
+                    alt.datum.row_number < 15
+                )
+
+                # Data Tables
+                horsepower = ranked_text.encode(text='Horsepower:N').properties(
+                    title=alt.Title(text='Horsepower', align='right')
+                )
+                mpg = ranked_text.encode(text='Miles_per_Gallon:N').properties(
+                    title=alt.Title(text='MPG', align='right')
+                )
+                origin = ranked_text.encode(text='Origin:N').properties(
+                    title=alt.Title(text='Origin', align='right')
+                )
+                text = alt.hconcat(horsepower, mpg, origin) # Combine data tables
+
+                # Build chart
+                alt.hconcat(
+                    points,
+                    text
+                ).resolve_legend(
+                    color="independent"
+                ).configure_view(
+                    stroke=None
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -13,173 +13,189 @@ This example demonstrates how to generate a scatter plot,
 with faceted marginal histograms that share their respective x- and y-limits.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxitADmBFoUGmL0W0SMWHk6y4AGFKI4UDUoO9-D1XhCrkEIXB5JisPZHABrbGOGrUfTSFBkBgABi4HF00QQtAAypSWf86T1dgsAB6wNRQpgw1kwIU1ISHTS0Bg1HgAdlpugATBwAKxddGLMiC1TC44oLhiiVShwsuUq9W05UgABs1tpWrBCyyLJueMhhLgJOkH310y44hg1BENV5r0NXAAGjVmAAxVTIMS4gAy4n+VBANTsdi63S4eqwNQF4v1XW0EdeMIAmnGAEKhsggACyRjkNX++a6hbLxd1fYrVcWIdU2Ra7Kw0lkOgjPNeViQQUo7lyTHDkfBkNJcGHCyDUlDxb3kZhsYTSZKWDTGazObzMwAit0T5uFqA6pRxCA8FBOSBmWBXQqChZQ+XcaA+yWOQrlyKgDjwf5KFfN9QBAgCWRALA+RQcQUF0FEQDqKEpRAWhqFyDwpwQVpm3QosQC-bAUM3UB6hXGBKCI0JVCEACoQQf5yOwPiDDIOpvG1N83y4QCczAwCoAYFVbWw3DaBQBhSyFVxpRZHsoA0GAiRqAA5OgsB7FAEBQANmG6StpOrdQuDrZgQzwDTpgLQzlGMsyLKsmy7Iclio1hGxsjjSdpygGZTNC6SpMjX4DhTazZBqL9BMoTS7SdOcXRARAkJQZdV3kDc33xHcTwPEMwzC2sGybVt22zLsnxfJyZLkhw+UU5TVJwvCGAHHSzRlZKev3Xz-PM2hLLC14uGs2zi3socZqjc8PK87tCyMkyFss1bgo2xKZphCKxzgaKxFi+LLs3abFlSilrwykEGiaSgGHy5L50WRdysMkAADJszdDS5AAH2KnKypXQzkuwFA8DgWhehoyYgloZQ7CwIIgkYJhmGJ81aGJ5g5mrEouDgTzQSAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.penguins()
+        source = data.penguins()
 
-    base = alt.Chart(source)
-    base_bar = base.mark_bar(opacity=0.3, binSpacing=0)
+        base = alt.Chart(source)
+        base_bar = base.mark_bar(opacity=0.3, binSpacing=0)
 
-    xscale = alt.Scale(domain=(170, 235))
-    yscale = alt.Scale(domain=(2500, 6500))
+        xscale = alt.Scale(domain=(170, 235))
+        yscale = alt.Scale(domain=(2500, 6500))
 
-    points = base.mark_circle().encode(
-        alt.X("Flipper Length (mm)", scale=xscale),
-        alt.Y("Body Mass (g)", scale=yscale),
-        color="Species",
-    )
-
-    top_hist = (
-        base_bar
-        .encode(
-            alt.X(
-                "Flipper Length (mm):Q",
-                # when using bins, the axis scale is set through
-                # the bin extent, so we do not specify the scale here
-                # (which would be ignored anyway)
-                bin=alt.Bin(maxbins=20, extent=xscale.domain),
-                stack=None,
-                title="",
-            ),
-            alt.Y("count()", stack=None, title=""),
-            alt.Color("Species:N"),
+        points = base.mark_circle().encode(
+            alt.X("Flipper Length (mm)", scale=xscale),
+            alt.Y("Body Mass (g)", scale=yscale),
+            color="Species",
         )
-        .properties(height=60)
-    )
 
-    right_hist = (
-        base_bar
-        .encode(
-            alt.Y(
-                "Body Mass (g):Q",
-                bin=alt.Bin(maxbins=20, extent=yscale.domain),
-                stack=None,
-                title="",
-            ),
-            alt.X("count()", stack=None, title=""),
-            alt.Color("Species:N"),
+        top_hist = (
+            base_bar
+            .encode(
+                alt.X(
+                    "Flipper Length (mm):Q",
+                    # when using bins, the axis scale is set through
+                    # the bin extent, so we do not specify the scale here
+                    # (which would be ignored anyway)
+                    bin=alt.Bin(maxbins=20, extent=xscale.domain),
+                    stack=None,
+                    title="",
+                ),
+                alt.Y("count()", stack=None, title=""),
+                alt.Color("Species:N"),
+            )
+            .properties(height=60)
         )
-        .properties(width=60)
-    )
 
-    top_hist & (points | right_hist)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.penguins()
-
-            base = alt.Chart(source)
-            base_bar = base.mark_bar(opacity=0.3, binSpacing=0)
-
-            xscale = alt.Scale(domain=(170, 235))
-            yscale = alt.Scale(domain=(2500, 6500))
-
-            points = base.mark_circle().encode(
-                alt.X("Flipper Length (mm)").scale(xscale),
-                alt.Y("Body Mass (g)").scale(yscale),
-                color="Species",
+        right_hist = (
+            base_bar
+            .encode(
+                alt.Y(
+                    "Body Mass (g):Q",
+                    bin=alt.Bin(maxbins=20, extent=yscale.domain),
+                    stack=None,
+                    title="",
+                ),
+                alt.X("count()", stack=None, title=""),
+                alt.Color("Species:N"),
             )
+            .properties(width=60)
+        )
 
-            top_hist = (
-                base_bar
-                .encode(
-                    alt.X("Flipper Length (mm):Q")
-                        # when using bins, the axis scale is set through
-                        # the bin extent, so we do not specify the scale here
-                        # (which would be ignored anyway)
-                        .bin(maxbins=20, extent=xscale.domain).stack(None).title(""),
-                    alt.Y("count()").stack(None).title(""),
-                    alt.Color("Species:N"),
+        top_hist & (points | right_hist)
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.penguins()
+
+                base = alt.Chart(source)
+                base_bar = base.mark_bar(opacity=0.3, binSpacing=0)
+
+                xscale = alt.Scale(domain=(170, 235))
+                yscale = alt.Scale(domain=(2500, 6500))
+
+                points = base.mark_circle().encode(
+                    alt.X("Flipper Length (mm)").scale(xscale),
+                    alt.Y("Body Mass (g)").scale(yscale),
+                    color="Species",
                 )
-                .properties(height=60)
-            )
 
-            right_hist = (
-                base_bar
-                .encode(
-                    alt.Y("Body Mass (g):Q")
-                        .bin(maxbins=20, extent=yscale.domain)
-                        .stack(None)
-                        .title(""),
-                    alt.X("count()").stack(None).title(""),
-                    alt.Color("Species:N"),
+                top_hist = (
+                    base_bar
+                    .encode(
+                        alt.X("Flipper Length (mm):Q")
+                            # when using bins, the axis scale is set through
+                            # the bin extent, so we do not specify the scale here
+                            # (which would be ignored anyway)
+                            .bin(maxbins=20, extent=xscale.domain).stack(None).title(""),
+                        alt.Y("count()").stack(None).title(""),
+                        alt.Color("Species:N"),
+                    )
+                    .properties(height=60)
                 )
-                .properties(width=60)
-            )
 
-            top_hist & (points | right_hist)
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.penguins()
-
-            base = alt.Chart(source)
-            base_bar = base.mark_bar(opacity=0.3, binSpacing=0)
-
-            xscale = alt.Scale(domain=(170, 235))
-            yscale = alt.Scale(domain=(2500, 6500))
-
-            points = base.mark_circle().encode(
-                alt.X("Flipper Length (mm)", scale=xscale),
-                alt.Y("Body Mass (g)", scale=yscale),
-                color="Species",
-            )
-
-            top_hist = (
-                base_bar
-                .encode(
-                    alt.X(
-                        "Flipper Length (mm):Q",
-                        # when using bins, the axis scale is set through
-                        # the bin extent, so we do not specify the scale here
-                        # (which would be ignored anyway)
-                        bin=alt.Bin(maxbins=20, extent=xscale.domain),
-                        stack=None,
-                        title="",
-                    ),
-                    alt.Y("count()", stack=None, title=""),
-                    alt.Color("Species:N"),
+                right_hist = (
+                    base_bar
+                    .encode(
+                        alt.Y("Body Mass (g):Q")
+                            .bin(maxbins=20, extent=yscale.domain)
+                            .stack(None)
+                            .title(""),
+                        alt.X("count()").stack(None).title(""),
+                        alt.Color("Species:N"),
+                    )
+                    .properties(width=60)
                 )
-                .properties(height=60)
-            )
 
-            right_hist = (
-                base_bar
-                .encode(
-                    alt.Y(
-                        "Body Mass (g):Q",
-                        bin=alt.Bin(maxbins=20, extent=yscale.domain),
-                        stack=None,
-                        title="",
-                    ),
-                    alt.X("count()", stack=None, title=""),
-                    alt.Color("Species:N"),
+                top_hist & (points | right_hist)
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.penguins()
+
+                base = alt.Chart(source)
+                base_bar = base.mark_bar(opacity=0.3, binSpacing=0)
+
+                xscale = alt.Scale(domain=(170, 235))
+                yscale = alt.Scale(domain=(2500, 6500))
+
+                points = base.mark_circle().encode(
+                    alt.X("Flipper Length (mm)", scale=xscale),
+                    alt.Y("Body Mass (g)", scale=yscale),
+                    color="Species",
                 )
-                .properties(width=60)
-            )
 
-            top_hist & (points | right_hist)
+                top_hist = (
+                    base_bar
+                    .encode(
+                        alt.X(
+                            "Flipper Length (mm):Q",
+                            # when using bins, the axis scale is set through
+                            # the bin extent, so we do not specify the scale here
+                            # (which would be ignored anyway)
+                            bin=alt.Bin(maxbins=20, extent=xscale.domain),
+                            stack=None,
+                            title="",
+                        ),
+                        alt.Y("count()", stack=None, title=""),
+                        alt.Color("Species:N"),
+                    )
+                    .properties(height=60)
+                )
+
+                right_hist = (
+                    base_bar
+                    .encode(
+                        alt.Y(
+                            "Body Mass (g):Q",
+                            bin=alt.Bin(maxbins=20, extent=yscale.domain),
+                            stack=None,
+                            title="",
+                        ),
+                        alt.X("count()", stack=None, title=""),
+                        alt.Color("Species:N"),
+                    )
+                    .properties(width=60)
+                )
+
+                top_hist & (points | right_hist)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

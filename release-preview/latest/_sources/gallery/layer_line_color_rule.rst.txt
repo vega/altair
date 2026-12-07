@@ -14,90 +14,106 @@ stock prices for AAPL, AMZN, GOOG, IBM, and MSFT between 2000 and 2010, along
 with a layered rule showing the average values.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xei2iRiw8nWXAAwpRHCgalB3v4ulwkAcxDkZMCGk1KAwAKyEgAMPV2C1UCFokKY4Ku9kcAKCVJp0y44hg1BENQprxAAA8GAByb5YYXaPmvMgijEIfwSqWLLmqbIiqBkOyxVTCvnk15wDq0kD0rCMuDMw2qLDszncm1KhYy4XKBJwZQAcxtctRiv5ypsauFGq1Nj9-ugCAAXlgGNC4mo8DaAEw9V76xasyEAahAVqwfOwKDwcFovQQEyCQVoyjsWCrjCYzCrDmpVeYc1egy4htoIKAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    base = alt.Chart(source).properties(width=550)
+        base = alt.Chart(source).properties(width=550)
 
-    line = base.mark_line().encode(
-        x='date',
-        y='price',
-        color='symbol'
-    )
+        line = base.mark_line().encode(
+            x='date',
+            y='price',
+            color='symbol'
+        )
 
-    rule = base.mark_rule().encode(
-        y='average(price)',
-        color='symbol',
-        size=alt.value(2)
-    )
+        rule = base.mark_rule().encode(
+            y='average(price)',
+            color='symbol',
+            size=alt.value(2)
+        )
 
-    line + rule
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        line + rule
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.stocks()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            base = alt.Chart(source).properties(width=550)
-
-            line = base.mark_line().encode(
-                x='date',
-                y='price',
-                color='symbol'
-            )
-
-            rule = base.mark_rule().encode(
-                y='average(price)',
-                color='symbol',
-                size=alt.value(2)
-            )
-
-            line + rule
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.stocks()
+
+                base = alt.Chart(source).properties(width=550)
+
+                line = base.mark_line().encode(
+                    x='date',
+                    y='price',
+                    color='symbol'
+                )
+
+                rule = base.mark_rule().encode(
+                    y='average(price)',
+                    color='symbol',
+                    size=alt.value(2)
+                )
+
+                line + rule
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.stocks()
+            .. code:: python
 
-            base = alt.Chart(source).properties(width=550)
 
-            line = base.mark_line().encode(
-                x='date',
-                y='price',
-                color='symbol'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            rule = base.mark_rule().encode(
-                y='average(price)',
-                color='symbol',
-                size=alt.value(2)
-            )
+                source = data.stocks()
 
-            line + rule
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                base = alt.Chart(source).properties(width=550)
+
+                line = base.mark_line().encode(
+                    x='date',
+                    y='price',
+                    color='symbol'
+                )
+
+                rule = base.mark_rule().encode(
+                    y='average(price)',
+                    color='symbol',
+                    size=alt.value(2)
+                )
+
+                line + rule
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

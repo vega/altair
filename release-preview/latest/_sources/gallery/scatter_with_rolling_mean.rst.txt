@@ -13,97 +13,113 @@ A scatter plot with a rolling mean overlay. In this example a 30 day window
 is used to calculate the mean of the maximum temperature around each date.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRaqBC0LDydZcADClEcKBqUHe-i69kcAGsgrD4TVdq8FjAbNkGABybBCGm6MnkqAIABeWE4zNxKDgBigrWydmBcKE1DqpPJiwOgThAHMgnZQbRaUqDDUUFhMorlAAPLqM5mvfbKJUMBTEHgAVl01rMr1x4kpIklUpAutp3ywMwAKoa3SAyLSZcSFWraDMAIo07nQhZZOE3RHqFFonKY7FYXH5QkJ2gYx1Saguo2LD00r2+-1uoNIgCaNRpmu1Dl1UZpPIQAKwjYAsnqQD6tUgO7HmXmkwBqEDErDM7AoPBwWi9BATIJBWimoFBRhMZgbhxwjfMOavQZcOB4WhQoA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    line = alt.Chart(source).mark_line(
-        color='red', 
-        size=3
-    ).transform_window(
-        rolling_mean='mean(temp_max)',
-        frame=[-15, 15]
-    ).encode(
-        x='date:T',
-        y='rolling_mean:Q'
-    )
+        line = alt.Chart(source).mark_line(
+            color='red', 
+            size=3
+        ).transform_window(
+            rolling_mean='mean(temp_max)',
+            frame=[-15, 15]
+        ).encode(
+            x='date:T',
+            y='rolling_mean:Q'
+        )
 
-    points = alt.Chart(source).mark_point().encode(
-        x='date:T', 
-        y=alt.Y('temp_max:Q', 
-                axis=alt.Axis(title='Max Temp'))
-    )
+        points = alt.Chart(source).mark_point().encode(
+            x='date:T', 
+            y=alt.Y('temp_max:Q', 
+                    axis=alt.Axis(title='Max Temp'))
+        )
 
-    points + line
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        points + line
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.seattle_weather()
-
-            line = alt.Chart(source).mark_line(
-                color='red', 
-                size=3
-            ).transform_window(
-                rolling_mean='mean(temp_max)',
-                frame=[-15, 15]
-            ).encode(
-                x='date:T',
-                y='rolling_mean:Q'
-            )
-
-            points = alt.Chart(source).mark_point().encode(
-                x='date:T',
-                y=alt.Y('temp_max:Q').title('Max Temp')
-            )
-
-            points + line
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.seattle_weather()
+                source = data.seattle_weather()
 
-            line = alt.Chart(source).mark_line(
-                color='red', 
-                size=3
-            ).transform_window(
-                rolling_mean='mean(temp_max)',
-                frame=[-15, 15]
-            ).encode(
-                x='date:T',
-                y='rolling_mean:Q'
-            )
+                line = alt.Chart(source).mark_line(
+                    color='red', 
+                    size=3
+                ).transform_window(
+                    rolling_mean='mean(temp_max)',
+                    frame=[-15, 15]
+                ).encode(
+                    x='date:T',
+                    y='rolling_mean:Q'
+                )
 
-            points = alt.Chart(source).mark_point().encode(
-                x='date:T', 
-                y=alt.Y('temp_max:Q', 
-                        axis=alt.Axis(title='Max Temp'))
-            )
+                points = alt.Chart(source).mark_point().encode(
+                    x='date:T',
+                    y=alt.Y('temp_max:Q').title('Max Temp')
+                )
 
-            points + line
+                points + line
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather()
+
+                line = alt.Chart(source).mark_line(
+                    color='red', 
+                    size=3
+                ).transform_window(
+                    rolling_mean='mean(temp_max)',
+                    frame=[-15, 15]
+                ).encode(
+                    x='date:T',
+                    y='rolling_mean:Q'
+                )
+
+                points = alt.Chart(source).mark_point().encode(
+                    x='date:T', 
+                    y=alt.Y('temp_max:Q', 
+                            axis=alt.Axis(title='Max Temp'))
+                )
+
+                points + line
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

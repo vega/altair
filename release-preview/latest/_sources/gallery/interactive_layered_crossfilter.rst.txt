@@ -14,134 +14,150 @@ select a portion of the data in any of the panels to highlight that portion in a
 of the other panels.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vLrXACqcKoAESeNV2rwWjw0XFaqgQAHNKDcggAmADWXDw-20oLBrWyDhQDAA3gByfRwK7EmYgEkQrCUkDE2nEgC+zOxPWx0TgeCglC+6i4V1UWBgKAQdCCCFoKCwcDiahq4hg1DctFhUAYCmJAA9iSYOa9QACsK0pVgQFRzdEjOaYJRHChdA0qBbKLbDs56GSbiBqBNLdjQNaYCjYQc8BI1pHKHDKDD4TdOTb+SguABhe05eqNZo8ABsAAZdG7YwSeBwC117I4UUFrXBplwlSqsCCwYttQxvgANGrfbBiC41YnK1R4Oy0YldKvRKU1Bza2e0DVIytY9sLMgMEehaXTYnsl6LUBh7wgYOh8OR518oUisV0JMhsO7oTya1XJtSFttjej7JdgK8pjq2xLAEIEFTuyXDKBBQRksodhQDUXI8pQBrHueIEgDG8Lxgich0K65ooHABhQLicB2Fgb4Qs8ry4XGpbvjaXCkeRlF2EEprqLKKHcryGELKAXhkLKxEWnU1AgHaDpyAAZCAA5YBc2LfKJfHYq8F4vhGQjrhujH4Y6WmLHRDBQO8-jQexy6cUEMBqDAHQXK2pkLMwYrUTo7ksDQGLIRC47nDKXQCK8VbKUOo7jrQmrMG4UAaFIiS6AlATeDoLBeYk+rYtgKAYrQvQIBMQRBLQiFYOVjBMMw5UOFK5XMHMryDFw3K0NMaBAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = alt.UrlData(
-        data.flights_2k.url,
-        format={'parse': {'date': 'date'}}
-    )
+        source = alt.UrlData(
+            data.flights_2k.url,
+            format={'parse': {'date': 'date'}}
+        )
 
-    brush = alt.selection_interval(encodings=['x'])
+        brush = alt.selection_interval(encodings=['x'])
 
-    # Define the base chart, with the common parts of the
-    # background and highlights
-    base = alt.Chart().mark_bar().encode(
-        x=alt.X(alt.repeat('column'), type='quantitative', bin=alt.Bin(maxbins=20)),
-        y='count()'
-    ).properties(
-        width=160,
-        height=130
-    )
+        # Define the base chart, with the common parts of the
+        # background and highlights
+        base = alt.Chart().mark_bar().encode(
+            x=alt.X(alt.repeat('column'), type='quantitative', bin=alt.Bin(maxbins=20)),
+            y='count()'
+        ).properties(
+            width=160,
+            height=130
+        )
 
-    # gray background with selection
-    background = base.encode(
-        color=alt.value('#ddd')
-    ).add_params(brush)
+        # gray background with selection
+        background = base.encode(
+            color=alt.value('#ddd')
+        ).add_params(brush)
 
-    # blue highlights on the transformed data
-    highlight = base.transform_filter(brush)
+        # blue highlights on the transformed data
+        highlight = base.transform_filter(brush)
 
-    # layer the two charts & repeat
-    alt.layer(
-        background,
-        highlight,
-        data=source
-    ).transform_calculate(
-        "time",
-        "hours(datum.date)"
-    ).repeat(column=["distance", "delay", "time"])
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # layer the two charts & repeat
+        alt.layer(
+            background,
+            highlight,
+            data=source
+        ).transform_calculate(
+            "time",
+            "hours(datum.date)"
+        ).repeat(column=["distance", "delay", "time"])
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = alt.UrlData(
-                data.flights_2k.url,
-                format={'parse': {'date': 'date'}}
-            )
+        .. tab-item:: Method syntax
+            :sync: method
 
-            brush = alt.selection_interval(encodings=['x'])
-
-            # Define the base chart, with the common parts of the
-            # background and highlights
-            base = alt.Chart(width=160, height=130).mark_bar().encode(
-                x=alt.X(alt.repeat('column')).bin(maxbins=20),
-                y='count()'
-            )
-
-            # gray background with selection
-            background = base.encode(
-                color=alt.value('#ddd')
-            ).add_params(brush)
-
-            # blue highlights on the transformed data
-            highlight = base.transform_filter(brush)
-
-            # layer the two charts & repeat
-            alt.layer(
-                background,
-                highlight,
-                data=source
-            ).transform_calculate(
-                "time",
-                "hours(datum.date)"
-            ).repeat(column=["distance", "delay", "time"])
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = alt.UrlData(
+                    data.flights_2k.url,
+                    format={'parse': {'date': 'date'}}
+                )
+
+                brush = alt.selection_interval(encodings=['x'])
+
+                # Define the base chart, with the common parts of the
+                # background and highlights
+                base = alt.Chart(width=160, height=130).mark_bar().encode(
+                    x=alt.X(alt.repeat('column')).bin(maxbins=20),
+                    y='count()'
+                )
+
+                # gray background with selection
+                background = base.encode(
+                    color=alt.value('#ddd')
+                ).add_params(brush)
+
+                # blue highlights on the transformed data
+                highlight = base.transform_filter(brush)
+
+                # layer the two charts & repeat
+                alt.layer(
+                    background,
+                    highlight,
+                    data=source
+                ).transform_calculate(
+                    "time",
+                    "hours(datum.date)"
+                ).repeat(column=["distance", "delay", "time"])
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = alt.UrlData(
-                data.flights_2k.url,
-                format={'parse': {'date': 'date'}}
-            )
+            .. code:: python
 
-            brush = alt.selection_interval(encodings=['x'])
 
-            # Define the base chart, with the common parts of the
-            # background and highlights
-            base = alt.Chart().mark_bar().encode(
-                x=alt.X(alt.repeat('column'), type='quantitative', bin=alt.Bin(maxbins=20)),
-                y='count()'
-            ).properties(
-                width=160,
-                height=130
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            # gray background with selection
-            background = base.encode(
-                color=alt.value('#ddd')
-            ).add_params(brush)
+                source = alt.UrlData(
+                    data.flights_2k.url,
+                    format={'parse': {'date': 'date'}}
+                )
 
-            # blue highlights on the transformed data
-            highlight = base.transform_filter(brush)
+                brush = alt.selection_interval(encodings=['x'])
 
-            # layer the two charts & repeat
-            alt.layer(
-                background,
-                highlight,
-                data=source
-            ).transform_calculate(
-                "time",
-                "hours(datum.date)"
-            ).repeat(column=["distance", "delay", "time"])
+                # Define the base chart, with the common parts of the
+                # background and highlights
+                base = alt.Chart().mark_bar().encode(
+                    x=alt.X(alt.repeat('column'), type='quantitative', bin=alt.Bin(maxbins=20)),
+                    y='count()'
+                ).properties(
+                    width=160,
+                    height=130
+                )
+
+                # gray background with selection
+                background = base.encode(
+                    color=alt.value('#ddd')
+                ).add_params(brush)
+
+                # blue highlights on the transformed data
+                highlight = base.transform_filter(brush)
+
+                # layer the two charts & repeat
+                alt.layer(
+                    background,
+                    highlight,
+                    data=source
+                ).transform_calculate(
+                    "time",
+                    "hours(datum.date)"
+                ).repeat(column=["distance", "delay", "time"])
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

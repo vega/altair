@@ -13,102 +13,118 @@ This example shows how to add a trend line to a scatter plot using
 the LOESS transform (LOcally Estimated Scatter Plot Smoothing).
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrT+Nw5kLUAxcKBYLBCRo8QZ3aDROCheQ3LgAEWUGgAYn8DFhGgBvaHfADkAA8CYsflx3OYAObYngABjp-W0+LWBLqpPJfwkgK4XKEtAhDP6E0MUEMC2Z30JACEOR9ef8eXyBfTGSKDGKDBKWasCQBhOW-RVA5WCtUwUXipnQgC+UO+iUsWHkOy4eso7hQjSgsNCwpKAGsItI4apsdQzNIUGQGHSuABWYUoLlQLoFAwRNOqcE6kBZoQMBRsgm6Amy0sG6y6XOWCKFgkwVFYKkFMglkAEtu2b7C8QwagiRo19RcAAajWJiwAigSmSBhyguABNCdkaez6tStauvXOAoTxsoZutxYAOVn0Pta0dIJAAGoQDesFxk+ZU+mIqpqLIoBOSaW210Kk4GiJBEhjItD2POAu39dwg1UBBaGxKAEAALywBgABZBm+bAUDwOBaCGBBZgiCJaGULFyMYJhmHItwkPI5hlm+MZeTwAVBiAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    np.random.seed(1)
+        np.random.seed(1)
 
-    source = pd.DataFrame({
-        'x': np.arange(100),
-        'A': np.random.randn(100).cumsum(),
-        'B': np.random.randn(100).cumsum(),
-        'C': np.random.randn(100).cumsum(),
-    })
+        source = pd.DataFrame({
+            'x': np.arange(100),
+            'A': np.random.randn(100).cumsum(),
+            'B': np.random.randn(100).cumsum(),
+            'C': np.random.randn(100).cumsum(),
+        })
 
-    base = alt.Chart(source).mark_circle(opacity=0.5).transform_fold(
-        fold=['A', 'B', 'C'], 
-        as_=['category', 'y']
-    ).encode(
-        alt.X('x:Q'), 
-        alt.Y('y:Q'), 
-        alt.Color('category:N')
-    )
+        base = alt.Chart(source).mark_circle(opacity=0.5).transform_fold(
+            fold=['A', 'B', 'C'], 
+            as_=['category', 'y']
+        ).encode(
+            alt.X('x:Q'), 
+            alt.Y('y:Q'), 
+            alt.Color('category:N')
+        )
 
-    base + base.transform_loess('x', 'y', groupby=['category']).mark_line(size=4)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        base + base.transform_loess('x', 'y', groupby=['category']).mark_line(size=4)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Method syntax
+            :sync: method
 
-            np.random.seed(1)
-
-            source = pd.DataFrame({
-                'x': np.arange(100),
-                'A': np.random.randn(100).cumsum(),
-                'B': np.random.randn(100).cumsum(),
-                'C': np.random.randn(100).cumsum(),
-            })
-
-            base = alt.Chart(source).mark_circle(opacity=0.5).transform_fold(
-                fold=['A', 'B', 'C'], 
-                as_=['category', 'y']
-            ).encode(
-                alt.X('x:Q'), 
-                alt.Y('y:Q'), 
-                alt.Color('category:N')
-            )
-
-            base + base.transform_loess('x', 'y', groupby=['category']).mark_line(size=4)
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            np.random.seed(1)
+                np.random.seed(1)
 
-            source = pd.DataFrame({
-                'x': np.arange(100),
-                'A': np.random.randn(100).cumsum(),
-                'B': np.random.randn(100).cumsum(),
-                'C': np.random.randn(100).cumsum(),
-            })
+                source = pd.DataFrame({
+                    'x': np.arange(100),
+                    'A': np.random.randn(100).cumsum(),
+                    'B': np.random.randn(100).cumsum(),
+                    'C': np.random.randn(100).cumsum(),
+                })
 
-            base = alt.Chart(source).mark_circle(opacity=0.5).transform_fold(
-                fold=['A', 'B', 'C'], 
-                as_=['category', 'y']
-            ).encode(
-                alt.X('x:Q'), 
-                alt.Y('y:Q'), 
-                alt.Color('category:N')
-            )
+                base = alt.Chart(source).mark_circle(opacity=0.5).transform_fold(
+                    fold=['A', 'B', 'C'], 
+                    as_=['category', 'y']
+                ).encode(
+                    alt.X('x:Q'), 
+                    alt.Y('y:Q'), 
+                    alt.Color('category:N')
+                )
 
-            base + base.transform_loess('x', 'y', groupby=['category']).mark_line(size=4)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                base + base.transform_loess('x', 'y', groupby=['category']).mark_line(size=4)
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                np.random.seed(1)
+
+                source = pd.DataFrame({
+                    'x': np.arange(100),
+                    'A': np.random.randn(100).cumsum(),
+                    'B': np.random.randn(100).cumsum(),
+                    'C': np.random.randn(100).cumsum(),
+                })
+
+                base = alt.Chart(source).mark_circle(opacity=0.5).transform_fold(
+                    fold=['A', 'B', 'C'], 
+                    as_=['category', 'y']
+                ).encode(
+                    alt.X('x:Q'), 
+                    alt.Y('y:Q'), 
+                    alt.Color('category:N')
+                )
+
+                base + base.transform_loess('x', 'y', groupby=['category']).mark_line(size=4)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

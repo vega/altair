@@ -16,170 +16,185 @@ This is adapted from this corresponding Vega-Lite Example:
 with an added base map.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLwq1BDRLyjxpcn0IJGBWOBQaa7BY-ZQfbKqITydZcKxZIKtLAXPDYGqQv4woRBPgABjsXAxql0zBgoVoKEQsm6L0WdSwQgA5lh4eouABhSiOFBY97-Lr2RwAayCWQQ1JqUF5YhaTNZiV0rQQgWZDAAKnA8FhheJKSIauDXscUFwADIXBAoPBG5heFA2u2JLraE2vBEWugs5321Q+v2u92mxYIrk2bI1ZhuOD00OhriwNRYLGHTS0BgKAm6DgANgJJl0sEoWDsWBacAzsTq8YTry4qiwbIkNQAcnQ9SGEwjKrQWU3o7HukmYCm0w4pVmcyB84XdFX+xWFDwABwzgCsABZC26PWHOQBlBAAL1TzA8WGZI+Tg8XbIAssoAB4MDcEgk9V7CpAHABWWBAtGuB4GoACifKUPSJrPnYUq6LBL66GQcG0MhDjPvIxr1kIgpSkIjaBraIj2FK0zdqGuEfPhhH9kGIrPuR+4QnhEiNtaxFYKRtBMThrEEY69EYbxiw9CaoBYM+KDiLkRggKi6LYCA2TyWitrYJS6pAggdAmpJ0nUvIADezEsCgZBiMwMwsAAYmpGLKiApnMGyhzXHAZBWSARnMOZlnWcwAAKNhkCydA6E59ZRa8FLWHAbi0BcdLWQoCimdFCYKIhz7oS+RbpRlppZRh6FSvlhUVcV8EgChZUURVUVVWhNUYeVDXRcVSEtXlJhmO1poAL71TFv7UGIOQyMY1lGQNJqzeJIB4Fc8k2iAlJ2NEUrMiADRUGtqjIFqOpYCa0RGOyTDYT2nI8nyWJPNCcCwl+CYinA4qubKxSpjAB1IEduoqmqqgtAdLKUCgLJVp5xY0tQooVsw0ReDAooRVAcMIwA6o0zQElwG4vYmo0AUBfmIyB4GQRFqooAw+kyUTIBia8Z3LQA1DtzJsia2DqbQvQIBMQRBIl5Yi4wTDMCLk60CLVkmoMXA6jxPRAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    df_wind = data.windvectors()
-    data_world = alt.topo_feature(data.world_110m.url, "countries")
+        df_wind = data.windvectors()
+        data_world = alt.topo_feature(data.world_110m.url, "countries")
 
-    wedge = (
-        alt.Chart(df_wind)
-        .mark_point(shape="wedge", filled=True)
-        .encode(
-            latitude="latitude",
-            longitude="longitude",
-            color=alt.Color(
-                "dir", scale=alt.Scale(domain=[0, 360], scheme="rainbow"), legend=None
-            ),
-            angle=alt.Angle("dir", scale=alt.Scale(domain=[0, 360], range=[180, 540])),
-            size=alt.Size("speed", scale=alt.Scale(rangeMax=500)),
+        wedge = (
+            alt.Chart(df_wind)
+            .mark_point(shape="wedge", filled=True)
+            .encode(
+                latitude="latitude",
+                longitude="longitude",
+                color=alt.Color(
+                    "dir", scale=alt.Scale(domain=[0, 360], scheme="rainbow"), legend=None
+                ),
+                angle=alt.Angle("dir", scale=alt.Scale(domain=[0, 360], range=[180, 540])),
+                size=alt.Size("speed", scale=alt.Scale(rangeMax=500)),
+            )
+            .project("equalEarth")
         )
-        .project("equalEarth")
-    )
 
-    xmin, xmax, ymin, ymax = (
-        df_wind.longitude.min(),
-        df_wind.longitude.max(),
-        df_wind.latitude.min(),
-        df_wind.latitude.max(),
-    )
+        xmin, xmax, ymin, ymax = (
+            df_wind.longitude.min(),
+            df_wind.longitude.max(),
+            df_wind.latitude.min(),
+            df_wind.latitude.max(),
+        )
 
-    # extent as feature or featurecollection
-    extent = {
-        "type": "Feature", 
-        "geometry": {"type": "Polygon", 
-                     "coordinates": [[
-                         [xmax, ymax],
-                         [xmax, ymin],
-                         [xmin, ymin],
-                         [xmin, ymax],
-                         [xmax, ymax]]]
-                    },
-        "properties": {}
-    }
+        # extent as feature or featurecollection
+        extent = {
+            "type": "Feature", 
+            "geometry": {"type": "Polygon", 
+                         "coordinates": [[
+                             [xmax, ymax],
+                             [xmax, ymin],
+                             [xmin, ymin],
+                             [xmin, ymax],
+                             [xmax, ymax]]]
+                        },
+            "properties": {}
+        }
 
-    # use fit combined with clip=True
-    base = (
-        alt.Chart(data_world)
-        .mark_geoshape(clip=True, fill="lightgray", stroke="black", strokeWidth=0.5)
-        .project(type="equalEarth", fit=extent)
-    )
+        # use fit combined with clip=True
+        base = (
+            alt.Chart(data_world)
+            .mark_geoshape(clip=True, fill="lightgray", stroke="black", strokeWidth=0.5)
+            .project(type="equalEarth", fit=extent)
+        )
 
-    base + wedge
+        base + wedge
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            df_wind = data.windvectors()
-            data_world = alt.topo_feature(data.world_110m.url, "countries")
+                df_wind = data.windvectors()
+                data_world = alt.topo_feature(data.world_110m.url, "countries")
 
-            wedge = alt.Chart(df_wind).mark_point(shape="wedge", filled=True).encode(
-                alt.Latitude("latitude"),
-                alt.Longitude("longitude"),
-                alt.Color("dir")
-                    .scale(domain=[0, 360], scheme="rainbow")
-                    .legend(None),
-                alt.Angle("dir").scale(domain=[0, 360], range=[180, 540]),
-                alt.Size("speed").scale(rangeMax=500)
-            ).project("equalEarth")
+                wedge = alt.Chart(df_wind).mark_point(shape="wedge", filled=True).encode(
+                    alt.Latitude("latitude"),
+                    alt.Longitude("longitude"),
+                    alt.Color("dir")
+                        .scale(domain=[0, 360], scheme="rainbow")
+                        .legend(None),
+                    alt.Angle("dir").scale(domain=[0, 360], range=[180, 540]),
+                    alt.Size("speed").scale(rangeMax=500)
+                ).project("equalEarth")
 
-            xmin, xmax, ymin, ymax = (
-                df_wind.longitude.min(),
-                df_wind.longitude.max(),
-                df_wind.latitude.min(),
-                df_wind.latitude.max(),
-            )
-
-            # extent as feature or featurecollection
-            extent = {
-                "type": "Feature", 
-                "geometry": {"type": "Polygon", 
-                             "coordinates": [[
-                                 [xmax, ymax],
-                                 [xmax, ymin],
-                                 [xmin, ymin],
-                                 [xmin, ymax],
-                                 [xmax, ymax]]]
-                            },
-                "properties": {}
-            }
-
-            # use fit combined with clip=True
-            base = (
-                alt.Chart(data_world)
-                .mark_geoshape(clip=True, fill="lightgray", stroke="black", strokeWidth=0.5)
-                .project(type="equalEarth", fit=extent)
-            )
-
-            base + wedge
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            df_wind = data.windvectors()
-            data_world = alt.topo_feature(data.world_110m.url, "countries")
-
-            wedge = (
-                alt.Chart(df_wind)
-                .mark_point(shape="wedge", filled=True)
-                .encode(
-                    latitude="latitude",
-                    longitude="longitude",
-                    color=alt.Color(
-                        "dir", scale=alt.Scale(domain=[0, 360], scheme="rainbow"), legend=None
-                    ),
-                    angle=alt.Angle("dir", scale=alt.Scale(domain=[0, 360], range=[180, 540])),
-                    size=alt.Size("speed", scale=alt.Scale(rangeMax=500)),
+                xmin, xmax, ymin, ymax = (
+                    df_wind.longitude.min(),
+                    df_wind.longitude.max(),
+                    df_wind.latitude.min(),
+                    df_wind.latitude.max(),
                 )
-                .project("equalEarth")
-            )
 
-            xmin, xmax, ymin, ymax = (
-                df_wind.longitude.min(),
-                df_wind.longitude.max(),
-                df_wind.latitude.min(),
-                df_wind.latitude.max(),
-            )
+                # extent as feature or featurecollection
+                extent = {
+                    "type": "Feature", 
+                    "geometry": {"type": "Polygon", 
+                                 "coordinates": [[
+                                     [xmax, ymax],
+                                     [xmax, ymin],
+                                     [xmin, ymin],
+                                     [xmin, ymax],
+                                     [xmax, ymax]]]
+                                },
+                    "properties": {}
+                }
 
-            # extent as feature or featurecollection
-            extent = {
-                "type": "Feature", 
-                "geometry": {"type": "Polygon", 
-                             "coordinates": [[
-                                 [xmax, ymax],
-                                 [xmax, ymin],
-                                 [xmin, ymin],
-                                 [xmin, ymax],
-                                 [xmax, ymax]]]
-                            },
-                "properties": {}
-            }
+                # use fit combined with clip=True
+                base = (
+                    alt.Chart(data_world)
+                    .mark_geoshape(clip=True, fill="lightgray", stroke="black", strokeWidth=0.5)
+                    .project(type="equalEarth", fit=extent)
+                )
 
-            # use fit combined with clip=True
-            base = (
-                alt.Chart(data_world)
-                .mark_geoshape(clip=True, fill="lightgray", stroke="black", strokeWidth=0.5)
-                .project(type="equalEarth", fit=extent)
-            )
+                base + wedge
 
-            base + wedge
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                df_wind = data.windvectors()
+                data_world = alt.topo_feature(data.world_110m.url, "countries")
+
+                wedge = (
+                    alt.Chart(df_wind)
+                    .mark_point(shape="wedge", filled=True)
+                    .encode(
+                        latitude="latitude",
+                        longitude="longitude",
+                        color=alt.Color(
+                            "dir", scale=alt.Scale(domain=[0, 360], scheme="rainbow"), legend=None
+                        ),
+                        angle=alt.Angle("dir", scale=alt.Scale(domain=[0, 360], range=[180, 540])),
+                        size=alt.Size("speed", scale=alt.Scale(rangeMax=500)),
+                    )
+                    .project("equalEarth")
+                )
+
+                xmin, xmax, ymin, ymax = (
+                    df_wind.longitude.min(),
+                    df_wind.longitude.max(),
+                    df_wind.latitude.min(),
+                    df_wind.latitude.max(),
+                )
+
+                # extent as feature or featurecollection
+                extent = {
+                    "type": "Feature", 
+                    "geometry": {"type": "Polygon", 
+                                 "coordinates": [[
+                                     [xmax, ymax],
+                                     [xmax, ymin],
+                                     [xmin, ymin],
+                                     [xmin, ymax],
+                                     [xmax, ymax]]]
+                                },
+                    "properties": {}
+                }
+
+                # use fit combined with clip=True
+                base = (
+                    alt.Chart(data_world)
+                    .mark_geoshape(clip=True, fill="lightgray", stroke="black", strokeWidth=0.5)
+                    .project(type="equalEarth", fit=extent)
+                )
+
+                base + wedge
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

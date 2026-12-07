@@ -13,70 +13,86 @@ This chart demonstrates how to use a joinaggregate transform to display
 data values as a percentage of total.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1AN67lwsAckqMBQCDiCBQZABM0UAIAyqosKIELQAOYA3QAgCizxR6MxABUAGoYkAAgDq2QA1qTsQAPLA3dxYAEmbR-f4AgkZFkwhQADl0ACZdAAWXSCkBCsyXAC+PQ56y4AGFKI4UDUoNd-F0uCh3rQoK1snYggArago5So1HYVHPL4cy4E6gaVTcz4MAFQPB2GoerBdDEc3X6gxGk1BGBqGAdB01J2LAAKjP8tBQAHlWi63S0hM9fVwA+BhAW7EXXWoAwJLrr8lSgtFHNMuOIYNQRAn-oslQANGoAlM3cSZ7OV1QzACKAN1yjp7hqxrgDhQXq4AAYAKQz9ndhZkL3A0HgyEzAByAJDHOwKDwcFovQQEyCQVoHywL8YTGYL4cKJfzBzJcgxcHAeC0NMaBAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame({'Activity': ['Sleeping', 'Eating', 'TV', 'Work', 'Exercise'],
-                               'Time': [8, 2, 4, 8, 2]})
+        source = pd.DataFrame({'Activity': ['Sleeping', 'Eating', 'TV', 'Work', 'Exercise'],
+                                   'Time': [8, 2, 4, 8, 2]})
 
-    alt.Chart(source).transform_joinaggregate(
-        TotalTime='sum(Time)',
-    ).transform_calculate(
-        PercentOfTotal="datum.Time / datum.TotalTime"
-    ).mark_bar().encode(
-        alt.X('PercentOfTotal:Q', axis=alt.Axis(format='.0%')),
-        y='Activity:N'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_joinaggregate(
+            TotalTime='sum(Time)',
+        ).transform_calculate(
+            PercentOfTotal="datum.Time / datum.TotalTime"
+        ).mark_bar().encode(
+            alt.X('PercentOfTotal:Q', axis=alt.Axis(format='.0%')),
+            y='Activity:N'
+        )
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame({
-                'Activity': ['Sleeping', 'Eating', 'TV', 'Work', 'Exercise'],
-                'Time': [8, 2, 4, 8, 2]
-            })
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).transform_joinaggregate(
-                TotalTime='sum(Time)',
-            ).transform_calculate(
-                PercentOfTotal="datum.Time / datum.TotalTime"
-            ).mark_bar().encode(
-                alt.X('PercentOfTotal:Q').axis(format='.0%'),
-                y='Activity:N'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame({
+                    'Activity': ['Sleeping', 'Eating', 'TV', 'Work', 'Exercise'],
+                    'Time': [8, 2, 4, 8, 2]
+                })
+
+                alt.Chart(source).transform_joinaggregate(
+                    TotalTime='sum(Time)',
+                ).transform_calculate(
+                    PercentOfTotal="datum.Time / datum.TotalTime"
+                ).mark_bar().encode(
+                    alt.X('PercentOfTotal:Q').axis(format='.0%'),
+                    y='Activity:N'
+                )
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame({'Activity': ['Sleeping', 'Eating', 'TV', 'Work', 'Exercise'],
-                                       'Time': [8, 2, 4, 8, 2]})
+            .. code:: python
 
-            alt.Chart(source).transform_joinaggregate(
-                TotalTime='sum(Time)',
-            ).transform_calculate(
-                PercentOfTotal="datum.Time / datum.TotalTime"
-            ).mark_bar().encode(
-                alt.X('PercentOfTotal:Q', axis=alt.Axis(format='.0%')),
-                y='Activity:N'
-            )
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame({'Activity': ['Sleeping', 'Eating', 'TV', 'Work', 'Exercise'],
+                                           'Time': [8, 2, 4, 8, 2]})
+
+                alt.Chart(source).transform_joinaggregate(
+                    TotalTime='sum(Time)',
+                ).transform_calculate(
+                    PercentOfTotal="datum.Time / datum.TotalTime"
+                ).mark_bar().encode(
+                    alt.X('PercentOfTotal:Q', axis=alt.Axis(format='.0%')),
+                    y='Activity:N'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

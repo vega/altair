@@ -15,186 +15,202 @@ together such that clicking on a point in the scatter plot will
 isolate the distribution corresponding to that point, and vice versa.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrIKAA5uJYODKFBYEBdZQAa1BQmByju0GicFC8huXAAIrCAGJAgxYRoAb3h3wA5P8JIDiYtFMSALLE6wAKh4AAZWSAANTUzH0pms5naIlrYmULAIX6UFCUj4TOgwYHieWNRqC76raVAiTUAxcWgFNyqRoANgAnLoAOy6Fms-q6dXmIRanV6tRGgAsukNlr5g1Va36NpVIGJzVF4slVOlMFl8toiuVvt9ds12t1cH1jR4xoArFwAByW13ukBW5k2p7jDUOlPOg08Q0W4usr3WwP+gUJoPKf6U8syqQxuOB75JqtOtMu11Z3T5xvW20V+2O1PprM8D3N0tDv0+hMAX0G8KgYSwMEccHkOy4R9UJ5QCDoEU2CFoKEaXRkqiEUAYClJ4hEcD0ge3xRqoBQRLAaigkwl4AMpyjejRVpotA-rSxK6MS3LWO2HZ4fhGr-GhwA8JiADCHB1HUGFBsAuaGgATK6mJZkB8KgQU8jxgml7NCKtCNNet4FDuvpcFQ4iNJeZHOAUjTMGSAGLAAcgMV4IXiHFwBBGn+oGXDUBJcCtEeUnqFwKRqHgeLMKoYoSr8QJkAMokgK5iSWNBhwoFwZGUO4r5QIioT9FwSBwNQYiFDIUDcb6rTtJQDAMVm-KBiK9koMlqXwqFyhCEIj7uMoBixUJp4iV8axPi+chMB5R6uO4EKPtQz6vu+4RYEIDAACpwNZuhQAgABeWDJdaXDiFGIhxaql4ABqNMSuLmI0GVhksACKxKhZBiHIc+P78rmrrWAGHaXgAmstq0CSGmXbbt6lQUhWoocd2gpcy524b6WkMFpf1uVVqyUL4KB1SADVYE1cAtR5cCNJFyjSCgZAMMyXBTiAVAIDAEK0LI35WqF03ULNgaLctXZYLtW6rFwiTPoJIJIAwWb9D80BsyAUKiHIzP0MNY24yK0AlVgDMgC9B3vUdCj8lav1U+ZN3ElGeAvgs9P4YzUAaATjTKXQWCuR2st4odqGK9oHCpSrl3mTJYFI3+5JwCpz37ZpsnaT7rmhSgGpQF0eoRJ1IJI4G5VnrloPnG1tUgAAPiA4MG1A8LYCgeBwLQQwILMEQRLGuIl4wTDMCXbjPiXzDLN8YxcANAmDEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    # generate fake data
-    source = pd.DataFrame({
-        'gender': ['M']*1000 + ['F']*1000,
-        'height':np.concatenate((
-            np.random.normal(69, 7, 1000), np.random.normal(64, 6, 1000)
-        )),
-        'weight': np.concatenate((
-            np.random.normal(195.8, 144, 1000), np.random.normal(167, 100, 1000)
-        )),
-        'age': np.concatenate((
-            np.random.normal(45, 8, 1000), np.random.normal(51, 6, 1000)
-            ))
-        })
+        # generate fake data
+        source = pd.DataFrame({
+            'gender': ['M']*1000 + ['F']*1000,
+            'height':np.concatenate((
+                np.random.normal(69, 7, 1000), np.random.normal(64, 6, 1000)
+            )),
+            'weight': np.concatenate((
+                np.random.normal(195.8, 144, 1000), np.random.normal(167, 100, 1000)
+            )),
+            'age': np.concatenate((
+                np.random.normal(45, 8, 1000), np.random.normal(51, 6, 1000)
+                ))
+            })
 
-    selector = alt.selection_point(fields=['gender'])
+        selector = alt.selection_point(fields=['gender'])
 
-    color_scale = alt.Scale(domain=['M', 'F'],
-                            range=['#1FC3AA', '#8624F5'])
-    color = (
-        alt.when(selector)
-        .then(alt.Color("gender:N", scale=color_scale))
-        .otherwise(alt.value("lightgray"))
-    )
-    base = alt.Chart(source).properties(
-        width=250,
-        height=250
-    ).add_params(selector)
+        color_scale = alt.Scale(domain=['M', 'F'],
+                                range=['#1FC3AA', '#8624F5'])
+        color = (
+            alt.when(selector)
+            .then(alt.Color("gender:N", scale=color_scale))
+            .otherwise(alt.value("lightgray"))
+        )
+        base = alt.Chart(source).properties(
+            width=250,
+            height=250
+        ).add_params(selector)
 
-    points = base.mark_point(filled=True, size=200).encode(
-        x=alt.X('mean(height):Q', scale=alt.Scale(domain=[0,84])),
-        y=alt.Y('mean(weight):Q', scale=alt.Scale(domain=[0,250])),
-        color=color,
-    )
+        points = base.mark_point(filled=True, size=200).encode(
+            x=alt.X('mean(height):Q', scale=alt.Scale(domain=[0,84])),
+            y=alt.Y('mean(weight):Q', scale=alt.Scale(domain=[0,250])),
+            color=color,
+        )
 
-    hists = base.mark_bar(opacity=0.5, thickness=100).encode(
-        x=alt.X('age',
-                bin=alt.Bin(step=5), # step keeps bin size the same
-                scale=alt.Scale(domain=[0,100])),
-        y=alt.Y('count()',
-                stack=None,
-                scale=alt.Scale(domain=[0,350])),
-        color=alt.Color('gender:N',
-                        scale=color_scale)
-    ).transform_filter(
-        selector
-    )
-
-
-    points | hists
+        hists = base.mark_bar(opacity=0.5, thickness=100).encode(
+            x=alt.X('age',
+                    bin=alt.Bin(step=5), # step keeps bin size the same
+                    scale=alt.Scale(domain=[0,100])),
+            y=alt.Y('count()',
+                    stack=None,
+                    scale=alt.Scale(domain=[0,350])),
+            color=alt.Color('gender:N',
+                            scale=color_scale)
+        ).transform_filter(
+            selector
+        )
 
 
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        points | hists
 
 
+    .. tab-set::
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # generate fake data
-            source = pd.DataFrame({
-                'gender': ['M']*1000 + ['F']*1000,
-                'height':np.concatenate((
-                    np.random.normal(69, 7, 1000), np.random.normal(64, 6, 1000)
-                )),
-                'weight': np.concatenate((
-                    np.random.normal(195.8, 144, 1000), np.random.normal(167, 100, 1000)
-                )),
-                'age': np.concatenate((
-                    np.random.normal(45, 8, 1000), np.random.normal(51, 6, 1000)
-                    ))
-                })
-
-            selector = alt.selection_point(fields=['gender'])
-
-            color_scale = alt.Scale(domain=['M', 'F'],
-                                    range=['#1FC3AA', '#8624F5'])
-            color = (
-                alt.when(selector)
-                .then(alt.Color("gender:N").scale(color_scale))
-                .otherwise(alt.value("lightgray"))
-            )
-            base = alt.Chart(source).properties(
-                width=250,
-                height=250
-            ).add_params(selector)
-
-            points = base.mark_point(filled=True, size=200).encode(
-                alt.X('mean(height):Q').scale(domain=[0,84]),
-                alt.Y('mean(weight):Q').scale(domain=[0,250]),
-                color=color,
-            )
-
-            hists = base.mark_bar(opacity=0.5, thickness=100).encode(
-                alt.X('age')
-                    .bin(step=5) # step keeps bin size the same
-                    .scale(domain=[0,100]),
-                alt.Y('count()')
-                    .stack(None)
-                    .scale(domain=[0,350]),
-                alt.Color('gender:N').scale(color_scale)
-            ).transform_filter(
-                selector
-            )
-
-            points | hists
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            # generate fake data
-            source = pd.DataFrame({
-                'gender': ['M']*1000 + ['F']*1000,
-                'height':np.concatenate((
-                    np.random.normal(69, 7, 1000), np.random.normal(64, 6, 1000)
-                )),
-                'weight': np.concatenate((
-                    np.random.normal(195.8, 144, 1000), np.random.normal(167, 100, 1000)
-                )),
-                'age': np.concatenate((
-                    np.random.normal(45, 8, 1000), np.random.normal(51, 6, 1000)
-                    ))
-                })
+                # generate fake data
+                source = pd.DataFrame({
+                    'gender': ['M']*1000 + ['F']*1000,
+                    'height':np.concatenate((
+                        np.random.normal(69, 7, 1000), np.random.normal(64, 6, 1000)
+                    )),
+                    'weight': np.concatenate((
+                        np.random.normal(195.8, 144, 1000), np.random.normal(167, 100, 1000)
+                    )),
+                    'age': np.concatenate((
+                        np.random.normal(45, 8, 1000), np.random.normal(51, 6, 1000)
+                        ))
+                    })
 
-            selector = alt.selection_point(fields=['gender'])
+                selector = alt.selection_point(fields=['gender'])
 
-            color_scale = alt.Scale(domain=['M', 'F'],
-                                    range=['#1FC3AA', '#8624F5'])
-            color = (
-                alt.when(selector)
-                .then(alt.Color("gender:N", scale=color_scale))
-                .otherwise(alt.value("lightgray"))
-            )
-            base = alt.Chart(source).properties(
-                width=250,
-                height=250
-            ).add_params(selector)
+                color_scale = alt.Scale(domain=['M', 'F'],
+                                        range=['#1FC3AA', '#8624F5'])
+                color = (
+                    alt.when(selector)
+                    .then(alt.Color("gender:N").scale(color_scale))
+                    .otherwise(alt.value("lightgray"))
+                )
+                base = alt.Chart(source).properties(
+                    width=250,
+                    height=250
+                ).add_params(selector)
 
-            points = base.mark_point(filled=True, size=200).encode(
-                x=alt.X('mean(height):Q', scale=alt.Scale(domain=[0,84])),
-                y=alt.Y('mean(weight):Q', scale=alt.Scale(domain=[0,250])),
-                color=color,
-            )
+                points = base.mark_point(filled=True, size=200).encode(
+                    alt.X('mean(height):Q').scale(domain=[0,84]),
+                    alt.Y('mean(weight):Q').scale(domain=[0,250]),
+                    color=color,
+                )
 
-            hists = base.mark_bar(opacity=0.5, thickness=100).encode(
-                x=alt.X('age',
-                        bin=alt.Bin(step=5), # step keeps bin size the same
-                        scale=alt.Scale(domain=[0,100])),
-                y=alt.Y('count()',
-                        stack=None,
-                        scale=alt.Scale(domain=[0,350])),
-                color=alt.Color('gender:N',
-                                scale=color_scale)
-            ).transform_filter(
-                selector
-            )
+                hists = base.mark_bar(opacity=0.5, thickness=100).encode(
+                    alt.X('age')
+                        .bin(step=5) # step keeps bin size the same
+                        .scale(domain=[0,100]),
+                    alt.Y('count()')
+                        .stack(None)
+                        .scale(domain=[0,350]),
+                    alt.Color('gender:N').scale(color_scale)
+                ).transform_filter(
+                    selector
+                )
+
+                points | hists
 
 
-            points | hists
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                # generate fake data
+                source = pd.DataFrame({
+                    'gender': ['M']*1000 + ['F']*1000,
+                    'height':np.concatenate((
+                        np.random.normal(69, 7, 1000), np.random.normal(64, 6, 1000)
+                    )),
+                    'weight': np.concatenate((
+                        np.random.normal(195.8, 144, 1000), np.random.normal(167, 100, 1000)
+                    )),
+                    'age': np.concatenate((
+                        np.random.normal(45, 8, 1000), np.random.normal(51, 6, 1000)
+                        ))
+                    })
+
+                selector = alt.selection_point(fields=['gender'])
+
+                color_scale = alt.Scale(domain=['M', 'F'],
+                                        range=['#1FC3AA', '#8624F5'])
+                color = (
+                    alt.when(selector)
+                    .then(alt.Color("gender:N", scale=color_scale))
+                    .otherwise(alt.value("lightgray"))
+                )
+                base = alt.Chart(source).properties(
+                    width=250,
+                    height=250
+                ).add_params(selector)
+
+                points = base.mark_point(filled=True, size=200).encode(
+                    x=alt.X('mean(height):Q', scale=alt.Scale(domain=[0,84])),
+                    y=alt.Y('mean(weight):Q', scale=alt.Scale(domain=[0,250])),
+                    color=color,
+                )
+
+                hists = base.mark_bar(opacity=0.5, thickness=100).encode(
+                    x=alt.X('age',
+                            bin=alt.Bin(step=5), # step keeps bin size the same
+                            scale=alt.Scale(domain=[0,100])),
+                    y=alt.Y('count()',
+                            stack=None,
+                            scale=alt.Scale(domain=[0,350])),
+                    color=alt.Color('gender:N',
+                                    scale=color_scale)
+                ).transform_filter(
+                    selector
+                )
+
+
+                points | hists
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

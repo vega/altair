@@ -14,83 +14,99 @@ bar and text marks, we use the ``stack`` argument in the ``x`` encoding to
 cause the values to be stacked horizontally.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-gyPGlzRjqpYMjTF6LP5wORMdZcADClEcKBqUHe-i69kcAGsgmDplxxDBqCIartXgsAB4MKEADRqAHIoHg7DUyDJVEJZgBFGmoqAaGDo2kALywBy52mJJLIFPUXAAmrS4o4ZCgyDMAHKi8WvfGqbJSlAwmzZWlQBAoLBc8U9cVm0m5SHS2HwxHIrCo-KYm0IoTk4g8ACsuiEko4um1uppdUopvNqLxBKwRJJi3JVONDKZLLZM053N5-JpQpFXTFSYWkqhcppCsQ1xV6uLmsWIg2qgYdOjappJdLnr1XAAKlhbWnGcyAlnObpWtkHCg27xWhbXlbXmC5ABqECe8XYFB4OC0XoICZBIK0ZR2LCnxhMZinhwIWin5hzV6DLhwPC0YFAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source=data.barley()
+        source=data.barley()
 
-    bars = alt.Chart(source).mark_bar().encode(
-        x=alt.X('sum(yield):Q', stack='zero'),
-        y=alt.Y('variety:N'),
-        color=alt.Color('site')
-    )
+        bars = alt.Chart(source).mark_bar().encode(
+            x=alt.X('sum(yield):Q', stack='zero'),
+            y=alt.Y('variety:N'),
+            color=alt.Color('site')
+        )
 
-    text = alt.Chart(source).mark_text(dx=-15, dy=3, color='white').encode(
-        x=alt.X('sum(yield):Q', stack='zero'),
-        y=alt.Y('variety:N'),
-        detail='site:N',
-        text=alt.Text('sum(yield):Q', format='.1f')
-    )
+        text = alt.Chart(source).mark_text(dx=-15, dy=3, color='white').encode(
+            x=alt.X('sum(yield):Q', stack='zero'),
+            y=alt.Y('variety:N'),
+            detail='site:N',
+            text=alt.Text('sum(yield):Q', format='.1f')
+        )
 
-    bars + text
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        bars + text
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source=data.barley()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bars = alt.Chart(source).mark_bar().encode(
-                x=alt.X('sum(yield):Q').stack('zero'),
-                y=alt.Y('variety:N'),
-                color=alt.Color('site')
-            )
-
-            text = alt.Chart(source).mark_text(dx=-15, dy=3, color='white').encode(
-                x=alt.X('sum(yield):Q').stack('zero'),
-                y=alt.Y('variety:N'),
-                detail='site:N',
-                text=alt.Text('sum(yield):Q', format='.1f')
-            )
-
-            bars + text
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source=data.barley()
+
+                bars = alt.Chart(source).mark_bar().encode(
+                    x=alt.X('sum(yield):Q').stack('zero'),
+                    y=alt.Y('variety:N'),
+                    color=alt.Color('site')
+                )
+
+                text = alt.Chart(source).mark_text(dx=-15, dy=3, color='white').encode(
+                    x=alt.X('sum(yield):Q').stack('zero'),
+                    y=alt.Y('variety:N'),
+                    detail='site:N',
+                    text=alt.Text('sum(yield):Q', format='.1f')
+                )
+
+                bars + text
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source=data.barley()
+            .. code:: python
 
-            bars = alt.Chart(source).mark_bar().encode(
-                x=alt.X('sum(yield):Q', stack='zero'),
-                y=alt.Y('variety:N'),
-                color=alt.Color('site')
-            )
 
-            text = alt.Chart(source).mark_text(dx=-15, dy=3, color='white').encode(
-                x=alt.X('sum(yield):Q', stack='zero'),
-                y=alt.Y('variety:N'),
-                detail='site:N',
-                text=alt.Text('sum(yield):Q', format='.1f')
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            bars + text
+                source=data.barley()
+
+                bars = alt.Chart(source).mark_bar().encode(
+                    x=alt.X('sum(yield):Q', stack='zero'),
+                    y=alt.Y('variety:N'),
+                    color=alt.Color('site')
+                )
+
+                text = alt.Chart(source).mark_text(dx=-15, dy=3, color='white').encode(
+                    x=alt.X('sum(yield):Q', stack='zero'),
+                    y=alt.Y('variety:N'),
+                    detail='site:N',
+                    text=alt.Text('sum(yield):Q', format='.1f')
+                )
+
+                bars + text
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

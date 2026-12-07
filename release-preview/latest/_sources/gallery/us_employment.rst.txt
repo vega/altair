@@ -12,170 +12,186 @@ The U.S. Employment Crash During the Great Recession
 This example is a fully developed bar chart with negative values using the sample dataset of U.S. employment changes during the Great Recession.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQrsLrXDUdmvqmnCuyhpQWChy+6tCz8ppi9ChOD+eTfDRcPBQIJYTKqahkOziFDTC4gJBERqIuRMM5cAAiPwAYnBlAiagoUf8AN4U-6LZhQDQ5ZgzFgAJgADOyAGzEdk8Xn8bQ02kscRCZlszkATgFxB4Up0wtpzDRsgxtBQEuYACEIZQBCKFgBfIWGkDUs3-emMzUs5gc9kyvnEDmKy10sVajk8ACsctZxA4gqVVtVUHVtpYAHloiTlAbDUaUSYev9VW4YM8sPJ1k8UHg7FxaHRWo47EEYJQDABzbOsEDsv6LWNwLF3FBcADCVZyNSVUEB-lNhpQCBQqiwLQAKpRswBVLgAZS4IGhnjhCI1IHgRkowjwiFo1ZAVGzAHFsM8QAAlLD+KDhugJhZdeyOADWQRb0y44hg1BEPszVzAANGpmGcDVKBmKdui4UdxywcDumHEVcwATXA4taFLOBy0rGssBmABFOCEIncDu0IpZ6Gw4hcNuNdYXhREQBqBB6CoUIoAMIQoC6FClX-WE4AYXM6lnWganTBBMxQLBX1PKTcziNQ8CQ60sACaJVHU7pX2oU84AaV4ahUtSNOyQj9NQkAehROAOmzJhcyo3swwjfi3zgT9HIooSbGyFodOUGB3zdQ0GWud8sAAdUaZpWRRV8-wApClQADwYAByMUYOy5L4OJWgoFabJy1aBB1CwOAzPUPMCy4DzJFyBgmB1PVuibBZ5Iy1r2y7HskWazFX3yT9eqRJU1AQataByidWhQbLbP+WNXlUDjJ2yuxGiECcVqVIQsoAdlWxYhDIBg5Q4H1zoWcMAC9Jz4QrUsAzKcoZRwUHy+6TywPqcpGjVDrNYSgvM3SkOy4BOXh9lstTRZ7P+GoWzkABqEA-OzbHJtfNFqDEHIZCgeoEsoBguU5ZGFmwfM4FoXoEAmIIgloEksHZxh2vZhwOPZ5kUUGLhHKknogA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    from altair.datasets import data
+        import altair as alt
+        import pandas as pd
+        from altair.datasets import data
 
-    source = data.us_employment()
-    presidents = pd.DataFrame([
-        {
-            "start": "2006-01-01",
-            "end": "2009-01-19",
-            "president": "Bush"
-        },
-        {
-            "start": "2009-01-20",
-            "end": "2015-12-31",
-            "president": "Obama"
-        }
-    ])
-    predicate = alt.datum.nonfarm_change > 0
+        source = data.us_employment()
+        presidents = pd.DataFrame([
+            {
+                "start": "2006-01-01",
+                "end": "2009-01-19",
+                "president": "Bush"
+            },
+            {
+                "start": "2009-01-20",
+                "end": "2015-12-31",
+                "president": "Obama"
+            }
+        ])
+        predicate = alt.datum.nonfarm_change > 0
 
-    bars = alt.Chart(
-        source,
-        title="The U.S. employment crash during the Great Recession"
-    ).mark_bar().encode(
-        x=alt.X("month:T", title=""),
-        y=alt.Y("nonfarm_change:Q", title="Change in non-farm employment (in thousands)"),
-        color=alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange")),
-    )
+        bars = alt.Chart(
+            source,
+            title="The U.S. employment crash during the Great Recession"
+        ).mark_bar().encode(
+            x=alt.X("month:T", title=""),
+            y=alt.Y("nonfarm_change:Q", title="Change in non-farm employment (in thousands)"),
+            color=alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange")),
+        )
 
-    rule = alt.Chart(presidents).mark_rule(
-        color="black",
-        strokeWidth=2
-    ).encode(
-        x='end:T'
-    ).transform_filter(alt.datum.president == "Bush")
+        rule = alt.Chart(presidents).mark_rule(
+            color="black",
+            strokeWidth=2
+        ).encode(
+            x='end:T'
+        ).transform_filter(alt.datum.president == "Bush")
 
-    text = alt.Chart(presidents).mark_text(
-        align='left',
-        baseline='middle',
-        dx=7,
-        dy=-135,
-        size=11
-    ).encode(
-        x='start:T',
-        text='president',
-        color=alt.value('#000000')
-    )
+        text = alt.Chart(presidents).mark_text(
+            align='left',
+            baseline='middle',
+            dx=7,
+            dy=-135,
+            size=11
+        ).encode(
+            x='start:T',
+            text='president',
+            color=alt.value('#000000')
+        )
 
-    (bars + rule + text).properties(width=600)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (bars + rule + text).properties(width=600)
 
 
-            import altair as alt
-            import pandas as pd
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.us_employment()
-            presidents = pd.DataFrame([
-                {
-                    "start": "2006-01-01",
-                    "end": "2009-01-19",
-                    "president": "Bush"
-                },
-                {
-                    "start": "2009-01-20",
-                    "end": "2015-12-31",
-                    "president": "Obama"
-                }
-            ])
-            predicate = alt.datum.nonfarm_change > 0
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bars = alt.Chart(
-                source,
-                title="The U.S. employment crash during the Great Recession"
-            ).mark_bar().encode(
-                alt.X("month:T").title(""),
-                alt.Y("nonfarm_change:Q").title("Change in non-farm employment (in thousands)"),
-                color=alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange")),
-            )
-
-            rule = alt.Chart(presidents).mark_rule(
-                color="black",
-                strokeWidth=2
-            ).encode(
-                x='end:T'
-            ).transform_filter(alt.datum.president == "Bush")
-
-            text = alt.Chart(presidents).mark_text(
-                align='left',
-                baseline='middle',
-                dx=7,
-                dy=-135,
-                size=11
-            ).encode(
-                x='start:T',
-                text='president',
-                color=alt.value('#000000')
-            )
-
-            (bars + rule + text).properties(width=600)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.us_employment()
+                presidents = pd.DataFrame([
+                    {
+                        "start": "2006-01-01",
+                        "end": "2009-01-19",
+                        "president": "Bush"
+                    },
+                    {
+                        "start": "2009-01-20",
+                        "end": "2015-12-31",
+                        "president": "Obama"
+                    }
+                ])
+                predicate = alt.datum.nonfarm_change > 0
+
+                bars = alt.Chart(
+                    source,
+                    title="The U.S. employment crash during the Great Recession"
+                ).mark_bar().encode(
+                    alt.X("month:T").title(""),
+                    alt.Y("nonfarm_change:Q").title("Change in non-farm employment (in thousands)"),
+                    color=alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange")),
+                )
+
+                rule = alt.Chart(presidents).mark_rule(
+                    color="black",
+                    strokeWidth=2
+                ).encode(
+                    x='end:T'
+                ).transform_filter(alt.datum.president == "Bush")
+
+                text = alt.Chart(presidents).mark_text(
+                    align='left',
+                    baseline='middle',
+                    dx=7,
+                    dy=-135,
+                    size=11
+                ).encode(
+                    x='start:T',
+                    text='president',
+                    color=alt.value('#000000')
+                )
+
+                (bars + rule + text).properties(width=600)
 
 
-            import altair as alt
-            import pandas as pd
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.us_employment()
-            presidents = pd.DataFrame([
-                {
-                    "start": "2006-01-01",
-                    "end": "2009-01-19",
-                    "president": "Bush"
-                },
-                {
-                    "start": "2009-01-20",
-                    "end": "2015-12-31",
-                    "president": "Obama"
-                }
-            ])
-            predicate = alt.datum.nonfarm_change > 0
+            .. code:: python
 
-            bars = alt.Chart(
-                source,
-                title="The U.S. employment crash during the Great Recession"
-            ).mark_bar().encode(
-                x=alt.X("month:T", title=""),
-                y=alt.Y("nonfarm_change:Q", title="Change in non-farm employment (in thousands)"),
-                color=alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange")),
-            )
 
-            rule = alt.Chart(presidents).mark_rule(
-                color="black",
-                strokeWidth=2
-            ).encode(
-                x='end:T'
-            ).transform_filter(alt.datum.president == "Bush")
+                import altair as alt
+                import pandas as pd
+                from altair.datasets import data
 
-            text = alt.Chart(presidents).mark_text(
-                align='left',
-                baseline='middle',
-                dx=7,
-                dy=-135,
-                size=11
-            ).encode(
-                x='start:T',
-                text='president',
-                color=alt.value('#000000')
-            )
+                source = data.us_employment()
+                presidents = pd.DataFrame([
+                    {
+                        "start": "2006-01-01",
+                        "end": "2009-01-19",
+                        "president": "Bush"
+                    },
+                    {
+                        "start": "2009-01-20",
+                        "end": "2015-12-31",
+                        "president": "Obama"
+                    }
+                ])
+                predicate = alt.datum.nonfarm_change > 0
 
-            (bars + rule + text).properties(width=600)
+                bars = alt.Chart(
+                    source,
+                    title="The U.S. employment crash during the Great Recession"
+                ).mark_bar().encode(
+                    x=alt.X("month:T", title=""),
+                    y=alt.Y("nonfarm_change:Q", title="Change in non-farm employment (in thousands)"),
+                    color=alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange")),
+                )
+
+                rule = alt.Chart(presidents).mark_rule(
+                    color="black",
+                    strokeWidth=2
+                ).encode(
+                    x='end:T'
+                ).transform_filter(alt.datum.president == "Bush")
+
+                text = alt.Chart(presidents).mark_text(
+                    align='left',
+                    baseline='middle',
+                    dx=7,
+                    dy=-135,
+                    size=11
+                ).encode(
+                    x='start:T',
+                    text='president',
+                    color=alt.value('#000000')
+                )
+
+                (bars + rule + text).properties(width=600)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

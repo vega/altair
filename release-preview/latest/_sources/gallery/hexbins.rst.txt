@@ -12,142 +12,158 @@ Hexbin Chart
 This example shows a hexbin chart.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRagADKCAAXlgQNQJlRkeCAB7RBC0KC7BZQRHIpg8ACsBJAoAAwqFaLlUcJ3ChcTBcpiQK1QSg8ERKZiAGLc3myWl4enyHgAJkpNLpDImbigLKkuTInOFfNeZCFFxFUDFEqYAHZZSAAHLKOzIxnokAc1oyVRCfkCp1CeQAcm+WE9Zst1pRaPBIHVjoCLu1bojXp9frNdqglGKNomyhAWOUAHM6JTMzn6ExmABZAAM2mIUq4HFLAE4ACylnil40ANgAHAAZKUVni8Mn142l0tkjjt+sgHt98mD4ej8cgctVmsNpstjsgSvaacDocjscTrfEHez-fjgBaAkp6y41OTORqUHe-i69kcAGsgllcShH8SGESSIAFRAT20DJmIDD5nQr7iDA1AiDUlKvDeAAaNSeoKmpYAACtQUAzAAip6PSvGRixcCyAJYBhxZ0FQJHIeRIBcMomLuDUWaIEIDACmoVy6CyMDvgA8vo0goGQDDlsIhyaLQYnKBJUmll02hMQsN4AJoYY8ZAYSAADUobRs6RkgCRMwiYxzFkZRCDURhADqWBYO+ek2bZFFsRxXjRAEOHKEIbi0FmDBSjJQmieJDkqboQhybiinKdJakadAKAHO+WAMDecRqHgNGetEXjCSR6m2cqWVYE5jTNHlBU0aWXBSmltmOoEuXqFwbqBBh1oGDUKBYJkQQOJiszEa+sBqDRsDgtaDDeh+JWFeV6VWDYLJIAwCies49KUAZxmCu65mWdZujLfpnrmTqZ3GRdnpXQNtBDSNSBjWxk2emYryvplBhQK02R2EEMBqDAHQXDR6WgAAKpQ7icmdyPYPghBYB6INwCAdrQbQaggKhxAia0rRXOgtlYXq2B4VAS01HpTN6nYXC3cZ90xo9XQgAApJOvNgJO5kHVQLM8mzHP2qZHo836-1cEgBxiDkMhQEhtmgAAopiSm5DNqi4lmnL69kchWHkyjZXjIZYjieIo1TzENE0lAAcSIBATL2EGvKXuThVzHgggWaUCgHtIgHOq+4auTe32xocBFZKlu2666FSICJ8nI5p+uSzbCUByYlw0C4jUralgADV0oGUq+8G0I6WYikEcQyHUmvMVV1DZbVbvSQ3lLYDycC0L0CATEEQSE9aM+MEWM8OLiM-MHMKElFwcDilCQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    # Size of the hexbins
-    size = 15
-    # Count of distinct x features
-    xFeaturesCount = 12
-    # Count of distinct y features
-    yFeaturesCount = 7
-    # Name of the x field
-    xField = 'date'
-    # Name of the y field
-    yField = 'date'
+        # Size of the hexbins
+        size = 15
+        # Count of distinct x features
+        xFeaturesCount = 12
+        # Count of distinct y features
+        yFeaturesCount = 7
+        # Name of the x field
+        xField = 'date'
+        # Name of the y field
+        yField = 'date'
 
-    # the shape of a hexagon
-    hexagon = "M0,-2.3094010768L2,-1.1547005384 2,1.1547005384 0,2.3094010768 -2,1.1547005384 -2,-1.1547005384Z"
+        # the shape of a hexagon
+        hexagon = "M0,-2.3094010768L2,-1.1547005384 2,1.1547005384 0,2.3094010768 -2,1.1547005384 -2,-1.1547005384Z"
 
-    alt.Chart(source).mark_point(size=size**2, shape=hexagon).encode(
-        x=alt.X('xFeaturePos:Q', axis=alt.Axis(title='Month',
-                                               grid=False, tickOpacity=0, domainOpacity=0)),
-        y=alt.Y('day(' + yField + '):O', axis=alt.Axis(title='Weekday',
-                                                       labelPadding=20, tickOpacity=0, domainOpacity=0)),
-        stroke=alt.value('black'),
-        strokeWidth=alt.value(0.2),
-        fill=alt.Fill('mean(temp_max):Q', scale=alt.Scale(scheme='darkblue')),
-        tooltip=['month(' + xField + '):O', 'day(' + yField + '):O', 'mean(temp_max):Q']
-    ).transform_calculate(
-        # This field is required for the hexagonal X-Offset
-        xFeaturePos='(day(datum.' + yField + ') % 2) / 2 + month(datum.' + xField + ')'
-    ).properties(
-        # Exact scaling factors to make the hexbins fit
-        width=size * xFeaturesCount * 2,
-        height=size * yFeaturesCount * 1.7320508076,  # 1.7320508076 is approx. sin(60°)*2
-    ).configure_view(
-        strokeWidth=0
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_point(size=size**2, shape=hexagon).encode(
+            x=alt.X('xFeaturePos:Q', axis=alt.Axis(title='Month',
+                                                   grid=False, tickOpacity=0, domainOpacity=0)),
+            y=alt.Y('day(' + yField + '):O', axis=alt.Axis(title='Weekday',
+                                                           labelPadding=20, tickOpacity=0, domainOpacity=0)),
+            stroke=alt.value('black'),
+            strokeWidth=alt.value(0.2),
+            fill=alt.Fill('mean(temp_max):Q', scale=alt.Scale(scheme='darkblue')),
+            tooltip=['month(' + xField + '):O', 'day(' + yField + '):O', 'mean(temp_max):Q']
+        ).transform_calculate(
+            # This field is required for the hexagonal X-Offset
+            xFeaturePos='(day(datum.' + yField + ') % 2) / 2 + month(datum.' + xField + ')'
+        ).properties(
+            # Exact scaling factors to make the hexbins fit
+            width=size * xFeaturesCount * 2,
+            height=size * yFeaturesCount * 1.7320508076,  # 1.7320508076 is approx. sin(60°)*2
+        ).configure_view(
+            strokeWidth=0
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.seattle_weather()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # Size of the hexbins
-            size = 15
-            # Count of distinct x features
-            xFeaturesCount = 12
-            # Count of distinct y features
-            yFeaturesCount = 7
-            # Name of the x field
-            xField = 'date'
-            # Name of the y field
-            yField = 'date'
-
-            # the shape of a hexagon
-            hexagon = "M0,-2.3094010768L2,-1.1547005384 2,1.1547005384 0,2.3094010768 -2,1.1547005384 -2,-1.1547005384Z"
-
-            alt.Chart(source).mark_point(size=size**2, shape=hexagon).encode(
-                alt.X('xFeaturePos:Q')
-                    .title('Month')
-                    .axis(grid=False, tickOpacity=0, domainOpacity=0),
-                alt.Y('day(' + yField + '):O')
-                    .title('Weekday')
-                    .axis(labelPadding=20, tickOpacity=0, domainOpacity=0),
-                stroke=alt.value('black'),
-                strokeWidth=alt.value(0.2),
-                fill=alt.Fill('mean(temp_max):Q').scale(scheme='darkblue'),
-                tooltip=['month(' + xField + '):O', 'day(' + yField + '):O', 'mean(temp_max):Q']
-            ).transform_calculate(
-                # This field is required for the hexagonal X-Offset
-                xFeaturePos='(day(datum.' + yField + ') % 2) / 2 + month(datum.' + xField + ')'
-            ).properties(
-                # Exact scaling factors to make the hexbins fit
-                width=size * xFeaturesCount * 2,
-                height=size * yFeaturesCount * 1.7320508076,  # 1.7320508076 is approx. sin(60°)*2
-            ).configure_view(
-                strokeWidth=0
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.seattle_weather()
+
+                # Size of the hexbins
+                size = 15
+                # Count of distinct x features
+                xFeaturesCount = 12
+                # Count of distinct y features
+                yFeaturesCount = 7
+                # Name of the x field
+                xField = 'date'
+                # Name of the y field
+                yField = 'date'
+
+                # the shape of a hexagon
+                hexagon = "M0,-2.3094010768L2,-1.1547005384 2,1.1547005384 0,2.3094010768 -2,1.1547005384 -2,-1.1547005384Z"
+
+                alt.Chart(source).mark_point(size=size**2, shape=hexagon).encode(
+                    alt.X('xFeaturePos:Q')
+                        .title('Month')
+                        .axis(grid=False, tickOpacity=0, domainOpacity=0),
+                    alt.Y('day(' + yField + '):O')
+                        .title('Weekday')
+                        .axis(labelPadding=20, tickOpacity=0, domainOpacity=0),
+                    stroke=alt.value('black'),
+                    strokeWidth=alt.value(0.2),
+                    fill=alt.Fill('mean(temp_max):Q').scale(scheme='darkblue'),
+                    tooltip=['month(' + xField + '):O', 'day(' + yField + '):O', 'mean(temp_max):Q']
+                ).transform_calculate(
+                    # This field is required for the hexagonal X-Offset
+                    xFeaturePos='(day(datum.' + yField + ') % 2) / 2 + month(datum.' + xField + ')'
+                ).properties(
+                    # Exact scaling factors to make the hexbins fit
+                    width=size * xFeaturesCount * 2,
+                    height=size * yFeaturesCount * 1.7320508076,  # 1.7320508076 is approx. sin(60°)*2
+                ).configure_view(
+                    strokeWidth=0
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.seattle_weather()
+            .. code:: python
 
-            # Size of the hexbins
-            size = 15
-            # Count of distinct x features
-            xFeaturesCount = 12
-            # Count of distinct y features
-            yFeaturesCount = 7
-            # Name of the x field
-            xField = 'date'
-            # Name of the y field
-            yField = 'date'
 
-            # the shape of a hexagon
-            hexagon = "M0,-2.3094010768L2,-1.1547005384 2,1.1547005384 0,2.3094010768 -2,1.1547005384 -2,-1.1547005384Z"
+                import altair as alt
+                from altair.datasets import data
 
-            alt.Chart(source).mark_point(size=size**2, shape=hexagon).encode(
-                x=alt.X('xFeaturePos:Q', axis=alt.Axis(title='Month',
-                                                       grid=False, tickOpacity=0, domainOpacity=0)),
-                y=alt.Y('day(' + yField + '):O', axis=alt.Axis(title='Weekday',
-                                                               labelPadding=20, tickOpacity=0, domainOpacity=0)),
-                stroke=alt.value('black'),
-                strokeWidth=alt.value(0.2),
-                fill=alt.Fill('mean(temp_max):Q', scale=alt.Scale(scheme='darkblue')),
-                tooltip=['month(' + xField + '):O', 'day(' + yField + '):O', 'mean(temp_max):Q']
-            ).transform_calculate(
-                # This field is required for the hexagonal X-Offset
-                xFeaturePos='(day(datum.' + yField + ') % 2) / 2 + month(datum.' + xField + ')'
-            ).properties(
-                # Exact scaling factors to make the hexbins fit
-                width=size * xFeaturesCount * 2,
-                height=size * yFeaturesCount * 1.7320508076,  # 1.7320508076 is approx. sin(60°)*2
-            ).configure_view(
-                strokeWidth=0
-            )
+                source = data.seattle_weather()
+
+                # Size of the hexbins
+                size = 15
+                # Count of distinct x features
+                xFeaturesCount = 12
+                # Count of distinct y features
+                yFeaturesCount = 7
+                # Name of the x field
+                xField = 'date'
+                # Name of the y field
+                yField = 'date'
+
+                # the shape of a hexagon
+                hexagon = "M0,-2.3094010768L2,-1.1547005384 2,1.1547005384 0,2.3094010768 -2,1.1547005384 -2,-1.1547005384Z"
+
+                alt.Chart(source).mark_point(size=size**2, shape=hexagon).encode(
+                    x=alt.X('xFeaturePos:Q', axis=alt.Axis(title='Month',
+                                                           grid=False, tickOpacity=0, domainOpacity=0)),
+                    y=alt.Y('day(' + yField + '):O', axis=alt.Axis(title='Weekday',
+                                                                   labelPadding=20, tickOpacity=0, domainOpacity=0)),
+                    stroke=alt.value('black'),
+                    strokeWidth=alt.value(0.2),
+                    fill=alt.Fill('mean(temp_max):Q', scale=alt.Scale(scheme='darkblue')),
+                    tooltip=['month(' + xField + '):O', 'day(' + yField + '):O', 'mean(temp_max):Q']
+                ).transform_calculate(
+                    # This field is required for the hexagonal X-Offset
+                    xFeaturePos='(day(datum.' + yField + ') % 2) / 2 + month(datum.' + xField + ')'
+                ).properties(
+                    # Exact scaling factors to make the hexbins fit
+                    width=size * xFeaturesCount * 2,
+                    height=size * yFeaturesCount * 1.7320508076,  # 1.7320508076 is approx. sin(60°)*2
+                ).configure_view(
+                    strokeWidth=0
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

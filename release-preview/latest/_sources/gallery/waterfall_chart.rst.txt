@@ -13,318 +13,334 @@ This example shows how to recreate a Vega-Lite implementation of a waterfall cha
 Original inspiration is from https://vega.github.io/vega-lite/examples/waterfall_chart.html
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmLwsoa8gq7lwsA3sxe0QHMMywAQlgA5gi0HQsZTOPC0FAfEAAFgADHCAL7ae4PZ6vd6fZgAKQMQJUoPBkJ4AHYYUTEcjLqjlG9VJDmAAxLDRXEg0IEz7EHhQgBMAFZyQ9FlSaXSALKOFn4iEcngwjgwgWCkDC9EsapwSVs6UgHgADh43MVgpVtIx4rImrB2s5MIAbGSkUrlS9qaqsWDLeyQJyofqjSiXSKMZiOp7tQbubr-ZTA27KnhfmHCcTbdGhbHTSwAMqiJOfPhQ1OOpUmukAeRgEN0eK1hO5MP5xeNGbpADl4nnvTwOLqo02A2jM8wACJYGCdrkATkN-Zjg7pAFEJJ2Ff2zJcoKE4P55GcuMPrsp6XAQVgakJDz1kaBR60AVgQK1sPhxChVGQQNhWlhsFIsEJHxkVQhCgZFWSteR1lca48DsLhwPBZFB0g9RoJQWCuEHZEGgkag6iCVQsGUIQCNdVQUJQNCMJwoQ8IIoiSKwy4aLoqBYKCBDciYKCL3QuCWPwti7A4qULkWG8sDvWgHyfXA8Ffd9P0kn9xH8IQwFUOhfhALAAA8kCIKAEDoUDLhgNQYCCAysDiIIhIorg9IMrgEFaKZkIYJhmCXIQgRhXQBLs9jOO9NYpR6MyLJErUHKcuAXLcmoPK8nygUCoToqtXROIixZzNUSyUD0lBMvBeQagpRYoLihKpiSsiQAAQi8n5-kBLoQAAMhAeqaSalLlw67r8sskLWBAfyWAAalxbpKoWKaQBG0r0EuK9LlAAAVSgH2YaIjCwIIYEoRwIWEST7zkKgHxQE9aCgVpsmEgTdFugwHqeo6LI6a4sGyiQQAADTWXT3GRfaoEO47TocgBhE6chqTc8G3LAui4N77seuBnoBWi6gqp10uCqUWiEmocp0eaQECwjiNImkWjpoReoCLoqbWjG7o+nGvoKn6isJpVluZhhqv0+LXLq2mGIZgJGCYdtpK6XRBwCvG6OZuXVBV6nlus2yhIYfXsEN2DZzyqLOONq2pQthZlqK3SSutx3ipW+2lqi-xwR-Bh6g1wSSZixaTZsoK7A6sAQG5T3loykQYDF1CaqlgPcKD4SQoAHi9gqrNNiP1YziOPZYbo46ijKAST8XnLT4ms6lEBxrDs27GL-HS846sK+RdHVOoEQhcFXTk8owGagzGYyyBZRQagceuEqBeahQBA3ywFpRToKhjFVsjKloX5CIYGEVegA4GCVtH+7Eh2bGyI6h4BbSmBHh4oLqHbaBqVnyM8t8P4AJuggAAD49WSiwVKXRcqCgxj-CmqE4hqHklPYAuoiS6iEJOW03Q4EPC4N-cQNRlo5wmgQy4CCSFQRQaoNBzBgCtGUFCIQvI8GwOplwag104ANEhkgyidCGHAG5FCZQXJdT4LvuDRw8gIZQwRpRfIABrII+04BIwQAALy3lCXkA8pBDzPNTMgS8ACaU824RxmAARSBOvTeLRKhSj7k6Mg3ILHcino3Fadi3HC0fnAY2QTn5uGPv2da4kQDbV2nADoiQlpKKWHIbGIBrogBoIgbRu81AgFUJddJJ1cgwDoNJSsRSHwaNMoseJhF5EHSOko+wjg1F1LPLpMsrRWiQxQAwYg3JuRcF5LoXS3Iuk9KwH0wZwzDGlOHqYlovjOL+M9mMloIsGIc0WFEhYoBKhCAAsI2QWx0nFWRE7EqWQoBBGOTcqwSAQhuQ0Q0yGTTTotLgGoy5NQFEFOki0WIKArB2CBEIMxxAoRzOMR-S4lyl6bWKlYqu7Ea4zFbAEwUZjmDx1RVIVZd84Xu2kr8W5qDZDqJ4U89RcimAKPeTkT53ykV-PvC0B5YKzFQsckYhZTp4VQURc7ZF+cE5jnRZih42LcXCUTgStaFz3YaLJfQildhGjUpeXSxp0NGWqKCD81lALmDqsOYRboPL5kmP5cVBFSKcVRUuX4jFut3EbO9q+H88rAmaWCbQ8lPjKAb0SK6nZ981ioS8GQH8sLFgaM9u0z2Trrkqvkvc6gjzqDPMcEm4lfxU0UqBZqnN1MnXKruUEU1xa4D9y4AZDNP516yFjQsBoTRKAMF1HCT2O0EC-EoH0-RMJCW1KmSjWgvRXKTCCLQU8QQggKxYPOhwAJ50fDAiULg8Tf49CAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    data = [
-        {"label": "Begin", "amount": 4000},
-        {"label": "Jan", "amount": 1707},
-        {"label": "Feb", "amount": -1425},
-        {"label": "Mar", "amount": -1030},
-        {"label": "Apr", "amount": 1812},
-        {"label": "May", "amount": -1067},
-        {"label": "Jun", "amount": -1481},
-        {"label": "Jul", "amount": 1228},
-        {"label": "Aug", "amount": 1176},
-        {"label": "Sep", "amount": 1146},
-        {"label": "Oct", "amount": 1205},
-        {"label": "Nov", "amount": -1388},
-        {"label": "Dec", "amount": 1492},
-        {"label": "End", "amount": 0},
-    ]
-    source = pd.DataFrame(data)
+        data = [
+            {"label": "Begin", "amount": 4000},
+            {"label": "Jan", "amount": 1707},
+            {"label": "Feb", "amount": -1425},
+            {"label": "Mar", "amount": -1030},
+            {"label": "Apr", "amount": 1812},
+            {"label": "May", "amount": -1067},
+            {"label": "Jun", "amount": -1481},
+            {"label": "Jul", "amount": 1228},
+            {"label": "Aug", "amount": 1176},
+            {"label": "Sep", "amount": 1146},
+            {"label": "Oct", "amount": 1205},
+            {"label": "Nov", "amount": -1388},
+            {"label": "Dec", "amount": 1492},
+            {"label": "End", "amount": 0},
+        ]
+        source = pd.DataFrame(data)
 
-    # Define frequently referenced fields
-    amount = alt.datum.amount
-    label = alt.datum.label
-    window_lead_label = alt.datum.window_lead_label
-    window_sum_amount = alt.datum.window_sum_amount
+        # Define frequently referenced fields
+        amount = alt.datum.amount
+        label = alt.datum.label
+        window_lead_label = alt.datum.window_lead_label
+        window_sum_amount = alt.datum.window_sum_amount
 
-    # Define frequently referenced/long expressions
-    calc_prev_sum = alt.expr.if_(label == "End", 0, window_sum_amount - amount)
-    calc_amount = alt.expr.if_(label == "End", window_sum_amount, amount)
-    calc_text_amount = (
-        alt.expr.if_((label != "Begin") & (label != "End") & calc_amount > 0, "+", "")
-        + calc_amount
-    )
+        # Define frequently referenced/long expressions
+        calc_prev_sum = alt.expr.if_(label == "End", 0, window_sum_amount - amount)
+        calc_amount = alt.expr.if_(label == "End", window_sum_amount, amount)
+        calc_text_amount = (
+            alt.expr.if_((label != "Begin") & (label != "End") & calc_amount > 0, "+", "")
+            + calc_amount
+        )
 
-    # The "base_chart" defines the transform_window, transform_calculate, and X axis
-    base_chart = alt.Chart(source).transform_window(
-        window_sum_amount="sum(amount)",
-        window_lead_label="lead(label)",
-    ).transform_calculate(
-        calc_lead=alt.expr.if_((window_lead_label == None), label, window_lead_label),
-        calc_prev_sum=calc_prev_sum,
-        calc_amount=calc_amount,
-        calc_text_amount=calc_text_amount,
-        calc_center=(window_sum_amount + calc_prev_sum) / 2,
-        calc_sum_dec=alt.expr.if_(window_sum_amount < calc_prev_sum, window_sum_amount, ""),
-        calc_sum_inc=alt.expr.if_(window_sum_amount > calc_prev_sum, window_sum_amount, ""),
-    ).encode(
-        x=alt.X("label:O", axis=alt.Axis(title="Months", labelAngle=0), sort=None)
-    )
+        # The "base_chart" defines the transform_window, transform_calculate, and X axis
+        base_chart = alt.Chart(source).transform_window(
+            window_sum_amount="sum(amount)",
+            window_lead_label="lead(label)",
+        ).transform_calculate(
+            calc_lead=alt.expr.if_((window_lead_label == None), label, window_lead_label),
+            calc_prev_sum=calc_prev_sum,
+            calc_amount=calc_amount,
+            calc_text_amount=calc_text_amount,
+            calc_center=(window_sum_amount + calc_prev_sum) / 2,
+            calc_sum_dec=alt.expr.if_(window_sum_amount < calc_prev_sum, window_sum_amount, ""),
+            calc_sum_inc=alt.expr.if_(window_sum_amount > calc_prev_sum, window_sum_amount, ""),
+        ).encode(
+            x=alt.X("label:O", axis=alt.Axis(title="Months", labelAngle=0), sort=None)
+        )
 
-    color_coding = (
-        alt.when((label == "Begin") | (label == "End"))
-        .then(alt.value("#878d96"))
-        .when(calc_amount < 0)
-        .then(alt.value("#fa4d56"))
-        .otherwise(alt.value("#24a148"))
-    )
+        color_coding = (
+            alt.when((label == "Begin") | (label == "End"))
+            .then(alt.value("#878d96"))
+            .when(calc_amount < 0)
+            .then(alt.value("#fa4d56"))
+            .otherwise(alt.value("#24a148"))
+        )
 
-    bar = base_chart.mark_bar(size=45).encode(
-        y=alt.Y("calc_prev_sum:Q", title="Amount"),
-        y2=alt.Y2("window_sum_amount:Q"),
-        color=color_coding,
-    )
+        bar = base_chart.mark_bar(size=45).encode(
+            y=alt.Y("calc_prev_sum:Q", title="Amount"),
+            y2=alt.Y2("window_sum_amount:Q"),
+            color=color_coding,
+        )
 
-    # The "rule" chart is for the horizontal lines that connect the bars
-    rule = base_chart.mark_rule(xOffset=-22.5, x2Offset=22.5).encode(
-        y="window_sum_amount:Q",
-        x2="calc_lead",
-    )
+        # The "rule" chart is for the horizontal lines that connect the bars
+        rule = base_chart.mark_rule(xOffset=-22.5, x2Offset=22.5).encode(
+            y="window_sum_amount:Q",
+            x2="calc_lead",
+        )
 
-    # Add values as text
-    text_pos_values_top_of_bar = base_chart.mark_text(baseline="bottom", dy=-4).encode(
-        text=alt.Text("calc_sum_inc:N"),
-        y="calc_sum_inc:Q",
-    )
-    text_neg_values_bot_of_bar = base_chart.mark_text(baseline="top", dy=4).encode(
-        text=alt.Text("calc_sum_dec:N"),
-        y="calc_sum_dec:Q",
-    )
-    text_bar_values_mid_of_bar = base_chart.mark_text(baseline="middle").encode(
-        text=alt.Text("calc_text_amount:N"),
-        y="calc_center:Q",
-        color=alt.value("white"),
-    )
+        # Add values as text
+        text_pos_values_top_of_bar = base_chart.mark_text(baseline="bottom", dy=-4).encode(
+            text=alt.Text("calc_sum_inc:N"),
+            y="calc_sum_inc:Q",
+        )
+        text_neg_values_bot_of_bar = base_chart.mark_text(baseline="top", dy=4).encode(
+            text=alt.Text("calc_sum_dec:N"),
+            y="calc_sum_dec:Q",
+        )
+        text_bar_values_mid_of_bar = base_chart.mark_text(baseline="middle").encode(
+            text=alt.Text("calc_text_amount:N"),
+            y="calc_center:Q",
+            color=alt.value("white"),
+        )
 
-    alt.layer(
-        bar,
-        rule,
-        text_pos_values_top_of_bar,
-        text_neg_values_bot_of_bar,
-        text_bar_values_mid_of_bar
-    ).properties(
-        width=800,
-        height=450
-    )# No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(
+            bar,
+            rule,
+            text_pos_values_top_of_bar,
+            text_neg_values_bot_of_bar,
+            text_bar_values_mid_of_bar
+        ).properties(
+            width=800,
+            height=450
+        )# No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Method syntax
+            :sync: method
 
-            data = [
-                {"label": "Begin", "amount": 4000},
-                {"label": "Jan", "amount": 1707},
-                {"label": "Feb", "amount": -1425},
-                {"label": "Mar", "amount": -1030},
-                {"label": "Apr", "amount": 1812},
-                {"label": "May", "amount": -1067},
-                {"label": "Jun", "amount": -1481},
-                {"label": "Jul", "amount": 1228},
-                {"label": "Aug", "amount": 1176},
-                {"label": "Sep", "amount": 1146},
-                {"label": "Oct", "amount": 1205},
-                {"label": "Nov", "amount": -1388},
-                {"label": "Dec", "amount": 1492},
-                {"label": "End", "amount": 0},
-            ]
-            source = pd.DataFrame(data)
-
-            # Define frequently referenced fields
-            amount = alt.datum.amount
-            label = alt.datum.label
-            window_lead_label = alt.datum.window_lead_label
-            window_sum_amount = alt.datum.window_sum_amount
-
-            # Define frequently referenced/long expressions
-            calc_prev_sum = alt.expr.if_(label == "End", 0, window_sum_amount - amount)
-            calc_amount = alt.expr.if_(label == "End", window_sum_amount, amount)
-            calc_text_amount = (
-                alt.expr.if_((label != "Begin") & (label != "End") & calc_amount > 0, "+", "")
-                + calc_amount
-            )
-
-            # The "base_chart" defines the transform_window, transform_calculate, and X axis
-            base_chart = alt.Chart(source).transform_window(
-                window_sum_amount="sum(amount)",
-                window_lead_label="lead(label)",
-            ).transform_calculate(
-                calc_lead=alt.expr.if_((window_lead_label == None), label, window_lead_label),
-                calc_prev_sum=calc_prev_sum,
-                calc_amount=calc_amount,
-                calc_text_amount=calc_text_amount,
-                calc_center=(window_sum_amount + calc_prev_sum) / 2,
-                calc_sum_dec=alt.expr.if_(window_sum_amount < calc_prev_sum, window_sum_amount, ""),
-                calc_sum_inc=alt.expr.if_(window_sum_amount > calc_prev_sum, window_sum_amount, ""),
-            ).encode(
-                x=alt.X("label:O", axis=alt.Axis(title="Months", labelAngle=0), sort=None)
-            )
-
-            color_coding = (
-                alt.when((label == "Begin") | (label == "End"))
-                .then(alt.value("#878d96"))
-                .when(calc_amount < 0)
-                .then(alt.value("#fa4d56"))
-                .otherwise(alt.value("#24a148"))
-            )
-
-            bar = base_chart.mark_bar(size=45).encode(
-                y=alt.Y("calc_prev_sum:Q", title="Amount"),
-                y2=alt.Y2("window_sum_amount:Q"),
-                color=color_coding,
-            )
-
-            # The "rule" chart is for the horizontal lines that connect the bars
-            rule = base_chart.mark_rule(xOffset=-22.5, x2Offset=22.5).encode(
-                y="window_sum_amount:Q",
-                x2="calc_lead",
-            )
-
-            # Add values as text
-            text_pos_values_top_of_bar = base_chart.mark_text(baseline="bottom", dy=-4).encode(
-                text=alt.Text("calc_sum_inc:N"),
-                y="calc_sum_inc:Q",
-            )
-            text_neg_values_bot_of_bar = base_chart.mark_text(baseline="top", dy=4).encode(
-                text=alt.Text("calc_sum_dec:N"),
-                y="calc_sum_dec:Q",
-            )
-            text_bar_values_mid_of_bar = base_chart.mark_text(baseline="middle").encode(
-                text=alt.Text("calc_text_amount:N"),
-                y="calc_center:Q",
-                color=alt.value("white"),
-            )
-
-            alt.layer(
-                bar,
-                rule,
-                text_pos_values_top_of_bar,
-                text_neg_values_bot_of_bar,
-                text_bar_values_mid_of_bar
-            ).properties(
-                width=800,
-                height=450
-            )
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import pandas as pd
+                import altair as alt
+                import pandas as pd
 
-            data = [
-                {"label": "Begin", "amount": 4000},
-                {"label": "Jan", "amount": 1707},
-                {"label": "Feb", "amount": -1425},
-                {"label": "Mar", "amount": -1030},
-                {"label": "Apr", "amount": 1812},
-                {"label": "May", "amount": -1067},
-                {"label": "Jun", "amount": -1481},
-                {"label": "Jul", "amount": 1228},
-                {"label": "Aug", "amount": 1176},
-                {"label": "Sep", "amount": 1146},
-                {"label": "Oct", "amount": 1205},
-                {"label": "Nov", "amount": -1388},
-                {"label": "Dec", "amount": 1492},
-                {"label": "End", "amount": 0},
-            ]
-            source = pd.DataFrame(data)
+                data = [
+                    {"label": "Begin", "amount": 4000},
+                    {"label": "Jan", "amount": 1707},
+                    {"label": "Feb", "amount": -1425},
+                    {"label": "Mar", "amount": -1030},
+                    {"label": "Apr", "amount": 1812},
+                    {"label": "May", "amount": -1067},
+                    {"label": "Jun", "amount": -1481},
+                    {"label": "Jul", "amount": 1228},
+                    {"label": "Aug", "amount": 1176},
+                    {"label": "Sep", "amount": 1146},
+                    {"label": "Oct", "amount": 1205},
+                    {"label": "Nov", "amount": -1388},
+                    {"label": "Dec", "amount": 1492},
+                    {"label": "End", "amount": 0},
+                ]
+                source = pd.DataFrame(data)
 
-            # Define frequently referenced fields
-            amount = alt.datum.amount
-            label = alt.datum.label
-            window_lead_label = alt.datum.window_lead_label
-            window_sum_amount = alt.datum.window_sum_amount
+                # Define frequently referenced fields
+                amount = alt.datum.amount
+                label = alt.datum.label
+                window_lead_label = alt.datum.window_lead_label
+                window_sum_amount = alt.datum.window_sum_amount
 
-            # Define frequently referenced/long expressions
-            calc_prev_sum = alt.expr.if_(label == "End", 0, window_sum_amount - amount)
-            calc_amount = alt.expr.if_(label == "End", window_sum_amount, amount)
-            calc_text_amount = (
-                alt.expr.if_((label != "Begin") & (label != "End") & calc_amount > 0, "+", "")
-                + calc_amount
-            )
+                # Define frequently referenced/long expressions
+                calc_prev_sum = alt.expr.if_(label == "End", 0, window_sum_amount - amount)
+                calc_amount = alt.expr.if_(label == "End", window_sum_amount, amount)
+                calc_text_amount = (
+                    alt.expr.if_((label != "Begin") & (label != "End") & calc_amount > 0, "+", "")
+                    + calc_amount
+                )
 
-            # The "base_chart" defines the transform_window, transform_calculate, and X axis
-            base_chart = alt.Chart(source).transform_window(
-                window_sum_amount="sum(amount)",
-                window_lead_label="lead(label)",
-            ).transform_calculate(
-                calc_lead=alt.expr.if_((window_lead_label == None), label, window_lead_label),
-                calc_prev_sum=calc_prev_sum,
-                calc_amount=calc_amount,
-                calc_text_amount=calc_text_amount,
-                calc_center=(window_sum_amount + calc_prev_sum) / 2,
-                calc_sum_dec=alt.expr.if_(window_sum_amount < calc_prev_sum, window_sum_amount, ""),
-                calc_sum_inc=alt.expr.if_(window_sum_amount > calc_prev_sum, window_sum_amount, ""),
-            ).encode(
-                x=alt.X("label:O", axis=alt.Axis(title="Months", labelAngle=0), sort=None)
-            )
+                # The "base_chart" defines the transform_window, transform_calculate, and X axis
+                base_chart = alt.Chart(source).transform_window(
+                    window_sum_amount="sum(amount)",
+                    window_lead_label="lead(label)",
+                ).transform_calculate(
+                    calc_lead=alt.expr.if_((window_lead_label == None), label, window_lead_label),
+                    calc_prev_sum=calc_prev_sum,
+                    calc_amount=calc_amount,
+                    calc_text_amount=calc_text_amount,
+                    calc_center=(window_sum_amount + calc_prev_sum) / 2,
+                    calc_sum_dec=alt.expr.if_(window_sum_amount < calc_prev_sum, window_sum_amount, ""),
+                    calc_sum_inc=alt.expr.if_(window_sum_amount > calc_prev_sum, window_sum_amount, ""),
+                ).encode(
+                    x=alt.X("label:O", axis=alt.Axis(title="Months", labelAngle=0), sort=None)
+                )
 
-            color_coding = (
-                alt.when((label == "Begin") | (label == "End"))
-                .then(alt.value("#878d96"))
-                .when(calc_amount < 0)
-                .then(alt.value("#fa4d56"))
-                .otherwise(alt.value("#24a148"))
-            )
+                color_coding = (
+                    alt.when((label == "Begin") | (label == "End"))
+                    .then(alt.value("#878d96"))
+                    .when(calc_amount < 0)
+                    .then(alt.value("#fa4d56"))
+                    .otherwise(alt.value("#24a148"))
+                )
 
-            bar = base_chart.mark_bar(size=45).encode(
-                y=alt.Y("calc_prev_sum:Q", title="Amount"),
-                y2=alt.Y2("window_sum_amount:Q"),
-                color=color_coding,
-            )
+                bar = base_chart.mark_bar(size=45).encode(
+                    y=alt.Y("calc_prev_sum:Q", title="Amount"),
+                    y2=alt.Y2("window_sum_amount:Q"),
+                    color=color_coding,
+                )
 
-            # The "rule" chart is for the horizontal lines that connect the bars
-            rule = base_chart.mark_rule(xOffset=-22.5, x2Offset=22.5).encode(
-                y="window_sum_amount:Q",
-                x2="calc_lead",
-            )
+                # The "rule" chart is for the horizontal lines that connect the bars
+                rule = base_chart.mark_rule(xOffset=-22.5, x2Offset=22.5).encode(
+                    y="window_sum_amount:Q",
+                    x2="calc_lead",
+                )
 
-            # Add values as text
-            text_pos_values_top_of_bar = base_chart.mark_text(baseline="bottom", dy=-4).encode(
-                text=alt.Text("calc_sum_inc:N"),
-                y="calc_sum_inc:Q",
-            )
-            text_neg_values_bot_of_bar = base_chart.mark_text(baseline="top", dy=4).encode(
-                text=alt.Text("calc_sum_dec:N"),
-                y="calc_sum_dec:Q",
-            )
-            text_bar_values_mid_of_bar = base_chart.mark_text(baseline="middle").encode(
-                text=alt.Text("calc_text_amount:N"),
-                y="calc_center:Q",
-                color=alt.value("white"),
-            )
+                # Add values as text
+                text_pos_values_top_of_bar = base_chart.mark_text(baseline="bottom", dy=-4).encode(
+                    text=alt.Text("calc_sum_inc:N"),
+                    y="calc_sum_inc:Q",
+                )
+                text_neg_values_bot_of_bar = base_chart.mark_text(baseline="top", dy=4).encode(
+                    text=alt.Text("calc_sum_dec:N"),
+                    y="calc_sum_dec:Q",
+                )
+                text_bar_values_mid_of_bar = base_chart.mark_text(baseline="middle").encode(
+                    text=alt.Text("calc_text_amount:N"),
+                    y="calc_center:Q",
+                    color=alt.value("white"),
+                )
 
-            alt.layer(
-                bar,
-                rule,
-                text_pos_values_top_of_bar,
-                text_neg_values_bot_of_bar,
-                text_bar_values_mid_of_bar
-            ).properties(
-                width=800,
-                height=450
-            )# No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.layer(
+                    bar,
+                    rule,
+                    text_pos_values_top_of_bar,
+                    text_neg_values_bot_of_bar,
+                    text_bar_values_mid_of_bar
+                ).properties(
+                    width=800,
+                    height=450
+                )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+
+                data = [
+                    {"label": "Begin", "amount": 4000},
+                    {"label": "Jan", "amount": 1707},
+                    {"label": "Feb", "amount": -1425},
+                    {"label": "Mar", "amount": -1030},
+                    {"label": "Apr", "amount": 1812},
+                    {"label": "May", "amount": -1067},
+                    {"label": "Jun", "amount": -1481},
+                    {"label": "Jul", "amount": 1228},
+                    {"label": "Aug", "amount": 1176},
+                    {"label": "Sep", "amount": 1146},
+                    {"label": "Oct", "amount": 1205},
+                    {"label": "Nov", "amount": -1388},
+                    {"label": "Dec", "amount": 1492},
+                    {"label": "End", "amount": 0},
+                ]
+                source = pd.DataFrame(data)
+
+                # Define frequently referenced fields
+                amount = alt.datum.amount
+                label = alt.datum.label
+                window_lead_label = alt.datum.window_lead_label
+                window_sum_amount = alt.datum.window_sum_amount
+
+                # Define frequently referenced/long expressions
+                calc_prev_sum = alt.expr.if_(label == "End", 0, window_sum_amount - amount)
+                calc_amount = alt.expr.if_(label == "End", window_sum_amount, amount)
+                calc_text_amount = (
+                    alt.expr.if_((label != "Begin") & (label != "End") & calc_amount > 0, "+", "")
+                    + calc_amount
+                )
+
+                # The "base_chart" defines the transform_window, transform_calculate, and X axis
+                base_chart = alt.Chart(source).transform_window(
+                    window_sum_amount="sum(amount)",
+                    window_lead_label="lead(label)",
+                ).transform_calculate(
+                    calc_lead=alt.expr.if_((window_lead_label == None), label, window_lead_label),
+                    calc_prev_sum=calc_prev_sum,
+                    calc_amount=calc_amount,
+                    calc_text_amount=calc_text_amount,
+                    calc_center=(window_sum_amount + calc_prev_sum) / 2,
+                    calc_sum_dec=alt.expr.if_(window_sum_amount < calc_prev_sum, window_sum_amount, ""),
+                    calc_sum_inc=alt.expr.if_(window_sum_amount > calc_prev_sum, window_sum_amount, ""),
+                ).encode(
+                    x=alt.X("label:O", axis=alt.Axis(title="Months", labelAngle=0), sort=None)
+                )
+
+                color_coding = (
+                    alt.when((label == "Begin") | (label == "End"))
+                    .then(alt.value("#878d96"))
+                    .when(calc_amount < 0)
+                    .then(alt.value("#fa4d56"))
+                    .otherwise(alt.value("#24a148"))
+                )
+
+                bar = base_chart.mark_bar(size=45).encode(
+                    y=alt.Y("calc_prev_sum:Q", title="Amount"),
+                    y2=alt.Y2("window_sum_amount:Q"),
+                    color=color_coding,
+                )
+
+                # The "rule" chart is for the horizontal lines that connect the bars
+                rule = base_chart.mark_rule(xOffset=-22.5, x2Offset=22.5).encode(
+                    y="window_sum_amount:Q",
+                    x2="calc_lead",
+                )
+
+                # Add values as text
+                text_pos_values_top_of_bar = base_chart.mark_text(baseline="bottom", dy=-4).encode(
+                    text=alt.Text("calc_sum_inc:N"),
+                    y="calc_sum_inc:Q",
+                )
+                text_neg_values_bot_of_bar = base_chart.mark_text(baseline="top", dy=4).encode(
+                    text=alt.Text("calc_sum_dec:N"),
+                    y="calc_sum_dec:Q",
+                )
+                text_bar_values_mid_of_bar = base_chart.mark_text(baseline="middle").encode(
+                    text=alt.Text("calc_text_amount:N"),
+                    y="calc_center:Q",
+                    color=alt.value("white"),
+                )
+
+                alt.layer(
+                    bar,
+                    rule,
+                    text_pos_values_top_of_bar,
+                    text_neg_values_bot_of_bar,
+                    text_bar_values_mid_of_bar
+                ).properties(
+                    width=800,
+                    height=450
+                )# No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

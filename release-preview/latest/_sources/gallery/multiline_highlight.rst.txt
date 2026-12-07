@@ -15,106 +15,122 @@ It is adapted from the Vega-Lite example found at
 https://bl.ocks.org/amitkaps/fe4238e716db53930b2f1a70d3401701
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xei0oCAA5pRVJDKLkmOtfgEsDAUAg6EEsghaCganQGAByLE4rAHBJwAm6VoyVRCKAMBQEqBkOyxVQEky6WhYRyyFAMAAqcDwWB6uwW0SMWHkiIAwpRHLioO9-F0uOIYNQRDVxa8QAAPQnfLAzAWU3WvMiEpCIfwzACK5r1i01qmyhOZrJsMwAcgTdWLXsSbvJJVd7I4AUFpB9VFhpuqpFr4xbFtR9NIUFbEXE1CKagAGHqvNXKIRCTGOZR2YGphbgqEwqHoEtcG3p0lo2Q650LBpNSgMABsBYLAdBCxh3LkTDDWAjcCjU-jao1yZ7vagCAAXlgGIi6pRxDUAH4N6GwlBqqjHnN5+M8Lpq6g3uANK41O+qfMcJ-j3XBnIADUIDLlAurYCgeBwLQvQIBMQRBLQ1ZYIhjBMMwiEONiiHMHMryDFwwq0CCQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    highlight = alt.selection_point(on='pointerover',
-                              fields=['symbol'], nearest=True)
+        highlight = alt.selection_point(on='pointerover',
+                                  fields=['symbol'], nearest=True)
 
-    base = alt.Chart(source).encode(
-        x='date:T',
-        y='price:Q',
-        color='symbol:N'
-    )
+        base = alt.Chart(source).encode(
+            x='date:T',
+            y='price:Q',
+            color='symbol:N'
+        )
 
-    points = base.mark_circle().encode(
-        opacity=alt.value(0)
-    ).add_params(
-        highlight
-    ).properties(
-        width=600
-    )
+        points = base.mark_circle().encode(
+            opacity=alt.value(0)
+        ).add_params(
+            highlight
+        ).properties(
+            width=600
+        )
 
-    lines = base.mark_line().encode(
-        size=alt.when(~highlight).then(alt.value(1)).otherwise(alt.value(3))
-    )
+        lines = base.mark_line().encode(
+            size=alt.when(~highlight).then(alt.value(1)).otherwise(alt.value(3))
+        )
 
-    points + lines
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        points + lines
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.stocks()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            highlight = alt.selection_point(on='pointerover', fields=['symbol'], nearest=True)
-
-            base = alt.Chart(source).encode(
-                x='date:T',
-                y='price:Q',
-                color='symbol:N'
-            )
-
-            points = base.mark_circle().encode(
-                opacity=alt.value(0)
-            ).add_params(
-                highlight
-            ).properties(
-                width=600
-            )
-
-            lines = base.mark_line().encode(
-                size=alt.when(~highlight).then(alt.value(1)).otherwise(alt.value(3))
-            )
-
-            points + lines
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.stocks()
+
+                highlight = alt.selection_point(on='pointerover', fields=['symbol'], nearest=True)
+
+                base = alt.Chart(source).encode(
+                    x='date:T',
+                    y='price:Q',
+                    color='symbol:N'
+                )
+
+                points = base.mark_circle().encode(
+                    opacity=alt.value(0)
+                ).add_params(
+                    highlight
+                ).properties(
+                    width=600
+                )
+
+                lines = base.mark_line().encode(
+                    size=alt.when(~highlight).then(alt.value(1)).otherwise(alt.value(3))
+                )
+
+                points + lines
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.stocks()
+            .. code:: python
 
-            highlight = alt.selection_point(on='pointerover',
-                                      fields=['symbol'], nearest=True)
 
-            base = alt.Chart(source).encode(
-                x='date:T',
-                y='price:Q',
-                color='symbol:N'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            points = base.mark_circle().encode(
-                opacity=alt.value(0)
-            ).add_params(
-                highlight
-            ).properties(
-                width=600
-            )
+                source = data.stocks()
 
-            lines = base.mark_line().encode(
-                size=alt.when(~highlight).then(alt.value(1)).otherwise(alt.value(3))
-            )
+                highlight = alt.selection_point(on='pointerover',
+                                          fields=['symbol'], nearest=True)
 
-            points + lines
+                base = alt.Chart(source).encode(
+                    x='date:T',
+                    y='price:Q',
+                    color='symbol:N'
+                )
+
+                points = base.mark_circle().encode(
+                    opacity=alt.value(0)
+                ).add_params(
+                    highlight
+                ).properties(
+                    width=600
+                )
+
+                lines = base.mark_line().encode(
+                    size=alt.when(~highlight).then(alt.value(1)).otherwise(alt.value(3))
+                )
+
+                points + lines
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -12,66 +12,82 @@ Bar Chart with Labels
 This example shows a basic horizontal bar chart with labels created with Altair.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXyr2L0KFw-vKPGlx1lFgXaZpV7RIxYeTrLgAYUojhQNSg738XS44hg1BENV2rwWAA8GAByP4AlAE7TYnFkFpkAFwGYAeR0FNeKCwuJQhOJFwJFJ6ILB9kcAGsgqC4NMQABqECgq6CuAi1nsmpqBAAc1ohNUWFapN0QnxACY+YtsCg8HBaL0EBMgkFaMo7Fg7YwmMw7Q4ELQ7cw5q9Blw4HhaECgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
 
-    source = data.wheat()
+        source = data.wheat()
 
-    base = alt.Chart(source).encode(
-        x='wheat',
-        y="year:O",
-        text='wheat'
-    )
-    base.mark_bar() + base.mark_text(align='left', dx=2)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        base = alt.Chart(source).encode(
+            x='wheat',
+            y="year:O",
+            text='wheat'
+        )
+        base.mark_bar() + base.mark_text(align='left', dx=2)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
 
 
-            source = data.wheat()
-
-            base = alt.Chart(source).encode(
-                x='wheat',
-                y="year:O",
-                text='wheat'
-            )
-            base.mark_bar() + base.mark_text(align='left', dx=2)
+                import altair as alt
+                from altair.datasets import data
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                source = data.wheat()
 
-        .. code:: python
+                base = alt.Chart(source).encode(
+                    x='wheat',
+                    y="year:O",
+                    text='wheat'
+                )
+                base.mark_bar() + base.mark_text(align='left', dx=2)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
 
 
-            source = data.wheat()
+                import altair as alt
+                from altair.datasets import data
 
-            base = alt.Chart(source).encode(
-                x='wheat',
-                y="year:O",
-                text='wheat'
-            )
-            base.mark_bar() + base.mark_text(align='left', dx=2)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                source = data.wheat()
+
+                base = alt.Chart(source).encode(
+                    x='wheat',
+                    y="year:O",
+                    text='wheat'
+                )
+                base.mark_bar() + base.mark_text(align='left', dx=2)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

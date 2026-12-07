@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Global Deaths from Natural Disasters &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Global Deaths from Natural Disasters &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -454,13 +455,19 @@
   <section id="global-deaths-from-natural-disasters">
 <span id="gallery-natural-disasters"></span><h1>Global Deaths from Natural Disasters<a class="headerlink" href="#global-deaths-from-natural-disasters" title="Link to this heading">#</a></h1>
 <p>This example shows a proportional symbols visualization of deaths from natural disasters by year and type.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGq7uRihYOBQLh4OCqF6LdZcADClEcKBqUHe-i6XBQcAMUFa2TsQVaCHUgJqu1eCyh3zwdi4AFFaCgECgyCAAIRMADklUCIFoF1BamEfygAKBbJJIFR+QA1kFpB9VFhiaTFtR9NJGQwAAxcAAc2jFryFB0lWAYbOiXhgkrZeqVC0N1GNAHVGs0eDbbfbjQB5VUMsiargAFjFqPEMGoIkVtqhAA0amyAJpYRwzAAqbJ6ttJaIZ8pqADk6FhM1nFlxYGoFUJDppaAwFGyeNqAJzN61sgBMGqbbJMXXdSqhCfjtPpjJm+Yz+ttOZQecLtGL06V5fuNXxASELQAIsmqMZdCqWlBKToQNkRHBTSJYOI3LQAOYZgekqEAZQQAC8FWzdxdKFAMwAIpTqWZYVnmGKPiaCgaroHYAKwahqfbLtmY55r+e4AaBYEgFw8oPneNQwKoyAABJYAgD6UCgnBwSA2JwA4dFslAz5oVC0I2NkI50n6E4ZgRWBERIBZFv2aFWDY9JIPWaGvMwo4CfmOgKZC6hcKm1jqMgNTMEmKapmeTEsaaACkCYcXhxwoFpOmyfpf77sBJk4hcpoAH7sSWSomC+qJIAcYg5DIUBRkqDRNJQDCBkhL6vJQVE0XRHBdgliwYSaUKprmCrqQsAIAB50cwADiqjUNE-LOQBjEHEc+a8hiqggNugrCnINQ8M2yHEF2PAAOxdGpNkntEWUtKmSXQF+WDnhMVDzdEeDROa83YEFsjiDcIBLXt1AaK1Ij-iA4Z4HSIAhSAZDJnAujREyjJiAtApQP8gKjXhBgwDQV5sRoOSilmvnisMdD4g+oJYEEyhFe4w5odWDgIHWABiahXBlhUIJaUAMBjqhY2h1CtK0Vx0TwGohuDtCQ9DsPw1AcZoQ+iBboTxOvKi4Z09RDNxDIdQRaSnomguWAhmK2AoKCtC9AgExBEEPJ2DDQSMEwzDKyjtDK8wcyvIMXBwBd0xoEAA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="natural_disasters-rst-altair-plot-0">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axisX": {"grid": false}, "axisY": {"domain": false, "offset": 10, "ticks": false}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/disasters.csv"}, "mark": {"type": "circle", "opacity": 0.8, "stroke": "black", "strokeOpacity": 0.4, "strokeWidth": 1}, "encoding": {"color": {"field": "Entity", "legend": null, "type": "nominal"}, "size": {"field": "Deaths", "legend": {"clipHeight": 30, "format": "s", "title": "Deaths"}, "scale": {"range": [0, 2500]}, "type": "quantitative"}, "tooltip": [{"field": "Entity", "type": "nominal"}, {"field": "Year", "format": "%Y", "type": "temporal"}, {"field": "Deaths", "format": "~s", "type": "quantitative"}], "x": {"field": "Year", "scale": {"domain": ["1899", "2018"]}, "title": null, "type": "temporal"}, "y": {"field": "Entity", "sort": {"field": "Deaths", "op": "sum", "order": "descending"}, "title": null, "type": "nominal"}}, "height": 320, "title": {"text": "Global Deaths from Natural Disasters (1900-2017)", "anchor": "start", "subtitle": "The size of the bubble represents the total death count per year, by type of disaster"}, "transform": [{"filter": "(datum.Entity !== 'All natural disasters')"}], "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axisX": {"grid": false}, "axisY": {"domain": false, "offset": 10, "ticks": false}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/disasters.csv"}, "mark": {"type": "circle", "opacity": 0.8, "stroke": "black", "strokeOpacity": 0.4, "strokeWidth": 1}, "encoding": {"color": {"field": "Entity", "legend": null, "type": "nominal"}, "size": {"field": "Deaths", "legend": {"clipHeight": 30, "format": "s", "title": "Deaths"}, "scale": {"range": [0, 2500]}, "type": "quantitative"}, "tooltip": [{"field": "Entity", "type": "nominal"}, {"field": "Year", "format": "%Y", "type": "temporal"}, {"field": "Deaths", "format": "~s", "type": "quantitative"}], "x": {"field": "Year", "scale": {"domain": ["1899", "2018"]}, "title": null, "type": "temporal"}, "y": {"field": "Entity", "sort": {"field": "Deaths", "op": "sum", "order": "descending"}, "title": null, "type": "nominal"}}, "height": 320, "title": {"text": "Global Deaths from Natural Disasters (1900-2017)", "anchor": "start", "subtitle": "The size of the bubble represents the total death count per year, by type of disaster"}, "transform": [{"filter": "(datum.Entity !== 'All natural disasters')"}], "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -575,7 +582,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Atmospheric CO2 Concentration &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Atmospheric CO2 Concentration &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -455,13 +456,19 @@
 <span id="gallery-co2-concentration"></span><h1>Atmospheric CO2 Concentration<a class="headerlink" href="#atmospheric-co2-concentration" title="Link to this heading">#</a></h1>
 <p>This example is a fully developed line chart that uses a window transformation.
 It was inspired by <a class="reference external" href="https://www.datawrapper.de/_/OHgEm/">Gregor Aisch’s work at datawrapper</a>.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsPUAExBGB0fy0FBwC4IOhcPBwVQvRbRIxYeTrLgAYUojhQNV2rwWUHe-m0uLxKAQKFUWBaaMcsXoABFIQAPRrIhD0KjIyooZweShYbACV5dLhggxQVrZOyAtQwDoXLA4vGLMhYRwtVWOGrfPB2Lj0hVdIWLEVi2gSqUy1RyrwoRUk14iGDKEQtVqqaxwbUXXVcTVwcAgHgABiNJNN4PNkrg0ud1vldqVyugcawQiC3ypzG9KF9-pAAFIg6GQABqEA1Zygyg530Gu1dMA8P5h4WiyMWmNBBoSah1JPK1qEKAoDMKhgAciHcBHQTiajwitgajTY4bE+JyZAXlnmcnO9H89Ui5qy8p6czXQ3DsWBJyDAUAG82jJVEJmDMWGfV5mdCxsiIcAfiwRggm4tAAObMAAviYm7JhBBx4Eg0RkA+E5Oi6WATnBN4LPsyh2FSCgAHJ0FguhkbQWBmG2ZqdrGsoJvayriEIDADsmzA6nq067gqjAMEwPFcN+F4CQA-CAU7DigE7GluwEiQea7IkJwk+nqYmqSAUkTge8l4YswG0B0qgKSa4ZcOIQIiJxryogAGjUzDaZmMwAIrdEZryiuSlIuQAmmqAbslYID0lgzoiN5W6+coLJQDUZIwAA1mioSggwfBdPByqooFLlogA8n8nmxXFCx+RSirMCVfwgECUjiGKZJ0Es9AlHYFWVaJqY1AAXgK1AMAAYmoVw9MK8ILKo7JqSAiJXPYjipUEc3UdM1lSNQdlGaiGUel63FRVhMzFT1cV9Sup4wPyREtA4EEOJdW5cJSEFsTUVFYFNlkknaTK5EwS1YNttmKoDKAaiFMwkd5JIjliQT5kwUPtuK0bSkO6gCvZxwoOcuZ6mxgnSXxclWfka1QzUoMbVmVhIAjrxsSjIXyOj9FY0EON2l6N6oiJpNCdJBlU6tQS0-T80tLEKBWN1PQkjUDNltAGg5Ozjjq2z-oik1Q4QTCWBS1gQP4wsagIBBtAtJSrQoDoRlCEy2V5XiQhoRwVlIAcYg5DISUNE0lAMAAbMGwa6PyNuUNDHAAOwAKx-Qs2C5nAtC9AgExBEEtCEabQRk8w+cOOy+cfiSgxcHAeC0NMaBAA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="co2_concentration-rst-altair-plot-0">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}, "text": {"align": "left", "dx": 1, "dy": 3}}, "layer": [{"mark": {"type": "line"}, "encoding": {"color": {"field": "decade", "legend": null, "scale": {"scheme": "magma"}, "type": "ordinal"}, "x": {"axis": {"tickCount": 11, "title": "Year into Decade"}, "field": "scaled_date", "type": "quantitative"}, "y": {"field": "CO2", "scale": {"zero": false}, "title": "CO2 concentration in ppm", "type": "quantitative"}}, "title": "Carbon Dioxide in the Atmosphere", "transform": [{"calculate": "year(datum.Date)", "as": "year"}, {"calculate": "floor(datum.year / 10)", "as": "decade"}, {"calculate": "(datum.year % 10) + (month(datum.Date)/12)", "as": "scaled_date"}, {"window": [{"op": "first_value", "field": "scaled_date", "as": "first_date"}, {"op": "last_value", "field": "scaled_date", "as": "last_date"}], "frame": [null, null], "groupby": ["decade"], "sort": [{"field": "scaled_date", "order": "ascending"}]}, {"calculate": "datum.first_date === datum.scaled_date ? 'first' : datum.last_date === datum.scaled_date ? 'last' : null", "as": "end"}]}, {"mark": {"type": "text", "baseline": "top"}, "encoding": {"text": {"field": "year", "type": "nominal"}, "x": {"axis": {"tickCount": 11, "title": "Year into Decade"}, "field": "scaled_date", "type": "quantitative"}, "y": {"field": "CO2", "scale": {"zero": false}, "title": "CO2 concentration in ppm", "type": "quantitative"}}, "title": "Carbon Dioxide in the Atmosphere", "transform": [{"calculate": "year(datum.Date)", "as": "year"}, {"calculate": "floor(datum.year / 10)", "as": "decade"}, {"calculate": "(datum.year % 10) + (month(datum.Date)/12)", "as": "scaled_date"}, {"window": [{"op": "first_value", "field": "scaled_date", "as": "first_date"}, {"op": "last_value", "field": "scaled_date", "as": "last_date"}], "frame": [null, null], "groupby": ["decade"], "sort": [{"field": "scaled_date", "order": "ascending"}]}, {"calculate": "datum.first_date === datum.scaled_date ? 'first' : datum.last_date === datum.scaled_date ? 'last' : null", "as": "end"}, {"filter": "(datum.end === 'first')"}]}, {"mark": {"type": "text", "baseline": "bottom"}, "encoding": {"text": {"field": "year", "type": "nominal"}, "x": {"axis": {"tickCount": 11, "title": "Year into Decade"}, "field": "scaled_date", "type": "quantitative"}, "y": {"field": "CO2", "scale": {"zero": false}, "title": "CO2 concentration in ppm", "type": "quantitative"}}, "title": "Carbon Dioxide in the Atmosphere", "transform": [{"calculate": "year(datum.Date)", "as": "year"}, {"calculate": "floor(datum.year / 10)", "as": "decade"}, {"calculate": "(datum.year % 10) + (month(datum.Date)/12)", "as": "scaled_date"}, {"window": [{"op": "first_value", "field": "scaled_date", "as": "first_date"}, {"op": "last_value", "field": "scaled_date", "as": "last_date"}], "frame": [null, null], "groupby": ["decade"], "sort": [{"field": "scaled_date", "order": "ascending"}]}, {"calculate": "datum.first_date === datum.scaled_date ? 'first' : datum.last_date === datum.scaled_date ? 'last' : null", "as": "end"}, {"filter": "(datum.end === 'last')"}]}], "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/co2-concentration.csv"}, "height": 375, "width": 600, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}, "text": {"align": "left", "dx": 1, "dy": 3}}, "layer": [{"mark": {"type": "line"}, "encoding": {"color": {"field": "decade", "legend": null, "scale": {"scheme": "magma"}, "type": "ordinal"}, "x": {"axis": {"tickCount": 11, "title": "Year into Decade"}, "field": "scaled_date", "type": "quantitative"}, "y": {"field": "CO2", "scale": {"zero": false}, "title": "CO2 concentration in ppm", "type": "quantitative"}}, "title": "Carbon Dioxide in the Atmosphere", "transform": [{"calculate": "year(datum.Date)", "as": "year"}, {"calculate": "floor(datum.year / 10)", "as": "decade"}, {"calculate": "(datum.year % 10) + (month(datum.Date)/12)", "as": "scaled_date"}, {"window": [{"op": "first_value", "field": "scaled_date", "as": "first_date"}, {"op": "last_value", "field": "scaled_date", "as": "last_date"}], "frame": [null, null], "groupby": ["decade"], "sort": [{"field": "scaled_date", "order": "ascending"}]}, {"calculate": "datum.first_date === datum.scaled_date ? 'first' : datum.last_date === datum.scaled_date ? 'last' : null", "as": "end"}]}, {"mark": {"type": "text", "baseline": "top"}, "encoding": {"text": {"field": "year", "type": "nominal"}, "x": {"axis": {"tickCount": 11, "title": "Year into Decade"}, "field": "scaled_date", "type": "quantitative"}, "y": {"field": "CO2", "scale": {"zero": false}, "title": "CO2 concentration in ppm", "type": "quantitative"}}, "title": "Carbon Dioxide in the Atmosphere", "transform": [{"calculate": "year(datum.Date)", "as": "year"}, {"calculate": "floor(datum.year / 10)", "as": "decade"}, {"calculate": "(datum.year % 10) + (month(datum.Date)/12)", "as": "scaled_date"}, {"window": [{"op": "first_value", "field": "scaled_date", "as": "first_date"}, {"op": "last_value", "field": "scaled_date", "as": "last_date"}], "frame": [null, null], "groupby": ["decade"], "sort": [{"field": "scaled_date", "order": "ascending"}]}, {"calculate": "datum.first_date === datum.scaled_date ? 'first' : datum.last_date === datum.scaled_date ? 'last' : null", "as": "end"}, {"filter": "(datum.end === 'first')"}]}, {"mark": {"type": "text", "baseline": "bottom"}, "encoding": {"text": {"field": "year", "type": "nominal"}, "x": {"axis": {"tickCount": 11, "title": "Year into Decade"}, "field": "scaled_date", "type": "quantitative"}, "y": {"field": "CO2", "scale": {"zero": false}, "title": "CO2 concentration in ppm", "type": "quantitative"}}, "title": "Carbon Dioxide in the Atmosphere", "transform": [{"calculate": "year(datum.Date)", "as": "year"}, {"calculate": "floor(datum.year / 10)", "as": "decade"}, {"calculate": "(datum.year % 10) + (month(datum.Date)/12)", "as": "scaled_date"}, {"window": [{"op": "first_value", "field": "scaled_date", "as": "first_date"}, {"op": "last_value", "field": "scaled_date", "as": "last_date"}], "frame": [null, null], "groupby": ["decade"], "sort": [{"field": "scaled_date", "order": "ascending"}]}, {"calculate": "datum.first_date === datum.scaled_date ? 'first' : datum.last_date === datum.scaled_date ? 'last' : null", "as": "end"}, {"filter": "(datum.end === 'last')"}]}], "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/co2-concentration.csv"}, "height": 375, "width": 600, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -597,7 +604,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

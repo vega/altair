@@ -12,114 +12,130 @@ Violin Plot
 This example shows how to make a Violin Plot using Altair's density transform.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLxyhcAMKUjig1jxrDRxQaa6BpNSgMHgABihXS4KDgBigrWydiCkigCBQZBqu1eCwA5ABZBCqWRBMRwIIAcTUqjoBO0ePxRiCDAUxNJ5MpNLpDN0BIxWLIBJMTPxiywAA8UOIUOyAKy6BVQsXM14AcwOeCQ0TI7IJAHlEBqELRRcy4fkANZBRxYZQ1bIyWjygk0RAALzoGlUBLh4hg1BEuIlC3WXAAGjVBeJMdiZgBFf3qsNcKAaGDWmP+V1YOApsP4rjLMJYGoAOToWB6Rde8KxZMr1drdYWXGUUvcNS80QCUAYADE1FddHE1HhZOzVbotY0hyOsLoUAgswOACpwSddcVhiMATRjJLJUAp+d5gToSf9u4lEY+NmyMeNCFNtBmFZvqfD6k+Njwdi0M+Jpmh+hZtiA6b6NItAajUsLfsWlAOiIcA1CuKBki+coMASsQoFYdiMiAvYBNhrq4fhhHEaRqgAArKEIbiwQwCGvHCQa0K0r54NgQRxDIdShmGGYHNaWAMFWtBYJazLYCgvG0L0CATEEQS0ModhYGpjBMMwakOGaanMHMryDFwW5AT0QA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    alt.Chart(data.cars()).transform_density(
-        'Miles_per_Gallon',
-        as_=['Miles_per_Gallon', 'density'],
-        extent=[5, 50],
-        groupby=['Origin']
-    ).mark_area(orient='horizontal').encode(
-        y='Miles_per_Gallon:Q',
-        color='Origin:N',
-        x=alt.X(
-            'density:Q',
-            stack='center',
-            impute=None,
-            title=None,
-            axis=alt.Axis(labels=False, values=[0],grid=False, ticks=True),
-        ),
-        column=alt.Column(
-            'Origin:N',
-            header=alt.Header(
-                titleOrient='bottom',
-                labelOrient='bottom',
-                labelPadding=0,
+        alt.Chart(data.cars()).transform_density(
+            'Miles_per_Gallon',
+            as_=['Miles_per_Gallon', 'density'],
+            extent=[5, 50],
+            groupby=['Origin']
+        ).mark_area(orient='horizontal').encode(
+            y='Miles_per_Gallon:Q',
+            color='Origin:N',
+            x=alt.X(
+                'density:Q',
+                stack='center',
+                impute=None,
+                title=None,
+                axis=alt.Axis(labels=False, values=[0],grid=False, ticks=True),
             ),
-        )
-    ).properties(
-        width=100
-    ).configure_facet(
-        spacing=0
-    ).configure_view(
-        stroke=None
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            alt.Chart(data.cars(), width=100).transform_density(
-                'Miles_per_Gallon',
-                as_=['Miles_per_Gallon', 'density'],
-                extent=[5, 50],
-                groupby=['Origin']
-            ).mark_area(orient='horizontal').encode(
-                alt.X('density:Q')
-                    .stack('center')
-                    .impute(None)
-                    .title(None)
-                    .axis(labels=False, values=[0], grid=False, ticks=True),
-                alt.Y('Miles_per_Gallon:Q'),
-                alt.Color('Origin:N'),
-                alt.Column('Origin:N')
-                    .spacing(0)
-                    .header(titleOrient='bottom', labelOrient='bottom', labelPadding=0)
-            ).configure_view(
-                stroke=None
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            alt.Chart(data.cars()).transform_density(
-                'Miles_per_Gallon',
-                as_=['Miles_per_Gallon', 'density'],
-                extent=[5, 50],
-                groupby=['Origin']
-            ).mark_area(orient='horizontal').encode(
-                y='Miles_per_Gallon:Q',
-                color='Origin:N',
-                x=alt.X(
-                    'density:Q',
-                    stack='center',
-                    impute=None,
-                    title=None,
-                    axis=alt.Axis(labels=False, values=[0],grid=False, ticks=True),
+            column=alt.Column(
+                'Origin:N',
+                header=alt.Header(
+                    titleOrient='bottom',
+                    labelOrient='bottom',
+                    labelPadding=0,
                 ),
-                column=alt.Column(
-                    'Origin:N',
-                    header=alt.Header(
-                        titleOrient='bottom',
-                        labelOrient='bottom',
-                        labelPadding=0,
-                    ),
-                )
-            ).properties(
-                width=100
-            ).configure_facet(
-                spacing=0
-            ).configure_view(
-                stroke=None
             )
+        ).properties(
+            width=100
+        ).configure_facet(
+            spacing=0
+        ).configure_view(
+            stroke=None
+        )
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                alt.Chart(data.cars(), width=100).transform_density(
+                    'Miles_per_Gallon',
+                    as_=['Miles_per_Gallon', 'density'],
+                    extent=[5, 50],
+                    groupby=['Origin']
+                ).mark_area(orient='horizontal').encode(
+                    alt.X('density:Q')
+                        .stack('center')
+                        .impute(None)
+                        .title(None)
+                        .axis(labels=False, values=[0], grid=False, ticks=True),
+                    alt.Y('Miles_per_Gallon:Q'),
+                    alt.Color('Origin:N'),
+                    alt.Column('Origin:N')
+                        .spacing(0)
+                        .header(titleOrient='bottom', labelOrient='bottom', labelPadding=0)
+                ).configure_view(
+                    stroke=None
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                alt.Chart(data.cars()).transform_density(
+                    'Miles_per_Gallon',
+                    as_=['Miles_per_Gallon', 'density'],
+                    extent=[5, 50],
+                    groupby=['Origin']
+                ).mark_area(orient='horizontal').encode(
+                    y='Miles_per_Gallon:Q',
+                    color='Origin:N',
+                    x=alt.X(
+                        'density:Q',
+                        stack='center',
+                        impute=None,
+                        title=None,
+                        axis=alt.Axis(labels=False, values=[0],grid=False, ticks=True),
+                    ),
+                    column=alt.Column(
+                        'Origin:N',
+                        header=alt.Header(
+                            titleOrient='bottom',
+                            labelOrient='bottom',
+                            labelPadding=0,
+                        ),
+                    )
+                ).properties(
+                    width=100
+                ).configure_facet(
+                    spacing=0
+                ).configure_view(
+                    stroke=None
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

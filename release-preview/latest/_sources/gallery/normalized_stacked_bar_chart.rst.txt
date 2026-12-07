@@ -12,56 +12,72 @@ Normalized Stacked Bar Chart
 This is an example of a normalized stacked bar chart using data which contains crop yields over different regions and different years in the 1930s.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMjTF6LdZcADClEcKBqUHe-i69kcAGsgn84NMuOIYNQRDVdq8FgAPBhggAaNQA5FA8HYamQZKohF1KYioBoYMiasxaNkHKoEAAvRJdbQEwlkBiUuKOGQoMiUsWExY41TZKVQBAoLCU8U9V7YFB4OC0XoICZBIK0ZR2LCWxhMZiWhwIWiW5hzV6DLhwPC0YFAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley()
+        source = data.barley()
 
-    alt.Chart(source).mark_bar().encode(
-        x=alt.X('sum(yield)', stack="normalize"),
-        y='variety',
-        color='site'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x=alt.X('sum(yield)', stack="normalize"),
+            y='variety',
+            color='site'
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.barley()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar().encode(
-                x=alt.X('sum(yield)').stack("normalize"),
-                y='variety',
-                color='site'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.barley()
+
+                alt.Chart(source).mark_bar().encode(
+                    x=alt.X('sum(yield)').stack("normalize"),
+                    y='variety',
+                    color='site'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.barley()
+            .. code:: python
 
-            alt.Chart(source).mark_bar().encode(
-                x=alt.X('sum(yield)', stack="normalize"),
-                y='variety',
-                color='site'
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.barley()
+
+                alt.Chart(source).mark_bar().encode(
+                    x=alt.X('sum(yield)', stack="normalize"),
+                    y='variety',
+                    color='site'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

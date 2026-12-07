@@ -14,169 +14,185 @@ It uses a slider widget that is bound to the year to visualize the age
 distribution over time.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxZEV4oBB0Lh4OCqF6LKCqRpYODydZcaIICTIgDmQTgBlRWBqdmRDB4AA4AKwABl0DgAHgwAEyk+m6KAoUQE0k9V5XVRYGAoIJkLCOeHqLic7mAuhBLLIlA1WjKOxYBgAcn5jiVulaMlUQigDAUKoFcCVJm0u1e5otlqtlqREgYUJhcF0cTUeEVdPpPTNIGiRiwQpQXAAwpRHDKoO9-F0uMohEJJY55VAat6OQExXzDd7oyhMbQoK1snYgpr1LCU1bRTzM45s1xcwYC0WgjA1DAOhccanFtiJLCGAisJSkGcEK0pgjvng7CKh4wmDxdEqALJqLDqkBKgBiWAcXKV7MW0ZH1DEORkye7CwaTUotLJ2d6rxgNmyQVga4DXAAyq2uTUhEOTRaD1Fc1w3bdd3Ak0r2tOCFjzbFQOAHhWgAdjQ6IABYIOALAOAwmAaWNL1Xi5VpciYX0rnrPMmzgYtS2ZOAK0tScLmnLhexEOEGCYSC93XOtxBfERWItBEAE0aiVZRsRmAB5A8Y0pdwagAOToLAulNK0EQADRkqBpxqMRTy5WYAEUD1g156wQFB-yVP4O3FWgbPgkARXuGSRFgcQ3FoVED10tjhSDV8WKVbjYRmdSPPgkU-xxF9VDfD8LNsxYuC5biNK0w8FmjfIAGsgl9FjjwOM9AVkGpAUcxUBPA0jFjxOMuXkaisC4ETqDE2CpJkuSsEU5TlFU5NNNobTQok4UABUhxlWT5OsnS61KoJmUpGUqtPWFauTG9mjpVqEIQVFKEon0-VoxtCwYksEDLFjBuFKcZxi3j+NXfdhKkfquz04VpNW0alOjCa1Om2b3sDQylWMuxTKwcztJmdb7MamSXIBIF3I2kHAwitKou+uLlIylLIvfZLo1ygL8pmwqQGKxwyoq6Zfmqw6L3qhyuWVP713O45AxfKQLhqciUApRohC5XRECuuXoH0aQgoYYlWewFBQVoXox0mII5QVIIgnnFgLYcZELeYOZXkGLg4DwWhpjQIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.population.url
+        source = data.population.url
 
-    slider = alt.binding_range(min=1850, max=2000, step=10)
-    select_year = alt.selection_point(name='year', fields=['year'],
-                                       bind=slider, value=2000)
+        slider = alt.binding_range(min=1850, max=2000, step=10)
+        select_year = alt.selection_point(name='year', fields=['year'],
+                                           bind=slider, value=2000)
 
-    base = alt.Chart(source).add_params(
-        select_year
-    ).transform_filter(
-        select_year
-    ).transform_calculate(
-        gender=alt.expr.if_(alt.datum.sex == 1, 'Male', 'Female')
-    ).properties(
-        width=250
-    )
-
-
-    color_scale = alt.Scale(domain=['Male', 'Female'],
-                            range=['#1f77b4', '#e377c2'])
-
-    left = base.transform_filter(
-        alt.datum.gender == 'Female'
-    ).encode(
-        y=alt.Y('age:O', axis=None),
-        x=alt.X('sum(people):Q',
-                title='population',
-                sort=alt.SortOrder('descending')),
-        color=alt.Color('gender:N', scale=color_scale, legend=None)
-    ).mark_bar().properties(title='Female')
-
-    middle = base.encode(
-        y=alt.Y('age:O', axis=None),
-        text=alt.Text('age:Q'),
-    ).mark_text().properties(width=20)
-
-    right = base.transform_filter(
-        alt.datum.gender == 'Male'
-    ).encode(
-        y=alt.Y('age:O', axis=None),
-        x=alt.X('sum(people):Q', title='population'),
-        color=alt.Color('gender:N', scale=color_scale, legend=None)
-    ).mark_bar().properties(title='Male')
-
-    alt.concat(left, middle, right, spacing=5)
+        base = alt.Chart(source).add_params(
+            select_year
+        ).transform_filter(
+            select_year
+        ).transform_calculate(
+            gender=alt.expr.if_(alt.datum.sex == 1, 'Male', 'Female')
+        ).properties(
+            width=250
+        )
 
 
-.. tab-set::
+        color_scale = alt.Scale(domain=['Male', 'Female'],
+                                range=['#1f77b4', '#e377c2'])
 
-    .. tab-item:: Method syntax
-        :sync: method
+        left = base.transform_filter(
+            alt.datum.gender == 'Female'
+        ).encode(
+            y=alt.Y('age:O', axis=None),
+            x=alt.X('sum(people):Q',
+                    title='population',
+                    sort=alt.SortOrder('descending')),
+            color=alt.Color('gender:N', scale=color_scale, legend=None)
+        ).mark_bar().properties(title='Female')
 
-        .. code:: python
+        middle = base.encode(
+            y=alt.Y('age:O', axis=None),
+            text=alt.Text('age:Q'),
+        ).mark_text().properties(width=20)
 
+        right = base.transform_filter(
+            alt.datum.gender == 'Male'
+        ).encode(
+            y=alt.Y('age:O', axis=None),
+            x=alt.X('sum(people):Q', title='population'),
+            color=alt.Color('gender:N', scale=color_scale, legend=None)
+        ).mark_bar().properties(title='Male')
 
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.population.url
-
-            slider = alt.binding_range(min=1850, max=2000, step=10)
-            select_year = alt.selection_point(name='year', fields=['year'],
-                                               bind=slider, value=2000)
-
-            base = alt.Chart(source).add_params(
-                select_year
-            ).transform_filter(
-                select_year
-            ).transform_calculate(
-                gender=alt.expr.if_(alt.datum.sex == 1, 'Male', 'Female')
-            ).properties(
-                width=250
-            )
-
-
-            color_scale = alt.Scale(domain=['Male', 'Female'],
-                                    range=['#1f77b4', '#e377c2'])
-
-            left = base.transform_filter(
-                alt.datum.gender == 'Female'
-            ).encode(
-                alt.Y('age:O').axis(None),
-                alt.X('sum(people):Q')
-                    .title('population')
-                    .sort('descending'),
-                alt.Color('gender:N')
-                    .scale(color_scale)
-                    .legend(None)
-            ).mark_bar().properties(title='Female')
-
-            middle = base.encode(
-                alt.Y('age:O').axis(None),
-                alt.Text('age:Q'),
-            ).mark_text().properties(width=20)
-
-            right = base.transform_filter(
-                alt.datum.gender == 'Male'
-            ).encode(
-                alt.Y('age:O').axis(None),
-                alt.X('sum(people):Q').title('population'),
-                alt.Color('gender:N').scale(color_scale).legend(None)
-            ).mark_bar().properties(title='Male')
-
-            alt.concat(left, middle, right, spacing=5)
+        alt.concat(left, middle, right, spacing=5)
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+    .. tab-set::
 
-        .. code:: python
+        .. tab-item:: Method syntax
+            :sync: method
 
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.population.url
-
-            slider = alt.binding_range(min=1850, max=2000, step=10)
-            select_year = alt.selection_point(name='year', fields=['year'],
-                                               bind=slider, value=2000)
-
-            base = alt.Chart(source).add_params(
-                select_year
-            ).transform_filter(
-                select_year
-            ).transform_calculate(
-                gender=alt.expr.if_(alt.datum.sex == 1, 'Male', 'Female')
-            ).properties(
-                width=250
-            )
+            .. code:: python
 
 
-            color_scale = alt.Scale(domain=['Male', 'Female'],
-                                    range=['#1f77b4', '#e377c2'])
+                import altair as alt
+                from altair.datasets import data
 
-            left = base.transform_filter(
-                alt.datum.gender == 'Female'
-            ).encode(
-                y=alt.Y('age:O', axis=None),
-                x=alt.X('sum(people):Q',
-                        title='population',
-                        sort=alt.SortOrder('descending')),
-                color=alt.Color('gender:N', scale=color_scale, legend=None)
-            ).mark_bar().properties(title='Female')
+                source = data.population.url
 
-            middle = base.encode(
-                y=alt.Y('age:O', axis=None),
-                text=alt.Text('age:Q'),
-            ).mark_text().properties(width=20)
+                slider = alt.binding_range(min=1850, max=2000, step=10)
+                select_year = alt.selection_point(name='year', fields=['year'],
+                                                   bind=slider, value=2000)
 
-            right = base.transform_filter(
-                alt.datum.gender == 'Male'
-            ).encode(
-                y=alt.Y('age:O', axis=None),
-                x=alt.X('sum(people):Q', title='population'),
-                color=alt.Color('gender:N', scale=color_scale, legend=None)
-            ).mark_bar().properties(title='Male')
+                base = alt.Chart(source).add_params(
+                    select_year
+                ).transform_filter(
+                    select_year
+                ).transform_calculate(
+                    gender=alt.expr.if_(alt.datum.sex == 1, 'Male', 'Female')
+                ).properties(
+                    width=250
+                )
 
-            alt.concat(left, middle, right, spacing=5)
+
+                color_scale = alt.Scale(domain=['Male', 'Female'],
+                                        range=['#1f77b4', '#e377c2'])
+
+                left = base.transform_filter(
+                    alt.datum.gender == 'Female'
+                ).encode(
+                    alt.Y('age:O').axis(None),
+                    alt.X('sum(people):Q')
+                        .title('population')
+                        .sort('descending'),
+                    alt.Color('gender:N')
+                        .scale(color_scale)
+                        .legend(None)
+                ).mark_bar().properties(title='Female')
+
+                middle = base.encode(
+                    alt.Y('age:O').axis(None),
+                    alt.Text('age:Q'),
+                ).mark_text().properties(width=20)
+
+                right = base.transform_filter(
+                    alt.datum.gender == 'Male'
+                ).encode(
+                    alt.Y('age:O').axis(None),
+                    alt.X('sum(people):Q').title('population'),
+                    alt.Color('gender:N').scale(color_scale).legend(None)
+                ).mark_bar().properties(title='Male')
+
+                alt.concat(left, middle, right, spacing=5)
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.population.url
+
+                slider = alt.binding_range(min=1850, max=2000, step=10)
+                select_year = alt.selection_point(name='year', fields=['year'],
+                                                   bind=slider, value=2000)
+
+                base = alt.Chart(source).add_params(
+                    select_year
+                ).transform_filter(
+                    select_year
+                ).transform_calculate(
+                    gender=alt.expr.if_(alt.datum.sex == 1, 'Male', 'Female')
+                ).properties(
+                    width=250
+                )
+
+
+                color_scale = alt.Scale(domain=['Male', 'Female'],
+                                        range=['#1f77b4', '#e377c2'])
+
+                left = base.transform_filter(
+                    alt.datum.gender == 'Female'
+                ).encode(
+                    y=alt.Y('age:O', axis=None),
+                    x=alt.X('sum(people):Q',
+                            title='population',
+                            sort=alt.SortOrder('descending')),
+                    color=alt.Color('gender:N', scale=color_scale, legend=None)
+                ).mark_bar().properties(title='Female')
+
+                middle = base.encode(
+                    y=alt.Y('age:O', axis=None),
+                    text=alt.Text('age:Q'),
+                ).mark_text().properties(width=20)
+
+                right = base.transform_filter(
+                    alt.datum.gender == 'Male'
+                ).encode(
+                    y=alt.Y('age:O', axis=None),
+                    x=alt.X('sum(people):Q', title='population'),
+                    color=alt.Color('gender:N', scale=color_scale, legend=None)
+                ).mark_bar().properties(title='Male')
+
+                alt.concat(left, middle, right, spacing=5)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

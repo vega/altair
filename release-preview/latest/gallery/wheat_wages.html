@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Wheat and Wages &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Wheat and Wages &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -456,13 +457,19 @@
 <p>A recreation of William Playfair’s classic chart visualizing
 the price of wheat, the wages of a mechanic, and the reigning British monarch.</p>
 <p>This is a more polished version of the simpler chart in <a class="reference internal" href="bar_and_line_with_dual_axis.html#gallery-bar-and-line-with-dual-axis"><span class="std std-ref">Bar Chart with Line on Dual Axis</span></a>.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQrsLrXDUdmvqmnCuyhpQWChy+6tCz8q9iyDRIxYIJ1ShYZ7ydZcADClEcKBq3w0XFB4JQXDwcFUXS4KDgBigrWydiCMDUMA6zywNTI4LgQXEQhaAGokXg7FxaY4QMyQABWbppf6A15BZy0RwwShyJhQ2HwxE-ex0SXSjFYnF4glEuAksmqCleFDUi7-EDUVqtV4oFo1GoAQjZHJgN3FdXB6koIAAZN7hM92VwEBIsAAPEAAUhAACYuiAAPwgYg8GYgHhxgBUMZ5IAAnALtKb-hbWtHbQ6ncNXXR3esvb7-ShA8GROGo7GE0mU2m47z8zoi4syC1+4WzYtQyzK1ANKteTVWQGOYykzzp7OUF0wNGB-8eqbAXAZQCgSCwc97I4ANZBQ81VoIQItYDKV86aB46hXrDP3N-7pcOILoiDUg4LFCAAaNTMFycAzAAigB0TBtByG0LQWBCAByihu497Es8LRYboKAIDAV7QqEtA2nyOKwGo1IAF5YNcDAAGJqK8XRjuOdzogAmtBqLPAh2G4VANSMS2YYMOmPHjpB0bQbBDISN08kgPu-yvDApF0EESLKPIZxcAAIj8bH4nYJq8YoYFmgA3jBdLMKmPAAGwAAyeQAvhptlObBrlpu5fK+f5vGBS5bkAOzeX59n-FFjjBTwMVhQltlJc5KVuQAHPFEULGYe5CosOl6bQQSqMGWDyKBtlynCOQ1BVCD6YZPS2ZecA3nAHTUjO1zfs+3mee+Q1flgADqjTNJ5XDubo1D6NIKDDgtMVdbxgFSNQIGQcpLldNtCxaYsjjgvIIrAsJ6L5Del3KDULqqNkz7KAALP4QjRO+K3KGtG1cFtu3ATZvGHTlcGIdxfFcIJzB1MoADmsiiadmlleB2DKNVtVBDwkK4z1N41RhL02O9zDAGN-2rQg60MJtmNPfjGFBNGxPgqT7PUmQADylrWgwxDRror3U8AACi0t5TweU7udCxWEgt6OMeN1iiqcBSlAvN3pNI003TOJAftEMKeoXBQcwM7whjRXwxBSnMIy6n2VCiNkI7nvW-xrsltaHuNdbbGPqo0EunYboelQMwAHIAaoWBoxINQJ3QWB0fq1L4rQaMMEo0ReOR75I5QjOJCY3GmsrICq0ExqhrkTBa+Kqr6w9TdhgigvC28smfboRLUQAyggzEMLmI90CgY-rSnLSM2oZEAebIF++ituho78OIyW0Z71CAAqvfQRK1mJ4KpWmg1vE1Ieci8m1+nk3VvJPTmbPv4T3+43zTmOZG5P2AStHuLdMb-C4Ega4YgcgyAkg0JolBp7eV0GCBAKNKA2k+t5KBiwqy0AfCjTEwIcJ4VIigJemcMK6BRogIQlE3pwBaKCKu74GGNAFgzJmC1ox8l0EIG4mhaDsU4tneyRCSFkKCHEGQdRWqfmNlqWgHhLrURvosTG2AmxwFoL0BAEwghBEvsCIIjAmDMBMQ4YMJjXKmkGFwfqtBphoCAA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="wheat_wages-rst-altair-plot-0">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": "transparent"}, "axis": {"domain": false, "gridColor": "white", "gridOpacity": 0.25, "title": null}}, "layer": [{"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/wheat.json"}, "mark": {"type": "bar", "fill": "#aaa", "stroke": "#999"}, "encoding": {"x": {"axis": {"format": "d", "tickCount": 5}, "bin": "binned", "field": "year", "scale": {"zero": false}, "type": "quantitative"}, "x2": {"field": "year_end"}, "y": {"axis": {"zindex": 1}, "field": "wheat", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"name": "data-387e0aaf0d4587ce456472e974cece47"}, "mark": {"type": "rule", "opacity": 0.7, "stroke": "#000", "strokeWidth": 0.6}, "encoding": {"x": {"field": "year", "type": "quantitative"}}}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/wheat.json"}, "mark": {"type": "area", "color": "#a4cedb", "opacity": 0.7}, "encoding": {"x": {"field": "year", "type": "quantitative"}, "y": {"field": "wages", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/wheat.json"}, "mark": {"type": "line", "color": "#000", "opacity": 0.7}, "encoding": {"x": {"field": "year", "type": "quantitative"}, "y": {"field": "wages", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/wheat.json"}, "mark": {"type": "line", "color": "#EE8182", "yOffset": -2}, "encoding": {"x": {"field": "year", "type": "quantitative"}, "y": {"field": "wages", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/monarchs.json"}, "mark": {"type": "bar", "stroke": "#000"}, "encoding": {"fill": {"field": "commonwealth", "legend": null, "scale": {"range": ["black", "white"]}, "type": "nominal"}, "x": {"field": "start", "type": "quantitative"}, "x2": {"field": "end"}, "y": {"field": "y", "type": "quantitative"}, "y2": {"field": "offset"}}, "transform": [{"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95", "as": "offset"}, {"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95", "as": "off2"}, {"calculate": "95", "as": "y"}, {"calculate": "+datum.start + (+datum.end - +datum.start)/2", "as": "x"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/monarchs.json"}, "mark": {"type": "text", "fontSize": 9, "fontStyle": "italic", "yOffset": 14}, "encoding": {"text": {"field": "name", "type": "nominal"}, "x": {"field": "x", "type": "quantitative"}, "y": {"field": "off2", "type": "quantitative"}}, "transform": [{"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95", "as": "offset"}, {"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95", "as": "off2"}, {"calculate": "95", "as": "y"}, {"calculate": "+datum.start + (+datum.end - +datum.start)/2", "as": "x"}]}], "height": 400, "width": 900, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-387e0aaf0d4587ce456472e974cece47": [{"year": 1600}, {"year": 1650}, {"year": 1700}, {"year": 1750}, {"year": 1800}]}};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": "transparent"}, "axis": {"domain": false, "gridColor": "white", "gridOpacity": 0.25, "title": null}}, "layer": [{"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/wheat.json"}, "mark": {"type": "bar", "fill": "#aaa", "stroke": "#999"}, "encoding": {"x": {"axis": {"format": "d", "tickCount": 5}, "bin": "binned", "field": "year", "scale": {"zero": false}, "type": "quantitative"}, "x2": {"field": "year_end"}, "y": {"axis": {"zindex": 1}, "field": "wheat", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"name": "data-387e0aaf0d4587ce456472e974cece47"}, "mark": {"type": "rule", "opacity": 0.7, "stroke": "#000", "strokeWidth": 0.6}, "encoding": {"x": {"field": "year", "type": "quantitative"}}}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/wheat.json"}, "mark": {"type": "area", "color": "#a4cedb", "opacity": 0.7}, "encoding": {"x": {"field": "year", "type": "quantitative"}, "y": {"field": "wages", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/wheat.json"}, "mark": {"type": "line", "color": "#000", "opacity": 0.7}, "encoding": {"x": {"field": "year", "type": "quantitative"}, "y": {"field": "wages", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/wheat.json"}, "mark": {"type": "line", "color": "#EE8182", "yOffset": -2}, "encoding": {"x": {"field": "year", "type": "quantitative"}, "y": {"field": "wages", "type": "quantitative"}}, "transform": [{"calculate": "+datum.year + 5", "as": "year_end"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/monarchs.json"}, "mark": {"type": "bar", "stroke": "#000"}, "encoding": {"fill": {"field": "commonwealth", "legend": null, "scale": {"range": ["black", "white"]}, "type": "nominal"}, "x": {"field": "start", "type": "quantitative"}, "x2": {"field": "end"}, "y": {"field": "y", "type": "quantitative"}, "y2": {"field": "offset"}}, "transform": [{"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95", "as": "offset"}, {"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95", "as": "off2"}, {"calculate": "95", "as": "y"}, {"calculate": "+datum.start + (+datum.end - +datum.start)/2", "as": "x"}]}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/monarchs.json"}, "mark": {"type": "text", "fontSize": 9, "fontStyle": "italic", "yOffset": 14}, "encoding": {"text": {"field": "name", "type": "nominal"}, "x": {"field": "x", "type": "quantitative"}, "y": {"field": "off2", "type": "quantitative"}}, "transform": [{"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95", "as": "offset"}, {"calculate": "((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95", "as": "off2"}, {"calculate": "95", "as": "y"}, {"calculate": "+datum.start + (+datum.end - +datum.start)/2", "as": "x"}]}], "height": 400, "width": 900, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-387e0aaf0d4587ce456472e974cece47": [{"year": 1600}, {"year": 1650}, {"year": 1700}, {"year": 1750}, {"year": 1800}]}};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -611,7 +618,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

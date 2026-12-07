@@ -14,239 +14,255 @@ Inspired by `Only An Ocean Between, 1943 <http://www.thomwhite.co.uk/?p=1303>`_.
 This is adapted from Vega-Lite example https://vega.github.io/editor/#/examples/vega-lite/isotype_bar_chart
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1CruXlwDeAHIYKFaCg4GRATMQICAOLYZ4gABCiA2tEBukBBgyaihMJgzxQqiwgIAvtpfn8FkCQXgwRC8XCEbkUQg0RiYdiHKpGQSUESSeTKVSaaDwZDoUysIjWezMVzcZK+QKyRSqQDgWKGZL4dKWajNOj5bQcTzJUgEABzKCq4V-UV08WM3Uyg0II2ck3cxkW6229WLB30iUwl36tmGjlYr2KmFQShYUT+gMgINOnXM5Fuj3R02M+OJpDJgNp7WhzOyyPGvOSgtJoUp1Oax1lqWuiPuqMKs1xhP1tUp0shtvhuWemu9wvF9VD50V7NdmM9wF1osNwfN4NzvVZjs57v5vtrgclzfp8s7yud6ve2tH6cis+tsO7se52+T-t2jW0rcZy8LjesYrve66nr+56AgAqiaKBYEIIAAMoaHBNpAcuyrEg+9pPsOMFsvBSEobIi4TsChJYWBM64Yy+FwQhyHPCR6G8hRgontREGtnRhGMahpEfuR-KURxj5cXhsG8cRaHjoJmHsd+gY0ZKPEMdJAnAfJ2E-lqEkEWpTEye+mlsdpSnibRkkGfxLFKqZVFibpln6URhkaRh9miThFkqVZrk2bJwG+jaDneU5vkuXxzGBcuwVmdSykwqp-nRcZsVWiFXk6S2en0SlRkHuaGXxU2PlJX5UUFUuPrFaF2V-uVkXqbZMJxXV5nhY1eWVe5h5Tu1CVldBFXNTFfVfo2s4Rd1o1peNx6KYNnXDU1bktSB-VZR1OXOTNa1jXem2LaVy3JT162riVU1dVJ+1zYd9aKSYPSUkI1AOO6chMAogJiHAUB0FGWmYnFmKXWYlLxsUWBBLAahYPI6xcIhBLEjUilvR9tAMJjhpQFt7y0JaWAMD8jYLICACyPBcAA7CAxA07TlDEAADFwAAcMDsxwDPswATCA7MAGx81wACsQtcKLbNcAAnNzYsy+zAAsDM8Or6swLLous5rquazwisGwLUv0yLUtyyz7Nc7Lat67L5tcLzjtS8LcQ0wres81LvMW-70uUALxtC1LGve7wHvy8bztS4LAd+4HNMcNzXDx77YuJy7ItxIznMhw77Ph2LPBB2nqd+27mdVzruf86nguy9nvBK2Las6wAXhix0U5T7f197lti-TNMa7LXNFyXU-s5LTdm9rpum6PIDL6v5cR43i+c238+y8X4-V3nzf17LkuT0fK-S+rEsgCfPsGzrUvtwHKsx+HsdM0-l8Ty358my3p8hYh0fnnOWrdQEL1-ofP+sc95vzFpLGmz8uBqxpsLVO7946-1jpPHmwCTY71ZvgtOU896Z0VrLLBLtP4+zzrTYB-Nt6yzAcQRhLCbaQKwWPf+ysUErxjvbG+nspaIPlqoQBrNxEW1YaoQu0tgHvw5obGOm8SHJzFoLZOBccE6KocQs+CCgGD0oRo0hqsKG4JIXnXWVi0HaNnv-BxEsLFQNYXTUxbj6FkLkWrVRviC5x1MTPSB79kGaIAUvXgxDVHcKscHORsTYnm2Hhg6esCbZfzzq-ORNjG7qIfjTcWqSTHSJ4W3LuW1LhUxpo3Aeod2bJJqSI1OZ8b5lJnm7VJEdkkZKLl0wJW8sF1JyYEx+eCI6hKHgHL2UD-ZVz6RM+p7jvF0xCaHPOWD26FOaXPc+y8Ol53fl4yxmzL6nJqVIvhRDjEPwyXbMWXszERPSc8jglz46XNEW8+51z1kwPtkrYpljm42ObvQm528HbbLga7MhGzD5NMofAn5V8JHyMHvfeWGd2Zy0ufbYhyCnHIPQQkjxpS4nOIhYI4lT9OFh0Ic8wRRsIXv14ayz5QtZFawxTfFFTiimkthYi6RSCgXYLHvsgBo9on0pKVEjFUz+GLLlc3LOayIUGOYS4gFKLVEkopVg3hiclHjwroY2JosLUVJ7jCSmxAVbPIFSQjeAy2nrxwRnOVTiB7Otdac+JvrTZeo0Q3JZQyv4BvTkGreYT+mDIjfKwNBrMnjNmc8yZ1yPW0LKXbM1EcjVmxDZYjWSCV6X15qKlZyCs4MpTt4wx9zYXB12RSyZcr0ErNieGlt2TXXv0rsElZqjE7DuaRHY+nrMUdpOUs5u78ilDrSaovRnaM6SorbwS5ftiHN3YbA5lTyu3QPLiU6u-zaXjqCUwreHMt2ctoQe5V5LVELsxUeuFtyokmI-To2J+Lv0wMTrEs+dKf370xXWrezdBHQd9rItRm7dnvOvo+neICDnmJWXOlNOjX5gdMcvExo872SKDdKiF2G56nxcUBwxMDwXPJiZrb90qf3LrFia6N+cWV0b4ePLuT1KQvUuCCVQ2RYaowRkwJGKN4bowDLjd0ON3p4wJgYYmpNARwEtNEGoPBhb820Pp1mRnxb8y6FGbTumeByxVtoDmPBtDCxVhZzEVmahyw4NoTz3mOCuZhO5uWjmeAcGCyrOWFmzCXGE4sJGABhSgjgUA1ABngG4WAuj2EcAAayCFkd0yXWgIECPBBgAAVOAeAsC6GoPoaQKAyAMEc9ABAHcSY8FZqzTL4gQQiHk+qJGAANGogIAAeMwADygJMvKFG+4GoAA5OgGWtpIwAJoje7JN6bXBZvzaW7QFbikkYACVqB1BG+JGYC2dsoDZGjA7R2AwycS2ITbS5rs7eJMTCQi3luZbhmjKGYgJPwy6Kt9QXA4s2GyO900n3MvffEEIP7h2AeSZqKJ8TgOnuLEy+CAwUBWjZDsEEBoEhzv9apKNhgWmDDZemN3AMlo4ChCQNERrP0LIsSi3jrgSBWd-Tu7IKnfwGhNEoAwcW4sTOKQTFaSgKAmsq1ZkJyk2AUBpdoL0BAEwghBFoB8GGQRGBMGYPrrG+vmBzEuIMLglXaDTDQEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame([
-          {'country': 'Great Britain', 'animal': 'cattle'},
-          {'country': 'Great Britain', 'animal': 'cattle'},
-          {'country': 'Great Britain', 'animal': 'cattle'},
-          {'country': 'Great Britain', 'animal': 'pigs'},
-          {'country': 'Great Britain', 'animal': 'pigs'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'Great Britain', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'cattle'},
-          {'country': 'United States', 'animal': 'pigs'},
-          {'country': 'United States', 'animal': 'pigs'},
-          {'country': 'United States', 'animal': 'pigs'},
-          {'country': 'United States', 'animal': 'pigs'},
-          {'country': 'United States', 'animal': 'pigs'},
-          {'country': 'United States', 'animal': 'pigs'},
-          {'country': 'United States', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'sheep'},
-          {'country': 'United States', 'animal': 'sheep'}
-        ])
+        source = pd.DataFrame([
+              {'country': 'Great Britain', 'animal': 'cattle'},
+              {'country': 'Great Britain', 'animal': 'cattle'},
+              {'country': 'Great Britain', 'animal': 'cattle'},
+              {'country': 'Great Britain', 'animal': 'pigs'},
+              {'country': 'Great Britain', 'animal': 'pigs'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'Great Britain', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'cattle'},
+              {'country': 'United States', 'animal': 'pigs'},
+              {'country': 'United States', 'animal': 'pigs'},
+              {'country': 'United States', 'animal': 'pigs'},
+              {'country': 'United States', 'animal': 'pigs'},
+              {'country': 'United States', 'animal': 'pigs'},
+              {'country': 'United States', 'animal': 'pigs'},
+              {'country': 'United States', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'sheep'},
+              {'country': 'United States', 'animal': 'sheep'}
+            ])
 
-    domains = ['person', 'cattle', 'pigs', 'sheep']
+        domains = ['person', 'cattle', 'pigs', 'sheep']
 
-    shape_scale = alt.Scale(
-        domain=domains,
-        range=[
-            'M1.7 -1.7h-0.8c0.3 -0.2 0.6 -0.5 0.6 -0.9c0 -0.6 -0.4 -1 -1 -1c-0.6 0 -1 0.4 -1 1c0 0.4 0.2 0.7 0.6 0.9h-0.8c-0.4 0 -0.7 0.3 -0.7 0.6v1.9c0 0.3 0.3 0.6 0.6 0.6h0.2c0 0 0 0.1 0 0.1v1.9c0 0.3 0.2 0.6 0.3 0.6h1.3c0.2 0 0.3 -0.3 0.3 -0.6v-1.8c0 0 0 -0.1 0 -0.1h0.2c0.3 0 0.6 -0.3 0.6 -0.6v-2c0.2 -0.3 -0.1 -0.6 -0.4 -0.6z',
-            'M4 -2c0 0 0.9 -0.7 1.1 -0.8c0.1 -0.1 -0.1 0.5 -0.3 0.7c-0.2 0.2 1.1 1.1 1.1 1.2c0 0.2 -0.2 0.8 -0.4 0.7c-0.1 0 -0.8 -0.3 -1.3 -0.2c-0.5 0.1 -1.3 1.6 -1.5 2c-0.3 0.4 -0.6 0.4 -0.6 0.4c0 0.1 0.3 1.7 0.4 1.8c0.1 0.1 -0.4 0.1 -0.5 0c0 0 -0.6 -1.9 -0.6 -1.9c-0.1 0 -0.3 -0.1 -0.3 -0.1c0 0.1 -0.5 1.4 -0.4 1.6c0.1 0.2 0.1 0.3 0.1 0.3c0 0 -0.4 0 -0.4 0c0 0 -0.2 -0.1 -0.1 -0.3c0 -0.2 0.3 -1.7 0.3 -1.7c0 0 -2.8 -0.9 -2.9 -0.8c-0.2 0.1 -0.4 0.6 -0.4 1c0 0.4 0.5 1.9 0.5 1.9l-0.5 0l-0.6 -2l0 -0.6c0 0 -1 0.8 -1 1c0 0.2 -0.2 1.3 -0.2 1.3c0 0 0.3 0.3 0.2 0.3c0 0 -0.5 0 -0.5 0c0 0 -0.2 -0.2 -0.1 -0.4c0 -0.1 0.2 -1.6 0.2 -1.6c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 0 -2.7 -0.2 -2.7c-0.1 0 -0.4 2 -0.4 2c0 0 0 0.2 -0.2 0.5c-0.1 0.4 -0.2 1.1 -0.2 1.1c0 0 -0.2 -0.1 -0.2 -0.2c0 -0.1 -0.1 -0.7 0 -0.7c0.1 -0.1 0.3 -0.8 0.4 -1.4c0 -0.6 0.2 -1.3 0.4 -1.5c0.1 -0.2 0.6 -0.4 0.6 -0.4z',
-            'M1.2 -2c0 0 0.7 0 1.2 0.5c0.5 0.5 0.4 0.6 0.5 0.6c0.1 0 0.7 0 0.8 0.1c0.1 0 0.2 0.2 0.2 0.2c0 0 -0.6 0.2 -0.6 0.3c0 0.1 0.4 0.9 0.6 0.9c0.1 0 0.6 0 0.6 0.1c0 0.1 0 0.7 -0.1 0.7c-0.1 0 -1.2 0.4 -1.5 0.5c-0.3 0.1 -1.1 0.5 -1.1 0.7c-0.1 0.2 0.4 1.2 0.4 1.2l-0.4 0c0 0 -0.4 -0.8 -0.4 -0.9c0 -0.1 -0.1 -0.3 -0.1 -0.3l-0.2 0l-0.5 1.3l-0.4 0c0 0 -0.1 -0.4 0 -0.6c0.1 -0.1 0.3 -0.6 0.3 -0.7c0 0 -0.8 0 -1.5 -0.1c-0.7 -0.1 -1.2 -0.3 -1.2 -0.2c0 0.1 -0.4 0.6 -0.5 0.6c0 0 0.3 0.9 0.3 0.9l-0.4 0c0 0 -0.4 -0.5 -0.4 -0.6c0 -0.1 -0.2 -0.6 -0.2 -0.5c0 0 -0.4 0.4 -0.6 0.4c-0.2 0.1 -0.4 0.1 -0.4 0.1c0 0 -0.1 0.6 -0.1 0.6l-0.5 0l0 -1c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 -0.7 -1.2 -0.6 -1.4c0.1 -0.1 0.1 -1.1 0.1 -1.1c0 0 -0.2 0.1 -0.2 0.1c0 0 0 0.9 0 1c0 0.1 -0.2 0.3 -0.3 0.3c-0.1 0 0 -0.5 0 -0.9c0 -0.4 0 -0.4 0.2 -0.6c0.2 -0.2 0.6 -0.3 0.8 -0.8c0.3 -0.5 1 -0.6 1 -0.6z',
-            'M-4.1 -0.5c0.2 0 0.2 0.2 0.5 0.2c0.3 0 0.3 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.4 -0.2c0.1 0 0.2 0.2 0.4 0.1c0.2 0 0.2 -0.2 0.4 -0.3c0.1 0 0.1 -0.1 0.4 0c0.3 0 0.3 -0.4 0.6 -0.4c0.3 0 0.6 -0.3 0.7 -0.2c0.1 0.1 1.4 1 1.3 1.4c-0.1 0.4 -0.3 0.3 -0.4 0.3c-0.1 0 -0.5 -0.4 -0.7 -0.2c-0.3 0.2 -0.1 0.4 -0.2 0.6c-0.1 0.1 -0.2 0.2 -0.3 0.4c0 0.2 0.1 0.3 0 0.5c-0.1 0.2 -0.3 0.2 -0.3 0.5c0 0.3 -0.2 0.3 -0.3 0.6c-0.1 0.2 0 0.3 -0.1 0.5c-0.1 0.2 -0.1 0.2 -0.2 0.3c-0.1 0.1 0.3 1.1 0.3 1.1l-0.3 0c0 0 -0.3 -0.9 -0.3 -1c0 -0.1 -0.1 -0.2 -0.3 -0.2c-0.2 0 -0.3 0.1 -0.4 0.4c0 0.3 -0.2 0.8 -0.2 0.8l-0.3 0l0.3 -1c0 0 0.1 -0.6 -0.2 -0.5c-0.3 0.1 -0.2 -0.1 -0.4 -0.1c-0.2 -0.1 -0.3 0.1 -0.4 0c-0.2 -0.1 -0.3 0.1 -0.5 0c-0.2 -0.1 -0.1 0 -0.3 0.3c-0.2 0.3 -0.4 0.3 -0.4 0.3l0.2 1.1l-0.3 0l-0.2 -1.1c0 0 -0.4 -0.6 -0.5 -0.4c-0.1 0.3 -0.1 0.4 -0.3 0.4c-0.1 -0.1 -0.2 1.1 -0.2 1.1l-0.3 0l0.2 -1.1c0 0 -0.3 -0.1 -0.3 -0.5c0 -0.3 0.1 -0.5 0.1 -0.7c0.1 -0.2 -0.1 -1 -0.2 -1.1c-0.1 -0.2 -0.2 -0.8 -0.2 -0.8c0 0 -0.1 -0.5 0.4 -0.8z'
-        ]
-    )
+        shape_scale = alt.Scale(
+            domain=domains,
+            range=[
+                'M1.7 -1.7h-0.8c0.3 -0.2 0.6 -0.5 0.6 -0.9c0 -0.6 -0.4 -1 -1 -1c-0.6 0 -1 0.4 -1 1c0 0.4 0.2 0.7 0.6 0.9h-0.8c-0.4 0 -0.7 0.3 -0.7 0.6v1.9c0 0.3 0.3 0.6 0.6 0.6h0.2c0 0 0 0.1 0 0.1v1.9c0 0.3 0.2 0.6 0.3 0.6h1.3c0.2 0 0.3 -0.3 0.3 -0.6v-1.8c0 0 0 -0.1 0 -0.1h0.2c0.3 0 0.6 -0.3 0.6 -0.6v-2c0.2 -0.3 -0.1 -0.6 -0.4 -0.6z',
+                'M4 -2c0 0 0.9 -0.7 1.1 -0.8c0.1 -0.1 -0.1 0.5 -0.3 0.7c-0.2 0.2 1.1 1.1 1.1 1.2c0 0.2 -0.2 0.8 -0.4 0.7c-0.1 0 -0.8 -0.3 -1.3 -0.2c-0.5 0.1 -1.3 1.6 -1.5 2c-0.3 0.4 -0.6 0.4 -0.6 0.4c0 0.1 0.3 1.7 0.4 1.8c0.1 0.1 -0.4 0.1 -0.5 0c0 0 -0.6 -1.9 -0.6 -1.9c-0.1 0 -0.3 -0.1 -0.3 -0.1c0 0.1 -0.5 1.4 -0.4 1.6c0.1 0.2 0.1 0.3 0.1 0.3c0 0 -0.4 0 -0.4 0c0 0 -0.2 -0.1 -0.1 -0.3c0 -0.2 0.3 -1.7 0.3 -1.7c0 0 -2.8 -0.9 -2.9 -0.8c-0.2 0.1 -0.4 0.6 -0.4 1c0 0.4 0.5 1.9 0.5 1.9l-0.5 0l-0.6 -2l0 -0.6c0 0 -1 0.8 -1 1c0 0.2 -0.2 1.3 -0.2 1.3c0 0 0.3 0.3 0.2 0.3c0 0 -0.5 0 -0.5 0c0 0 -0.2 -0.2 -0.1 -0.4c0 -0.1 0.2 -1.6 0.2 -1.6c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 0 -2.7 -0.2 -2.7c-0.1 0 -0.4 2 -0.4 2c0 0 0 0.2 -0.2 0.5c-0.1 0.4 -0.2 1.1 -0.2 1.1c0 0 -0.2 -0.1 -0.2 -0.2c0 -0.1 -0.1 -0.7 0 -0.7c0.1 -0.1 0.3 -0.8 0.4 -1.4c0 -0.6 0.2 -1.3 0.4 -1.5c0.1 -0.2 0.6 -0.4 0.6 -0.4z',
+                'M1.2 -2c0 0 0.7 0 1.2 0.5c0.5 0.5 0.4 0.6 0.5 0.6c0.1 0 0.7 0 0.8 0.1c0.1 0 0.2 0.2 0.2 0.2c0 0 -0.6 0.2 -0.6 0.3c0 0.1 0.4 0.9 0.6 0.9c0.1 0 0.6 0 0.6 0.1c0 0.1 0 0.7 -0.1 0.7c-0.1 0 -1.2 0.4 -1.5 0.5c-0.3 0.1 -1.1 0.5 -1.1 0.7c-0.1 0.2 0.4 1.2 0.4 1.2l-0.4 0c0 0 -0.4 -0.8 -0.4 -0.9c0 -0.1 -0.1 -0.3 -0.1 -0.3l-0.2 0l-0.5 1.3l-0.4 0c0 0 -0.1 -0.4 0 -0.6c0.1 -0.1 0.3 -0.6 0.3 -0.7c0 0 -0.8 0 -1.5 -0.1c-0.7 -0.1 -1.2 -0.3 -1.2 -0.2c0 0.1 -0.4 0.6 -0.5 0.6c0 0 0.3 0.9 0.3 0.9l-0.4 0c0 0 -0.4 -0.5 -0.4 -0.6c0 -0.1 -0.2 -0.6 -0.2 -0.5c0 0 -0.4 0.4 -0.6 0.4c-0.2 0.1 -0.4 0.1 -0.4 0.1c0 0 -0.1 0.6 -0.1 0.6l-0.5 0l0 -1c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 -0.7 -1.2 -0.6 -1.4c0.1 -0.1 0.1 -1.1 0.1 -1.1c0 0 -0.2 0.1 -0.2 0.1c0 0 0 0.9 0 1c0 0.1 -0.2 0.3 -0.3 0.3c-0.1 0 0 -0.5 0 -0.9c0 -0.4 0 -0.4 0.2 -0.6c0.2 -0.2 0.6 -0.3 0.8 -0.8c0.3 -0.5 1 -0.6 1 -0.6z',
+                'M-4.1 -0.5c0.2 0 0.2 0.2 0.5 0.2c0.3 0 0.3 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.4 -0.2c0.1 0 0.2 0.2 0.4 0.1c0.2 0 0.2 -0.2 0.4 -0.3c0.1 0 0.1 -0.1 0.4 0c0.3 0 0.3 -0.4 0.6 -0.4c0.3 0 0.6 -0.3 0.7 -0.2c0.1 0.1 1.4 1 1.3 1.4c-0.1 0.4 -0.3 0.3 -0.4 0.3c-0.1 0 -0.5 -0.4 -0.7 -0.2c-0.3 0.2 -0.1 0.4 -0.2 0.6c-0.1 0.1 -0.2 0.2 -0.3 0.4c0 0.2 0.1 0.3 0 0.5c-0.1 0.2 -0.3 0.2 -0.3 0.5c0 0.3 -0.2 0.3 -0.3 0.6c-0.1 0.2 0 0.3 -0.1 0.5c-0.1 0.2 -0.1 0.2 -0.2 0.3c-0.1 0.1 0.3 1.1 0.3 1.1l-0.3 0c0 0 -0.3 -0.9 -0.3 -1c0 -0.1 -0.1 -0.2 -0.3 -0.2c-0.2 0 -0.3 0.1 -0.4 0.4c0 0.3 -0.2 0.8 -0.2 0.8l-0.3 0l0.3 -1c0 0 0.1 -0.6 -0.2 -0.5c-0.3 0.1 -0.2 -0.1 -0.4 -0.1c-0.2 -0.1 -0.3 0.1 -0.4 0c-0.2 -0.1 -0.3 0.1 -0.5 0c-0.2 -0.1 -0.1 0 -0.3 0.3c-0.2 0.3 -0.4 0.3 -0.4 0.3l0.2 1.1l-0.3 0l-0.2 -1.1c0 0 -0.4 -0.6 -0.5 -0.4c-0.1 0.3 -0.1 0.4 -0.3 0.4c-0.1 -0.1 -0.2 1.1 -0.2 1.1l-0.3 0l0.2 -1.1c0 0 -0.3 -0.1 -0.3 -0.5c0 -0.3 0.1 -0.5 0.1 -0.7c0.1 -0.2 -0.1 -1 -0.2 -1.1c-0.1 -0.2 -0.2 -0.8 -0.2 -0.8c0 0 -0.1 -0.5 0.4 -0.8z'
+            ]
+        )
 
-    color_scale = alt.Scale(
-        domain=domains,
-        range=['rgb(162,160,152)', 'rgb(194,81,64)', 'rgb(93,93,93)', 'rgb(91,131,149)']
-    )
+        color_scale = alt.Scale(
+            domain=domains,
+            range=['rgb(162,160,152)', 'rgb(194,81,64)', 'rgb(93,93,93)', 'rgb(91,131,149)']
+        )
 
-    alt.Chart(source).mark_point(filled=True, opacity=1, size=100).encode(
-        alt.X('x:O', axis=None),
-        alt.Y('animal:O', axis=None),
-        alt.Row('country:N', header=alt.Header(title='')),
-        alt.Shape('animal:N', legend=None, scale=shape_scale),
-        alt.Color('animal:N', legend=None, scale=color_scale),
-    ).transform_window(
-        x='rank()',
-        groupby=['country', 'animal']
-    ).properties(width=550, height=140)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_point(filled=True, opacity=1, size=100).encode(
+            alt.X('x:O', axis=None),
+            alt.Y('animal:O', axis=None),
+            alt.Row('country:N', header=alt.Header(title='')),
+            alt.Shape('animal:N', legend=None, scale=shape_scale),
+            alt.Color('animal:N', legend=None, scale=color_scale),
+        ).transform_window(
+            x='rank()',
+            groupby=['country', 'animal']
+        ).properties(width=550, height=140)
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame([
-                  {'country': 'Great Britain', 'animal': 'cattle'},
-                  {'country': 'Great Britain', 'animal': 'cattle'},
-                  {'country': 'Great Britain', 'animal': 'cattle'},
-                  {'country': 'Great Britain', 'animal': 'pigs'},
-                  {'country': 'Great Britain', 'animal': 'pigs'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'}
-                ])
+        .. tab-item:: Method syntax
+            :sync: method
 
-            domains = ['person', 'cattle', 'pigs', 'sheep']
-
-            shape_scale = alt.Scale(
-                domain=domains,
-                range=[
-                    'M1.7 -1.7h-0.8c0.3 -0.2 0.6 -0.5 0.6 -0.9c0 -0.6 -0.4 -1 -1 -1c-0.6 0 -1 0.4 -1 1c0 0.4 0.2 0.7 0.6 0.9h-0.8c-0.4 0 -0.7 0.3 -0.7 0.6v1.9c0 0.3 0.3 0.6 0.6 0.6h0.2c0 0 0 0.1 0 0.1v1.9c0 0.3 0.2 0.6 0.3 0.6h1.3c0.2 0 0.3 -0.3 0.3 -0.6v-1.8c0 0 0 -0.1 0 -0.1h0.2c0.3 0 0.6 -0.3 0.6 -0.6v-2c0.2 -0.3 -0.1 -0.6 -0.4 -0.6z',
-                    'M4 -2c0 0 0.9 -0.7 1.1 -0.8c0.1 -0.1 -0.1 0.5 -0.3 0.7c-0.2 0.2 1.1 1.1 1.1 1.2c0 0.2 -0.2 0.8 -0.4 0.7c-0.1 0 -0.8 -0.3 -1.3 -0.2c-0.5 0.1 -1.3 1.6 -1.5 2c-0.3 0.4 -0.6 0.4 -0.6 0.4c0 0.1 0.3 1.7 0.4 1.8c0.1 0.1 -0.4 0.1 -0.5 0c0 0 -0.6 -1.9 -0.6 -1.9c-0.1 0 -0.3 -0.1 -0.3 -0.1c0 0.1 -0.5 1.4 -0.4 1.6c0.1 0.2 0.1 0.3 0.1 0.3c0 0 -0.4 0 -0.4 0c0 0 -0.2 -0.1 -0.1 -0.3c0 -0.2 0.3 -1.7 0.3 -1.7c0 0 -2.8 -0.9 -2.9 -0.8c-0.2 0.1 -0.4 0.6 -0.4 1c0 0.4 0.5 1.9 0.5 1.9l-0.5 0l-0.6 -2l0 -0.6c0 0 -1 0.8 -1 1c0 0.2 -0.2 1.3 -0.2 1.3c0 0 0.3 0.3 0.2 0.3c0 0 -0.5 0 -0.5 0c0 0 -0.2 -0.2 -0.1 -0.4c0 -0.1 0.2 -1.6 0.2 -1.6c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 0 -2.7 -0.2 -2.7c-0.1 0 -0.4 2 -0.4 2c0 0 0 0.2 -0.2 0.5c-0.1 0.4 -0.2 1.1 -0.2 1.1c0 0 -0.2 -0.1 -0.2 -0.2c0 -0.1 -0.1 -0.7 0 -0.7c0.1 -0.1 0.3 -0.8 0.4 -1.4c0 -0.6 0.2 -1.3 0.4 -1.5c0.1 -0.2 0.6 -0.4 0.6 -0.4z',
-                    'M1.2 -2c0 0 0.7 0 1.2 0.5c0.5 0.5 0.4 0.6 0.5 0.6c0.1 0 0.7 0 0.8 0.1c0.1 0 0.2 0.2 0.2 0.2c0 0 -0.6 0.2 -0.6 0.3c0 0.1 0.4 0.9 0.6 0.9c0.1 0 0.6 0 0.6 0.1c0 0.1 0 0.7 -0.1 0.7c-0.1 0 -1.2 0.4 -1.5 0.5c-0.3 0.1 -1.1 0.5 -1.1 0.7c-0.1 0.2 0.4 1.2 0.4 1.2l-0.4 0c0 0 -0.4 -0.8 -0.4 -0.9c0 -0.1 -0.1 -0.3 -0.1 -0.3l-0.2 0l-0.5 1.3l-0.4 0c0 0 -0.1 -0.4 0 -0.6c0.1 -0.1 0.3 -0.6 0.3 -0.7c0 0 -0.8 0 -1.5 -0.1c-0.7 -0.1 -1.2 -0.3 -1.2 -0.2c0 0.1 -0.4 0.6 -0.5 0.6c0 0 0.3 0.9 0.3 0.9l-0.4 0c0 0 -0.4 -0.5 -0.4 -0.6c0 -0.1 -0.2 -0.6 -0.2 -0.5c0 0 -0.4 0.4 -0.6 0.4c-0.2 0.1 -0.4 0.1 -0.4 0.1c0 0 -0.1 0.6 -0.1 0.6l-0.5 0l0 -1c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 -0.7 -1.2 -0.6 -1.4c0.1 -0.1 0.1 -1.1 0.1 -1.1c0 0 -0.2 0.1 -0.2 0.1c0 0 0 0.9 0 1c0 0.1 -0.2 0.3 -0.3 0.3c-0.1 0 0 -0.5 0 -0.9c0 -0.4 0 -0.4 0.2 -0.6c0.2 -0.2 0.6 -0.3 0.8 -0.8c0.3 -0.5 1 -0.6 1 -0.6z',
-                    'M-4.1 -0.5c0.2 0 0.2 0.2 0.5 0.2c0.3 0 0.3 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.4 -0.2c0.1 0 0.2 0.2 0.4 0.1c0.2 0 0.2 -0.2 0.4 -0.3c0.1 0 0.1 -0.1 0.4 0c0.3 0 0.3 -0.4 0.6 -0.4c0.3 0 0.6 -0.3 0.7 -0.2c0.1 0.1 1.4 1 1.3 1.4c-0.1 0.4 -0.3 0.3 -0.4 0.3c-0.1 0 -0.5 -0.4 -0.7 -0.2c-0.3 0.2 -0.1 0.4 -0.2 0.6c-0.1 0.1 -0.2 0.2 -0.3 0.4c0 0.2 0.1 0.3 0 0.5c-0.1 0.2 -0.3 0.2 -0.3 0.5c0 0.3 -0.2 0.3 -0.3 0.6c-0.1 0.2 0 0.3 -0.1 0.5c-0.1 0.2 -0.1 0.2 -0.2 0.3c-0.1 0.1 0.3 1.1 0.3 1.1l-0.3 0c0 0 -0.3 -0.9 -0.3 -1c0 -0.1 -0.1 -0.2 -0.3 -0.2c-0.2 0 -0.3 0.1 -0.4 0.4c0 0.3 -0.2 0.8 -0.2 0.8l-0.3 0l0.3 -1c0 0 0.1 -0.6 -0.2 -0.5c-0.3 0.1 -0.2 -0.1 -0.4 -0.1c-0.2 -0.1 -0.3 0.1 -0.4 0c-0.2 -0.1 -0.3 0.1 -0.5 0c-0.2 -0.1 -0.1 0 -0.3 0.3c-0.2 0.3 -0.4 0.3 -0.4 0.3l0.2 1.1l-0.3 0l-0.2 -1.1c0 0 -0.4 -0.6 -0.5 -0.4c-0.1 0.3 -0.1 0.4 -0.3 0.4c-0.1 -0.1 -0.2 1.1 -0.2 1.1l-0.3 0l0.2 -1.1c0 0 -0.3 -0.1 -0.3 -0.5c0 -0.3 0.1 -0.5 0.1 -0.7c0.1 -0.2 -0.1 -1 -0.2 -1.1c-0.1 -0.2 -0.2 -0.8 -0.2 -0.8c0 0 -0.1 -0.5 0.4 -0.8z'
-                ]
-            )
-
-            color_scale = alt.Scale(
-                domain=domains,
-                range=['rgb(162,160,152)', 'rgb(194,81,64)', 'rgb(93,93,93)', 'rgb(91,131,149)']
-            )
-
-            alt.Chart(source).mark_point(filled=True, opacity=1, size=100).encode(
-                alt.X('x:O').axis(None),
-                alt.Y('animal:O').axis(None),
-                alt.Row('country:N').title(None),
-                alt.Shape('animal:N').legend(None).scale(shape_scale),
-                alt.Color('animal:N').legend(None).scale(color_scale),
-            ).transform_window(
-                x='rank()',
-                groupby=['country', 'animal']
-            ).properties(
-                width=550,
-                height=140
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame([
+                      {'country': 'Great Britain', 'animal': 'cattle'},
+                      {'country': 'Great Britain', 'animal': 'cattle'},
+                      {'country': 'Great Britain', 'animal': 'cattle'},
+                      {'country': 'Great Britain', 'animal': 'pigs'},
+                      {'country': 'Great Britain', 'animal': 'pigs'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'}
+                    ])
+
+                domains = ['person', 'cattle', 'pigs', 'sheep']
+
+                shape_scale = alt.Scale(
+                    domain=domains,
+                    range=[
+                        'M1.7 -1.7h-0.8c0.3 -0.2 0.6 -0.5 0.6 -0.9c0 -0.6 -0.4 -1 -1 -1c-0.6 0 -1 0.4 -1 1c0 0.4 0.2 0.7 0.6 0.9h-0.8c-0.4 0 -0.7 0.3 -0.7 0.6v1.9c0 0.3 0.3 0.6 0.6 0.6h0.2c0 0 0 0.1 0 0.1v1.9c0 0.3 0.2 0.6 0.3 0.6h1.3c0.2 0 0.3 -0.3 0.3 -0.6v-1.8c0 0 0 -0.1 0 -0.1h0.2c0.3 0 0.6 -0.3 0.6 -0.6v-2c0.2 -0.3 -0.1 -0.6 -0.4 -0.6z',
+                        'M4 -2c0 0 0.9 -0.7 1.1 -0.8c0.1 -0.1 -0.1 0.5 -0.3 0.7c-0.2 0.2 1.1 1.1 1.1 1.2c0 0.2 -0.2 0.8 -0.4 0.7c-0.1 0 -0.8 -0.3 -1.3 -0.2c-0.5 0.1 -1.3 1.6 -1.5 2c-0.3 0.4 -0.6 0.4 -0.6 0.4c0 0.1 0.3 1.7 0.4 1.8c0.1 0.1 -0.4 0.1 -0.5 0c0 0 -0.6 -1.9 -0.6 -1.9c-0.1 0 -0.3 -0.1 -0.3 -0.1c0 0.1 -0.5 1.4 -0.4 1.6c0.1 0.2 0.1 0.3 0.1 0.3c0 0 -0.4 0 -0.4 0c0 0 -0.2 -0.1 -0.1 -0.3c0 -0.2 0.3 -1.7 0.3 -1.7c0 0 -2.8 -0.9 -2.9 -0.8c-0.2 0.1 -0.4 0.6 -0.4 1c0 0.4 0.5 1.9 0.5 1.9l-0.5 0l-0.6 -2l0 -0.6c0 0 -1 0.8 -1 1c0 0.2 -0.2 1.3 -0.2 1.3c0 0 0.3 0.3 0.2 0.3c0 0 -0.5 0 -0.5 0c0 0 -0.2 -0.2 -0.1 -0.4c0 -0.1 0.2 -1.6 0.2 -1.6c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 0 -2.7 -0.2 -2.7c-0.1 0 -0.4 2 -0.4 2c0 0 0 0.2 -0.2 0.5c-0.1 0.4 -0.2 1.1 -0.2 1.1c0 0 -0.2 -0.1 -0.2 -0.2c0 -0.1 -0.1 -0.7 0 -0.7c0.1 -0.1 0.3 -0.8 0.4 -1.4c0 -0.6 0.2 -1.3 0.4 -1.5c0.1 -0.2 0.6 -0.4 0.6 -0.4z',
+                        'M1.2 -2c0 0 0.7 0 1.2 0.5c0.5 0.5 0.4 0.6 0.5 0.6c0.1 0 0.7 0 0.8 0.1c0.1 0 0.2 0.2 0.2 0.2c0 0 -0.6 0.2 -0.6 0.3c0 0.1 0.4 0.9 0.6 0.9c0.1 0 0.6 0 0.6 0.1c0 0.1 0 0.7 -0.1 0.7c-0.1 0 -1.2 0.4 -1.5 0.5c-0.3 0.1 -1.1 0.5 -1.1 0.7c-0.1 0.2 0.4 1.2 0.4 1.2l-0.4 0c0 0 -0.4 -0.8 -0.4 -0.9c0 -0.1 -0.1 -0.3 -0.1 -0.3l-0.2 0l-0.5 1.3l-0.4 0c0 0 -0.1 -0.4 0 -0.6c0.1 -0.1 0.3 -0.6 0.3 -0.7c0 0 -0.8 0 -1.5 -0.1c-0.7 -0.1 -1.2 -0.3 -1.2 -0.2c0 0.1 -0.4 0.6 -0.5 0.6c0 0 0.3 0.9 0.3 0.9l-0.4 0c0 0 -0.4 -0.5 -0.4 -0.6c0 -0.1 -0.2 -0.6 -0.2 -0.5c0 0 -0.4 0.4 -0.6 0.4c-0.2 0.1 -0.4 0.1 -0.4 0.1c0 0 -0.1 0.6 -0.1 0.6l-0.5 0l0 -1c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 -0.7 -1.2 -0.6 -1.4c0.1 -0.1 0.1 -1.1 0.1 -1.1c0 0 -0.2 0.1 -0.2 0.1c0 0 0 0.9 0 1c0 0.1 -0.2 0.3 -0.3 0.3c-0.1 0 0 -0.5 0 -0.9c0 -0.4 0 -0.4 0.2 -0.6c0.2 -0.2 0.6 -0.3 0.8 -0.8c0.3 -0.5 1 -0.6 1 -0.6z',
+                        'M-4.1 -0.5c0.2 0 0.2 0.2 0.5 0.2c0.3 0 0.3 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.4 -0.2c0.1 0 0.2 0.2 0.4 0.1c0.2 0 0.2 -0.2 0.4 -0.3c0.1 0 0.1 -0.1 0.4 0c0.3 0 0.3 -0.4 0.6 -0.4c0.3 0 0.6 -0.3 0.7 -0.2c0.1 0.1 1.4 1 1.3 1.4c-0.1 0.4 -0.3 0.3 -0.4 0.3c-0.1 0 -0.5 -0.4 -0.7 -0.2c-0.3 0.2 -0.1 0.4 -0.2 0.6c-0.1 0.1 -0.2 0.2 -0.3 0.4c0 0.2 0.1 0.3 0 0.5c-0.1 0.2 -0.3 0.2 -0.3 0.5c0 0.3 -0.2 0.3 -0.3 0.6c-0.1 0.2 0 0.3 -0.1 0.5c-0.1 0.2 -0.1 0.2 -0.2 0.3c-0.1 0.1 0.3 1.1 0.3 1.1l-0.3 0c0 0 -0.3 -0.9 -0.3 -1c0 -0.1 -0.1 -0.2 -0.3 -0.2c-0.2 0 -0.3 0.1 -0.4 0.4c0 0.3 -0.2 0.8 -0.2 0.8l-0.3 0l0.3 -1c0 0 0.1 -0.6 -0.2 -0.5c-0.3 0.1 -0.2 -0.1 -0.4 -0.1c-0.2 -0.1 -0.3 0.1 -0.4 0c-0.2 -0.1 -0.3 0.1 -0.5 0c-0.2 -0.1 -0.1 0 -0.3 0.3c-0.2 0.3 -0.4 0.3 -0.4 0.3l0.2 1.1l-0.3 0l-0.2 -1.1c0 0 -0.4 -0.6 -0.5 -0.4c-0.1 0.3 -0.1 0.4 -0.3 0.4c-0.1 -0.1 -0.2 1.1 -0.2 1.1l-0.3 0l0.2 -1.1c0 0 -0.3 -0.1 -0.3 -0.5c0 -0.3 0.1 -0.5 0.1 -0.7c0.1 -0.2 -0.1 -1 -0.2 -1.1c-0.1 -0.2 -0.2 -0.8 -0.2 -0.8c0 0 -0.1 -0.5 0.4 -0.8z'
+                    ]
+                )
+
+                color_scale = alt.Scale(
+                    domain=domains,
+                    range=['rgb(162,160,152)', 'rgb(194,81,64)', 'rgb(93,93,93)', 'rgb(91,131,149)']
+                )
+
+                alt.Chart(source).mark_point(filled=True, opacity=1, size=100).encode(
+                    alt.X('x:O').axis(None),
+                    alt.Y('animal:O').axis(None),
+                    alt.Row('country:N').title(None),
+                    alt.Shape('animal:N').legend(None).scale(shape_scale),
+                    alt.Color('animal:N').legend(None).scale(color_scale),
+                ).transform_window(
+                    x='rank()',
+                    groupby=['country', 'animal']
+                ).properties(
+                    width=550,
+                    height=140
+                )
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame([
-                  {'country': 'Great Britain', 'animal': 'cattle'},
-                  {'country': 'Great Britain', 'animal': 'cattle'},
-                  {'country': 'Great Britain', 'animal': 'cattle'},
-                  {'country': 'Great Britain', 'animal': 'pigs'},
-                  {'country': 'Great Britain', 'animal': 'pigs'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'Great Britain', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'cattle'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'pigs'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'},
-                  {'country': 'United States', 'animal': 'sheep'}
-                ])
+            .. code:: python
 
-            domains = ['person', 'cattle', 'pigs', 'sheep']
 
-            shape_scale = alt.Scale(
-                domain=domains,
-                range=[
-                    'M1.7 -1.7h-0.8c0.3 -0.2 0.6 -0.5 0.6 -0.9c0 -0.6 -0.4 -1 -1 -1c-0.6 0 -1 0.4 -1 1c0 0.4 0.2 0.7 0.6 0.9h-0.8c-0.4 0 -0.7 0.3 -0.7 0.6v1.9c0 0.3 0.3 0.6 0.6 0.6h0.2c0 0 0 0.1 0 0.1v1.9c0 0.3 0.2 0.6 0.3 0.6h1.3c0.2 0 0.3 -0.3 0.3 -0.6v-1.8c0 0 0 -0.1 0 -0.1h0.2c0.3 0 0.6 -0.3 0.6 -0.6v-2c0.2 -0.3 -0.1 -0.6 -0.4 -0.6z',
-                    'M4 -2c0 0 0.9 -0.7 1.1 -0.8c0.1 -0.1 -0.1 0.5 -0.3 0.7c-0.2 0.2 1.1 1.1 1.1 1.2c0 0.2 -0.2 0.8 -0.4 0.7c-0.1 0 -0.8 -0.3 -1.3 -0.2c-0.5 0.1 -1.3 1.6 -1.5 2c-0.3 0.4 -0.6 0.4 -0.6 0.4c0 0.1 0.3 1.7 0.4 1.8c0.1 0.1 -0.4 0.1 -0.5 0c0 0 -0.6 -1.9 -0.6 -1.9c-0.1 0 -0.3 -0.1 -0.3 -0.1c0 0.1 -0.5 1.4 -0.4 1.6c0.1 0.2 0.1 0.3 0.1 0.3c0 0 -0.4 0 -0.4 0c0 0 -0.2 -0.1 -0.1 -0.3c0 -0.2 0.3 -1.7 0.3 -1.7c0 0 -2.8 -0.9 -2.9 -0.8c-0.2 0.1 -0.4 0.6 -0.4 1c0 0.4 0.5 1.9 0.5 1.9l-0.5 0l-0.6 -2l0 -0.6c0 0 -1 0.8 -1 1c0 0.2 -0.2 1.3 -0.2 1.3c0 0 0.3 0.3 0.2 0.3c0 0 -0.5 0 -0.5 0c0 0 -0.2 -0.2 -0.1 -0.4c0 -0.1 0.2 -1.6 0.2 -1.6c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 0 -2.7 -0.2 -2.7c-0.1 0 -0.4 2 -0.4 2c0 0 0 0.2 -0.2 0.5c-0.1 0.4 -0.2 1.1 -0.2 1.1c0 0 -0.2 -0.1 -0.2 -0.2c0 -0.1 -0.1 -0.7 0 -0.7c0.1 -0.1 0.3 -0.8 0.4 -1.4c0 -0.6 0.2 -1.3 0.4 -1.5c0.1 -0.2 0.6 -0.4 0.6 -0.4z',
-                    'M1.2 -2c0 0 0.7 0 1.2 0.5c0.5 0.5 0.4 0.6 0.5 0.6c0.1 0 0.7 0 0.8 0.1c0.1 0 0.2 0.2 0.2 0.2c0 0 -0.6 0.2 -0.6 0.3c0 0.1 0.4 0.9 0.6 0.9c0.1 0 0.6 0 0.6 0.1c0 0.1 0 0.7 -0.1 0.7c-0.1 0 -1.2 0.4 -1.5 0.5c-0.3 0.1 -1.1 0.5 -1.1 0.7c-0.1 0.2 0.4 1.2 0.4 1.2l-0.4 0c0 0 -0.4 -0.8 -0.4 -0.9c0 -0.1 -0.1 -0.3 -0.1 -0.3l-0.2 0l-0.5 1.3l-0.4 0c0 0 -0.1 -0.4 0 -0.6c0.1 -0.1 0.3 -0.6 0.3 -0.7c0 0 -0.8 0 -1.5 -0.1c-0.7 -0.1 -1.2 -0.3 -1.2 -0.2c0 0.1 -0.4 0.6 -0.5 0.6c0 0 0.3 0.9 0.3 0.9l-0.4 0c0 0 -0.4 -0.5 -0.4 -0.6c0 -0.1 -0.2 -0.6 -0.2 -0.5c0 0 -0.4 0.4 -0.6 0.4c-0.2 0.1 -0.4 0.1 -0.4 0.1c0 0 -0.1 0.6 -0.1 0.6l-0.5 0l0 -1c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 -0.7 -1.2 -0.6 -1.4c0.1 -0.1 0.1 -1.1 0.1 -1.1c0 0 -0.2 0.1 -0.2 0.1c0 0 0 0.9 0 1c0 0.1 -0.2 0.3 -0.3 0.3c-0.1 0 0 -0.5 0 -0.9c0 -0.4 0 -0.4 0.2 -0.6c0.2 -0.2 0.6 -0.3 0.8 -0.8c0.3 -0.5 1 -0.6 1 -0.6z',
-                    'M-4.1 -0.5c0.2 0 0.2 0.2 0.5 0.2c0.3 0 0.3 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.4 -0.2c0.1 0 0.2 0.2 0.4 0.1c0.2 0 0.2 -0.2 0.4 -0.3c0.1 0 0.1 -0.1 0.4 0c0.3 0 0.3 -0.4 0.6 -0.4c0.3 0 0.6 -0.3 0.7 -0.2c0.1 0.1 1.4 1 1.3 1.4c-0.1 0.4 -0.3 0.3 -0.4 0.3c-0.1 0 -0.5 -0.4 -0.7 -0.2c-0.3 0.2 -0.1 0.4 -0.2 0.6c-0.1 0.1 -0.2 0.2 -0.3 0.4c0 0.2 0.1 0.3 0 0.5c-0.1 0.2 -0.3 0.2 -0.3 0.5c0 0.3 -0.2 0.3 -0.3 0.6c-0.1 0.2 0 0.3 -0.1 0.5c-0.1 0.2 -0.1 0.2 -0.2 0.3c-0.1 0.1 0.3 1.1 0.3 1.1l-0.3 0c0 0 -0.3 -0.9 -0.3 -1c0 -0.1 -0.1 -0.2 -0.3 -0.2c-0.2 0 -0.3 0.1 -0.4 0.4c0 0.3 -0.2 0.8 -0.2 0.8l-0.3 0l0.3 -1c0 0 0.1 -0.6 -0.2 -0.5c-0.3 0.1 -0.2 -0.1 -0.4 -0.1c-0.2 -0.1 -0.3 0.1 -0.4 0c-0.2 -0.1 -0.3 0.1 -0.5 0c-0.2 -0.1 -0.1 0 -0.3 0.3c-0.2 0.3 -0.4 0.3 -0.4 0.3l0.2 1.1l-0.3 0l-0.2 -1.1c0 0 -0.4 -0.6 -0.5 -0.4c-0.1 0.3 -0.1 0.4 -0.3 0.4c-0.1 -0.1 -0.2 1.1 -0.2 1.1l-0.3 0l0.2 -1.1c0 0 -0.3 -0.1 -0.3 -0.5c0 -0.3 0.1 -0.5 0.1 -0.7c0.1 -0.2 -0.1 -1 -0.2 -1.1c-0.1 -0.2 -0.2 -0.8 -0.2 -0.8c0 0 -0.1 -0.5 0.4 -0.8z'
-                ]
-            )
+                import altair as alt
+                import pandas as pd
 
-            color_scale = alt.Scale(
-                domain=domains,
-                range=['rgb(162,160,152)', 'rgb(194,81,64)', 'rgb(93,93,93)', 'rgb(91,131,149)']
-            )
+                source = pd.DataFrame([
+                      {'country': 'Great Britain', 'animal': 'cattle'},
+                      {'country': 'Great Britain', 'animal': 'cattle'},
+                      {'country': 'Great Britain', 'animal': 'cattle'},
+                      {'country': 'Great Britain', 'animal': 'pigs'},
+                      {'country': 'Great Britain', 'animal': 'pigs'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'Great Britain', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'cattle'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'pigs'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'},
+                      {'country': 'United States', 'animal': 'sheep'}
+                    ])
 
-            alt.Chart(source).mark_point(filled=True, opacity=1, size=100).encode(
-                alt.X('x:O', axis=None),
-                alt.Y('animal:O', axis=None),
-                alt.Row('country:N', header=alt.Header(title='')),
-                alt.Shape('animal:N', legend=None, scale=shape_scale),
-                alt.Color('animal:N', legend=None, scale=color_scale),
-            ).transform_window(
-                x='rank()',
-                groupby=['country', 'animal']
-            ).properties(width=550, height=140)
+                domains = ['person', 'cattle', 'pigs', 'sheep']
+
+                shape_scale = alt.Scale(
+                    domain=domains,
+                    range=[
+                        'M1.7 -1.7h-0.8c0.3 -0.2 0.6 -0.5 0.6 -0.9c0 -0.6 -0.4 -1 -1 -1c-0.6 0 -1 0.4 -1 1c0 0.4 0.2 0.7 0.6 0.9h-0.8c-0.4 0 -0.7 0.3 -0.7 0.6v1.9c0 0.3 0.3 0.6 0.6 0.6h0.2c0 0 0 0.1 0 0.1v1.9c0 0.3 0.2 0.6 0.3 0.6h1.3c0.2 0 0.3 -0.3 0.3 -0.6v-1.8c0 0 0 -0.1 0 -0.1h0.2c0.3 0 0.6 -0.3 0.6 -0.6v-2c0.2 -0.3 -0.1 -0.6 -0.4 -0.6z',
+                        'M4 -2c0 0 0.9 -0.7 1.1 -0.8c0.1 -0.1 -0.1 0.5 -0.3 0.7c-0.2 0.2 1.1 1.1 1.1 1.2c0 0.2 -0.2 0.8 -0.4 0.7c-0.1 0 -0.8 -0.3 -1.3 -0.2c-0.5 0.1 -1.3 1.6 -1.5 2c-0.3 0.4 -0.6 0.4 -0.6 0.4c0 0.1 0.3 1.7 0.4 1.8c0.1 0.1 -0.4 0.1 -0.5 0c0 0 -0.6 -1.9 -0.6 -1.9c-0.1 0 -0.3 -0.1 -0.3 -0.1c0 0.1 -0.5 1.4 -0.4 1.6c0.1 0.2 0.1 0.3 0.1 0.3c0 0 -0.4 0 -0.4 0c0 0 -0.2 -0.1 -0.1 -0.3c0 -0.2 0.3 -1.7 0.3 -1.7c0 0 -2.8 -0.9 -2.9 -0.8c-0.2 0.1 -0.4 0.6 -0.4 1c0 0.4 0.5 1.9 0.5 1.9l-0.5 0l-0.6 -2l0 -0.6c0 0 -1 0.8 -1 1c0 0.2 -0.2 1.3 -0.2 1.3c0 0 0.3 0.3 0.2 0.3c0 0 -0.5 0 -0.5 0c0 0 -0.2 -0.2 -0.1 -0.4c0 -0.1 0.2 -1.6 0.2 -1.6c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 0 -2.7 -0.2 -2.7c-0.1 0 -0.4 2 -0.4 2c0 0 0 0.2 -0.2 0.5c-0.1 0.4 -0.2 1.1 -0.2 1.1c0 0 -0.2 -0.1 -0.2 -0.2c0 -0.1 -0.1 -0.7 0 -0.7c0.1 -0.1 0.3 -0.8 0.4 -1.4c0 -0.6 0.2 -1.3 0.4 -1.5c0.1 -0.2 0.6 -0.4 0.6 -0.4z',
+                        'M1.2 -2c0 0 0.7 0 1.2 0.5c0.5 0.5 0.4 0.6 0.5 0.6c0.1 0 0.7 0 0.8 0.1c0.1 0 0.2 0.2 0.2 0.2c0 0 -0.6 0.2 -0.6 0.3c0 0.1 0.4 0.9 0.6 0.9c0.1 0 0.6 0 0.6 0.1c0 0.1 0 0.7 -0.1 0.7c-0.1 0 -1.2 0.4 -1.5 0.5c-0.3 0.1 -1.1 0.5 -1.1 0.7c-0.1 0.2 0.4 1.2 0.4 1.2l-0.4 0c0 0 -0.4 -0.8 -0.4 -0.9c0 -0.1 -0.1 -0.3 -0.1 -0.3l-0.2 0l-0.5 1.3l-0.4 0c0 0 -0.1 -0.4 0 -0.6c0.1 -0.1 0.3 -0.6 0.3 -0.7c0 0 -0.8 0 -1.5 -0.1c-0.7 -0.1 -1.2 -0.3 -1.2 -0.2c0 0.1 -0.4 0.6 -0.5 0.6c0 0 0.3 0.9 0.3 0.9l-0.4 0c0 0 -0.4 -0.5 -0.4 -0.6c0 -0.1 -0.2 -0.6 -0.2 -0.5c0 0 -0.4 0.4 -0.6 0.4c-0.2 0.1 -0.4 0.1 -0.4 0.1c0 0 -0.1 0.6 -0.1 0.6l-0.5 0l0 -1c0 0 0.5 -0.4 0.5 -0.5c0 -0.1 -0.7 -1.2 -0.6 -1.4c0.1 -0.1 0.1 -1.1 0.1 -1.1c0 0 -0.2 0.1 -0.2 0.1c0 0 0 0.9 0 1c0 0.1 -0.2 0.3 -0.3 0.3c-0.1 0 0 -0.5 0 -0.9c0 -0.4 0 -0.4 0.2 -0.6c0.2 -0.2 0.6 -0.3 0.8 -0.8c0.3 -0.5 1 -0.6 1 -0.6z',
+                        'M-4.1 -0.5c0.2 0 0.2 0.2 0.5 0.2c0.3 0 0.3 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.5 -0.2c0.2 0 0.2 0.2 0.4 0.2c0.2 0 0.2 -0.2 0.4 -0.2c0.1 0 0.2 0.2 0.4 0.1c0.2 0 0.2 -0.2 0.4 -0.3c0.1 0 0.1 -0.1 0.4 0c0.3 0 0.3 -0.4 0.6 -0.4c0.3 0 0.6 -0.3 0.7 -0.2c0.1 0.1 1.4 1 1.3 1.4c-0.1 0.4 -0.3 0.3 -0.4 0.3c-0.1 0 -0.5 -0.4 -0.7 -0.2c-0.3 0.2 -0.1 0.4 -0.2 0.6c-0.1 0.1 -0.2 0.2 -0.3 0.4c0 0.2 0.1 0.3 0 0.5c-0.1 0.2 -0.3 0.2 -0.3 0.5c0 0.3 -0.2 0.3 -0.3 0.6c-0.1 0.2 0 0.3 -0.1 0.5c-0.1 0.2 -0.1 0.2 -0.2 0.3c-0.1 0.1 0.3 1.1 0.3 1.1l-0.3 0c0 0 -0.3 -0.9 -0.3 -1c0 -0.1 -0.1 -0.2 -0.3 -0.2c-0.2 0 -0.3 0.1 -0.4 0.4c0 0.3 -0.2 0.8 -0.2 0.8l-0.3 0l0.3 -1c0 0 0.1 -0.6 -0.2 -0.5c-0.3 0.1 -0.2 -0.1 -0.4 -0.1c-0.2 -0.1 -0.3 0.1 -0.4 0c-0.2 -0.1 -0.3 0.1 -0.5 0c-0.2 -0.1 -0.1 0 -0.3 0.3c-0.2 0.3 -0.4 0.3 -0.4 0.3l0.2 1.1l-0.3 0l-0.2 -1.1c0 0 -0.4 -0.6 -0.5 -0.4c-0.1 0.3 -0.1 0.4 -0.3 0.4c-0.1 -0.1 -0.2 1.1 -0.2 1.1l-0.3 0l0.2 -1.1c0 0 -0.3 -0.1 -0.3 -0.5c0 -0.3 0.1 -0.5 0.1 -0.7c0.1 -0.2 -0.1 -1 -0.2 -1.1c-0.1 -0.2 -0.2 -0.8 -0.2 -0.8c0 0 -0.1 -0.5 0.4 -0.8z'
+                    ]
+                )
+
+                color_scale = alt.Scale(
+                    domain=domains,
+                    range=['rgb(162,160,152)', 'rgb(194,81,64)', 'rgb(93,93,93)', 'rgb(91,131,149)']
+                )
+
+                alt.Chart(source).mark_point(filled=True, opacity=1, size=100).encode(
+                    alt.X('x:O', axis=None),
+                    alt.Y('animal:O', axis=None),
+                    alt.Row('country:N', header=alt.Header(title='')),
+                    alt.Shape('animal:N', legend=None, scale=shape_scale),
+                    alt.Color('animal:N', legend=None, scale=color_scale),
+                ).transform_window(
+                    x='rank()',
+                    groupby=['country', 'animal']
+                ).properties(width=550, height=140)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

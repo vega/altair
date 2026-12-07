@@ -12,124 +12,140 @@ Line Chart with Last Value Labeled
 This chart shows a line chart with a label annotating the final value 
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKAAkpn3IFgAHsqZVRYYRPXYLKChOD+eSPDRcKBWGAAayg0xei1AAGFsBdgcoQDBDs56DBKI5ctRogArLAwdCvUnk+TrLiYsk5GoQvBQrBdLgoOAGKCtbJ2IKtBDqLBwGpg17HFDnFB4Ozwsh2WKqEAAQiYzHeACEALLMBagSogbBCPAwC4IOggagTKjA2FGa4gKwEryIVpkR3cn7-QFYLggABy1Fy2HwhCwQi4cr54kJIll8sWLMxNmyNWYUHVmu6XCBAHNxEIapHaLyk+izSAACKCuqeyjA1QIGtyzs1+SMnL2RxIoK9rDTLgp6hpuWvX4tWFYGYAFR0s8WZBaSEQ-hmAEUBK8enLQABVK5t4EAA0cpYcvyva1LpewpdxnuoIE7dgQuRdIMuD0vX-CVaDUEA4jUPAsB7ZRogCft2UVKcZwzBZ5wAcnvGpF1mZcMO0dcFk3FkAE0agw7cEF3PcML5ZRn1fXEalve8GAwxc6MItDPT+FB2ILDUbAwusTxAbEsHffEUD4r84ICOUZN+XImC8eDbHyEclJQFjO1LWh2KBVoUAI4R5wAFmPV4sRxGS1gJQgYCBNZaFoKM7ToOVpChZzVPkjThyCbynPHKyMSbFtLwJJCQAaKhji1f8vDIaU5EJDUu3jHtMpAABqByfOBfLtLlbBlTgWhegQCYgiCMC7CwWrGD1WqHC7WrmDmV5Bi4OA8FoNEgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    # Import example data
-    source = data.stocks()
+        # Import example data
+        source = data.stocks()
 
-    # Create a common chart object
-    # Use `transform_filter` to reduce the dataset to clarify our example. Not required.
-    chart = (
-        alt.Chart(source)
-        .transform_filter(alt.datum.symbol != "IBM")
-        .encode(color=alt.Color("symbol", legend=None))
-    )
+        # Create a common chart object
+        # Use `transform_filter` to reduce the dataset to clarify our example. Not required.
+        chart = (
+            alt.Chart(source)
+            .transform_filter(alt.datum.symbol != "IBM")
+            .encode(color=alt.Color("symbol", legend=None))
+        )
 
-    # Draw the line
-    line = chart.mark_line().encode(x="date:T", y="price:Q")
+        # Draw the line
+        line = chart.mark_line().encode(x="date:T", y="price:Q")
 
-    # Use the `argmax` aggregate to limit the dataset to the final value
-    label = chart.encode(
-        x=alt.X("max(date):T"),
-        y=alt.Y("price:Q", aggregate=alt.ArgmaxDef(argmax="date")),
-        text="symbol",
-    )
+        # Use the `argmax` aggregate to limit the dataset to the final value
+        label = chart.encode(
+            x=alt.X("max(date):T"),
+            y=alt.Y("price:Q", aggregate=alt.ArgmaxDef(argmax="date")),
+            text="symbol",
+        )
 
-    # Create a text label
-    text = label.mark_text(align="left", dx=4)
+        # Create a text label
+        text = label.mark_text(align="left", dx=4)
 
-    # Create a circle annotation
-    circle = label.mark_circle()
+        # Create a circle annotation
+        circle = label.mark_circle()
 
-    # Draw the chart with all the layers combined
-    line + circle + text
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # Draw the chart with all the layers combined
+        line + circle + text
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            # Import example data
-            source = data.stocks()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # Create a common chart object
-            chart = alt.Chart(source).transform_filter(
-                alt.datum.symbol != "IBM"  # A reducation of the dataset to clarify our example. Not required.
-            ).encode(
-                alt.Color("symbol").legend(None)
-            )
-
-            # Draw the line
-            line = chart.mark_line().encode(
-                x="date:T",
-                y="price:Q"
-            )
-
-            # Use the `argmax` aggregate to limit the dataset to the final value
-            label = chart.encode(
-                x='max(date):T',
-                y=alt.Y('price:Q').aggregate(argmax='date'),
-                text='symbol'
-            )
-
-            # Create a text label
-            text = label.mark_text(align='left', dx=4)
-
-            # Create a circle annotation
-            circle = label.mark_circle()
-
-            # Draw the chart with all the layers combined
-            line + circle + text
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                # Import example data
+                source = data.stocks()
+
+                # Create a common chart object
+                chart = alt.Chart(source).transform_filter(
+                    alt.datum.symbol != "IBM"  # A reducation of the dataset to clarify our example. Not required.
+                ).encode(
+                    alt.Color("symbol").legend(None)
+                )
+
+                # Draw the line
+                line = chart.mark_line().encode(
+                    x="date:T",
+                    y="price:Q"
+                )
+
+                # Use the `argmax` aggregate to limit the dataset to the final value
+                label = chart.encode(
+                    x='max(date):T',
+                    y=alt.Y('price:Q').aggregate(argmax='date'),
+                    text='symbol'
+                )
+
+                # Create a text label
+                text = label.mark_text(align='left', dx=4)
+
+                # Create a circle annotation
+                circle = label.mark_circle()
+
+                # Draw the chart with all the layers combined
+                line + circle + text
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Import example data
-            source = data.stocks()
+            .. code:: python
 
-            # Create a common chart object
-            # Use `transform_filter` to reduce the dataset to clarify our example. Not required.
-            chart = (
-                alt.Chart(source)
-                .transform_filter(alt.datum.symbol != "IBM")
-                .encode(color=alt.Color("symbol", legend=None))
-            )
 
-            # Draw the line
-            line = chart.mark_line().encode(x="date:T", y="price:Q")
+                import altair as alt
+                from altair.datasets import data
 
-            # Use the `argmax` aggregate to limit the dataset to the final value
-            label = chart.encode(
-                x=alt.X("max(date):T"),
-                y=alt.Y("price:Q", aggregate=alt.ArgmaxDef(argmax="date")),
-                text="symbol",
-            )
+                # Import example data
+                source = data.stocks()
 
-            # Create a text label
-            text = label.mark_text(align="left", dx=4)
+                # Create a common chart object
+                # Use `transform_filter` to reduce the dataset to clarify our example. Not required.
+                chart = (
+                    alt.Chart(source)
+                    .transform_filter(alt.datum.symbol != "IBM")
+                    .encode(color=alt.Color("symbol", legend=None))
+                )
 
-            # Create a circle annotation
-            circle = label.mark_circle()
+                # Draw the line
+                line = chart.mark_line().encode(x="date:T", y="price:Q")
 
-            # Draw the chart with all the layers combined
-            line + circle + text
+                # Use the `argmax` aggregate to limit the dataset to the final value
+                label = chart.encode(
+                    x=alt.X("max(date):T"),
+                    y=alt.Y("price:Q", aggregate=alt.ArgmaxDef(argmax="date")),
+                    text="symbol",
+                )
+
+                # Create a text label
+                text = label.mark_text(align="left", dx=4)
+
+                # Create a circle annotation
+                circle = label.mark_circle()
+
+                # Draw the chart with all the layers combined
+                line + circle + text
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

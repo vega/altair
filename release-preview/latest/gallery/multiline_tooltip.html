@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Multi-Line Tooltip &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Multi-Line Tooltip &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -459,6 +460,12 @@ If you are looking for more standard tooltips, see the <a class="reference inter
 <p>In this example, we’ll employ a little trick to isolate the x-position of the
 cursor: we add some transparent points with only an x encoding (no y encoding)
 and tie a <em>nearest</em> selection to these, tied to the “x” field.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrT+Nw5kLUAxcKBYLBCRoAFgATINvjBnIZaHImEo6iZmAAhdEAYRsd2g0TgoXkNy4ABFlBoAGJ-AxYRr474fCaGKCGRrMv4SQFcLlCWiNHgABiFug4-V0Qv6vOiEkaMO0jLW8NUiKgDBVat0CAkWAAHgxSQAlcwAcywAEldXrBSLdLRlHTOnqBvjYWsoITiUxPXgiVhebIsCgIjqRDbpXT1I1mC7dCl3BEHU7mDBKVhTQUyCYE6qsEnHVhOtnBvjQNjsOn9tAwlgYCgEHQQFRKSAYDRqCC5FQsE8sO5ZEVNjqigAyGuqOsoOSJSxgkBNvXEXN4LD42j9ohFJg7YG1+uN2gRYe0FAczeDhgAFTgq90dE6J5QWDgqRfOiV3y-35-366MlUIR1SUF1rF0LAjBQMgGCpNQQVLb5QCvShe1nKAEBgEBVB1Ndvmwjd5F3bFKHcM9fX9SN3AAawifD6RHF9NgCZ9OjQ3wBi4cR4REBlfwNWNFgARQ-X9oOYMghJEn8VQKTo02fTM4AkgA5ARvgQtYkK5PwB1PCcpwKK54E7bsULbEjCi4EBkN8dY5GaEiimfcI5DwKAy2bMylxXXtqFmHs2z9T04HxEFJ3rQzCPULhiNIxpyNCSi4Bop8Fk4qRqB4z8QH4vVJMVX9qDMaQoIYXcfMaKUCrWaVlCEIRj3cR0oF4n8NwHKB0HU-EHPEJNNyilAuF6gV2q3DTVlAMk-mac5qBHOQmwCujdH+EBKAQU1KGwraijQ+cmzCqdD3xJ9kSwnDXGo495tPNKuMy+lsqK5QSugkb+vcLgewFcq1FXQV+mlagezgVoQUaP680qoG3S+TSQGm5RZufPUigCRIwneAaArO1aJHWzbtqJva5yEBd6COg86HxVHtwujcruSiI6chnbaE6ScuhQEwhANABWXQhGg4h+elB6st-OmGA+sbvpQgVxMk4HQfB+koYB5gWFh7qPKR2blBAW9J32JyzNUah5MPBd-LMqmGxp75jdkQaYossivSwJKaOdxoZLgTpTT+Et0u4p6+OdfK3W+7SugKAwIn-dQX1a78xsHOGPIABXiAL-zSLDAhfOQR2oat21I-YCcSMNPN7IRKWUfFdwCMgU+ylb9IiuAoF0PGjd6WRdDp6OkFfMRChkFrstadpKAYAA2O11qwEnOBFOGneDP1aCGBBZgiAs6UPxgmGYQ+3B1Q-mGWb4xl5PABUGIA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="multiline_tooltip-rst-altair-plot-0">
 <script>
@@ -600,7 +607,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

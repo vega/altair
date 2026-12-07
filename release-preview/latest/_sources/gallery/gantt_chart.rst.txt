@@ -12,72 +12,88 @@ Gantt Chart
 This example shows how to make a simple Gantt chart.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1CruXCwDezA0UAA1swZixKjoWFANDlwSAeLpmOIhAiOABfbS-P6A4FgiHMABC0OYsMcKHRyNRCIAHFicZc8UYCSwAMKk8nwiG06kSBE8AAMGJxJh6OPWXDZlApNSg138XXsjhBQWijmmXHEMGoIhqjMWAA8GAByLkoE3Yv5GgBMptRloNCzIpvxJpxPUu2BQeDgtF6CAmQSCtA+WGDjCYzGDDgQtGD4IlJS4cDwtGmaCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame([
-        {"task": "A", "start": 1, "end": 3},
-        {"task": "B", "start": 3, "end": 8},
-        {"task": "C", "start": 8, "end": 10}
-    ])
+        source = pd.DataFrame([
+            {"task": "A", "start": 1, "end": 3},
+            {"task": "B", "start": 3, "end": 8},
+            {"task": "C", "start": 8, "end": 10}
+        ])
 
-    alt.Chart(source).mark_bar().encode(
-        x='start',
-        x2='end',
-        y='task'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x='start',
+            x2='end',
+            y='task'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame([
-                {"task": "A", "start": 1, "end": 3},
-                {"task": "B", "start": 3, "end": 8},
-                {"task": "C", "start": 8, "end": 10}
-            ])
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar().encode(
-                x='start',
-                x2='end',
-                y='task'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame([
+                    {"task": "A", "start": 1, "end": 3},
+                    {"task": "B", "start": 3, "end": 8},
+                    {"task": "C", "start": 8, "end": 10}
+                ])
+
+                alt.Chart(source).mark_bar().encode(
+                    x='start',
+                    x2='end',
+                    y='task'
+                )
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame([
-                {"task": "A", "start": 1, "end": 3},
-                {"task": "B", "start": 3, "end": 8},
-                {"task": "C", "start": 8, "end": 10}
-            ])
+            .. code:: python
 
-            alt.Chart(source).mark_bar().encode(
-                x='start',
-                x2='end',
-                y='task'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame([
+                    {"task": "A", "start": 1, "end": 3},
+                    {"task": "B", "start": 3, "end": 8},
+                    {"task": "C", "start": 8, "end": 10}
+                ])
+
+                alt.Chart(source).mark_bar().encode(
+                    x='start',
+                    x2='end',
+                    y='task'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

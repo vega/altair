@@ -12,87 +12,103 @@ Wilkinson Dot Plot
 An example of a `Wilkinson Dot Plot <https://en.wikipedia.org/wiki/Dot_plot_(statistics)>`_
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1u5cLAN7MITPZTMGYKHjaCFQyEw6HQn6-RGLABM2lRqIRSMRHG0OMxWMuABZtMTSSSSWYsQBfBE9BHrLgAYUojhQNSg138ukoWAQAHNKCgGDwAAwirr2RwAayC0huqi+1H00hQZGFEpQ71oUFa2TsQQaEmodW+WMaDAA5FqpdMLdp8Qs+XBQkhomqFBagRoLZTFhLxDBqCJTUiGQANGqe4EzADyFq69qxDIAmpHGrH41xlAAPdw1ABydCwEo5OUjIlg4jctD58dpCOwKDwcFovQQEyCQVoHywncYTGYnYcCFondB9JKXDgeFo0zQQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame(
-        {"data":[1,1,1,1,1,1,1,1,1,1,
-                 2,2,2,
-                 3,3,
-                 4,4,4,4,4,4]
-        }
-    )
+        source = pd.DataFrame(
+            {"data":[1,1,1,1,1,1,1,1,1,1,
+                     2,2,2,
+                     3,3,
+                     4,4,4,4,4,4]
+            }
+        )
 
-    alt.Chart(source).mark_circle(opacity=1).transform_window(
-        id='rank()', 
-        groupby=['data']
-    ).encode(
-        alt.X('data:O'), 
-        alt.Y('id:O', 
-              axis=None, 
-              sort='descending')
-    ).properties(height=100)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_circle(opacity=1).transform_window(
+            id='rank()', 
+            groupby=['data']
+        ).encode(
+            alt.X('data:O'), 
+            alt.Y('id:O', 
+                  axis=None, 
+                  sort='descending')
+        ).properties(height=100)
 
 
+    .. tab-set::
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pd.DataFrame(
-                {"data":[1,1,1,1,1,1,1,1,1,1,
-                         2,2,2,
-                         3,3,
-                         4,4,4,4,4,4]
-                }
-            )
-
-            alt.Chart(source, height=100).mark_circle(opacity=1).transform_window(
-                id='rank()',
-                groupby=['data']
-            ).encode(
-                alt.X('data:O'),
-                alt.Y('id:O').axis(None).sort('descending')
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import pandas as pd
+                import altair as alt
+                import pandas as pd
 
-            source = pd.DataFrame(
-                {"data":[1,1,1,1,1,1,1,1,1,1,
-                         2,2,2,
-                         3,3,
-                         4,4,4,4,4,4]
-                }
-            )
+                source = pd.DataFrame(
+                    {"data":[1,1,1,1,1,1,1,1,1,1,
+                             2,2,2,
+                             3,3,
+                             4,4,4,4,4,4]
+                    }
+                )
 
-            alt.Chart(source).mark_circle(opacity=1).transform_window(
-                id='rank()', 
-                groupby=['data']
-            ).encode(
-                alt.X('data:O'), 
-                alt.Y('id:O', 
-                      axis=None, 
-                      sort='descending')
-            ).properties(height=100)
+                alt.Chart(source, height=100).mark_circle(opacity=1).transform_window(
+                    id='rank()',
+                    groupby=['data']
+                ).encode(
+                    alt.X('data:O'),
+                    alt.Y('id:O').axis(None).sort('descending')
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame(
+                    {"data":[1,1,1,1,1,1,1,1,1,1,
+                             2,2,2,
+                             3,3,
+                             4,4,4,4,4,4]
+                    }
+                )
+
+                alt.Chart(source).mark_circle(opacity=1).transform_window(
+                    id='rank()', 
+                    groupby=['data']
+                ).encode(
+                    alt.X('data:O'), 
+                    alt.Y('id:O', 
+                          axis=None, 
+                          sort='descending')
+                ).properties(height=100)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -12,59 +12,75 @@ Multifeature Scatter Plot
 This example shows how to make a scatter plot with multiple feature encodings.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxitADmBFoUGmL0W6y4AGFKI4UDUoO9-F17I4ANZBaQfVRYaZccQwagiGq7V4LCEADRqAHIAGKqZBiOAgAAy4n+VBANTsdi6VORsDUOIAXlgDgwaWorl1tCTSRCAJrUgBChLIIAAskY5DV-rz+TBBTURWKJaorrp9EI3ACGDxpbLXhCAMoIEXKrDKVEgAAiog5XJ5fK4AuxRtF1HFkqw9tJiwJqmyDCpTrE0lkVNlPVe2BQeDgtF6CAmQSCtGUdiwJcYTGYJYcCFoJeYc0dJS4cDwtFBQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.penguins()
+        source = data.penguins()
 
-    alt.Chart(source).mark_circle().encode(
-        alt.X('Flipper Length (mm)', scale=alt.Scale(zero=False)),
-        alt.Y('Body Mass (g)', scale=alt.Scale(zero=False, padding=1)),
-        alt.Size('Beak Depth (mm)', scale=alt.Scale(zero=False)),
-        color='Species'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_circle().encode(
+            alt.X('Flipper Length (mm)', scale=alt.Scale(zero=False)),
+            alt.Y('Body Mass (g)', scale=alt.Scale(zero=False, padding=1)),
+            alt.Size('Beak Depth (mm)', scale=alt.Scale(zero=False)),
+            color='Species'
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.penguins()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X('Flipper Length (mm)').scale(zero=False),
-                alt.Y('Body Mass (g)').scale(zero=False, padding=1),
-                alt.Size('Beak Depth (mm)').scale(zero=False),
-                color='Species'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.penguins()
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X('Flipper Length (mm)').scale(zero=False),
+                    alt.Y('Body Mass (g)').scale(zero=False, padding=1),
+                    alt.Size('Beak Depth (mm)').scale(zero=False),
+                    color='Species'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.penguins()
+            .. code:: python
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X('Flipper Length (mm)', scale=alt.Scale(zero=False)),
-                alt.Y('Body Mass (g)', scale=alt.Scale(zero=False, padding=1)),
-                alt.Size('Beak Depth (mm)', scale=alt.Scale(zero=False)),
-                color='Species'
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.penguins()
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X('Flipper Length (mm)', scale=alt.Scale(zero=False)),
+                    alt.Y('Body Mass (g)', scale=alt.Scale(zero=False, padding=1)),
+                    alt.Size('Beak Depth (mm)', scale=alt.Scale(zero=False)),
+                    color='Species'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

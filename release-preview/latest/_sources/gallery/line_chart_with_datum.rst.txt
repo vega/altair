@@ -14,102 +14,118 @@ This is adapted from two corresponding Vega-Lite Examples:
 `Highlight a Specific Value <https://vega.github.io/vega-lite/docs/datum.html#highlight-a-specific-data-value>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xei1UCFosnkNV2rwW6y4AGFKI4UDUoO9-D04Yt7I4AUFwZCQTiFlxxDBqCIagAPFrfRK6MgtJCIfw6ECU1TZFpQMh2WKqbqwkA9EU0uAdLDQkWvBHI1Ek0l4uAEyWqLA1Lk85gwMgGDl-A4ArAAdUazQATNjlRSqZq6Qjvng7DUEQARC5YAAqGU1ZCwjgYloADCGAGy6Zy0ZrMABy8SwAqwcG6XRtCzFrzI6ulTBhpOOKCRKJy0xVaql6JQxqwnqglAYCh4lt04ZMuigCAAXlhg11yVJ7TVmU6Li6ahwAKwh9MisUiolQgDUIBzUpAq4lUpF2BQeDgtF6CAmQSCtGUdiwZ8YTGYZ4cELPzDmcpKXEltBBQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    lines = (
-        alt.Chart(source)
-        .mark_line()
-        .encode(x="date", y="price", color="symbol")
-    )
+        lines = (
+            alt.Chart(source)
+            .mark_line()
+            .encode(x="date", y="price", color="symbol")
+        )
 
-    xrule = (
-        alt.Chart()
-        .mark_rule(color="cyan", strokeWidth=2)
-        .encode(x=alt.datum(alt.DateTime(year=2006, month="November")))
-    )
+        xrule = (
+            alt.Chart()
+            .mark_rule(color="cyan", strokeWidth=2)
+            .encode(x=alt.datum(alt.DateTime(year=2006, month="November")))
+        )
 
-    yrule = (
-        alt.Chart().mark_rule(strokeDash=[12, 6], size=2).encode(y=alt.datum(350))
-    )
-
-
-    lines + yrule + xrule
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
+        yrule = (
+            alt.Chart().mark_rule(strokeDash=[12, 6], size=2).encode(y=alt.datum(350))
+        )
 
 
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        lines + yrule + xrule
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.stocks()
-
-            lines = (
-                alt.Chart(source)
-                .mark_line()
-                .encode(x="date", y="price", color="symbol")
-            )
-
-            xrule = (
-                alt.Chart()
-                .mark_rule(color="cyan", strokeWidth=2)
-                .encode(x=alt.datum(alt.DateTime(year=2006, month="November")))
-            )
-
-            yrule = (
-                alt.Chart().mark_rule(strokeDash=[12, 6], size=2).encode(y=alt.datum(350))
-            )
-
-
-            lines + yrule + xrule
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.stocks()
+                source = data.stocks()
 
-            lines = (
-                alt.Chart(source)
-                .mark_line()
-                .encode(x="date", y="price", color="symbol")
-            )
+                lines = (
+                    alt.Chart(source)
+                    .mark_line()
+                    .encode(x="date", y="price", color="symbol")
+                )
 
-            xrule = (
-                alt.Chart()
-                .mark_rule(color="cyan", strokeWidth=2)
-                .encode(x=alt.datum(alt.DateTime(year=2006, month="November")))
-            )
+                xrule = (
+                    alt.Chart()
+                    .mark_rule(color="cyan", strokeWidth=2)
+                    .encode(x=alt.datum(alt.DateTime(year=2006, month="November")))
+                )
 
-            yrule = (
-                alt.Chart().mark_rule(strokeDash=[12, 6], size=2).encode(y=alt.datum(350))
-            )
+                yrule = (
+                    alt.Chart().mark_rule(strokeDash=[12, 6], size=2).encode(y=alt.datum(350))
+                )
 
 
-            lines + yrule + xrule
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                lines + yrule + xrule
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.stocks()
+
+                lines = (
+                    alt.Chart(source)
+                    .mark_line()
+                    .encode(x="date", y="price", color="symbol")
+                )
+
+                xrule = (
+                    alt.Chart()
+                    .mark_rule(color="cyan", strokeWidth=2)
+                    .encode(x=alt.datum(alt.DateTime(year=2006, month="November")))
+                )
+
+                yrule = (
+                    alt.Chart().mark_rule(strokeDash=[12, 6], size=2).encode(y=alt.datum(350))
+                )
+
+
+                lines + yrule + xrule
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

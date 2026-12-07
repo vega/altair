@@ -12,60 +12,76 @@ Table Bubble Plot (Github Punch Card)
 This example shows github contributions by the day of week and hour of the day.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlwA5ghUPDRLh4OCqF6LdZcADClEcKBqUHe-i69kcAGsgtIPqosNMuOIYNQRDVdq8FgAPBgAchooKgNRQGSwswA8tTtGTyWQaY8yIzmWyOVzXlAEAAvLA0qB4Ow1Il4WgoWYARWpXJ6r2wKFBtF6CAmQSCtGUdiwRsYTGYRocCFoRuYc1egy4cEV0zQQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.github.url
+        source = data.github.url
 
-    alt.Chart(source).mark_circle().encode(
-        x='hours(time):O',
-        y='day(time):O',
-        size='sum(count):Q'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_circle().encode(
+            x='hours(time):O',
+            y='day(time):O',
+            size='sum(count):Q'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.github.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_circle().encode(
-                x='hours(time):O',
-                y='day(time):O',
-                size='sum(count):Q'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.github.url
+
+                alt.Chart(source).mark_circle().encode(
+                    x='hours(time):O',
+                    y='day(time):O',
+                    size='sum(count):Q'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.github.url
+            .. code:: python
 
-            alt.Chart(source).mark_circle().encode(
-                x='hours(time):O',
-                y='day(time):O',
-                size='sum(count):Q'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.github.url
+
+                alt.Chart(source).mark_circle().encode(
+                    x='hours(time):O',
+                    y='day(time):O',
+                    size='sum(count):Q'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

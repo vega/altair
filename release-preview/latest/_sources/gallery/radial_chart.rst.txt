@@ -14,77 +14,93 @@ This is adapted from a corresponding Vega-Lite Example:
 `Radial Plot <https://vega.github.io/vega-lite/examples/arc_radial.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSD6hnJGa0Lzi8vZuWoahCBbR2mL0KFw-vJIQlwAIsoaAGJwynZYNQDezHFqPCyZgzRQ8ABMunBHF0ABYAOy6ABsugArJCQDwAJwmAC+PV2C2iRiw8iOXAAwpRHCgalBrv4ulxxDBqCIaoTLqd1FwACqULAaGr-QGyGYARW6XCgGhgAGsary4ECutpOZdyQAlZRuPBQYUA1RA4xM2Bqb4oMhiFpQHA5HQgABeWDg1AYSqBug+tAA5lgALIIWgMcEABlV6sWrNU2RahuNMwAcjpOQTLjAePJiVAsPZHHKgo4YDUg7QXdrdVAQ6HdDLXXKsC1gK0W90LlHwVmSXm4AWUFgAB60j6VgDyLZzKAYPHDzKkbItg6nIqNYslaajmYA1CAYODOdgUHg4LReggJkEgrRPlhL4wmMxLw4g5eQZzBlxlbRpmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import pandas as pd
-    import altair as alt
+        import pandas as pd
+        import altair as alt
 
-    source = pd.DataFrame({"values": [12, 23, 47, 6, 52, 19]})
+        source = pd.DataFrame({"values": [12, 23, 47, 6, 52, 19]})
 
-    base = alt.Chart(source).encode(
-        theta=alt.Theta("values:Q", stack=True),
-        radius=alt.Radius("values", scale=alt.Scale(type="sqrt", zero=True, rangeMin=20)),
-        color="values:N",
-    )
+        base = alt.Chart(source).encode(
+            theta=alt.Theta("values:Q", stack=True),
+            radius=alt.Radius("values", scale=alt.Scale(type="sqrt", zero=True, rangeMin=20)),
+            color="values:N",
+        )
 
-    c1 = base.mark_arc(innerRadius=20, stroke="#fff")
+        c1 = base.mark_arc(innerRadius=20, stroke="#fff")
 
-    c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
+        c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
 
-    c1 + c2
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        c1 + c2
 
 
+    .. tab-set::
 
-            import pandas as pd
-            import altair as alt
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pd.DataFrame({"values": [12, 23, 47, 6, 52, 19]})
-
-            base = alt.Chart(source).encode(
-                alt.Theta("values:Q").stack(True),
-                alt.Radius("values").scale(type="sqrt", zero=True, rangeMin=20),
-                color="values:N",
-            )
-
-            c1 = base.mark_arc(innerRadius=20, stroke="#fff")
-
-            c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
-
-            c1 + c2
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import pandas as pd
-            import altair as alt
+                import pandas as pd
+                import altair as alt
 
-            source = pd.DataFrame({"values": [12, 23, 47, 6, 52, 19]})
+                source = pd.DataFrame({"values": [12, 23, 47, 6, 52, 19]})
 
-            base = alt.Chart(source).encode(
-                theta=alt.Theta("values:Q", stack=True),
-                radius=alt.Radius("values", scale=alt.Scale(type="sqrt", zero=True, rangeMin=20)),
-                color="values:N",
-            )
+                base = alt.Chart(source).encode(
+                    alt.Theta("values:Q").stack(True),
+                    alt.Radius("values").scale(type="sqrt", zero=True, rangeMin=20),
+                    color="values:N",
+                )
 
-            c1 = base.mark_arc(innerRadius=20, stroke="#fff")
+                c1 = base.mark_arc(innerRadius=20, stroke="#fff")
 
-            c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
+                c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
 
-            c1 + c2
+                c1 + c2
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import pandas as pd
+                import altair as alt
+
+                source = pd.DataFrame({"values": [12, 23, 47, 6, 52, 19]})
+
+                base = alt.Chart(source).encode(
+                    theta=alt.Theta("values:Q", stack=True),
+                    radius=alt.Radius("values", scale=alt.Scale(type="sqrt", zero=True, rangeMin=20)),
+                    color="values:N",
+                )
+
+                c1 = base.mark_arc(innerRadius=20, stroke="#fff")
+
+                c2 = base.mark_text(radiusOffset=10).encode(text="values:Q")
+
+                c1 + c2
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

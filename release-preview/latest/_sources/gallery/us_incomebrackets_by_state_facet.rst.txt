@@ -13,93 +13,109 @@ This example shows how to create a map of income in the US by state,
 faceted over income brackets 
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0BoosvLrXFZZQa1YC54bA1R4aLh4KBBHgABjsELgql0AHIoO9ZMieq8oKE4P55GDlFwEFJDlgEaoXotvgBhSiOFA1HHA-xdeyOADWQQA5lhqFB6WJplxxDBqCIartXgsBcUsAxkbzqDMAOLI7RS6Vi1TZBVIGAoGYARXVmteVhsKGQDAUyNoyjsWBmADl1SBkfrDSaTBrpXtlP4UAxvgAxAPXGqKg54JAut3avB2WhQBgAJi6vsWbJQcAMUFa2TsQR11A5MclfoWJbLSAVjVNlZA+0OQWD6i4ABlrDWACJPUFPBhoi6yXQcrBkOtCTGZv1GVuKvnIzVspAHMQ5GRQCuVhpNSicGEw2fSyhYBDcyhBngAdgArCfVwcAFZYA07v0oMhiBVqaJYOAoAAVSgZRl1eLFFmwFBgVoXoEAmIIgntR0kMYJhmCQhwSSQ5g5leQYuDgPBaGmNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    states = alt.topo_feature(data.us_10m.url, 'states')
-    source = data.income.url
+        states = alt.topo_feature(data.us_10m.url, 'states')
+        source = data.income.url
 
-    alt.Chart(source).mark_geoshape().encode(
-        shape='geo:G',
-        color='pct:Q',
-        tooltip=['name:N', 'pct:Q'],
-        facet=alt.Facet('group:N', columns=2),
-    ).transform_lookup(
-        lookup='id',
-        from_=alt.LookupData(data=states, key='id'),
-        as_='geo'
-    ).properties(
-        width=300,
-        height=175,
-    ).project(
-        type='albersUsa'
-    )# No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_geoshape().encode(
+            shape='geo:G',
+            color='pct:Q',
+            tooltip=['name:N', 'pct:Q'],
+            facet=alt.Facet('group:N', columns=2),
+        ).transform_lookup(
+            lookup='id',
+            from_=alt.LookupData(data=states, key='id'),
+            as_='geo'
+        ).properties(
+            width=300,
+            height=175,
+        ).project(
+            type='albersUsa'
+        )# No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            states = alt.topo_feature(data.us_10m.url, 'states')
-            source = data.income.url
-
-            alt.Chart(source).mark_geoshape().encode(
-                shape='geo:G',
-                color='pct:Q',
-                tooltip=['name:N', 'pct:Q'],
-                facet=alt.Facet('group:N', columns=2),
-            ).transform_lookup(
-                lookup='id',
-                from_=alt.LookupData(data=states, key='id'),
-                as_='geo'
-            ).properties(
-                width=300,
-                height=175,
-            ).project(
-                type='albersUsa'
-            )
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            states = alt.topo_feature(data.us_10m.url, 'states')
-            source = data.income.url
+                states = alt.topo_feature(data.us_10m.url, 'states')
+                source = data.income.url
 
-            alt.Chart(source).mark_geoshape().encode(
-                shape='geo:G',
-                color='pct:Q',
-                tooltip=['name:N', 'pct:Q'],
-                facet=alt.Facet('group:N', columns=2),
-            ).transform_lookup(
-                lookup='id',
-                from_=alt.LookupData(data=states, key='id'),
-                as_='geo'
-            ).properties(
-                width=300,
-                height=175,
-            ).project(
-                type='albersUsa'
-            )# No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.Chart(source).mark_geoshape().encode(
+                    shape='geo:G',
+                    color='pct:Q',
+                    tooltip=['name:N', 'pct:Q'],
+                    facet=alt.Facet('group:N', columns=2),
+                ).transform_lookup(
+                    lookup='id',
+                    from_=alt.LookupData(data=states, key='id'),
+                    as_='geo'
+                ).properties(
+                    width=300,
+                    height=175,
+                ).project(
+                    type='albersUsa'
+                )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                states = alt.topo_feature(data.us_10m.url, 'states')
+                source = data.income.url
+
+                alt.Chart(source).mark_geoshape().encode(
+                    shape='geo:G',
+                    color='pct:Q',
+                    tooltip=['name:N', 'pct:Q'],
+                    facet=alt.Facet('group:N', columns=2),
+                ).transform_lookup(
+                    lookup='id',
+                    from_=alt.LookupData(data=states, key='id'),
+                    as_='geo'
+                ).properties(
+                    width=300,
+                    height=175,
+                ).project(
+                    type='albersUsa'
+                )# No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

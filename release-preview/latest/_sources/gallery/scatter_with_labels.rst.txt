@@ -12,99 +12,115 @@ Simple Scatter Plot with Labels
 This example shows a basic scatter plot with labels created with Altair.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1AN67lwsAcgAHgCZooeLoOLoAKy6ADsugAnCZtH9-gCyKDwZCYfCkSi0ZcAV5ogEsQoAZUAboAQAhakgAEAYQZAIerIAogCzJcAL49NFZBC0FByJjrLhMyiOFA1KDXfxdeyOADWQSFIumXHEMGoIhqhMWQIYwJmAEVqYaFmQTWRzQC0QLLigsEDckwNaLlXA1S63Qb-os1AgAOa0E2qLCtFCWwMLaJGALCrAmuyNISR2NxoTGuGO7VSPVfK0gP0oCPKUmqB2XJ2LT1yADUpdd6Eu2BQeDgtF6CAmQSCtA+WAHjCYzAHDmFA+Yc0ugy4cDwtGmaCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame({
-        'x': [1, 3, 5, 7, 9],
-        'y': [1, 3, 5, 7, 9],
-        'label': ['A', 'B', 'C', 'D', 'E']
-    })
+        source = pd.DataFrame({
+            'x': [1, 3, 5, 7, 9],
+            'y': [1, 3, 5, 7, 9],
+            'label': ['A', 'B', 'C', 'D', 'E']
+        })
 
-    points = alt.Chart(source).mark_point().encode(
-        x='x:Q',
-        y='y:Q'
-    )
+        points = alt.Chart(source).mark_point().encode(
+            x='x:Q',
+            y='y:Q'
+        )
 
-    text = points.mark_text(
-        align='left',
-        baseline='middle',
-        dx=7
-    ).encode(
-        text='label'
-    )
+        text = points.mark_text(
+            align='left',
+            baseline='middle',
+            dx=7
+        ).encode(
+            text='label'
+        )
 
-    points + text
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        points + text
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame({
-                'x': [1, 3, 5, 7, 9],
-                'y': [1, 3, 5, 7, 9],
-                'label': ['A', 'B', 'C', 'D', 'E']
-            })
+        .. tab-item:: Method syntax
+            :sync: method
 
-            points = alt.Chart(source).mark_point().encode(
-                x='x:Q',
-                y='y:Q'
-            )
-
-            text = points.mark_text(
-                align='left',
-                baseline='middle',
-                dx=7
-            ).encode(
-                text='label'
-            )
-
-            points + text
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame({
+                    'x': [1, 3, 5, 7, 9],
+                    'y': [1, 3, 5, 7, 9],
+                    'label': ['A', 'B', 'C', 'D', 'E']
+                })
+
+                points = alt.Chart(source).mark_point().encode(
+                    x='x:Q',
+                    y='y:Q'
+                )
+
+                text = points.mark_text(
+                    align='left',
+                    baseline='middle',
+                    dx=7
+                ).encode(
+                    text='label'
+                )
+
+                points + text
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame({
-                'x': [1, 3, 5, 7, 9],
-                'y': [1, 3, 5, 7, 9],
-                'label': ['A', 'B', 'C', 'D', 'E']
-            })
+            .. code:: python
 
-            points = alt.Chart(source).mark_point().encode(
-                x='x:Q',
-                y='y:Q'
-            )
 
-            text = points.mark_text(
-                align='left',
-                baseline='middle',
-                dx=7
-            ).encode(
-                text='label'
-            )
+                import altair as alt
+                import pandas as pd
 
-            points + text
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                source = pd.DataFrame({
+                    'x': [1, 3, 5, 7, 9],
+                    'y': [1, 3, 5, 7, 9],
+                    'label': ['A', 'B', 'C', 'D', 'E']
+                })
+
+                points = alt.Chart(source).mark_point().encode(
+                    x='x:Q',
+                    y='y:Q'
+                )
+
+                text = points.mark_text(
+                    align='left',
+                    baseline='middle',
+                    dx=7
+                ).encode(
+                    text='label'
+                )
+
+                points + text
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

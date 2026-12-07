@@ -12,69 +12,85 @@ Bar Chart with Rounded Edges
 This example shows how to create a bar chart with rounded edges.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRbrLgAYUojhQNSg738XXsjgA1kFoo4artXgsYNlaBCAErKNx4KAAFWoSAAMlhWihONpCUSSXAyXBKdS6QzyQgAOaUNkcTkY8QkkQEomLAAeDAA5M5aFQat8sLMAPIqjkKhZkVUkvAa6YzACKBs5rxJqmyqpBYIhMwAciqpZzsCg8DzeggJkEgrRlHYgUFGExmCGHAhaCHmHNXoMuHBzVCgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    alt.Chart(source).mark_bar(
-        cornerRadiusTopLeft=3,
-        cornerRadiusTopRight=3
-    ).encode(
-        x='month(date):O',
-        y='count():Q',
-        color='weather:N'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar(
+            cornerRadiusTopLeft=3,
+            cornerRadiusTopRight=3
+        ).encode(
+            x='month(date):O',
+            y='count():Q',
+            color='weather:N'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.seattle_weather()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar(
-                cornerRadiusTopLeft=3,
-                cornerRadiusTopRight=3
-            ).encode(
-                x='month(date):O',
-                y='count():Q',
-                color='weather:N'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.seattle_weather()
+
+                alt.Chart(source).mark_bar(
+                    cornerRadiusTopLeft=3,
+                    cornerRadiusTopRight=3
+                ).encode(
+                    x='month(date):O',
+                    y='count():Q',
+                    color='weather:N'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.seattle_weather()
+            .. code:: python
 
-            alt.Chart(source).mark_bar(
-                cornerRadiusTopLeft=3,
-                cornerRadiusTopRight=3
-            ).encode(
-                x='month(date):O',
-                y='count():Q',
-                color='weather:N'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather()
+
+                alt.Chart(source).mark_bar(
+                    cornerRadiusTopLeft=3,
+                    cornerRadiusTopRight=3
+                ).encode(
+                    x='month(date):O',
+                    y='count():Q',
+                    color='weather:N'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

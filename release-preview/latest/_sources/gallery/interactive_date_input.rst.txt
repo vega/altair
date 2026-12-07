@@ -13,193 +13,209 @@ This example shows how to bind HTML date and number inputs to parameters and
 use the selected values to filter a time-series chart.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1u5cLAN4-X6XZhCZ6JGYge6glBYILvWgAcy+zAATAAGFEAFmIaJ4OP4ujEiGoQigDB4mN0rWwOBaD262kBQIWzDi7gQVjgxghCiZzMuPHRjP5-J4HAArMKRUDBQAOKXSgWYlEKxULHgANjRqrVPAA7JK+dLNfKjSKeOLDWqBXqVWbRbLKfbmTwAJw8HWK9FW63q12m30LFEUz1AkyhkAAX0BPUBUA0OSC0Kw8nWXH07zs335tA+WBa8ccKCTYJ0Zriajw+dRGOxuJx4rL-OiCAkDDTLYkrYRNVbERQLWTOhAuc+LQAygncsmIQyYxdFnZWxk8HYgmyoBzsnImGmMx9s8zR9Wl7QV2uN1uuU3mRXVFXybLtWbO0J2+ouK-u73aP2WrRV2iLA4GHY8WgAWWXOxVxAS9OSgWculVWNLhgSgi3kQ8gTTABhdCchqKBrn8Hp+XsRwAGsglUVsviyVsBwAFTgKtSOZLhxBgEkvmdBY0wADRqEEwRmRi5zVNMAE0hLg7cZgARXExUrBsFBkAYXlAzWD9GOsdRkCEmcxN0NSUFUasnhhJTfTTXTVIM1l2XghTh1M8yWgANSc7drJFcMzTYoEuBQeEoFabI11aBB1GAmo02hVdXDBEB2G0lAOIADyQOBgoyLAAAVHCgL5C0TZNdGYABSSTiEquxaqEbpAt+YLQvCuBIuimE4Dij8ErsLhZK5FKmFPc9128rlmsuLhlCEIQgn3OwoEIqcSxhXQxugi9JqgZquhAABqNKuDwotpnIuAqJY8zVrgagKKwJ4oEoBgaklDgui6DipG43r0uk-qGC21cJs3eCTLIMQGAAcnwAxTOeBAEhhr6FwWNCi0BbAUDwOBaF6BAJiCIJjxJxgmGYEmHFbEnmDmS5Bi4FjaGmNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame(
-        {
-            "date": pd.date_range("2024-01-01", periods=14, freq="D"),
-            "visitors": [
-                120,
-                135,
-                128,
-                142,
-                160,
-                175,
-                168,
-                155,
-                172,
-                184,
-                191,
-                205,
-                198,
-                214,
-            ],
-        }
-    )
-
-    start_date = alt.param(
-        name="start_date",
-        value="2024-01-05",
-        bind=alt.binding(input="date", name="Start date: "),
-    )
-
-    minimum_visitors = alt.param(
-        name="minimum_visitors",
-        value=180,
-        bind=alt.binding(input="number", name="Minimum visitors: "),
-    )
-
-    chart = (
-        alt.Chart(source)
-        .mark_line(point=True)
-        .encode(
-            x=alt.X("date:T"),
-            y=alt.Y("visitors:Q"),
-            tooltip=[
-                alt.Tooltip("date:T", title="Date"),
-                alt.Tooltip("visitors:Q", title="Visitors"),
-            ],
+        source = pd.DataFrame(
+            {
+                "date": pd.date_range("2024-01-01", periods=14, freq="D"),
+                "visitors": [
+                    120,
+                    135,
+                    128,
+                    142,
+                    160,
+                    175,
+                    168,
+                    155,
+                    172,
+                    184,
+                    191,
+                    205,
+                    198,
+                    214,
+                ],
+            }
         )
-        .transform_filter(alt.datum.date >= alt.expr.timeParse(start_date, "%Y-%m-%d"))
-        .transform_filter(alt.datum.visitors >= minimum_visitors)
-        .add_params(start_date, minimum_visitors)
-    ) + alt.Chart().mark_rule(strokeDash=(5,3)).encode(alt.Y(datum=minimum_visitors, type='quantitative'))
 
-    chart
+        start_date = alt.param(
+            name="start_date",
+            value="2024-01-05",
+            bind=alt.binding(input="date", name="Start date: "),
+        )
 
+        minimum_visitors = alt.param(
+            name="minimum_visitors",
+            value=180,
+            bind=alt.binding(input="number", name="Minimum visitors: "),
+        )
 
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-
-            import altair as alt
-            import pandas as pd
-
-            source = pd.DataFrame(
-                {
-                    "date": pd.date_range("2024-01-01", periods=14, freq="D"),
-                    "visitors": [
-                        120,
-                        135,
-                        128,
-                        142,
-                        160,
-                        175,
-                        168,
-                        155,
-                        172,
-                        184,
-                        191,
-                        205,
-                        198,
-                        214,
-                    ],
-                }
+        chart = (
+            alt.Chart(source)
+            .mark_line(point=True)
+            .encode(
+                x=alt.X("date:T"),
+                y=alt.Y("visitors:Q"),
+                tooltip=[
+                    alt.Tooltip("date:T", title="Date"),
+                    alt.Tooltip("visitors:Q", title="Visitors"),
+                ],
             )
+            .transform_filter(alt.datum.date >= alt.expr.timeParse(start_date, "%Y-%m-%d"))
+            .transform_filter(alt.datum.visitors >= minimum_visitors)
+            .add_params(start_date, minimum_visitors)
+        ) + alt.Chart().mark_rule(strokeDash=(5,3)).encode(alt.Y(datum=minimum_visitors, type='quantitative'))
 
-            start_date = alt.param(
-                name="start_date",
-                value="2024-01-05",
-                bind=alt.binding(input="date", name="Start date: "),
-            )
+        chart
 
-            minimum_visitors = alt.param(
-                name="minimum_visitors",
-                value=180,
-                bind=alt.binding(input="number", name="Minimum visitors: "),
-            )
 
-            chart = (
-                alt.Chart(source)
-                .mark_line(point=True)
-                .encode(
-                    alt.X("date:T"),
-                    alt.Y("visitors:Q"),
-                    tooltip=[
-                        alt.Tooltip("date:T", title="Date"),
-                        alt.Tooltip("visitors:Q", title="Visitors"),
-                    ],
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame(
+                    {
+                        "date": pd.date_range("2024-01-01", periods=14, freq="D"),
+                        "visitors": [
+                            120,
+                            135,
+                            128,
+                            142,
+                            160,
+                            175,
+                            168,
+                            155,
+                            172,
+                            184,
+                            191,
+                            205,
+                            198,
+                            214,
+                        ],
+                    }
                 )
-                .transform_filter(alt.datum.date >= alt.expr.timeParse(start_date, "%Y-%m-%d"))
-                .transform_filter(alt.datum.visitors >= minimum_visitors)
-                .add_params(start_date, minimum_visitors)
-            ) + alt.Chart().mark_rule(strokeDash=(5,3)).encode(alt.Y(datum=minimum_visitors, type='quantitative'))
 
-            chart
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-
-
-            import altair as alt
-            import pandas as pd
-
-            source = pd.DataFrame(
-                {
-                    "date": pd.date_range("2024-01-01", periods=14, freq="D"),
-                    "visitors": [
-                        120,
-                        135,
-                        128,
-                        142,
-                        160,
-                        175,
-                        168,
-                        155,
-                        172,
-                        184,
-                        191,
-                        205,
-                        198,
-                        214,
-                    ],
-                }
-            )
-
-            start_date = alt.param(
-                name="start_date",
-                value="2024-01-05",
-                bind=alt.binding(input="date", name="Start date: "),
-            )
-
-            minimum_visitors = alt.param(
-                name="minimum_visitors",
-                value=180,
-                bind=alt.binding(input="number", name="Minimum visitors: "),
-            )
-
-            chart = (
-                alt.Chart(source)
-                .mark_line(point=True)
-                .encode(
-                    x=alt.X("date:T"),
-                    y=alt.Y("visitors:Q"),
-                    tooltip=[
-                        alt.Tooltip("date:T", title="Date"),
-                        alt.Tooltip("visitors:Q", title="Visitors"),
-                    ],
+                start_date = alt.param(
+                    name="start_date",
+                    value="2024-01-05",
+                    bind=alt.binding(input="date", name="Start date: "),
                 )
-                .transform_filter(alt.datum.date >= alt.expr.timeParse(start_date, "%Y-%m-%d"))
-                .transform_filter(alt.datum.visitors >= minimum_visitors)
-                .add_params(start_date, minimum_visitors)
-            ) + alt.Chart().mark_rule(strokeDash=(5,3)).encode(alt.Y(datum=minimum_visitors, type='quantitative'))
 
-            chart
+                minimum_visitors = alt.param(
+                    name="minimum_visitors",
+                    value=180,
+                    bind=alt.binding(input="number", name="Minimum visitors: "),
+                )
+
+                chart = (
+                    alt.Chart(source)
+                    .mark_line(point=True)
+                    .encode(
+                        alt.X("date:T"),
+                        alt.Y("visitors:Q"),
+                        tooltip=[
+                            alt.Tooltip("date:T", title="Date"),
+                            alt.Tooltip("visitors:Q", title="Visitors"),
+                        ],
+                    )
+                    .transform_filter(alt.datum.date >= alt.expr.timeParse(start_date, "%Y-%m-%d"))
+                    .transform_filter(alt.datum.visitors >= minimum_visitors)
+                    .add_params(start_date, minimum_visitors)
+                ) + alt.Chart().mark_rule(strokeDash=(5,3)).encode(alt.Y(datum=minimum_visitors, type='quantitative'))
+
+                chart
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame(
+                    {
+                        "date": pd.date_range("2024-01-01", periods=14, freq="D"),
+                        "visitors": [
+                            120,
+                            135,
+                            128,
+                            142,
+                            160,
+                            175,
+                            168,
+                            155,
+                            172,
+                            184,
+                            191,
+                            205,
+                            198,
+                            214,
+                        ],
+                    }
+                )
+
+                start_date = alt.param(
+                    name="start_date",
+                    value="2024-01-05",
+                    bind=alt.binding(input="date", name="Start date: "),
+                )
+
+                minimum_visitors = alt.param(
+                    name="minimum_visitors",
+                    value=180,
+                    bind=alt.binding(input="number", name="Minimum visitors: "),
+                )
+
+                chart = (
+                    alt.Chart(source)
+                    .mark_line(point=True)
+                    .encode(
+                        x=alt.X("date:T"),
+                        y=alt.Y("visitors:Q"),
+                        tooltip=[
+                            alt.Tooltip("date:T", title="Date"),
+                            alt.Tooltip("visitors:Q", title="Visitors"),
+                        ],
+                    )
+                    .transform_filter(alt.datum.date >= alt.expr.timeParse(start_date, "%Y-%m-%d"))
+                    .transform_filter(alt.datum.visitors >= minimum_visitors)
+                    .add_params(start_date, minimum_visitors)
+                ) + alt.Chart().mark_rule(strokeDash=(5,3)).encode(alt.Y(datum=minimum_visitors, type='quantitative'))
+
+                chart
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

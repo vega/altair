@@ -13,114 +13,130 @@ This example shows how to overlay data with multiple fitted polynomials using
 the regression transform.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRfpGZCCWILRIK2sbWyBmFnIHSEInq2eF++qacPvX6jlrIKAA4uJYODKFBYaDUAygoEScHCYHKe4gOC0ADm8iOXChQnBXAASuYsQYAMoaEGNHiDb4AD3kSORGPxjQALAAGfogABU7JAACYEXsmDxmSBiCAeFwhWAQI1qQBqEDM3hsuW0+kSWhM1kIqDROCheS3LgAEThADEgRDGgBvZiU5iLECU3TMMh2kBkAC+gwRoENWC6CFooKooJEyOwoOos2DF2cZFo4IQahA-pQUARofDEVUviKTAUPF0HF0AFZbAjEpZQUw1CguABhSjuFCNbV4XVYfqudwAawi0l1qiwjRgzgKnUSARg3YGXHEI5EjQR3xrXAAGo0bQNtEu1iuAJobl0UtZe76bVRxhNqCIp+QKHerCtQLBcFBQqBdAoGCLYMOyKAIHQi7fCBaybk6Lq6BCVDUEInTnpBIAFCIcAMMhgK6JYEQMEotq6FAb6NOhcD9LYoGrMeoFdnAvbZoGCwPiAr7vp+cDfp+qhCI0CgEXARFwChpGYVA2FKBmWDpBBNiUSBs5SLBQ4rnWo58cw4lYIsAByAwyd8rFIQJgLrPQ6lZjmCJlsu6hcAEZCAo0T5YLo7IIfGBiJpEKYydgKBtrQQwILMEQRLQygQsFjBMMwwVuAGwV2giYwYng6qDEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import numpy as np
-    import pandas as pd
-    import altair as alt
+        import numpy as np
+        import pandas as pd
+        import altair as alt
 
-    # Generate some random data
-    rng = np.random.RandomState(1)
-    x = rng.rand(40) ** 2
-    y = 10 - 1.0 / (x + 0.1) + rng.randn(40)
-    source = pd.DataFrame({"x": x, "y": y})
+        # Generate some random data
+        rng = np.random.RandomState(1)
+        x = rng.rand(40) ** 2
+        y = 10 - 1.0 / (x + 0.1) + rng.randn(40)
+        source = pd.DataFrame({"x": x, "y": y})
 
-    # Define the degree of the polynomial fits
-    degree_list = [1, 3, 5]
+        # Define the degree of the polynomial fits
+        degree_list = [1, 3, 5]
 
-    base = alt.Chart(source).mark_circle(color="black").encode(
-            alt.X("x"), alt.Y("y")
-    )
-
-    polynomial_fit = [
-        base.transform_regression(
-            "x", "y", method="poly", order=order, as_=["x", str(order)]
+        base = alt.Chart(source).mark_circle(color="black").encode(
+                alt.X("x"), alt.Y("y")
         )
-        .mark_line()
-        .transform_fold([str(order)], as_=["degree", "y"])
-        .encode(alt.Color("degree:N"))
-        for order in degree_list
-    ]
 
-    alt.layer(base, *polynomial_fit)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-
-            import numpy as np
-            import pandas as pd
-            import altair as alt
-
-            # Generate some random data
-            rng = np.random.RandomState(1)
-            x = rng.rand(40) ** 2
-            y = 10 - 1.0 / (x + 0.1) + rng.randn(40)
-            source = pd.DataFrame({"x": x, "y": y})
-
-            # Define the degree of the polynomial fits
-            degree_list = [1, 3, 5]
-
-            base = alt.Chart(source).mark_circle(color="black").encode(
-                alt.X("x"),
-                alt.Y("y")
+        polynomial_fit = [
+            base.transform_regression(
+                "x", "y", method="poly", order=order, as_=["x", str(order)]
             )
+            .mark_line()
+            .transform_fold([str(order)], as_=["degree", "y"])
+            .encode(alt.Color("degree:N"))
+            for order in degree_list
+        ]
 
-            polynomial_fit = [
-                base.transform_regression(
-                    "x", "y", method="poly", order=order, as_=["x", str(order)]
+        alt.layer(base, *polynomial_fit)
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+
+                import numpy as np
+                import pandas as pd
+                import altair as alt
+
+                # Generate some random data
+                rng = np.random.RandomState(1)
+                x = rng.rand(40) ** 2
+                y = 10 - 1.0 / (x + 0.1) + rng.randn(40)
+                source = pd.DataFrame({"x": x, "y": y})
+
+                # Define the degree of the polynomial fits
+                degree_list = [1, 3, 5]
+
+                base = alt.Chart(source).mark_circle(color="black").encode(
+                    alt.X("x"),
+                    alt.Y("y")
                 )
-                .mark_line()
-                .transform_fold([str(order)], as_=["degree", "y"])
-                .encode(alt.Color("degree:N"))
-                for order in degree_list
-            ]
 
-            alt.layer(base, *polynomial_fit)
+                polynomial_fit = [
+                    base.transform_regression(
+                        "x", "y", method="poly", order=order, as_=["x", str(order)]
+                    )
+                    .mark_line()
+                    .transform_fold([str(order)], as_=["degree", "y"])
+                    .encode(alt.Color("degree:N"))
+                    for order in degree_list
+                ]
 
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
+                alt.layer(base, *polynomial_fit)
 
 
-            import numpy as np
-            import pandas as pd
-            import altair as alt
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Generate some random data
-            rng = np.random.RandomState(1)
-            x = rng.rand(40) ** 2
-            y = 10 - 1.0 / (x + 0.1) + rng.randn(40)
-            source = pd.DataFrame({"x": x, "y": y})
+            .. code:: python
 
-            # Define the degree of the polynomial fits
-            degree_list = [1, 3, 5]
 
-            base = alt.Chart(source).mark_circle(color="black").encode(
-                    alt.X("x"), alt.Y("y")
-            )
 
-            polynomial_fit = [
-                base.transform_regression(
-                    "x", "y", method="poly", order=order, as_=["x", str(order)]
+                import numpy as np
+                import pandas as pd
+                import altair as alt
+
+                # Generate some random data
+                rng = np.random.RandomState(1)
+                x = rng.rand(40) ** 2
+                y = 10 - 1.0 / (x + 0.1) + rng.randn(40)
+                source = pd.DataFrame({"x": x, "y": y})
+
+                # Define the degree of the polynomial fits
+                degree_list = [1, 3, 5]
+
+                base = alt.Chart(source).mark_circle(color="black").encode(
+                        alt.X("x"), alt.Y("y")
                 )
-                .mark_line()
-                .transform_fold([str(order)], as_=["degree", "y"])
-                .encode(alt.Color("degree:N"))
-                for order in degree_list
-            ]
 
-            alt.layer(base, *polynomial_fit)
+                polynomial_fit = [
+                    base.transform_regression(
+                        "x", "y", method="poly", order=order, as_=["x", str(order)]
+                    )
+                    .mark_line()
+                    .transform_fold([str(order)], as_=["degree", "y"])
+                    .encode(alt.Color("degree:N"))
+                    for order in degree_list
+                ]
+
+                alt.layer(base, *polynomial_fit)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Isotype Visualization &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Isotype Visualization &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -456,6 +457,12 @@
 <p>Isotype Visualization shows the distribution of animals across UK and US.
 Inspired by <a class="reference external" href="http://www.thomwhite.co.uk/?p=1303">Only An Ocean Between, 1943</a>. Population Live Stock, p.13.
 This is adapted from Vega-Lite example <a class="reference external" href="https://vega.github.io/editor/#/examples/vega-lite/isotype_bar_chart">https://vega.github.io/editor/#/examples/vega-lite/isotype_bar_chart</a></p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1CruXlwDeAHIYKFaCg4GRATMQICAOLYZ4gABCiA2tEBukBBgyaihMJgzxQqiwgIAvtpfn8FkCQXgwRC8XCEbkUQg0RiYdiHKpGQSUESSeTKVSaaDwZDoUysIjWezMVzcZK+QKyRSqQDgWKGZL4dKWajNOj5bQcTzJUgEABzKCq4V-UV08WM3Uyg0II2ck3cxkW6229WLB30iUwl36tmGjlYr2KmFQShYUT+gMgINOnXM5Fuj3R02M+OJpDJgNp7WhzOyyPGvOSgtJoUp1Oax1lqWuiPuqMKs1xhP1tUp0shtvhuWemu9wvF9VD50V7NdmM9wF1osNwfN4NzvVZjs57v5vtrgclzfp8s7yud6ve2tH6cis+tsO7se52+T-t2jW0rcZy8LjesYrve66nr+56AgAqiaKBYEIIAAMoaHBNpAcuyrEg+9pPsOMFsvBSEobIi4TsChJYWBM64Yy+FwQhyHPCR6G8hRgontREGtnRhGMahpEfuR-KURxj5cXhsG8cRaHjoJmHsd+gY0ZKPEMdJAnAfJ2E-lqEkEWpTEye+mlsdpSnibRkkGfxLFKqZVFibpln6URhkaRh9miThFkqVZrk2bJwG+jaDneU5vkuXxzGBcuwVmdSykwqp-nRcZsVWiFXk6S2en0SlRkHuaGXxU2PlJX5UUFUuPrFaF2V-uVkXqbZMJxXV5nhY1eWVe5h5Tu1CVldBFXNTFfVfo2s4Rd1o1peNx6KYNnXDU1bktSB-VZR1OXOTNa1jXem2LaVy3JT162riVU1dVJ+1zYd9aKSYPSUkI1AOO6chMAogJiHAUB0FGWmYnFmKXWYlLxsUWBBLAahYPI6xcIhBLEjUilvR9tAMJjhpQFt7y0JaWAMD8jYLICACyPBcAA7CAxA07TlDEAADFwAAcMDsxwDPswATCA7MAGx81wACsQtcKLbNcAAnNzYsy+zAAsDM8Or6swLLous5rquazwisGwLUv0yLUtyyz7Nc7Lat67L5tcLzjtS8LcQ0wres81LvMW-70uUALxtC1LGve7wHvy8bztS4LAd+4HNMcNzXDx77YuJy7ItxIznMhw77Ph2LPBB2nqd+27mdVzruf86nguy9nvBK2Las6wAXhix0U5T7f197lti-TNMa7LXNFyXU-s5LTdm9rpum6PIDL6v5cR43i+c238+y8X4-V3nzf17LkuT0fK-S+rEsgCfPsGzrUvtwHKsx+HsdM0-l8Ty358my3p8hYh0fnnOWrdQEL1-ofP+sc95vzFpLGmz8uBqxpsLVO7946-1jpPHmwCTY71ZvgtOU896Z0VrLLBLtP4+zzrTYB-Nt6yzAcQRhLCbaQKwWPf+ysUErxjvbG+nspaIPlqoQBrNxEW1YaoQu0tgHvw5obGOm8SHJzFoLZOBccE6KocQs+CCgGD0oRo0hqsKG4JIXnXWVi0HaNnv-BxEsLFQNYXTUxbj6FkLkWrVRviC5x1MTPSB79kGaIAUvXgxDVHcKscHORsTYnm2Hhg6esCbZfzzq-ORNjG7qIfjTcWqSTHSJ4W3LuW1LhUxpo3Aeod2bJJqSI1OZ8b5lJnm7VJEdkkZKLl0wJW8sF1JyYEx+eCI6hKHgHL2UD-ZVz6RM+p7jvF0xCaHPOWD26FOaXPc+y8Ol53fl4yxmzL6nJqVIvhRDjEPwyXbMWXszERPSc8jglz46XNEW8+51z1kwPtkrYpljm42ObvQm528HbbLga7MhGzD5NMofAn5V8JHyMHvfeWGd2Zy0ufbYhyCnHIPQQkjxpS4nOIhYI4lT9OFh0Ic8wRRsIXv14ayz5QtZFawxTfFFTiimkthYi6RSCgXYLHvsgBo9on0pKVEjFUz+GLLlc3LOayIUGOYS4gFKLVEkopVg3hiclHjwroY2JosLUVJ7jCSmxAVbPIFSQjeAy2nrxwRnOVTiB7Otdac+JvrTZeo0Q3JZQyv4BvTkGreYT+mDIjfKwNBrMnjNmc8yZ1yPW0LKXbM1EcjVmxDZYjWSCV6X15qKlZyCs4MpTt4wx9zYXB12RSyZcr0ErNieGlt2TXXv0rsElZqjE7DuaRHY+nrMUdpOUs5u78ilDrSaovRnaM6SorbwS5ftiHN3YbA5lTyu3QPLiU6u-zaXjqCUwreHMt2ctoQe5V5LVELsxUeuFtyokmI-To2J+Lv0wMTrEs+dKf370xXWrezdBHQd9rItRm7dnvOvo+neICDnmJWXOlNOjX5gdMcvExo872SKDdKiF2G56nxcUBwxMDwXPJiZrb90qf3LrFia6N+cWV0b4ePLuT1KQvUuCCVQ2RYaowRkwJGKN4bowDLjd0ON3p4wJgYYmpNARwEtNEGoPBhb820Pp1mRnxb8y6FGbTumeByxVtoDmPBtDCxVhZzEVmahyw4NoTz3mOCuZhO5uWjmeAcGCyrOWFmzCXGE4sJGABhSgjgUA1ABngG4WAuj2EcAAayCFkd0yXWgIECPBBgAAVOAeAsC6GoPoaQKAyAMEc9ABAHcSY8FZqzTL4gQQiHk+qJGAANGogIAAeMwADygJMvKFG+4GoAA5OgGWtpIwAJoje7JN6bXBZvzaW7QFbikkYACVqB1BG+JGYC2dsoDZGjA7R2AwycS2ITbS5rs7eJMTCQi3luZbhmjKGYgJPwy6Kt9QXA4s2GyO900n3MvffEEIP7h2AeSZqKJ8TgOnuLEy+CAwUBWjZDsEEBoEhzv9apKNhgWmDDZemN3AMlo4ChCQNERrP0LIsSi3jrgSBWd-Tu7IKnfwGhNEoAwcW4sTOKQTFaSgKAmsq1ZkJyk2AUBpdoL0BAEwghBFoB8GGQRGBMGYPrrG+vmBzEuIMLglXaDTDQEAA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="isotype-rst-altair-plot-0">
 <script>
@@ -628,7 +635,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

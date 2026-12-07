@@ -13,75 +13,90 @@ This chart visualizes the age distribution of the US population over time,
 using a wrapped faceting of the data by decade.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxZEV4oBB0Lh4OCqF6LdZcADClEcKBqUHe-i69kcAGsgo4sMpplxxDBqCIartXgsAB4MADkygA5lgZgB5KnaUlksgMKEATRqVKgeDsNTE1E8WFmAEUqajAShVFheQAFEUdC5A2hSrjKcnuGqtbIOFDUgB+UClrLJe2U-kNUIAYlbrryyDi4EyNYTVALaFAagBWLrmxaopAHMQ5GQ+tmvGVy6kAVQAyiBKvSQAARdwoRDRMJqkAAITIIC5LpZUcWDSalAYAE4AAyBi2ULAIWmUQ0ADjrbJ6r2wKFBtF6CAmQSCtGUdiwY8YTGYY4cCFoY+Yc1egy4cDwtGmaCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.population.url
+        source = data.population.url
 
-    alt.Chart(source).mark_area().encode(
-        x='age:O',
-        y=alt.Y(
-            'sum(people):Q',
-            title='Population',
-            axis=alt.Axis(format='~s')
-        ),
-        facet=alt.Facet('year:O', columns=5),
-    ).properties(
-        title='US Age Distribution By Year',
-        width=90,
-        height=80
-    )
+        alt.Chart(source).mark_area().encode(
+            x='age:O',
+            y=alt.Y(
+                'sum(people):Q',
+                title='Population',
+                axis=alt.Axis(format='~s')
+            ),
+            facet=alt.Facet('year:O', columns=5),
+        ).properties(
+            title='US Age Distribution By Year',
+            width=90,
+            height=80
+        )
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.population.url
-
-            alt.Chart(source).mark_area().encode(
-                x='age:O',
-                y=alt.Y('sum(people):Q').title('Population').axis(format='~s'),
-                facet=alt.Facet('year:O').columns(5),
-            ).properties(
-                title='US Age Distribution By Year',
-                width=90,
-                height=80
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.population.url
+
+                alt.Chart(source).mark_area().encode(
+                    x='age:O',
+                    y=alt.Y('sum(people):Q').title('Population').axis(format='~s'),
+                    facet=alt.Facet('year:O').columns(5),
+                ).properties(
+                    title='US Age Distribution By Year',
+                    width=90,
+                    height=80
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.population.url
+            .. code:: python
 
-            alt.Chart(source).mark_area().encode(
-                x='age:O',
-                y=alt.Y(
-                    'sum(people):Q',
-                    title='Population',
-                    axis=alt.Axis(format='~s')
-                ),
-                facet=alt.Facet('year:O', columns=5),
-            ).properties(
-                title='US Age Distribution By Year',
-                width=90,
-                height=80
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.population.url
+
+                alt.Chart(source).mark_area().encode(
+                    x='age:O',
+                    y=alt.Y(
+                        'sum(people):Q',
+                        title='Population',
+                        axis=alt.Axis(format='~s')
+                    ),
+                    facet=alt.Facet('year:O', columns=5),
+                ).properties(
+                    title='US Age Distribution By Year',
+                    width=90,
+                    height=80
+                )
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

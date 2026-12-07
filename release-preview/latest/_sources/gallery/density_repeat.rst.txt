@@ -15,98 +15,114 @@ for each measurement type. All measurements are in millimeters,
 making them directly comparable on a shared x-axis.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxitADmBFoUGmL0W6y4AGFKI4UDUoO9-F0uCg4AYoK1snYgpjVEIartXgsFISia9mAAhLDKADWIAAMuJ-lQQDU7HYujpSWSFpTqXSACKiFlsjlcnlE5gAMVUyDEcAZTJF7M52m5ixMaolRiCDCUAFlqVA8Ng7OJcgAVMhiHQsOJqPCJTWk5Go9GYuDYyRQBAoMgEiXe31kFr21SO8U8-4HPBIaIhg1Gk1YM20S3Wp0u+yOGlBRzU6ZccQwagiAM8iEADRqzDDjpmAEVulqK+ouABNGtBv2N5vqhYQgBK1DqNcNRmTqfTYhmADlulxKNSRHAal5ogFKgDVFgGAAGXTrzey-60Fo71oobpZpAHeUoGQg-sgBpNSicPcH59LhD-SgoBgAFY9xdUlsBQE1aF6BAJiCIJaGUM04MYJhmDghwEFoODmDmV5Bi4OA8FoUEgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.penguins()
+        source = data.penguins()
 
-    alt.Chart(source).transform_fold(
-        [
-            "Beak Length (mm)",
-            "Beak Depth (mm)",
-            "Flipper Length (mm)",
-        ],
-        as_=["Measurement Type", "value"],
-    ).transform_density(
-        density="value",
-        groupby=["Measurement Type"]
-    ).mark_area().encode(
-        alt.X("value:Q"),
-        alt.Y("density:Q"),
-        alt.Row("Measurement Type:N", header=alt.Header(labelAngle=0, labelAlign="left"))
-    ).properties(
-        width=300,
-        height=50
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_fold(
+            [
+                "Beak Length (mm)",
+                "Beak Depth (mm)",
+                "Flipper Length (mm)",
+            ],
+            as_=["Measurement Type", "value"],
+        ).transform_density(
+            density="value",
+            groupby=["Measurement Type"]
+        ).mark_area().encode(
+            alt.X("value:Q"),
+            alt.Y("density:Q"),
+            alt.Row("Measurement Type:N", header=alt.Header(labelAngle=0, labelAlign="left"))
+        ).properties(
+            width=300,
+            height=50
+        )
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.penguins()
-
-            alt.Chart(source).transform_fold(
-                [
-                    "Beak Length (mm)",
-                    "Beak Depth (mm)",
-                    "Flipper Length (mm)",
-                ],
-                as_=["Measurement Type", "value"],
-            ).transform_density(
-                density="value",
-                groupby=["Measurement Type"]
-            ).mark_area().encode(
-                alt.X("value:Q"),
-                alt.Y("density:Q"),
-                alt.Row("Measurement Type:N").header(labelAngle=0, labelAlign="left")
-            ).properties(
-                width=300,
-                height=50
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.penguins()
+                source = data.penguins()
 
-            alt.Chart(source).transform_fold(
-                [
-                    "Beak Length (mm)",
-                    "Beak Depth (mm)",
-                    "Flipper Length (mm)",
-                ],
-                as_=["Measurement Type", "value"],
-            ).transform_density(
-                density="value",
-                groupby=["Measurement Type"]
-            ).mark_area().encode(
-                alt.X("value:Q"),
-                alt.Y("density:Q"),
-                alt.Row("Measurement Type:N", header=alt.Header(labelAngle=0, labelAlign="left"))
-            ).properties(
-                width=300,
-                height=50
-            )
+                alt.Chart(source).transform_fold(
+                    [
+                        "Beak Length (mm)",
+                        "Beak Depth (mm)",
+                        "Flipper Length (mm)",
+                    ],
+                    as_=["Measurement Type", "value"],
+                ).transform_density(
+                    density="value",
+                    groupby=["Measurement Type"]
+                ).mark_area().encode(
+                    alt.X("value:Q"),
+                    alt.Y("density:Q"),
+                    alt.Row("Measurement Type:N").header(labelAngle=0, labelAlign="left")
+                ).properties(
+                    width=300,
+                    height=50
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.penguins()
+
+                alt.Chart(source).transform_fold(
+                    [
+                        "Beak Length (mm)",
+                        "Beak Depth (mm)",
+                        "Flipper Length (mm)",
+                    ],
+                    as_=["Measurement Type", "value"],
+                ).transform_density(
+                    density="value",
+                    groupby=["Measurement Type"]
+                ).mark_area().encode(
+                    alt.X("value:Q"),
+                    alt.Y("density:Q"),
+                    alt.Row("Measurement Type:N", header=alt.Header(labelAngle=0, labelAlign="left"))
+                ).properties(
+                    width=300,
+                    height=50
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

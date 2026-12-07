@@ -12,69 +12,85 @@ Filled Step Chart
 This example shows Google's stock price over time as a step chart with its area filled in and its line emphasized.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xei3WXAAwpRHCgalB3v4uvZHACgo4sMoartXgsYDZsi1VAgAOaUFDRVR4RLabE4hC0FBYOBZLyMhgAcj+omIylajLg7JpOMWRNoWAYABU4FTaUjxHiRFjhQsAB4c75YQW015kDlIRD+dmyrgoOAGKCtbJ2IKtBDqJk1cHfPB2X5kOyxVSMJjsgDiAHl-b72T1XtgUHg4LReggJkEgrRlHYsPHvSx4w56fHmHNXoMuNLaCCgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    alt.Chart(source).mark_area(
-        color="lightblue",
-        interpolate='step-after',
-        line=True
-    ).encode(
-        x='date',
-        y='price'
-    ).transform_filter(alt.datum.symbol == 'GOOG')
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_area(
+            color="lightblue",
+            interpolate='step-after',
+            line=True
+        ).encode(
+            x='date',
+            y='price'
+        ).transform_filter(alt.datum.symbol == 'GOOG')
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.stocks()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_area(
-                color="lightblue",
-                interpolate='step-after',
-                line=True
-            ).encode(
-                x='date',
-                y='price'
-            ).transform_filter(alt.datum.symbol == 'GOOG')
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.stocks()
+
+                alt.Chart(source).mark_area(
+                    color="lightblue",
+                    interpolate='step-after',
+                    line=True
+                ).encode(
+                    x='date',
+                    y='price'
+                ).transform_filter(alt.datum.symbol == 'GOOG')
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.stocks()
+            .. code:: python
 
-            alt.Chart(source).mark_area(
-                color="lightblue",
-                interpolate='step-after',
-                line=True
-            ).encode(
-                x='date',
-                y='price'
-            ).transform_filter(alt.datum.symbol == 'GOOG')
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.stocks()
+
+                alt.Chart(source).mark_area(
+                    color="lightblue",
+                    interpolate='step-after',
+                    line=True
+                ).encode(
+                    x='date',
+                    y='price'
+                ).transform_filter(alt.datum.symbol == 'GOOG')
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

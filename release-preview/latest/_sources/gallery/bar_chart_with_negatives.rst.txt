@@ -12,69 +12,85 @@ Bar Chart with Negative Values
 This example shows a bar chart with both positive and negative values.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlx4UEFYTKqahkOziFDTF6LJDYNwwC5YeTrc4oPB2Li0OitRx2IIwSgGADmiNYIAADLsFjAbNkkeouHVKOIajCsHCEV0uFRmci4mo8FgaswoCgsAFoqoBd1OdRuXAGlcarz+YLmNkiYkuj1KccUFwAMIEnI1KDvfyc-IAayC0Uc0y44mpIhqOteAA8Ws5aFQZgAVHSuxZkFqY2jYuC4-EamYARQDr1e1OBcAYSeyOs5MOoYhyMig9UazQAbGSyT1XthUXBaL0EBMgkFaMowQ3GExmA2HAhaA3mHNXoMuHA8LRIUA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.us_employment()
+        source = data.us_employment()
 
-    predicate = alt.datum.nonfarm_change > 0
-    color = alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange"))
+        predicate = alt.datum.nonfarm_change > 0
+        color = alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange"))
 
-    alt.Chart(source).mark_bar().encode(
-        x="month:T",
-        y="nonfarm_change:Q",
-        color=color
-    ).properties(width=600)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x="month:T",
+            y="nonfarm_change:Q",
+            color=color
+        ).properties(width=600)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.us_employment()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            predicate = alt.datum.nonfarm_change > 0
-            color = alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange"))
-
-            alt.Chart(source).mark_bar().encode(
-                x="month:T",
-                y="nonfarm_change:Q",
-                color=color
-            ).properties(width=600)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.us_employment()
+
+                predicate = alt.datum.nonfarm_change > 0
+                color = alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange"))
+
+                alt.Chart(source).mark_bar().encode(
+                    x="month:T",
+                    y="nonfarm_change:Q",
+                    color=color
+                ).properties(width=600)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.us_employment()
+            .. code:: python
 
-            predicate = alt.datum.nonfarm_change > 0
-            color = alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange"))
 
-            alt.Chart(source).mark_bar().encode(
-                x="month:T",
-                y="nonfarm_change:Q",
-                color=color
-            ).properties(width=600)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.us_employment()
+
+                predicate = alt.datum.nonfarm_change > 0
+                color = alt.when(predicate).then(alt.value("steelblue")).otherwise(alt.value("orange"))
+
+                alt.Chart(source).mark_bar().encode(
+                    x="month:T",
+                    y="nonfarm_change:Q",
+                    color=color
+                ).properties(width=600)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -14,122 +14,138 @@ top K categories by number of entries. In this case, we rank the characters in
 the first paragraph of Dickens' *A Tale of Two Cities* by number of occurrences.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrIKAAogAeoTgqBAXTg1AMIDqIAAKmosCBqLMYc1qCAAMIIFAyKAAbnOeESqgQMGEEM09BQWH+6G+VJpCWYAm+AEkis0DlQEYlZEUkSBsQZZLosSAOXIuWKClA+bNBcL1uzOZQEcoAOYI-mtKBCCHaO6KsXK1UaxGzLpOYlQSi0WRQEVKiUqkCiagwShmkA84lYLoOo1OhGu91mg0IKTYIS9LFkf3igXOqBYSx0T0AGQQasoKDjxugyagqf5ABF3ABrW1Qe2G8UGyV+RC0NWemhiXOBsXhqlwT0iPyaOC6ZoIyjKIQutJwCiUcPNnkW7AgPD2g3DkCj8e0ahUWde30FBHLocI4eLtSqEBq6i7nzYGBFRwgAASybStGPYqwZ-Cl+vTYNt5YPeCaalyPYcq8xDrPQ1pbLokpiIg1DjvGhagu4IDEmWCIIUQ4hFIhCDIfqdKjkUhZCp6WLvNeUA4tsMQ0Ig2KyNBdEylg46ptRe67neWAIGkQi6Auv7IQaBSgpJWApAgqgipSiZ4IhATYmkwhYGq2CarMMAQmYiCFvQdCqGQXAGkyAgGoWeBwKE8g3FwpYaAAYnAyhCo0BrfAA3gA5KoWAoN2UB+YsTzjO47lkI0CikqJpLhgK1JFAgulcL4ahIKOCzWP0AC+BqDAaOxcOio6FI0Nl2Vg-RcCg7m0FAC4GBE6paZpyhUl53zfHpeC0CgDB+f1g0LH5JG9asWnREgiRkAwCgBUFIV+bY3x1Q15jNQUrWtBI1DND1U0gI1ZbDWdjSjSg-QTd5ayFoUi2lQAylsLkyKoQiNCN0SDRNiJwCIcDDX2oQSLOfn9OtaybY1O1wK1XRyd2x1TaVQhdYYXBnSAAA8IA8AADEVrjlhEiTuAsXDiHpIho71C2lQAmj9gXBV+UCLAAclDXCPSgP3EP8UOTVN-zDddiwAIp3RtBrYCgtm0EMaVzBEtAeVgEQRIwTDMDrbjhjrzDLN8Yw4wNCxoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    # Excerpt from A Tale of Two Cities; public domain text
-    text = """
-    It was the best of times, it was the worst of times, it was the age of wisdom,
-    it was the age of foolishness, it was the epoch of belief, it was the epoch of
-    incredulity, it was the season of Light, it was the season of Darkness, it was
-    the spring of hope, it was the winter of despair, we had everything before us,
-    we had nothing before us, we were all going direct to Heaven, we were all going
-    direct the other way - in short, the period was so far like the present period,
-    that some of its noisiest authorities insisted on its being received, for good
-    or for evil, in the superlative degree of comparison only.
-    """
+        # Excerpt from A Tale of Two Cities; public domain text
+        text = """
+        It was the best of times, it was the worst of times, it was the age of wisdom,
+        it was the age of foolishness, it was the epoch of belief, it was the epoch of
+        incredulity, it was the season of Light, it was the season of Darkness, it was
+        the spring of hope, it was the winter of despair, we had everything before us,
+        we had nothing before us, we were all going direct to Heaven, we were all going
+        direct the other way - in short, the period was so far like the present period,
+        that some of its noisiest authorities insisted on its being received, for good
+        or for evil, in the superlative degree of comparison only.
+        """
 
-    source = pd.DataFrame(
-        {'letters': np.array([c for c in text if c.isalpha()])}
-    )
+        source = pd.DataFrame(
+            {'letters': np.array([c for c in text if c.isalpha()])}
+        )
 
-    alt.Chart(source).transform_aggregate(
-        count='count()',
-        groupby=['letters']
-    ).transform_window(
-        rank='rank(count)',
-        sort=[alt.SortField('count', order='descending')]
-    ).transform_filter(
-        alt.datum.rank < 10
-    ).mark_bar().encode(
-        y=alt.Y('letters:N', sort='-x'),
-        x='count:Q',
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_aggregate(
+            count='count()',
+            groupby=['letters']
+        ).transform_window(
+            rank='rank(count)',
+            sort=[alt.SortField('count', order='descending')]
+        ).transform_filter(
+            alt.datum.rank < 10
+        ).mark_bar().encode(
+            y=alt.Y('letters:N', sort='-x'),
+            x='count:Q',
+        )
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+    .. tab-set::
 
-            # Excerpt from A Tale of Two Cities; public domain text
-            text = """
-            It was the best of times, it was the worst of times, it was the age of wisdom,
-            it was the age of foolishness, it was the epoch of belief, it was the epoch of
-            incredulity, it was the season of Light, it was the season of Darkness, it was
-            the spring of hope, it was the winter of despair, we had everything before us,
-            we had nothing before us, we were all going direct to Heaven, we were all going
-            direct the other way - in short, the period was so far like the present period,
-            that some of its noisiest authorities insisted on its being received, for good
-            or for evil, in the superlative degree of comparison only.
-            """
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pd.DataFrame(
-                {'letters': np.array([c for c in text if c.isalpha()])}
-            )
-
-            alt.Chart(source).transform_aggregate(
-                count='count()',
-                groupby=['letters']
-            ).transform_window(
-                rank='rank(count)',
-                sort=[alt.SortField('count', order='descending')]
-            ).transform_filter(
-                alt.datum.rank < 10
-            ).mark_bar().encode(
-                y=alt.Y('letters:N').sort('-x'),
-                x='count:Q',
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-        .. code:: python
+                # Excerpt from A Tale of Two Cities; public domain text
+                text = """
+                It was the best of times, it was the worst of times, it was the age of wisdom,
+                it was the age of foolishness, it was the epoch of belief, it was the epoch of
+                incredulity, it was the season of Light, it was the season of Darkness, it was
+                the spring of hope, it was the winter of despair, we had everything before us,
+                we had nothing before us, we were all going direct to Heaven, we were all going
+                direct the other way - in short, the period was so far like the present period,
+                that some of its noisiest authorities insisted on its being received, for good
+                or for evil, in the superlative degree of comparison only.
+                """
+
+                source = pd.DataFrame(
+                    {'letters': np.array([c for c in text if c.isalpha()])}
+                )
+
+                alt.Chart(source).transform_aggregate(
+                    count='count()',
+                    groupby=['letters']
+                ).transform_window(
+                    rank='rank(count)',
+                    sort=[alt.SortField('count', order='descending')]
+                ).transform_filter(
+                    alt.datum.rank < 10
+                ).mark_bar().encode(
+                    y=alt.Y('letters:N').sort('-x'),
+                    x='count:Q',
+                )
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Excerpt from A Tale of Two Cities; public domain text
-            text = """
-            It was the best of times, it was the worst of times, it was the age of wisdom,
-            it was the age of foolishness, it was the epoch of belief, it was the epoch of
-            incredulity, it was the season of Light, it was the season of Darkness, it was
-            the spring of hope, it was the winter of despair, we had everything before us,
-            we had nothing before us, we were all going direct to Heaven, we were all going
-            direct the other way - in short, the period was so far like the present period,
-            that some of its noisiest authorities insisted on its being received, for good
-            or for evil, in the superlative degree of comparison only.
-            """
+            .. code:: python
 
-            source = pd.DataFrame(
-                {'letters': np.array([c for c in text if c.isalpha()])}
-            )
 
-            alt.Chart(source).transform_aggregate(
-                count='count()',
-                groupby=['letters']
-            ).transform_window(
-                rank='rank(count)',
-                sort=[alt.SortField('count', order='descending')]
-            ).transform_filter(
-                alt.datum.rank < 10
-            ).mark_bar().encode(
-                y=alt.Y('letters:N', sort='-x'),
-                x='count:Q',
-            )
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                # Excerpt from A Tale of Two Cities; public domain text
+                text = """
+                It was the best of times, it was the worst of times, it was the age of wisdom,
+                it was the age of foolishness, it was the epoch of belief, it was the epoch of
+                incredulity, it was the season of Light, it was the season of Darkness, it was
+                the spring of hope, it was the winter of despair, we had everything before us,
+                we had nothing before us, we were all going direct to Heaven, we were all going
+                direct the other way - in short, the period was so far like the present period,
+                that some of its noisiest authorities insisted on its being received, for good
+                or for evil, in the superlative degree of comparison only.
+                """
+
+                source = pd.DataFrame(
+                    {'letters': np.array([c for c in text if c.isalpha()])}
+                )
+
+                alt.Chart(source).transform_aggregate(
+                    count='count()',
+                    groupby=['letters']
+                ).transform_window(
+                    rank='rank(count)',
+                    sort=[alt.SortField('count', order='descending')]
+                ).transform_filter(
+                    alt.datum.rank < 10
+                ).mark_bar().encode(
+                    y=alt.Y('letters:N', sort='-x'),
+                    x='count:Q',
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

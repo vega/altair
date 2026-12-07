@@ -13,125 +13,141 @@ This example uses the argmax aggregation function in order to create a custom
 legend for a line chart.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXyr2L0KFw-vKPGlxQVjAAayg0zSr2iRiw8nWXAAwpRHCgalB3v4ulxxDBqCIartXgtoTCbNkaswoGQ7LFVN0uKosABzcRCGoAOToWB6rzRKDgBigrWydiCrQQ6iwcBxeMWzG+eDsv3JlJAAEIGEwAOQASQAQgBZNUCTlcJAHMQ5GTA3F4hpNSgMACsAAYHZaepbVAhaJCmOCrvZHACgu7PdN0VIsVgagAPFrfRK6MgtY0IfzdF6LLx-IJJz7eiF+uAB6QfWkhjHhiWS44oLgADRJGZQQVjCjVsbVJhmABVutpLa9oQBNetGRvNtXZrDtmYARVThu5vP5cEFyjpdOwdIuEb76ZHTa3LUcdIckZqsa6Oh3C3XoSQ0QTSjJFJsphdoMWmMyBjIQVoyjsXogA2WaIP4+YBigWCRoiagIHStAtLSrQoDowjRgALGiZbYpB0EtE+lKppaMDwqsTA1EGkIANRAXuE4gDRn76LQP5-gBWFhtiV4gNG0J1lyCAoCW0pbj23EJoOIYoIJwkTnOiyuq8JEIpa2AoHgcC0L0CATEEv7-lgemMEwzB6Q4Hp6cwcz9iUXBwHgtAgkAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
 
-    source = data.stocks()
+        source = data.stocks()
 
-    base = alt.Chart(source).encode(
-        color=alt.Color("symbol", legend=None)
-    ).transform_filter(
-        "datum.symbol !== 'IBM'"
-    ).properties(
-        width=500
-    )
+        base = alt.Chart(source).encode(
+            color=alt.Color("symbol", legend=None)
+        ).transform_filter(
+            "datum.symbol !== 'IBM'"
+        ).properties(
+            width=500
+        )
 
-    line = base.mark_line().encode(x="date", y="price")
-
-
-    last_price = base.mark_circle().encode(
-        x=alt.X("last_date['date']:T"),
-        y=alt.Y("last_date['price']:Q")
-    ).transform_aggregate(
-        last_date="argmax(date)",
-        groupby=["symbol"]
-    )
-
-    company_name = last_price.mark_text(align="left", dx=4).encode(text="symbol")
-
-    chart = (line + last_price + company_name).encode(
-        x=alt.X(title="date"),
-        y=alt.Y(title="price")
-    )
-
-    chart
+        line = base.mark_line().encode(x="date", y="price")
 
 
-.. tab-set::
+        last_price = base.mark_circle().encode(
+            x=alt.X("last_date['date']:T"),
+            y=alt.Y("last_date['price']:Q")
+        ).transform_aggregate(
+            last_date="argmax(date)",
+            groupby=["symbol"]
+        )
 
-    .. tab-item:: Method syntax
-        :sync: method
+        company_name = last_price.mark_text(align="left", dx=4).encode(text="symbol")
 
-        .. code:: python
+        chart = (line + last_price + company_name).encode(
+            x=alt.X(title="date"),
+            y=alt.Y(title="price")
+        )
 
-
-            import altair as alt
-            from altair.datasets import data
-
-
-            source = data.stocks()
-
-            base = alt.Chart(source).encode(
-                alt.Color("symbol").legend(None)
-            ).transform_filter(
-                "datum.symbol !== 'IBM'"
-            ).properties(
-                width=500
-            )
-
-            line = base.mark_line().encode(x="date", y="price")
+        chart
 
 
-            last_price = base.mark_circle().encode(
-                alt.X("last_date['date']:T"),
-                alt.Y("last_date['price']:Q")
-            ).transform_aggregate(
-                last_date="argmax(date)",
-                groupby=["symbol"]
-            )
+    .. tab-set::
 
-            company_name = last_price.mark_text(align="left", dx=4).encode(text="symbol")
+        .. tab-item:: Method syntax
+            :sync: method
 
-            chart = (line + last_price + company_name).encode(
-                x=alt.X().title("date"),
-                y=alt.Y().title("price")
-            )
-
-            chart
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+                import altair as alt
+                from altair.datasets import data
 
 
-            import altair as alt
-            from altair.datasets import data
+                source = data.stocks()
+
+                base = alt.Chart(source).encode(
+                    alt.Color("symbol").legend(None)
+                ).transform_filter(
+                    "datum.symbol !== 'IBM'"
+                ).properties(
+                    width=500
+                )
+
+                line = base.mark_line().encode(x="date", y="price")
 
 
-            source = data.stocks()
+                last_price = base.mark_circle().encode(
+                    alt.X("last_date['date']:T"),
+                    alt.Y("last_date['price']:Q")
+                ).transform_aggregate(
+                    last_date="argmax(date)",
+                    groupby=["symbol"]
+                )
 
-            base = alt.Chart(source).encode(
-                color=alt.Color("symbol", legend=None)
-            ).transform_filter(
-                "datum.symbol !== 'IBM'"
-            ).properties(
-                width=500
-            )
+                company_name = last_price.mark_text(align="left", dx=4).encode(text="symbol")
 
-            line = base.mark_line().encode(x="date", y="price")
+                chart = (line + last_price + company_name).encode(
+                    x=alt.X().title("date"),
+                    y=alt.Y().title("price")
+                )
+
+                chart
 
 
-            last_price = base.mark_circle().encode(
-                x=alt.X("last_date['date']:T"),
-                y=alt.Y("last_date['price']:Q")
-            ).transform_aggregate(
-                last_date="argmax(date)",
-                groupby=["symbol"]
-            )
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            company_name = last_price.mark_text(align="left", dx=4).encode(text="symbol")
+            .. code:: python
 
-            chart = (line + last_price + company_name).encode(
-                x=alt.X(title="date"),
-                y=alt.Y(title="price")
-            )
 
-            chart
+                import altair as alt
+                from altair.datasets import data
+
+
+                source = data.stocks()
+
+                base = alt.Chart(source).encode(
+                    color=alt.Color("symbol", legend=None)
+                ).transform_filter(
+                    "datum.symbol !== 'IBM'"
+                ).properties(
+                    width=500
+                )
+
+                line = base.mark_line().encode(x="date", y="price")
+
+
+                last_price = base.mark_circle().encode(
+                    x=alt.X("last_date['date']:T"),
+                    y=alt.Y("last_date['price']:Q")
+                ).transform_aggregate(
+                    last_date="argmax(date)",
+                    groupby=["symbol"]
+                )
+
+                company_name = last_price.mark_text(align="left", dx=4).encode(text="symbol")
+
+                chart = (line + last_price + company_name).encode(
+                    x=alt.X(title="date"),
+                    y=alt.Y(title="price")
+                )
+
+                chart
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

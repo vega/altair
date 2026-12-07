@@ -19,87 +19,103 @@ which here allows for multiple segments to be reordered
 by holding down the shift key while clicking the legend.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0AFYMCgIdPLrXFeqD5fOhBLIIWgoGqtGSqIRQBgKADkUAQKCwiJMumi4KEDERgIA5uIhIiersFlBQnB-PJHhouNFHICyFw8HBVC9Fn8AMKURyQyls-xdeyOADWQUZcGmXBQcAMUFa2TsQRgahgHQuWBq5Ne0FRWBCcBEcAYrWYCFaNQA3gCgd9aFxaMo7FgAL7-A0gABk3qWEiwAA9qFbbe9Pg6nS73Z60bo6Xg7LGsF0QABCBhMYg8XQABl0PC6AleIvEMGoIh1esWgbxUETNTIMKEswAiojtLrXmQ8XFHDIUGQZgA5Dtdxbl1TZOsGkdj6sLbImmdoo0muedhcgaj6aSDhh-OqUcQ1O0Rugiqgnv591R4bW5rgATi6IuoV7gDSuNRvanvNUfAAmV9dRFZQhCEUFHBdKAqwXM9gVoUDdWwFA2SQtJLUmIJnVdIIgkYJhmHwhxwXw5g5leQYuDgPBaGmNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    selection = alt.selection_point(fields=['site'], bind='legend')
+        selection = alt.selection_point(fields=['site'], bind='legend')
 
-    source = data.barley.url
+        source = data.barley.url
 
-    alt.Chart(source).mark_bar().transform_calculate(
-        site_order=f"if({selection.name}.site && indexof({selection.name}.site, datum.site) !== -1, 0, 1)"
-    ).encode(
-        x='sum(yield):Q',
-        y='variety:N',
-        color='site:N',
-        order='site_order:N',
-        opacity=alt.when(selection).then(alt.value(0.9)).otherwise(alt.value(0.2))
-    ).add_params(
-        selection
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().transform_calculate(
+            site_order=f"if({selection.name}.site && indexof({selection.name}.site, datum.site) !== -1, 0, 1)"
+        ).encode(
+            x='sum(yield):Q',
+            y='variety:N',
+            color='site:N',
+            order='site_order:N',
+            opacity=alt.when(selection).then(alt.value(0.9)).otherwise(alt.value(0.2))
+        ).add_params(
+            selection
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            selection = alt.selection_point(fields=['site'], bind='legend')
-
-            source = data.barley.url
-
-            alt.Chart(source).mark_bar().transform_calculate(
-                site_order=f"if({selection.name}.site && indexof({selection.name}.site, datum.site) !== -1, 0, 1)"
-            ).encode(
-                x='sum(yield):Q',
-                y='variety:N',
-                color='site:N',
-                order='site_order:N',
-                opacity=alt.when(selection).then(alt.value(0.9)).otherwise(alt.value(0.2))
-            ).add_params(
-                selection
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            selection = alt.selection_point(fields=['site'], bind='legend')
+                selection = alt.selection_point(fields=['site'], bind='legend')
 
-            source = data.barley.url
+                source = data.barley.url
 
-            alt.Chart(source).mark_bar().transform_calculate(
-                site_order=f"if({selection.name}.site && indexof({selection.name}.site, datum.site) !== -1, 0, 1)"
-            ).encode(
-                x='sum(yield):Q',
-                y='variety:N',
-                color='site:N',
-                order='site_order:N',
-                opacity=alt.when(selection).then(alt.value(0.9)).otherwise(alt.value(0.2))
-            ).add_params(
-                selection
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.Chart(source).mark_bar().transform_calculate(
+                    site_order=f"if({selection.name}.site && indexof({selection.name}.site, datum.site) !== -1, 0, 1)"
+                ).encode(
+                    x='sum(yield):Q',
+                    y='variety:N',
+                    color='site:N',
+                    order='site_order:N',
+                    opacity=alt.when(selection).then(alt.value(0.9)).otherwise(alt.value(0.2))
+                ).add_params(
+                    selection
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                selection = alt.selection_point(fields=['site'], bind='legend')
+
+                source = data.barley.url
+
+                alt.Chart(source).mark_bar().transform_calculate(
+                    site_order=f"if({selection.name}.site && indexof({selection.name}.site, datum.site) !== -1, 0, 1)"
+                ).encode(
+                    x='sum(yield):Q',
+                    y='variety:N',
+                    color='site:N',
+                    order='site_order:N',
+                    opacity=alt.when(selection).then(alt.value(0.9)).otherwise(alt.value(0.2))
+                ).add_params(
+                    selection
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

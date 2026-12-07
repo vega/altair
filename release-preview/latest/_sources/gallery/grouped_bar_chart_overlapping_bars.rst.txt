@@ -12,90 +12,106 @@ Grouped Bar Chart with xOffset and overlapping bars
 Like :ref:`gallery_grouped_bar_chart2`, this example shows a grouped bar chart using the ``xOffset`` encoding channel, but in this example the bars are partly overlapping within each group.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1u5cLAN4-X6XZgwZ5YADm2TIzBmIFU7hQNWYlUqACFUQBhDHdbSAoELZjguChJAwuEIpEADzI1OpOLx+OYcTUeESsIUAAZeLouQA2HlcADsAoATAL+SAuTwTLj8SAAL6AnqA6JGLDydZcDGURyIqDXfy6BpNSgMTUAZRQohqPBFXS6XHEMGoIm+cspLVBVshcDIMwAcjoGQsyC1mapWTMAIpB90AeVarSgWBQZvUXAAGgmkymkUSSQHulxYGovvohG5aOC42EsHAGFyAKxdWWLZWXTVeMh1t341XJ+yOADWQVVcBqUAQAC8sAwRRzdFAUMSh7PmHVKAgrToQK0EIE4-ppChQ1yAJwOp0ur57wItfN4JCFlvBkD9rCDuAjq2UxFCUPEM2jpSNeNQ-qmTIslg0b0pcPSXNgKB4HAtC9AgExBEEtAfFgmGMEwzCYQ4CC0JhMKAoMXBwHgtDTGgQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame(
-        {
-            "category": list("AABBCC"),
-            "group": list("xyxyxy"),
-            "value": [0.1, 0.6, 0.7, 0.2, 0.6, 0.1],
-        }
-    )
+        source = pd.DataFrame(
+            {
+                "category": list("AABBCC"),
+                "group": list("xyxyxy"),
+                "value": [0.1, 0.6, 0.7, 0.2, 0.6, 0.1],
+            }
+        )
 
-    base = alt.Chart(source, width=alt.Step(12)).encode(
-        x="category:N",
-        y="value:Q",
-        xOffset=alt.XOffset("group:N", scale=alt.Scale(paddingOuter=0.5)),
-    )
+        base = alt.Chart(source, width=alt.Step(12)).encode(
+            x="category:N",
+            y="value:Q",
+            xOffset=alt.XOffset("group:N", scale=alt.Scale(paddingOuter=0.5)),
+        )
 
-    alt.layer(
-        base.mark_bar(size=20, stroke="white", fillOpacity=0.9).encode(fill="group:N"),
-        base.mark_text(dy=-5).encode(text="value:Q"),
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(
+            base.mark_bar(size=20, stroke="white", fillOpacity=0.9).encode(fill="group:N"),
+            base.mark_text(dy=-5).encode(text="value:Q"),
+        )
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame(
-                {
-                    "category": list("AABBCC"),
-                    "group": list("xyxyxy"),
-                    "value": [0.1, 0.6, 0.7, 0.2, 0.6, 0.1],
-                }
-            )
+        .. tab-item:: Method syntax
+            :sync: method
 
-            base = alt.Chart(source, width=alt.Step(12)).encode(
-                x="category:N",
-                y="value:Q",
-                xOffset=alt.XOffset("group:N").scale(paddingOuter=0.5),
-            )
-
-            alt.layer(
-                base.mark_bar(size=20, stroke="white", fillOpacity=0.9).encode(fill="group:N"),
-                base.mark_text(dy=-5).encode(text="value:Q"),
-            )
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
+                import altair as alt
+                import pandas as pd
 
-            import altair as alt
-            import pandas as pd
+                source = pd.DataFrame(
+                    {
+                        "category": list("AABBCC"),
+                        "group": list("xyxyxy"),
+                        "value": [0.1, 0.6, 0.7, 0.2, 0.6, 0.1],
+                    }
+                )
 
-            source = pd.DataFrame(
-                {
-                    "category": list("AABBCC"),
-                    "group": list("xyxyxy"),
-                    "value": [0.1, 0.6, 0.7, 0.2, 0.6, 0.1],
-                }
-            )
+                base = alt.Chart(source, width=alt.Step(12)).encode(
+                    x="category:N",
+                    y="value:Q",
+                    xOffset=alt.XOffset("group:N").scale(paddingOuter=0.5),
+                )
 
-            base = alt.Chart(source, width=alt.Step(12)).encode(
-                x="category:N",
-                y="value:Q",
-                xOffset=alt.XOffset("group:N", scale=alt.Scale(paddingOuter=0.5)),
-            )
+                alt.layer(
+                    base.mark_bar(size=20, stroke="white", fillOpacity=0.9).encode(fill="group:N"),
+                    base.mark_text(dy=-5).encode(text="value:Q"),
+                )
 
-            alt.layer(
-                base.mark_bar(size=20, stroke="white", fillOpacity=0.9).encode(fill="group:N"),
-                base.mark_text(dy=-5).encode(text="value:Q"),
-            )
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame(
+                    {
+                        "category": list("AABBCC"),
+                        "group": list("xyxyxy"),
+                        "value": [0.1, 0.6, 0.7, 0.2, 0.6, 0.1],
+                    }
+                )
+
+                base = alt.Chart(source, width=alt.Step(12)).encode(
+                    x="category:N",
+                    y="value:Q",
+                    xOffset=alt.XOffset("group:N", scale=alt.Scale(paddingOuter=0.5)),
+                )
+
+                alt.layer(
+                    base.mark_bar(size=20, stroke="white", fillOpacity=0.9).encode(fill="group:N"),
+                    base.mark_text(dy=-5).encode(text="value:Q"),
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

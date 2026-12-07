@@ -15,107 +15,123 @@ top chart can be selected by interacting with the bottom chart. The initial
 selection range is set using Python's native datetime objects.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXyrsLd6uPKNcZWFvC6C-QUJwfzyD7KLgeACsAAZoVw8HBVGlFsILlggnADABzH5MGpNc6fGoAJlhAHZdAA2XQcaFdXQEj5YEmwgCcVJpdJ6AOicDwUEo8nWEICWBgKAQdCCCFonzgcTUNXEMGobloWKgDAUAHIAB7akzaAEok2ms3mkAK1R4LAMADeeu1M1Rnwx2KwAF9uSjokZcccUFwAMKURwoGpQIH+XQNJqUBiU2G6ShYBBYygoBikun2RwAayCjiwymmXGVquZxsWuvk2qZMwAKtqjeayLWkIh-DMAIragHexZ4EpYODyX1XMtSCs1KsLYUADRqdbRje1XQhMDUzKEh00tAYvP5lB6KIHC1U1DqI7Hfq4HeoYhyMigM-NKbTGYT0P7XGUQiEQT6JidgvoeApniAQ6PiAABkIAXlecAAtgKAIrQvQIBMQRBLQyh2OiQSMEwzDYQ4MrYcwcwooMXB8rQ0xoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
-    import datetime as dt
+        import altair as alt
+        from altair.datasets import data
+        import datetime as dt
 
-    source = data.sp500.url
+        source = data.sp500.url
 
-    date_range = (dt.date(2007, 6, 30), dt.date(2009, 6, 30))
+        date_range = (dt.date(2007, 6, 30), dt.date(2009, 6, 30))
 
-    brush = alt.selection_interval(encodings=['x'],
-                                   value={'x': date_range})
+        brush = alt.selection_interval(encodings=['x'],
+                                       value={'x': date_range})
 
-    base = alt.Chart(source).mark_area().encode(
-        x = 'date:T',
-        y = 'price:Q'
-    ).properties(
-        width=600,
-        height=200
-    )
+        base = alt.Chart(source).mark_area().encode(
+            x = 'date:T',
+            y = 'price:Q'
+        ).properties(
+            width=600,
+            height=200
+        )
 
-    upper = base.encode(
-        alt.X('date:T', scale=alt.Scale(domain=brush))
-    )
+        upper = base.encode(
+            alt.X('date:T', scale=alt.Scale(domain=brush))
+        )
 
-    lower = base.properties(
-        height=60
-    ).add_params(brush)
+        lower = base.properties(
+            height=60
+        ).add_params(brush)
 
-    upper & lower
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        upper & lower
 
 
-            import altair as alt
-            from altair.datasets import data
-            import datetime as dt
+    .. tab-set::
 
-            source = data.sp500.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            date_range = (dt.date(2007, 6, 30), dt.date(2009, 6, 30))
-
-            brush = alt.selection_interval(encodings=['x'],
-                                           value={'x': date_range})
-
-            base = alt.Chart(source, width=600, height=200).mark_area().encode(
-                x = 'date:T',
-                y = 'price:Q'
-            )
-
-            upper = base.encode(
-                alt.X('date:T').scale(domain=brush)
-            )
-
-            lower = base.properties(
-                height=60
-            ).add_params(brush)
-
-            upper & lower
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
+                import datetime as dt
 
-        .. code:: python
+                source = data.sp500.url
+
+                date_range = (dt.date(2007, 6, 30), dt.date(2009, 6, 30))
+
+                brush = alt.selection_interval(encodings=['x'],
+                                               value={'x': date_range})
+
+                base = alt.Chart(source, width=600, height=200).mark_area().encode(
+                    x = 'date:T',
+                    y = 'price:Q'
+                )
+
+                upper = base.encode(
+                    alt.X('date:T').scale(domain=brush)
+                )
+
+                lower = base.properties(
+                    height=60
+                ).add_params(brush)
+
+                upper & lower
 
 
-            import altair as alt
-            from altair.datasets import data
-            import datetime as dt
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.sp500.url
+            .. code:: python
 
-            date_range = (dt.date(2007, 6, 30), dt.date(2009, 6, 30))
 
-            brush = alt.selection_interval(encodings=['x'],
-                                           value={'x': date_range})
+                import altair as alt
+                from altair.datasets import data
+                import datetime as dt
 
-            base = alt.Chart(source).mark_area().encode(
-                x = 'date:T',
-                y = 'price:Q'
-            ).properties(
-                width=600,
-                height=200
-            )
+                source = data.sp500.url
 
-            upper = base.encode(
-                alt.X('date:T', scale=alt.Scale(domain=brush))
-            )
+                date_range = (dt.date(2007, 6, 30), dt.date(2009, 6, 30))
 
-            lower = base.properties(
-                height=60
-            ).add_params(brush)
+                brush = alt.selection_interval(encodings=['x'],
+                                               value={'x': date_range})
 
-            upper & lower
+                base = alt.Chart(source).mark_area().encode(
+                    x = 'date:T',
+                    y = 'price:Q'
+                ).properties(
+                    width=600,
+                    height=200
+                )
+
+                upper = base.encode(
+                    alt.X('date:T', scale=alt.Scale(domain=brush))
+                )
+
+                lower = base.properties(
+                    height=60
+                ).add_params(brush)
+
+                upper & lower
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -23,59 +23,75 @@ This is based on Hannah Fairfield's article 'Driving Shifts Into Reverse'.
 See https://archive.nytimes.com/www.nytimes.com/imagepages/2010/05/02/business/02metrics.html.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGq6IcQi0ADm0xei3WXAAwpRHCgalB3v4uvZHABrIKqAFYGpZAEoBgAFTgeCwSPEMGoIhqu1eCwAHgxwQANGrMOwIVSybpcWBqLEALywBwYADE1FcutpqTSyAz1FwAJoswFGLk8jk1AVC0WqcWSmmLbIiOAtMhYRw6KWvKw2FDIBhKNkc4y6ZjK50sU3mkx6xY9V7YFB4OC0XoICZBIK0ZR2LARxhMZgRhwAiPMOavQZcIm0EFAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.driving()
+        source = data.driving()
 
-    alt.Chart(source).mark_line(point=True).encode(
-        alt.X("miles", scale=alt.Scale(zero=False)),
-        alt.Y("gas", scale=alt.Scale(zero=False)),
-        order="year",
-        tooltip=["miles", "gas", "year"],
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line(point=True).encode(
+            alt.X("miles", scale=alt.Scale(zero=False)),
+            alt.Y("gas", scale=alt.Scale(zero=False)),
+            order="year",
+            tooltip=["miles", "gas", "year"],
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.driving()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_line(point=True).encode(
-                x=alt.X("miles").scale(zero=False),
-                y=alt.Y("gas").scale(zero=False),
-                order="year",
-                tooltip=["miles", "gas", "year"],
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.driving()
+
+                alt.Chart(source).mark_line(point=True).encode(
+                    x=alt.X("miles").scale(zero=False),
+                    y=alt.Y("gas").scale(zero=False),
+                    order="year",
+                    tooltip=["miles", "gas", "year"],
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.driving()
+            .. code:: python
 
-            alt.Chart(source).mark_line(point=True).encode(
-                alt.X("miles", scale=alt.Scale(zero=False)),
-                alt.Y("gas", scale=alt.Scale(zero=False)),
-                order="year",
-                tooltip=["miles", "gas", "year"],
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.driving()
+
+                alt.Chart(source).mark_line(point=True).encode(
+                    alt.X("miles", scale=alt.Scale(zero=False)),
+                    alt.Y("gas", scale=alt.Scale(zero=False)),
+                    order="year",
+                    tooltip=["miles", "gas", "year"],
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

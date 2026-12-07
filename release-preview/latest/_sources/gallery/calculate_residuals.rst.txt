@@ -15,99 +15,115 @@ The graph is for all Movies before 2019.
 Adapted from `Calculate Residuals <https://vega.github.io/vega-lite/examples/joinaggregate_residual_graph.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLS3ZC0UFwFwi0AObydbnFB4OxKACSAFkACIAIRAACUfv9TLsFlBQnB-PJHhp7PEZFAuHg4KoXosYJRHLkmDU0a9jiguABhKk5GoYkn+HoMxb2RwAayCWV+KGm9NeXBQ31oUFa2TsQVaCHUWDgNQyHy+yIBAEImAA5OhYHm8kBSmVyhVKlUoNV0s0MoEAMRkqiESP+WAACtg3DALlgaswEQEsEYsCBoYGdIojbQsLoAEwABh4AE4TLoUBksABVWgIFAtMjhuDdCWLU28i0GK1wRUAK2ov2Ufz+2D+gZqlQS3z+WCCSJz-xadnDtBqULhiJ1XQrjtrsvlDaCAdUMA63eHvz+QWhAQ0DE1n2+I4BxEZwNBXF7arbg53-2rDK44hg1BEDsdiwAHgwgQADWDUNVHDK4o0DGYABVuilIswJAsMI0gu1um0SteTIAD1C4ABNECdX3Q9lBmABFOCcxQRCQx1KMSPQzCGQ-VRshwplmRsbJCPPYiTnIyiEKDWjz3ok44NgNQgyEQ5NFoSFGgYFMugwx0XxfSlqXpbAQTgWhegQCYgiCWhlHHYzGCYZhjIcX5jOYOZXkGLg4DwSceiAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    imdb_rating = alt.datum["IMDB Rating"]
-    source = data.movies.url
+        imdb_rating = alt.datum["IMDB Rating"]
+        source = data.movies.url
 
-    chart = (
-        alt.Chart(source)
-        .mark_point()
-        .transform_filter(imdb_rating != None)
-        .transform_filter(
-            alt.FieldRangePredicate("Release Date", [None, 2019], timeUnit="year")
-        )
-        .transform_joinaggregate(Average_Rating="mean(IMDB Rating)")
-        .transform_calculate(Rating_Delta=imdb_rating - alt.datum.Average_Rating)
-        .encode(
-            x=alt.X("Release Date:T", title="Release Date"),
-            y=alt.Y("Rating_Delta:Q", title="Rating Delta"),
-            color=alt.Color(
-                "Rating_Delta:Q",
-                title="Rating Delta",
-                scale=alt.Scale(domainMid=0),
-            ),
-        )
-    )
-    chart
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            imdb_rating = alt.datum["IMDB Rating"]
-            source = data.movies.url
-
-            chart = (
-                alt.Chart(source)
-                .mark_point()
-                .transform_filter(imdb_rating != None)
-                .transform_filter(
-                    alt.FieldRangePredicate("Release Date", [None, 2019], timeUnit="year")
-                )
-                .transform_joinaggregate(Average_Rating="mean(IMDB Rating)")
-                .transform_calculate(Rating_Delta=imdb_rating - alt.datum.Average_Rating)
-                .encode(
-                    x=alt.X("Release Date:T").title("Release Date"),
-                    y=alt.Y("Rating_Delta:Q").title("Rating Delta"),
-                    color=alt.Color("Rating_Delta:Q").title("Rating Delta").scale(domainMid=0),
-                )
+        chart = (
+            alt.Chart(source)
+            .mark_point()
+            .transform_filter(imdb_rating != None)
+            .transform_filter(
+                alt.FieldRangePredicate("Release Date", [None, 2019], timeUnit="year")
             )
-            chart
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            imdb_rating = alt.datum["IMDB Rating"]
-            source = data.movies.url
-
-            chart = (
-                alt.Chart(source)
-                .mark_point()
-                .transform_filter(imdb_rating != None)
-                .transform_filter(
-                    alt.FieldRangePredicate("Release Date", [None, 2019], timeUnit="year")
-                )
-                .transform_joinaggregate(Average_Rating="mean(IMDB Rating)")
-                .transform_calculate(Rating_Delta=imdb_rating - alt.datum.Average_Rating)
-                .encode(
-                    x=alt.X("Release Date:T", title="Release Date"),
-                    y=alt.Y("Rating_Delta:Q", title="Rating Delta"),
-                    color=alt.Color(
-                        "Rating_Delta:Q",
-                        title="Rating Delta",
-                        scale=alt.Scale(domainMid=0),
-                    ),
-                )
+            .transform_joinaggregate(Average_Rating="mean(IMDB Rating)")
+            .transform_calculate(Rating_Delta=imdb_rating - alt.datum.Average_Rating)
+            .encode(
+                x=alt.X("Release Date:T", title="Release Date"),
+                y=alt.Y("Rating_Delta:Q", title="Rating Delta"),
+                color=alt.Color(
+                    "Rating_Delta:Q",
+                    title="Rating Delta",
+                    scale=alt.Scale(domainMid=0),
+                ),
             )
-            chart
+        )
+        chart
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                imdb_rating = alt.datum["IMDB Rating"]
+                source = data.movies.url
+
+                chart = (
+                    alt.Chart(source)
+                    .mark_point()
+                    .transform_filter(imdb_rating != None)
+                    .transform_filter(
+                        alt.FieldRangePredicate("Release Date", [None, 2019], timeUnit="year")
+                    )
+                    .transform_joinaggregate(Average_Rating="mean(IMDB Rating)")
+                    .transform_calculate(Rating_Delta=imdb_rating - alt.datum.Average_Rating)
+                    .encode(
+                        x=alt.X("Release Date:T").title("Release Date"),
+                        y=alt.Y("Rating_Delta:Q").title("Rating Delta"),
+                        color=alt.Color("Rating_Delta:Q").title("Rating Delta").scale(domainMid=0),
+                    )
+                )
+                chart
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                imdb_rating = alt.datum["IMDB Rating"]
+                source = data.movies.url
+
+                chart = (
+                    alt.Chart(source)
+                    .mark_point()
+                    .transform_filter(imdb_rating != None)
+                    .transform_filter(
+                        alt.FieldRangePredicate("Release Date", [None, 2019], timeUnit="year")
+                    )
+                    .transform_joinaggregate(Average_Rating="mean(IMDB Rating)")
+                    .transform_calculate(Rating_Delta=imdb_rating - alt.datum.Average_Rating)
+                    .encode(
+                        x=alt.X("Release Date:T", title="Release Date"),
+                        y=alt.Y("Rating_Delta:Q", title="Rating Delta"),
+                        color=alt.Color(
+                            "Rating_Delta:Q",
+                            title="Rating Delta",
+                            scale=alt.Scale(domainMid=0),
+                        ),
+                    )
+                )
+                chart
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

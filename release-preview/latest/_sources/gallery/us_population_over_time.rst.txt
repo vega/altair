@@ -14,123 +14,139 @@ It uses a slider widget that is bound to the year to visualize the age
 distribution over time.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxZEV4oBB0Lh4OCqF6LK6qLAwFBBMhYRzydZcKEwwF0IJZBC0FA1XavBa0ZR2LAtACaiLgOgJhNaMlUQigDCUCMcpm0tNe0RxQgYKJ5EhxAHMgnADMKsDU7DiGDwAJwABkVugcAA8GAAmZUq6AoURy3XE0kUqndTmExZxNR4Mna5UWxY9WkogDClEceKg738XXsjgA1kFoo5plxxDBqCJ8ZaFiiABo1ZhXNUzABy3S4gJQ0JqAHI837lGr3DUvNEAsyAGJqK66QEwAPV2tYLqOy0o8lJsTUTxYGYARUzsDUUqEh00tAYNV1PHtOsVXT92dzzAACr2OhcgbRzVzFm6bNkkyn09195bUTBRzVxw5ZUmALKjnQsKtYBzQ80gcW0SUs5N9QCaJVFtV9kzUZxdxMHpY0JLMEBzKVmAAZSwNU9zgw9QLsWgk2USUZgAeUzFdkMqSVz1eP0kAOMQchkKAY1jBomkoLUVQvEAyJaABVLgUK4EAN3+bc6BAaIyBACisDWCQQDQjDaSLIQhCxRwSSYri0VheEqWUrNfygVpsjsIJr1UGAt31ZjLWTdDXxRdDaK4BBWimFFvjwOxUXQxgmB4XRmGfL8gvfT9Elgp1DIMYzTKCel1CwOBbMJHS4TZOADMjWh6WFUEsAS5R-DxbT9GkP8GAADmU2lsBQUFaF6NzJiCY1CqCfyWCCIJ71oHrmDmV5Bi4OA8DwnogA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.population.url
+        source = data.population.url
 
-    select_year = alt.selection_point(
-        name="Year",
-        fields=["year"],
-        bind=alt.binding_range(min=1900, max=2000, step=10, name="Year"),
-        value=2000,
-    )
+        select_year = alt.selection_point(
+            name="Year",
+            fields=["year"],
+            bind=alt.binding_range(min=1900, max=2000, step=10, name="Year"),
+            value=2000,
+        )
 
-    alt.Chart(source).mark_bar().encode(
-        x=alt.X("sex:N", axis=alt.Axis(labels=False, title=None, ticks=False)),
-        y=alt.Y("people:Q", scale=alt.Scale(domain=(0, 12000000)), title="Population"),
-        color=alt.Color(
-            "sex:N",
-            scale=alt.Scale(domain=("Male", "Female"), range=["steelblue", "salmon"]),
-            title="Sex",
-        ),
-        column=alt.Column("age:O", title="Age"),
-    ).properties(
-        width=20,
-        title="U.S. Population by Age and Sex"
-    ).add_params(
-        select_year
-    ).transform_calculate(
-        "sex", alt.expr.if_(alt.datum.sex == 1, "Male", "Female")
-    ).transform_filter(
-        select_year
-    ).configure_facet(
-        spacing=8
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x=alt.X("sex:N", axis=alt.Axis(labels=False, title=None, ticks=False)),
+            y=alt.Y("people:Q", scale=alt.Scale(domain=(0, 12000000)), title="Population"),
+            color=alt.Color(
+                "sex:N",
+                scale=alt.Scale(domain=("Male", "Female"), range=["steelblue", "salmon"]),
+                title="Sex",
+            ),
+            column=alt.Column("age:O", title="Age"),
+        ).properties(
+            width=20,
+            title="U.S. Population by Age and Sex"
+        ).add_params(
+            select_year
+        ).transform_calculate(
+            "sex", alt.expr.if_(alt.datum.sex == 1, "Male", "Female")
+        ).transform_filter(
+            select_year
+        ).configure_facet(
+            spacing=8
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.population.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            select_year = alt.selection_point(
-                name="Year",
-                fields=["year"],
-                bind=alt.binding_range(min=1900, max=2000, step=10, name="Year"),
-                value=2000,
-            )
-
-            alt.Chart(source).mark_bar().encode(
-                alt.X("sex:N").title('').axis(labels=False, ticks=False),
-                alt.Y("people:Q").scale(domain=(0, 12000000)).title("Population"),
-                alt.Color("sex:N")
-                    .scale(domain=("Male", "Female"), range=["steelblue", "salmon"])
-                    .title("Sex"),
-                alt.Column("age:O").title("Age")
-            ).properties(
-                width=20,
-                title="U.S. Population by Age and Sex"
-            ).add_params(
-                select_year
-            ).transform_calculate(
-                "sex", alt.expr.if_(alt.datum.sex == 1, "Male", "Female")
-            ).transform_filter(
-                select_year
-            ).configure_facet(
-                spacing=8
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.population.url
+
+                select_year = alt.selection_point(
+                    name="Year",
+                    fields=["year"],
+                    bind=alt.binding_range(min=1900, max=2000, step=10, name="Year"),
+                    value=2000,
+                )
+
+                alt.Chart(source).mark_bar().encode(
+                    alt.X("sex:N").title('').axis(labels=False, ticks=False),
+                    alt.Y("people:Q").scale(domain=(0, 12000000)).title("Population"),
+                    alt.Color("sex:N")
+                        .scale(domain=("Male", "Female"), range=["steelblue", "salmon"])
+                        .title("Sex"),
+                    alt.Column("age:O").title("Age")
+                ).properties(
+                    width=20,
+                    title="U.S. Population by Age and Sex"
+                ).add_params(
+                    select_year
+                ).transform_calculate(
+                    "sex", alt.expr.if_(alt.datum.sex == 1, "Male", "Female")
+                ).transform_filter(
+                    select_year
+                ).configure_facet(
+                    spacing=8
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.population.url
+            .. code:: python
 
-            select_year = alt.selection_point(
-                name="Year",
-                fields=["year"],
-                bind=alt.binding_range(min=1900, max=2000, step=10, name="Year"),
-                value=2000,
-            )
 
-            alt.Chart(source).mark_bar().encode(
-                x=alt.X("sex:N", axis=alt.Axis(labels=False, title=None, ticks=False)),
-                y=alt.Y("people:Q", scale=alt.Scale(domain=(0, 12000000)), title="Population"),
-                color=alt.Color(
-                    "sex:N",
-                    scale=alt.Scale(domain=("Male", "Female"), range=["steelblue", "salmon"]),
-                    title="Sex",
-                ),
-                column=alt.Column("age:O", title="Age"),
-            ).properties(
-                width=20,
-                title="U.S. Population by Age and Sex"
-            ).add_params(
-                select_year
-            ).transform_calculate(
-                "sex", alt.expr.if_(alt.datum.sex == 1, "Male", "Female")
-            ).transform_filter(
-                select_year
-            ).configure_facet(
-                spacing=8
-            )
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.population.url
+
+                select_year = alt.selection_point(
+                    name="Year",
+                    fields=["year"],
+                    bind=alt.binding_range(min=1900, max=2000, step=10, name="Year"),
+                    value=2000,
+                )
+
+                alt.Chart(source).mark_bar().encode(
+                    x=alt.X("sex:N", axis=alt.Axis(labels=False, title=None, ticks=False)),
+                    y=alt.Y("people:Q", scale=alt.Scale(domain=(0, 12000000)), title="Population"),
+                    color=alt.Color(
+                        "sex:N",
+                        scale=alt.Scale(domain=("Male", "Female"), range=["steelblue", "salmon"]),
+                        title="Sex",
+                    ),
+                    column=alt.Column("age:O", title="Age"),
+                ).properties(
+                    width=20,
+                    title="U.S. Population by Age and Sex"
+                ).add_params(
+                    select_year
+                ).transform_calculate(
+                    "sex", alt.expr.if_(alt.datum.sex == 1, "Male", "Female")
+                ).transform_filter(
+                    select_year
+                ).configure_facet(
+                    spacing=8
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

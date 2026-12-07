@@ -14,71 +14,87 @@ binding the selection to ``"legend"``. Such a binding only works with
 ``selection_point`` when projected over a single field or encoding.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlx4tFiZVTUMh2cQoILKeDUKBQIIICR4KAoRCyX5wVQvRZXVRYGAoBB0eTrLjY3H4uhBLLwlA1VoyVRCKAMBQAciuKKgLJMumi8KEDBZOIA5uIhCyersFsSAMKURw0qDvfxdeyOADWEOwymmXHEMGoIhqktexxQXAAGjUWWQsI5nLQqDVvlhZgAVcVcZQAD3cTsOmloDAAYmorrpWtkHCgBQBSACaLN0+JgaoAyggAF5YBgABi62mNr2JcatUDwdhq+r+KFmAEUPUjIWqrf4HVg4B7vb6AHJ0F0Fk2LGU2bKl9syKAzbsNmBqLA1WCUAHZlmzlBYIXZMgAJhz0XFA8HIGo+mkKDIDGJdSXtAXATJBNoKqo4hqxLiajw854XRV1BfcANFcb7qFwH6qF+NQ5lw26-saKrKEIQiUo4yh2FARpHtA954o+8HGtgKB4HAtC9AgExBEEtBoVglGMEwzCUQ48KUcwcxFiUXBwH80xoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.unemployment_across_industries.url
+        source = data.unemployment_across_industries.url
 
-    selection = alt.selection_point(fields=['series'], bind='legend')
+        selection = alt.selection_point(fields=['series'], bind='legend')
 
-    alt.Chart(source).mark_area().encode(
-        alt.X('yearmonth(date):T', axis=alt.Axis(domain=False, format='%Y', tickSize=0)),
-        alt.Y('sum(count):Q', stack='center', axis=None),
-        alt.Color('series:N', scale=alt.Scale(scheme='category20b')),
-        opacity=alt.when(selection).then(alt.value(1)).otherwise(alt.value(0.2))
-    ).add_params(
-        selection
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_area().encode(
+            alt.X('yearmonth(date):T', axis=alt.Axis(domain=False, format='%Y', tickSize=0)),
+            alt.Y('sum(count):Q', stack='center', axis=None),
+            alt.Color('series:N', scale=alt.Scale(scheme='category20b')),
+            opacity=alt.when(selection).then(alt.value(1)).otherwise(alt.value(0.2))
+        ).add_params(
+            selection
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.unemployment_across_industries.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            selection = alt.selection_point(fields=['series'], bind='legend')
-
-            alt.Chart(source).mark_area().encode(
-                alt.X('yearmonth(date):T').axis(domain=False, format='%Y', tickSize=0),
-                alt.Y('sum(count):Q').stack('center').axis(None),
-                alt.Color('series:N').scale(scheme='category20b'),
-                opacity=alt.when(selection).then(alt.value(1)).otherwise(alt.value(0.2))
-            ).add_params(
-                selection
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.unemployment_across_industries.url
+
+                selection = alt.selection_point(fields=['series'], bind='legend')
+
+                alt.Chart(source).mark_area().encode(
+                    alt.X('yearmonth(date):T').axis(domain=False, format='%Y', tickSize=0),
+                    alt.Y('sum(count):Q').stack('center').axis(None),
+                    alt.Color('series:N').scale(scheme='category20b'),
+                    opacity=alt.when(selection).then(alt.value(1)).otherwise(alt.value(0.2))
+                ).add_params(
+                    selection
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.unemployment_across_industries.url
+            .. code:: python
 
-            selection = alt.selection_point(fields=['series'], bind='legend')
 
-            alt.Chart(source).mark_area().encode(
-                alt.X('yearmonth(date):T', axis=alt.Axis(domain=False, format='%Y', tickSize=0)),
-                alt.Y('sum(count):Q', stack='center', axis=None),
-                alt.Color('series:N', scale=alt.Scale(scheme='category20b')),
-                opacity=alt.when(selection).then(alt.value(1)).otherwise(alt.value(0.2))
-            ).add_params(
-                selection
-            )
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.unemployment_across_industries.url
+
+                selection = alt.selection_point(fields=['series'], bind='legend')
+
+                alt.Chart(source).mark_area().encode(
+                    alt.X('yearmonth(date):T', axis=alt.Axis(domain=False, format='%Y', tickSize=0)),
+                    alt.Y('sum(count):Q', stack='center', axis=None),
+                    alt.Color('series:N', scale=alt.Scale(scheme='category20b')),
+                    opacity=alt.when(selection).then(alt.value(1)).otherwise(alt.value(0.2))
+                ).add_params(
+                    selection
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

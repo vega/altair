@@ -14,83 +14,99 @@ the Top items of a long list of items in decreasing order.
 Here we sort the top 10 highest ranking movies of IMDB.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
 
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRagAAq1FKPAADHk-rIQNEyCAAJIAWQAQgAREBwC4IWgAc12C3WXAAwpRHCgaqTXm8gf5tPSuvZHABrILRRzTLjiGDUER0hmLckADRqAHJwQgUKosDMAHJStlQe7S4hkVUs0Vk9RcACa0ox2MxIAASgTiTMAIo6+nkik2bIm9Fmy3Wol21X01lcFD42hQVrZOxBBoSah1EV6oMchhS+M1U3mq0oQlErpS3WLdU5BgKckAZXuADEZKohG6PenMzmQNkRHBEyJYOI3MTVWZXmzAwYQ2Ggq0EOosHBY6KauTvng7Fx4yAADwgWE9Xv07AoIG0XoICZBIK0ZR2LCHxhMZiHhyEw-MOavQYLvC0aZoIA"
+    >Try this example</button>
 
-    import altair as alt
-    from altair.datasets import data
+.. container:: gallery-static-example
 
-    source = data.movies.url
-
-    # Top 10 movies by IMBD rating
-    alt.Chart(
-        source,
-    ).mark_bar().encode(
-        x=alt.X('Title:N', sort='-y'),
-        y=alt.Y('IMDB Rating:Q'),
-    color=alt.Color('IMDB Rating:Q')
+    .. altair-plot::
+        :remove-code:
         
-    ).transform_window(
-        rank='rank(IMDB Rating)',
-    sort=[alt.SortField('IMDB Rating', order='descending')]
-    ).transform_filter(
-        (alt.datum.rank < 10)
-    )
 
 
-.. tab-set::
+        import altair as alt
+        from altair.datasets import data
 
-    .. tab-item:: Method syntax
-        :sync: method
+        source = data.movies.url
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.movies.url
-
-            # Top 10 movies by IMBD rating
-            alt.Chart(
-                source,
-            ).mark_bar().encode(
-                alt.X('Title:N').sort('-y'),
-                alt.Y('IMDB Rating:Q'),
-            alt.Color('IMDB Rating:Q')
-                
-            ).transform_window(
-                rank='rank(IMDB Rating)',
-            sort=[alt.SortField('IMDB Rating', order='descending')]
-            ).transform_filter(
-                (alt.datum.rank < 10)
-            )
+        # Top 10 movies by IMBD rating
+        alt.Chart(
+            source,
+        ).mark_bar().encode(
+            x=alt.X('Title:N', sort='-y'),
+            y=alt.Y('IMDB Rating:Q'),
+        color=alt.Color('IMDB Rating:Q')
+            
+        ).transform_window(
+            rank='rank(IMDB Rating)',
+        sort=[alt.SortField('IMDB Rating', order='descending')]
+        ).transform_filter(
+            (alt.datum.rank < 10)
+        )
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+    .. tab-set::
 
-        .. code:: python
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.movies.url
+                source = data.movies.url
 
-            # Top 10 movies by IMBD rating
-            alt.Chart(
-                source,
-            ).mark_bar().encode(
-                x=alt.X('Title:N', sort='-y'),
-                y=alt.Y('IMDB Rating:Q'),
-            color=alt.Color('IMDB Rating:Q')
-                
-            ).transform_window(
-                rank='rank(IMDB Rating)',
-            sort=[alt.SortField('IMDB Rating', order='descending')]
-            ).transform_filter(
-                (alt.datum.rank < 10)
-            )
+                # Top 10 movies by IMBD rating
+                alt.Chart(
+                    source,
+                ).mark_bar().encode(
+                    alt.X('Title:N').sort('-y'),
+                    alt.Y('IMDB Rating:Q'),
+                alt.Color('IMDB Rating:Q')
+                    
+                ).transform_window(
+                    rank='rank(IMDB Rating)',
+                sort=[alt.SortField('IMDB Rating', order='descending')]
+                ).transform_filter(
+                    (alt.datum.rank < 10)
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                # Top 10 movies by IMBD rating
+                alt.Chart(
+                    source,
+                ).mark_bar().encode(
+                    x=alt.X('Title:N', sort='-y'),
+                    y=alt.Y('IMDB Rating:Q'),
+                color=alt.Color('IMDB Rating:Q')
+                    
+                ).transform_window(
+                    rank='rank(IMDB Rating)',
+                sort=[alt.SortField('IMDB Rating', order='descending')]
+                ).transform_filter(
+                    (alt.datum.rank < 10)
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

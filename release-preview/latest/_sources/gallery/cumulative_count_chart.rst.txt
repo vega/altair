@@ -14,65 +14,81 @@ Adapted from https://vega.github.io/vega-lite/examples/area_cumulative_freq.html
 
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRbrLgAYUojhQNSg738XS4KDgBigrWydiCDQk1DqNV2rwWMDwdg6FwQCSCMFCtBQLRpeDp0x0hKJ8JyDAUAG82jJVEJmDMWABJACyABEAEIgABKFNoAHNmABfEzaNlI-IAayCjiwymmXHENJEBKJiwAHi1xdK5QrFTMAIqsi0LMgMcEATRqzBJZK8KEpWGptJQzu6XCgGhg2pqADE1Fceq8U4tsCggbReggJkEgrRlHYQ0FGExmPmHAhaPmhWzBlw4EzpmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    alt.Chart(source).transform_window(
-        cumulative_count="count()",
-        sort=[{"field": "IMDB Rating"}],
-    ).mark_area().encode(
-        x="IMDB Rating:Q",
-        y=alt.Y("cumulative_count:Q", stack=False)
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_window(
+            cumulative_count="count()",
+            sort=[{"field": "IMDB Rating"}],
+        ).mark_area().encode(
+            x="IMDB Rating:Q",
+            y=alt.Y("cumulative_count:Q", stack=False)
+        )
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.movies.url
-
-            alt.Chart(source).transform_window(
-                cumulative_count="count()",
-                sort=[{"field": "IMDB Rating"}],
-            ).mark_area().encode(
-                x="IMDB Rating:Q",
-                y=alt.Y("cumulative_count:Q").stack(False)
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.movies.url
+                source = data.movies.url
 
-            alt.Chart(source).transform_window(
-                cumulative_count="count()",
-                sort=[{"field": "IMDB Rating"}],
-            ).mark_area().encode(
-                x="IMDB Rating:Q",
-                y=alt.Y("cumulative_count:Q", stack=False)
-            )
+                alt.Chart(source).transform_window(
+                    cumulative_count="count()",
+                    sort=[{"field": "IMDB Rating"}],
+                ).mark_area().encode(
+                    x="IMDB Rating:Q",
+                    y=alt.Y("cumulative_count:Q").stack(False)
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                alt.Chart(source).transform_window(
+                    cumulative_count="count()",
+                    sort=[{"field": "IMDB Rating"}],
+                ).mark_area().encode(
+                    x="IMDB Rating:Q",
+                    y=alt.Y("cumulative_count:Q", stack=False)
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

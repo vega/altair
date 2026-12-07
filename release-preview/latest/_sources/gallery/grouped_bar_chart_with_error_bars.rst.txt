@@ -12,83 +12,99 @@ Grouped Bar Chart with Error Bars
 This example shows a grouped bar chart with error bars.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMjTF6LP5wORMdZcADClEcKGm9kcAGsgmDEeIYNQRDVdq8FgAPBgAcjIWEcMwA8sTtHj8WQGFCAJo1Yl2cm0GpkGSqISzACKxK6XBQCBQANZAFkOSAmTyhELafjFljVNkSWSKQA5Gl0np0rBwA5wNGOCHHFAwuE5RH5VGG43orAElDiFAk6RCriY7FYXHKwka8lwKm6gMgBmk+UzQV6kELKFeMlwGpgqC6B3ZU3g3TfZQMKDvfzC1rKfwIumvVV4Oy0ElQMVYGY6uOvbAoPBwWi9BATIJBWjKdn9xhMZj9hwIWj95hzV6DLhwPCcnpAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley()
+        source = data.barley()
 
-    bars = alt.Chart().mark_bar().encode(
-        x='year:O',
-        y=alt.Y('mean(yield):Q', title='Mean Yield'),
-        color='year:N',
-    )
+        bars = alt.Chart().mark_bar().encode(
+            x='year:O',
+            y=alt.Y('mean(yield):Q', title='Mean Yield'),
+            color='year:N',
+        )
 
-    error_bars = alt.Chart().mark_errorbar(extent='ci').encode(
-        x='year:O',
-        y='yield:Q'
-    )
+        error_bars = alt.Chart().mark_errorbar(extent='ci').encode(
+            x='year:O',
+            y='yield:Q'
+        )
 
-    alt.layer(bars, error_bars, data=source).facet(
-        column='site:N'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(bars, error_bars, data=source).facet(
+            column='site:N'
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.barley()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bars = alt.Chart().mark_bar().encode(
-                x='year:O',
-                y=alt.Y('mean(yield):Q').title('Mean Yield'),
-                color='year:N',
-            )
-
-            error_bars = alt.Chart().mark_errorbar(extent='ci').encode(
-                x='year:O',
-                y='yield:Q'
-            )
-
-            alt.layer(bars, error_bars, data=source).facet(
-                column='site:N'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.barley()
+
+                bars = alt.Chart().mark_bar().encode(
+                    x='year:O',
+                    y=alt.Y('mean(yield):Q').title('Mean Yield'),
+                    color='year:N',
+                )
+
+                error_bars = alt.Chart().mark_errorbar(extent='ci').encode(
+                    x='year:O',
+                    y='yield:Q'
+                )
+
+                alt.layer(bars, error_bars, data=source).facet(
+                    column='site:N'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.barley()
+            .. code:: python
 
-            bars = alt.Chart().mark_bar().encode(
-                x='year:O',
-                y=alt.Y('mean(yield):Q', title='Mean Yield'),
-                color='year:N',
-            )
 
-            error_bars = alt.Chart().mark_errorbar(extent='ci').encode(
-                x='year:O',
-                y='yield:Q'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            alt.layer(bars, error_bars, data=source).facet(
-                column='site:N'
-            )
+                source = data.barley()
+
+                bars = alt.Chart().mark_bar().encode(
+                    x='year:O',
+                    y=alt.Y('mean(yield):Q', title='Mean Yield'),
+                    color='year:N',
+                )
+
+                error_bars = alt.Chart().mark_errorbar(extent='ci').encode(
+                    x='year:O',
+                    y='yield:Q'
+                )
+
+                alt.layer(bars, error_bars, data=source).facet(
+                    column='site:N'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

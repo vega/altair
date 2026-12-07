@@ -14,93 +14,109 @@ to display the top-k directors by average worldwide gross while grouping the
 remaining directors as 'All Others'.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRbrLgAYUojhQNSg738XXsjgA1kFoo5plxxDBqCIartXgtwQANGoqADmFOwFIuWCC1OoUCgMwAit0uMoqTS6eS7FgDByUAgUKosDUAHJ0LBdbSEonggCa5LgBhRWCEQTc2BgVjgMwl3XlRMWXHhORq1CQLX5gt0rRkqiELS51KwtJQ9MZzJ0IGyIjgLREsHEbloFKNJpNXGFovFUtoMvlSJQqtoUFa2TsQVdPM9BKja257rpDIOzIYAHJbbQagB1bJOhoiEAAcXLUC6lblhcZeCQ0TIDCUABFCFhddlTD3Fim0xms0EGhJqHUC1G0yiqwc6kFaHg7NEsHBpt3jYtzShh+CAMr3ABijqE5NzJc9ZaZxl0-uPQdk-gkBBw26EwZwWOcDAXOBsxgNQYA6XlzwWTcNS1cdJ0DZhvgPLhNxAAAeEAeAABhAAB+YQLhwscdT1EAZhAStKkCEAAHkqGPKBKwEV4kSQA4xByf51xNWMxRaAAVK0QBoic9TkQcQEqBJVQpLAQAbYEhGbdT20-HRk3lbAUCBWhegQCYgj3ZR+SsxgmGYKyHCAqzmDmV5BlwvBax6IA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    alt.Chart(source).mark_bar().encode(
-        x=alt.X("aggregate_gross:Q", aggregate="mean", title=None),
-        y=alt.Y(
-            "ranked_director:N",
-            sort=alt.Sort(op="mean", field="aggregate_gross", order="descending"),
-            title=None,
-        ),
-    ).transform_aggregate(
-        aggregate_gross='mean(Worldwide Gross)',
-        groupby=["Director"],
-    ).transform_window(
-        rank='row_number()',
-        sort=[alt.SortField("aggregate_gross", order="descending")],
-    ).transform_calculate(
-        ranked_director="datum.rank < 10 ? datum.Director : 'All Others'"
-    ).properties(
-        title="Top Directors by Average Worldwide Gross",
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x=alt.X("aggregate_gross:Q", aggregate="mean", title=None),
+            y=alt.Y(
+                "ranked_director:N",
+                sort=alt.Sort(op="mean", field="aggregate_gross", order="descending"),
+                title=None,
+            ),
+        ).transform_aggregate(
+            aggregate_gross='mean(Worldwide Gross)',
+            groupby=["Director"],
+        ).transform_window(
+            rank='row_number()',
+            sort=[alt.SortField("aggregate_gross", order="descending")],
+        ).transform_calculate(
+            ranked_director="datum.rank < 10 ? datum.Director : 'All Others'"
+        ).properties(
+            title="Top Directors by Average Worldwide Gross",
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar().encode(
-                alt.X("aggregate_gross:Q").aggregate("mean").title(None),
-                alt.Y("ranked_director:N")
-                    .sort(op="mean", field="aggregate_gross", order="descending")
-                    .title(None)
-            ).transform_aggregate(
-                aggregate_gross='mean(Worldwide Gross)',
-                groupby=["Director"],
-            ).transform_window(
-                rank='row_number()',
-                sort=[alt.SortField("aggregate_gross", order="descending")],
-            ).transform_calculate(
-                ranked_director="datum.rank < 10 ? datum.Director : 'All Others'"
-            ).properties(
-                title="Top Directors by Average Worldwide Gross",
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.movies.url
+
+                alt.Chart(source).mark_bar().encode(
+                    alt.X("aggregate_gross:Q").aggregate("mean").title(None),
+                    alt.Y("ranked_director:N")
+                        .sort(op="mean", field="aggregate_gross", order="descending")
+                        .title(None)
+                ).transform_aggregate(
+                    aggregate_gross='mean(Worldwide Gross)',
+                    groupby=["Director"],
+                ).transform_window(
+                    rank='row_number()',
+                    sort=[alt.SortField("aggregate_gross", order="descending")],
+                ).transform_calculate(
+                    ranked_director="datum.rank < 10 ? datum.Director : 'All Others'"
+                ).properties(
+                    title="Top Directors by Average Worldwide Gross",
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.movies.url
+            .. code:: python
 
-            alt.Chart(source).mark_bar().encode(
-                x=alt.X("aggregate_gross:Q", aggregate="mean", title=None),
-                y=alt.Y(
-                    "ranked_director:N",
-                    sort=alt.Sort(op="mean", field="aggregate_gross", order="descending"),
-                    title=None,
-                ),
-            ).transform_aggregate(
-                aggregate_gross='mean(Worldwide Gross)',
-                groupby=["Director"],
-            ).transform_window(
-                rank='row_number()',
-                sort=[alt.SortField("aggregate_gross", order="descending")],
-            ).transform_calculate(
-                ranked_director="datum.rank < 10 ? datum.Director : 'All Others'"
-            ).properties(
-                title="Top Directors by Average Worldwide Gross",
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                alt.Chart(source).mark_bar().encode(
+                    x=alt.X("aggregate_gross:Q", aggregate="mean", title=None),
+                    y=alt.Y(
+                        "ranked_director:N",
+                        sort=alt.Sort(op="mean", field="aggregate_gross", order="descending"),
+                        title=None,
+                    ),
+                ).transform_aggregate(
+                    aggregate_gross='mean(Worldwide Gross)',
+                    groupby=["Director"],
+                ).transform_window(
+                    rank='row_number()',
+                    sort=[alt.SortField("aggregate_gross", order="descending")],
+                ).transform_calculate(
+                    ranked_director="datum.rank < 10 ? datum.Director : 'All Others'"
+                ).properties(
+                    title="Top Directors by Average Worldwide Gross",
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

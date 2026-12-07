@@ -14,826 +14,842 @@ Distributions and Medians of Likert Scale Ratings. (Figure 9 from @jhoffswell an
 Adapted from `Distributions and Medians of Likert Scale Ratings <https://vega.github.io/vega-lite/examples/layer_likert.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmLeVhuBnJMZ1wAIsoaAGJwynZYNbuXCwq-P6XADezFon0SMxYAElJCgEK0yCAAKJwODZKAzHQsL43WjMKE8LgATlJxIA7AA2XTMVTUAksZFGMjY5iUBAM5gACUcQmYAF9tICgQtQeCvpzXggAB4otEYrE03EIAwMgBMNLpnKZUBZNPZnJ5cD5guFIuBZpFizBEO1RhkcBAVhAUulistVpx1xV+MJJLJlOJQs9Itp9KhzAAKtZVNFHDoPVa2RyIwBxWQoPDYBMhham3MgC0Fy42iUR15GFBYR3O13u4vW5WqqFqrgAVgADF2ACxt4MNlhaiPRmxxuA5gfJznpqCZ7P9kP53NFyfiyGM+3VkB0EAABRotCw9cnTd9ICJna7ao1idDQ5YI9j8YXxanaYzWcSL6tS5DK4bpbrswOoOtu9CRso0SqFgKDHgBp7qv6pIABzfrmYaco+Y4TgBBrvrOn44Z6v6ev+r5rpyjxYHECD+Hu2CtNW4j+HBr4IVC3btl2XbkmhIYYRG+50F+t5Am+D6QdBKBET+fEgGYlw9ICcRqHgsjyA8zxvB8Xw-FaAIFqCKmqGpnK7vwNIUYJjjwtIRy5NCjyso0Zn8CRVpGap64aiwVkwnCCJIqi6JwJizl8oJblySCzDGaZLaWba5YynKIVhTSLmRQK0WLJ5JnrhwiVlhuUCgbWMqKiwmUsOZ2WiYWsVeQy3ZFUBFazlu5VuuFrl1YZjX5eqrV2qVW47kJh6Vcw1XMLV7nmgN8UgH2vlJSVoE7hBUEwVNM1zTloqLeuK2AZR1G0Vg9FYIx2BSEePVZfNQJ5UtPDDcOkkwUEUqhdJGURTVUX1S965vatxVRjGY7fYQs4PYDfXLkdZlqqyfmzTZtHIAYDlOf9KOI3+yMJeDQGwuI8KIqlCrw7NqNPX8IMMoVpOSilwU0-jgn0wdDVxeuLWsxGIGddQLoVbTu488DxPLe9LDtVWNZi3WkvS-1-MMid6Mi4640HvdXM1erSOa1C2trcBm56+Bn2wWrhOkbLFsQ1RNF0buDFMXdu0A3TjsebLYOnR920oDDv0OwzMVm+e8uQ6OjgR3DRv+9HuWy7NHBo5bu6Y3ZOMgI5kvZ+nh2xz5If+RTgXU6FvtmaXvNMyTVfMK6dfpVVfu7k3MsV-HutOirEup73AcLbHwfo4rovi91Y99xrTWtzr1tgXuBsN4JS+myvcdC+tY222H281bvROxy7QFuxdV03cxhvd43E-PUH8dbVJyd-c-O+v4zssOwfyhknH6Kdf7n3-jHfes1uw5whnnHIWN7JFzxhA2BUCM6xxZm3cmtBKZBXlPXSWcCy5833jgme7MiFd2mj3UhzdZaVzXqNZW88z4YLIS3EAzDLazzYarMeDD+770Fm3Ie+thIcN3MI5eg1CSD3XptO20jZF73kXLQ+zBb4ey9rdFiJDMHl33tPS2n8vpgJ-nQsyajL77yAVorCoDYZWL2rYp2sdZptngUBRBtlsb4NQZLbxXCmHxzwQQzu0iQmMIHlojuHNiFjxiSIjRYiWFlRHgvdBu4UlyKWukvhlY56CJyXk9RBTFGsI3hNJ+1jBLlLsRo6+I0NonyktEox5Dmnxx0ZdT211vYGOSV07hDi27mPDpY4Joz36OJAXAb+MzQmeN3JSHxZl84BNxpLdZKyTHhIClTRJtC9p7NiRQ+OCSaHSPOakpalDLZDy6rc2ZsdCkQ34cPdhuy3miKqW0zeUjfn7LSQC4+IBJmvNBZUrRfT75DLqWcv5Gjxno0mUssedz8mg2AYnRZ0ysUoqWrNckGzrJIILoE4uY8yUwu8ocmuxybmSzpRcjRjzPnULStItl9yBbgoEaPHJfKcVayucUoV2T6k1VFRUgqgqalb1ZcShlWiJHtJ2iq+lzVennV0YM-RSKe5yqaUtNFZi7aYpFaqhkFqIZOIJS47V7KSW7mQuSmqWyUE0pyR6nVUJOVkyOYQnlkt-WutxfE7lnM-W2tXk89eLzw3xpAB8tqkrvmlJlbNCN-KhrqqUfQWp0i81ivNoq5Rp8U0Bs0W3eFAyH4+xrZGu1H8rWErjbW+1QFHXWpze61Ns1iSeoxpS7ZQSx4jtrbwiGETa4nOkdO1tgarkxqSTk5d+aE0Q2eVkpdqb02SkzcmqdqbTG7qLUCyakst3lrTZWzV9sz21qPRGBtejH4HtrRe3tHbnUvpXQfCZCz+17TvfK1yHZR1+OQYXX1A6eDQZnYy-BC6WVjyQ6m2dbV12nJ7lhn9irT05MI0B39x6OpSukWR7dwGMkQpLZLWj96KPCyvVC5jyGgMtPffq-pn7m2Ye43RtjEkw5gYIyJ1jeKnxOsjsJod5kLJaNg1SnZmGgb3pw5yedzKw2aew2u2Ui7mNacgwowt1SSOIfM2aqNbcvk2b2nwc9j7r3GtcnZjxByrOAs44Z19er3YCcNV+szbnHH-oU6R7zgdY49swqBzttmlM8FRvHNTE6EMuZNvZhkYnmB6dDbGxDeWfMcuM1E5j5X4v7x0+x6z+6aupqDZRpWWbhVlci+Iq9THMO1cnpcvzEKAukcG2-bBwW76NsRTRibACEvtokyl3LPX0XJYA+NtL2dMvevg2gxDF8KtLQa9XND+nSsueO3VjRZ3254ZozdobGjCt7p+Zh57k3fOOZPc1z763E3VMkTegHRGRs20hSo5jX3Fv714ywD9YWhOkdh9A1Fy2v6rYI2jrB9jZPQ2x65XHxiNGzR4HAvb46fWHZc+427DzUORNM5h+nL3GfRpMxh0jbPvt3eI-9nnRn4l-Y+0L8HvXgfFuVazwHl6pdQ+rbLiX6MkdNuGeL8jmOLFbcQ7zuHr2CfOJi3rtL3iqf+Jp8xxpJ2BVaOK9VzDNuGfHSqyz0jzv2cOYY9R63cuM1Uc69Klznu+evXc-1j3-vWmjeh071NCPtH8YRUamjoeDfh6iyt3XIfU2JeHJtk3ufa3k-WRbuD1LacEexRZ+jlsHfu8QzX-Lq7OeO9I8323BbJeZLF034Xv3A-Oer9HxrgLI-96CxDjeY3J88emwa9XnnIqd5d22rPWOc8j5V2Ywv4C590fJ2S8v6nJ2kdNV31vuCQ3t8QxftfO7cNc4M+fgfPug80fv177vM9RfZpc1-mHt7kDuPjLq-rWm1mPrHkruAUBvdmrnNsxoARnuuPnuJpvkXgRsgejuakbvJvvgAf-ApIsEpJcGQEEMoNKO4PIOsFwAAJo1CnRdBcBQAHA1AABywkzBlB7gekIo8IKA0EDAnBh4ck1ArQrQUAMEDAnYckXg0QAQrwdAKAAA6lgAgAAOaUAoAtCxCqB8hyS2QADWUADAFYqgUhckGhiAQgDAkYcAakckQg1ADgCAtAZhaglhgIpBiwcYUhNB6gXAAAwpQDZHwUCKeFAC+MwcxNQCIDUOQTwVAD4QsNEHgNENtHcCAOEX8LQSEWEfzMkR6FwCgB8LQFAK0NkHYEEK0AgOoNWDkVaDULQUIC8HgHYFwGuCAAAIRMAJxyZLI9AFgABk2RLRbRHRXRvR6BOukcQxuYoxzRgRrRmYkxEIPRfRWWVu8xQIOxfw9gjgRhQQ0gcAMA0ENQMANg2QLQwAlIyIAAQt2K8E5HsZcFwLEfEfVLQQABqNHoT8wzAACKMkIozBAh5xIhWAXQvMiRVBURXxgRAAyggAAF7fDMCXF4D4LTDdBcDQQaHiBCA1DiGSHSHkgrTglYAtDsHtEKF6wTAfDwi0AaHGDQn1RWA2DwhIAMAKC0GPhcmMGYnYldC4mUmME0l2B0nbgMkvBuEsndAmByR7EpFOi0QmHyB+FYAHFwBHHGEXFXFwC6FeAwBGG4kfHfAeg-GMGnhAndDFFJE1DWGNAeEWFYC6CFE8lgw+QsyCxtiKkgCVFwAOA6HMBcAditB2lWgsEwBqDfDOGuHuEKAOKUgmBsmKS9CXBVjSgoBQBBB0galGBan5C6lYDZlLGaHuHMCIBaE-zSgMDEBtgxFSBxHfBZkhlagqltm5nsgFlSHakllllqAVktDQStC1kMBqhtiNnvHNnxFtktAGgqk1BpEZHQRyAADUqpJpG5TopZOZeZYsm5XZQQ7IzBSA6IYgSCsgfxCwlJLQgJaks4CAdA4IhAl0AASrKcycYLoA0E0JQBObISAJQOoTWQwDwOSd4cMHQLURoZ+EEDRFgHUDULOOiEYVSZCXsdgHOLQL0AiJMEEGuEEEEIwH0cRQmcRQSICIMFwA4bQNMGgEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    medians = pd.DataFrame(
-        [
-            {"name": "Identify Errors:", "median": 1.999976, "lo": "Easy", "hi": "Hard"},
-            {"name": "Fix Errors:", "median": 2, "lo": "Easy", "hi": "Hard"},
-            {
-                "name": "Easier to Fix:",
-                "median": 1.999969,
-                "lo": "Toolbar",
-                "hi": "Gesture",
-            },
-            {
-                "name": "Faster to Fix:",
-                "median": 2.500045,
-                "lo": "Toolbar",
-                "hi": "Gesture",
-            },
-            {
-                "name": "Easier on Phone:",
-                "median": 1.500022,
-                "lo": "Toolbar",
-                "hi": "Gesture",
-            },
-            {
-                "name": "Easier on Tablet:",
-                "median": 2.99998,
-                "lo": "Toolbar",
-                "hi": "Gesture",
-            },
-            {
-                "name": "Device Preference:",
-                "median": 4.500007,
-                "lo": "Phone",
-                "hi": "Tablet",
-            },
-        ]
-    )
-
-    values = pd.DataFrame(
-        [
-            {"value": "P1", "name": "Participant ID", "id": "P1"},
-            {"value": 2, "name": "Identify Errors:", "id": "P1"},
-            {"value": 2, "name": "Fix Errors:", "id": "P1"},
-            {"value": 3, "name": "Easier to Fix:", "id": "P1"},
-            {"value": 4, "name": "Faster to Fix:", "id": "P1"},
-            {"value": 2, "name": "Easier on Phone:", "id": "P1"},
-            {"value": 5, "name": "Easier on Tablet:", "id": "P1"},
-            {"value": 5, "name": "Device Preference:", "id": "P1"},
-            {"value": 1, "name": "Tablet_First", "id": "P1"},
-            {"value": 1, "name": "Toolbar_First", "id": "P1"},
-            {"value": "P2", "name": "Participant ID", "id": "P2"},
-            {"value": 2, "name": "Identify Errors:", "id": "P2"},
-            {"value": 3, "name": "Fix Errors:", "id": "P2"},
-            {"value": 4, "name": "Easier to Fix:", "id": "P2"},
-            {"value": 5, "name": "Faster to Fix:", "id": "P2"},
-            {"value": 5, "name": "Easier on Phone:", "id": "P2"},
-            {"value": 5, "name": "Easier on Tablet:", "id": "P2"},
-            {"value": 5, "name": "Device Preference:", "id": "P2"},
-            {"value": 1, "name": "Tablet_First", "id": "P2"},
-            {"value": 1, "name": "Toolbar_First", "id": "P2"},
-            {"value": "P3", "name": "Participant ID", "id": "P3"},
-            {"value": 2, "name": "Identify Errors:", "id": "P3"},
-            {"value": 2, "name": "Fix Errors:", "id": "P3"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P3"},
-            {"value": 1, "name": "Faster to Fix:", "id": "P3"},
-            {"value": 2, "name": "Easier on Phone:", "id": "P3"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P3"},
-            {"value": 5, "name": "Device Preference:", "id": "P3"},
-            {"value": 1, "name": "Tablet_First", "id": "P3"},
-            {"value": 0, "name": "Toolbar_First", "id": "P3"},
-            {"value": "P4", "name": "Participant ID", "id": "P4"},
-            {"value": 3, "name": "Identify Errors:", "id": "P4"},
-            {"value": 3, "name": "Fix Errors:", "id": "P4"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P4"},
-            {"value": 2, "name": "Faster to Fix:", "id": "P4"},
-            {"value": 4, "name": "Easier on Phone:", "id": "P4"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P4"},
-            {"value": 5, "name": "Device Preference:", "id": "P4"},
-            {"value": 1, "name": "Tablet_First", "id": "P4"},
-            {"value": 0, "name": "Toolbar_First", "id": "P4"},
-            {"value": "P5", "name": "Participant ID", "id": "P5"},
-            {"value": 2, "name": "Identify Errors:", "id": "P5"},
-            {"value": 2, "name": "Fix Errors:", "id": "P5"},
-            {"value": 4, "name": "Easier to Fix:", "id": "P5"},
-            {"value": 4, "name": "Faster to Fix:", "id": "P5"},
-            {"value": 4, "name": "Easier on Phone:", "id": "P5"},
-            {"value": 5, "name": "Easier on Tablet:", "id": "P5"},
-            {"value": 5, "name": "Device Preference:", "id": "P5"},
-            {"value": 0, "name": "Tablet_First", "id": "P5"},
-            {"value": 1, "name": "Toolbar_First", "id": "P5"},
-            {"value": "P6", "name": "Participant ID", "id": "P6"},
-            {"value": 1, "name": "Identify Errors:", "id": "P6"},
-            {"value": 3, "name": "Fix Errors:", "id": "P6"},
-            {"value": 3, "name": "Easier to Fix:", "id": "P6"},
-            {"value": 4, "name": "Faster to Fix:", "id": "P6"},
-            {"value": 4, "name": "Easier on Phone:", "id": "P6"},
-            {"value": 4, "name": "Easier on Tablet:", "id": "P6"},
-            {"value": 4, "name": "Device Preference:", "id": "P6"},
-            {"value": 0, "name": "Tablet_First", "id": "P6"},
-            {"value": 1, "name": "Toolbar_First", "id": "P6"},
-            {"value": "P7", "name": "Participant ID", "id": "P7"},
-            {"value": 2, "name": "Identify Errors:", "id": "P7"},
-            {"value": 3, "name": "Fix Errors:", "id": "P7"},
-            {"value": 4, "name": "Easier to Fix:", "id": "P7"},
-            {"value": 5, "name": "Faster to Fix:", "id": "P7"},
-            {"value": 3, "name": "Easier on Phone:", "id": "P7"},
-            {"value": 2, "name": "Easier on Tablet:", "id": "P7"},
-            {"value": 4, "name": "Device Preference:", "id": "P7"},
-            {"value": 0, "name": "Tablet_First", "id": "P7"},
-            {"value": 0, "name": "Toolbar_First", "id": "P7"},
-            {"value": "P8", "name": "Participant ID", "id": "P8"},
-            {"value": 3, "name": "Identify Errors:", "id": "P8"},
-            {"value": 1, "name": "Fix Errors:", "id": "P8"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P8"},
-            {"value": 4, "name": "Faster to Fix:", "id": "P8"},
-            {"value": 2, "name": "Easier on Phone:", "id": "P8"},
-            {"value": 5, "name": "Easier on Tablet:", "id": "P8"},
-            {"value": 5, "name": "Device Preference:", "id": "P8"},
-            {"value": 0, "name": "Tablet_First", "id": "P8"},
-            {"value": 0, "name": "Toolbar_First", "id": "P8"},
-            {"value": "P9", "name": "Participant ID", "id": "P9"},
-            {"value": 2, "name": "Identify Errors:", "id": "P9"},
-            {"value": 3, "name": "Fix Errors:", "id": "P9"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P9"},
-            {"value": 4, "name": "Faster to Fix:", "id": "P9"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P9"},
-            {"value": 4, "name": "Easier on Tablet:", "id": "P9"},
-            {"value": 4, "name": "Device Preference:", "id": "P9"},
-            {"value": 1, "name": "Tablet_First", "id": "P9"},
-            {"value": 1, "name": "Toolbar_First", "id": "P9"},
-            {"value": "P10", "name": "Participant ID", "id": "P10"},
-            {"value": 2, "name": "Identify Errors:", "id": "P10"},
-            {"value": 2, "name": "Fix Errors:", "id": "P10"},
-            {"value": 1, "name": "Easier to Fix:", "id": "P10"},
-            {"value": 1, "name": "Faster to Fix:", "id": "P10"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P10"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P10"},
-            {"value": 5, "name": "Device Preference:", "id": "P10"},
-            {"value": 1, "name": "Tablet_First", "id": "P10"},
-            {"value": 1, "name": "Toolbar_First", "id": "P10"},
-            {"value": "P11", "name": "Participant ID", "id": "P11"},
-            {"value": 2, "name": "Identify Errors:", "id": "P11"},
-            {"value": 2, "name": "Fix Errors:", "id": "P11"},
-            {"value": 1, "name": "Easier to Fix:", "id": "P11"},
-            {"value": 1, "name": "Faster to Fix:", "id": "P11"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P11"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P11"},
-            {"value": 4, "name": "Device Preference:", "id": "P11"},
-            {"value": 1, "name": "Tablet_First", "id": "P11"},
-            {"value": 0, "name": "Toolbar_First", "id": "P11"},
-            {"value": "P12", "name": "Participant ID", "id": "P12"},
-            {"value": 1, "name": "Identify Errors:", "id": "P12"},
-            {"value": 3, "name": "Fix Errors:", "id": "P12"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P12"},
-            {"value": 3, "name": "Faster to Fix:", "id": "P12"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P12"},
-            {"value": 3, "name": "Easier on Tablet:", "id": "P12"},
-            {"value": 3, "name": "Device Preference:", "id": "P12"},
-            {"value": 0, "name": "Tablet_First", "id": "P12"},
-            {"value": 1, "name": "Toolbar_First", "id": "P12"},
-            {"value": "P13", "name": "Participant ID", "id": "P13"},
-            {"value": 2, "name": "Identify Errors:", "id": "P13"},
-            {"value": 2, "name": "Fix Errors:", "id": "P13"},
-            {"value": 1, "name": "Easier to Fix:", "id": "P13"},
-            {"value": 1, "name": "Faster to Fix:", "id": "P13"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P13"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P13"},
-            {"value": 5, "name": "Device Preference:", "id": "P13"},
-            {"value": 0, "name": "Tablet_First", "id": "P13"},
-            {"value": 0, "name": "Toolbar_First", "id": "P13"},
-            {"value": "P14", "name": "Participant ID", "id": "P14"},
-            {"value": 3, "name": "Identify Errors:", "id": "P14"},
-            {"value": 3, "name": "Fix Errors:", "id": "P14"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P14"},
-            {"value": 2, "name": "Faster to Fix:", "id": "P14"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P14"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P14"},
-            {"value": 1, "name": "Device Preference:", "id": "P14"},
-            {"value": 1, "name": "Tablet_First", "id": "P14"},
-            {"value": 1, "name": "Toolbar_First", "id": "P14"},
-            {"value": "P15", "name": "Participant ID", "id": "P15"},
-            {"value": 4, "name": "Identify Errors:", "id": "P15"},
-            {"value": 5, "name": "Fix Errors:", "id": "P15"},
-            {"value": 1, "name": "Easier to Fix:", "id": "P15"},
-            {"value": 1, "name": "Faster to Fix:", "id": "P15"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P15"},
-            {"value": 1, "name": "Easier on Tablet:", "id": "P15"},
-            {"value": 5, "name": "Device Preference:", "id": "P15"},
-            {"value": 1, "name": "Tablet_First", "id": "P15"},
-            {"value": 0, "name": "Toolbar_First", "id": "P15"},
-            {"value": "P16", "name": "Participant ID", "id": "P16"},
-            {"value": 1, "name": "Identify Errors:", "id": "P16"},
-            {"value": 3, "name": "Fix Errors:", "id": "P16"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P16"},
-            {"value": 2, "name": "Faster to Fix:", "id": "P16"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P16"},
-            {"value": 4, "name": "Easier on Tablet:", "id": "P16"},
-            {"value": 5, "name": "Device Preference:", "id": "P16"},
-            {"value": 0, "name": "Tablet_First", "id": "P16"},
-            {"value": 1, "name": "Toolbar_First", "id": "P16"},
-            {"value": "P17", "name": "Participant ID", "id": "P17"},
-            {"value": 3, "name": "Identify Errors:", "id": "P17"},
-            {"value": 2, "name": "Fix Errors:", "id": "P17"},
-            {"value": 2, "name": "Easier to Fix:", "id": "P17"},
-            {"value": 2, "name": "Faster to Fix:", "id": "P17"},
-            {"value": 1, "name": "Easier on Phone:", "id": "P17"},
-            {"value": 3, "name": "Easier on Tablet:", "id": "P17"},
-            {"value": 2, "name": "Device Preference:", "id": "P17"},
-            {"value": 0, "name": "Tablet_First", "id": "P17"},
-            {"value": 0, "name": "Toolbar_First", "id": "P17"},
-        ]
-    )
-
-    y_axis = alt.Y(
-        "name",
-        sort=None,
-        axis=alt.Axis(
-            title=None,
-            offset=50,
-            labelFontWeight="bold",
-            ticks=False,
-            grid=True,
-            domain=False,
-        ),
-    )
-
-    base = alt.Chart(
-        medians,
-    ).encode(y_axis)
-
-    bubbles = (
-        alt.Chart(values)
-        .transform_filter(
-            (alt.datum.name != "Toolbar_First")
-            & (alt.datum.name != "Tablet_First")
-            & (alt.datum.name != "Participant ID")
+        medians = pd.DataFrame(
+            [
+                {"name": "Identify Errors:", "median": 1.999976, "lo": "Easy", "hi": "Hard"},
+                {"name": "Fix Errors:", "median": 2, "lo": "Easy", "hi": "Hard"},
+                {
+                    "name": "Easier to Fix:",
+                    "median": 1.999969,
+                    "lo": "Toolbar",
+                    "hi": "Gesture",
+                },
+                {
+                    "name": "Faster to Fix:",
+                    "median": 2.500045,
+                    "lo": "Toolbar",
+                    "hi": "Gesture",
+                },
+                {
+                    "name": "Easier on Phone:",
+                    "median": 1.500022,
+                    "lo": "Toolbar",
+                    "hi": "Gesture",
+                },
+                {
+                    "name": "Easier on Tablet:",
+                    "median": 2.99998,
+                    "lo": "Toolbar",
+                    "hi": "Gesture",
+                },
+                {
+                    "name": "Device Preference:",
+                    "median": 4.500007,
+                    "lo": "Phone",
+                    "hi": "Tablet",
+                },
+            ]
         )
-        .mark_circle(color="#6EB4FD")
-        .encode(
-            alt.X(
-                "value:Q",
-                title=None,
-            ),
-            y_axis,
-            alt.Size(
-                "count()",
-                legend=alt.Legend(offset=75, title="Number of ratings"),
-            ),
-            tooltip=[alt.Tooltip("count()", title="Number of ratings")],
+
+        values = pd.DataFrame(
+            [
+                {"value": "P1", "name": "Participant ID", "id": "P1"},
+                {"value": 2, "name": "Identify Errors:", "id": "P1"},
+                {"value": 2, "name": "Fix Errors:", "id": "P1"},
+                {"value": 3, "name": "Easier to Fix:", "id": "P1"},
+                {"value": 4, "name": "Faster to Fix:", "id": "P1"},
+                {"value": 2, "name": "Easier on Phone:", "id": "P1"},
+                {"value": 5, "name": "Easier on Tablet:", "id": "P1"},
+                {"value": 5, "name": "Device Preference:", "id": "P1"},
+                {"value": 1, "name": "Tablet_First", "id": "P1"},
+                {"value": 1, "name": "Toolbar_First", "id": "P1"},
+                {"value": "P2", "name": "Participant ID", "id": "P2"},
+                {"value": 2, "name": "Identify Errors:", "id": "P2"},
+                {"value": 3, "name": "Fix Errors:", "id": "P2"},
+                {"value": 4, "name": "Easier to Fix:", "id": "P2"},
+                {"value": 5, "name": "Faster to Fix:", "id": "P2"},
+                {"value": 5, "name": "Easier on Phone:", "id": "P2"},
+                {"value": 5, "name": "Easier on Tablet:", "id": "P2"},
+                {"value": 5, "name": "Device Preference:", "id": "P2"},
+                {"value": 1, "name": "Tablet_First", "id": "P2"},
+                {"value": 1, "name": "Toolbar_First", "id": "P2"},
+                {"value": "P3", "name": "Participant ID", "id": "P3"},
+                {"value": 2, "name": "Identify Errors:", "id": "P3"},
+                {"value": 2, "name": "Fix Errors:", "id": "P3"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P3"},
+                {"value": 1, "name": "Faster to Fix:", "id": "P3"},
+                {"value": 2, "name": "Easier on Phone:", "id": "P3"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P3"},
+                {"value": 5, "name": "Device Preference:", "id": "P3"},
+                {"value": 1, "name": "Tablet_First", "id": "P3"},
+                {"value": 0, "name": "Toolbar_First", "id": "P3"},
+                {"value": "P4", "name": "Participant ID", "id": "P4"},
+                {"value": 3, "name": "Identify Errors:", "id": "P4"},
+                {"value": 3, "name": "Fix Errors:", "id": "P4"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P4"},
+                {"value": 2, "name": "Faster to Fix:", "id": "P4"},
+                {"value": 4, "name": "Easier on Phone:", "id": "P4"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P4"},
+                {"value": 5, "name": "Device Preference:", "id": "P4"},
+                {"value": 1, "name": "Tablet_First", "id": "P4"},
+                {"value": 0, "name": "Toolbar_First", "id": "P4"},
+                {"value": "P5", "name": "Participant ID", "id": "P5"},
+                {"value": 2, "name": "Identify Errors:", "id": "P5"},
+                {"value": 2, "name": "Fix Errors:", "id": "P5"},
+                {"value": 4, "name": "Easier to Fix:", "id": "P5"},
+                {"value": 4, "name": "Faster to Fix:", "id": "P5"},
+                {"value": 4, "name": "Easier on Phone:", "id": "P5"},
+                {"value": 5, "name": "Easier on Tablet:", "id": "P5"},
+                {"value": 5, "name": "Device Preference:", "id": "P5"},
+                {"value": 0, "name": "Tablet_First", "id": "P5"},
+                {"value": 1, "name": "Toolbar_First", "id": "P5"},
+                {"value": "P6", "name": "Participant ID", "id": "P6"},
+                {"value": 1, "name": "Identify Errors:", "id": "P6"},
+                {"value": 3, "name": "Fix Errors:", "id": "P6"},
+                {"value": 3, "name": "Easier to Fix:", "id": "P6"},
+                {"value": 4, "name": "Faster to Fix:", "id": "P6"},
+                {"value": 4, "name": "Easier on Phone:", "id": "P6"},
+                {"value": 4, "name": "Easier on Tablet:", "id": "P6"},
+                {"value": 4, "name": "Device Preference:", "id": "P6"},
+                {"value": 0, "name": "Tablet_First", "id": "P6"},
+                {"value": 1, "name": "Toolbar_First", "id": "P6"},
+                {"value": "P7", "name": "Participant ID", "id": "P7"},
+                {"value": 2, "name": "Identify Errors:", "id": "P7"},
+                {"value": 3, "name": "Fix Errors:", "id": "P7"},
+                {"value": 4, "name": "Easier to Fix:", "id": "P7"},
+                {"value": 5, "name": "Faster to Fix:", "id": "P7"},
+                {"value": 3, "name": "Easier on Phone:", "id": "P7"},
+                {"value": 2, "name": "Easier on Tablet:", "id": "P7"},
+                {"value": 4, "name": "Device Preference:", "id": "P7"},
+                {"value": 0, "name": "Tablet_First", "id": "P7"},
+                {"value": 0, "name": "Toolbar_First", "id": "P7"},
+                {"value": "P8", "name": "Participant ID", "id": "P8"},
+                {"value": 3, "name": "Identify Errors:", "id": "P8"},
+                {"value": 1, "name": "Fix Errors:", "id": "P8"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P8"},
+                {"value": 4, "name": "Faster to Fix:", "id": "P8"},
+                {"value": 2, "name": "Easier on Phone:", "id": "P8"},
+                {"value": 5, "name": "Easier on Tablet:", "id": "P8"},
+                {"value": 5, "name": "Device Preference:", "id": "P8"},
+                {"value": 0, "name": "Tablet_First", "id": "P8"},
+                {"value": 0, "name": "Toolbar_First", "id": "P8"},
+                {"value": "P9", "name": "Participant ID", "id": "P9"},
+                {"value": 2, "name": "Identify Errors:", "id": "P9"},
+                {"value": 3, "name": "Fix Errors:", "id": "P9"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P9"},
+                {"value": 4, "name": "Faster to Fix:", "id": "P9"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P9"},
+                {"value": 4, "name": "Easier on Tablet:", "id": "P9"},
+                {"value": 4, "name": "Device Preference:", "id": "P9"},
+                {"value": 1, "name": "Tablet_First", "id": "P9"},
+                {"value": 1, "name": "Toolbar_First", "id": "P9"},
+                {"value": "P10", "name": "Participant ID", "id": "P10"},
+                {"value": 2, "name": "Identify Errors:", "id": "P10"},
+                {"value": 2, "name": "Fix Errors:", "id": "P10"},
+                {"value": 1, "name": "Easier to Fix:", "id": "P10"},
+                {"value": 1, "name": "Faster to Fix:", "id": "P10"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P10"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P10"},
+                {"value": 5, "name": "Device Preference:", "id": "P10"},
+                {"value": 1, "name": "Tablet_First", "id": "P10"},
+                {"value": 1, "name": "Toolbar_First", "id": "P10"},
+                {"value": "P11", "name": "Participant ID", "id": "P11"},
+                {"value": 2, "name": "Identify Errors:", "id": "P11"},
+                {"value": 2, "name": "Fix Errors:", "id": "P11"},
+                {"value": 1, "name": "Easier to Fix:", "id": "P11"},
+                {"value": 1, "name": "Faster to Fix:", "id": "P11"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P11"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P11"},
+                {"value": 4, "name": "Device Preference:", "id": "P11"},
+                {"value": 1, "name": "Tablet_First", "id": "P11"},
+                {"value": 0, "name": "Toolbar_First", "id": "P11"},
+                {"value": "P12", "name": "Participant ID", "id": "P12"},
+                {"value": 1, "name": "Identify Errors:", "id": "P12"},
+                {"value": 3, "name": "Fix Errors:", "id": "P12"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P12"},
+                {"value": 3, "name": "Faster to Fix:", "id": "P12"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P12"},
+                {"value": 3, "name": "Easier on Tablet:", "id": "P12"},
+                {"value": 3, "name": "Device Preference:", "id": "P12"},
+                {"value": 0, "name": "Tablet_First", "id": "P12"},
+                {"value": 1, "name": "Toolbar_First", "id": "P12"},
+                {"value": "P13", "name": "Participant ID", "id": "P13"},
+                {"value": 2, "name": "Identify Errors:", "id": "P13"},
+                {"value": 2, "name": "Fix Errors:", "id": "P13"},
+                {"value": 1, "name": "Easier to Fix:", "id": "P13"},
+                {"value": 1, "name": "Faster to Fix:", "id": "P13"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P13"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P13"},
+                {"value": 5, "name": "Device Preference:", "id": "P13"},
+                {"value": 0, "name": "Tablet_First", "id": "P13"},
+                {"value": 0, "name": "Toolbar_First", "id": "P13"},
+                {"value": "P14", "name": "Participant ID", "id": "P14"},
+                {"value": 3, "name": "Identify Errors:", "id": "P14"},
+                {"value": 3, "name": "Fix Errors:", "id": "P14"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P14"},
+                {"value": 2, "name": "Faster to Fix:", "id": "P14"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P14"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P14"},
+                {"value": 1, "name": "Device Preference:", "id": "P14"},
+                {"value": 1, "name": "Tablet_First", "id": "P14"},
+                {"value": 1, "name": "Toolbar_First", "id": "P14"},
+                {"value": "P15", "name": "Participant ID", "id": "P15"},
+                {"value": 4, "name": "Identify Errors:", "id": "P15"},
+                {"value": 5, "name": "Fix Errors:", "id": "P15"},
+                {"value": 1, "name": "Easier to Fix:", "id": "P15"},
+                {"value": 1, "name": "Faster to Fix:", "id": "P15"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P15"},
+                {"value": 1, "name": "Easier on Tablet:", "id": "P15"},
+                {"value": 5, "name": "Device Preference:", "id": "P15"},
+                {"value": 1, "name": "Tablet_First", "id": "P15"},
+                {"value": 0, "name": "Toolbar_First", "id": "P15"},
+                {"value": "P16", "name": "Participant ID", "id": "P16"},
+                {"value": 1, "name": "Identify Errors:", "id": "P16"},
+                {"value": 3, "name": "Fix Errors:", "id": "P16"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P16"},
+                {"value": 2, "name": "Faster to Fix:", "id": "P16"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P16"},
+                {"value": 4, "name": "Easier on Tablet:", "id": "P16"},
+                {"value": 5, "name": "Device Preference:", "id": "P16"},
+                {"value": 0, "name": "Tablet_First", "id": "P16"},
+                {"value": 1, "name": "Toolbar_First", "id": "P16"},
+                {"value": "P17", "name": "Participant ID", "id": "P17"},
+                {"value": 3, "name": "Identify Errors:", "id": "P17"},
+                {"value": 2, "name": "Fix Errors:", "id": "P17"},
+                {"value": 2, "name": "Easier to Fix:", "id": "P17"},
+                {"value": 2, "name": "Faster to Fix:", "id": "P17"},
+                {"value": 1, "name": "Easier on Phone:", "id": "P17"},
+                {"value": 3, "name": "Easier on Tablet:", "id": "P17"},
+                {"value": 2, "name": "Device Preference:", "id": "P17"},
+                {"value": 0, "name": "Tablet_First", "id": "P17"},
+                {"value": 0, "name": "Toolbar_First", "id": "P17"},
+            ]
         )
-    )
 
-    ticks = base.mark_tick(color="black").encode(
-        alt.X(
-            "median:Q",
-            axis=alt.Axis(grid=False, values=[1, 2, 3, 4, 5], format=".0f"),
-            scale=alt.Scale(domain=[0, 6]),
-        )
-    )
-
-
-    texts_lo = base.mark_text(align="right", x=-5).encode(text="lo")
-
-    texts_hi = base.mark_text(align="left", x=255).encode(text="hi")
-
-    (bubbles + ticks + texts_lo + texts_hi).properties(
-        title="Questionnaire Ratings", width=250, height=175
-    ).configure_view(stroke=None)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            import pandas as pd
-
-            medians = pd.DataFrame(
-                [
-                    {"name": "Identify Errors:", "median": 1.999976, "lo": "Easy", "hi": "Hard"},
-                    {"name": "Fix Errors:", "median": 2, "lo": "Easy", "hi": "Hard"},
-                    {
-                        "name": "Easier to Fix:",
-                        "median": 1.999969,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Faster to Fix:",
-                        "median": 2.500045,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Easier on Phone:",
-                        "median": 1.500022,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Easier on Tablet:",
-                        "median": 2.99998,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Device Preference:",
-                        "median": 4.500007,
-                        "lo": "Phone",
-                        "hi": "Tablet",
-                    },
-                ]
-            )
-
-            values = pd.DataFrame(
-                [
-                    {"value": "P1", "name": "Participant ID", "id": "P1"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P1"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P1"},
-                    {"value": 3, "name": "Easier to Fix:", "id": "P1"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P1"},
-                    {"value": 2, "name": "Easier on Phone:", "id": "P1"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P1"},
-                    {"value": 5, "name": "Device Preference:", "id": "P1"},
-                    {"value": 1, "name": "Tablet_First", "id": "P1"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P1"},
-                    {"value": "P2", "name": "Participant ID", "id": "P2"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P2"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P2"},
-                    {"value": 4, "name": "Easier to Fix:", "id": "P2"},
-                    {"value": 5, "name": "Faster to Fix:", "id": "P2"},
-                    {"value": 5, "name": "Easier on Phone:", "id": "P2"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P2"},
-                    {"value": 5, "name": "Device Preference:", "id": "P2"},
-                    {"value": 1, "name": "Tablet_First", "id": "P2"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P2"},
-                    {"value": "P3", "name": "Participant ID", "id": "P3"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P3"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P3"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P3"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P3"},
-                    {"value": 2, "name": "Easier on Phone:", "id": "P3"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P3"},
-                    {"value": 5, "name": "Device Preference:", "id": "P3"},
-                    {"value": 1, "name": "Tablet_First", "id": "P3"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P3"},
-                    {"value": "P4", "name": "Participant ID", "id": "P4"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P4"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P4"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P4"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P4"},
-                    {"value": 4, "name": "Easier on Phone:", "id": "P4"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P4"},
-                    {"value": 5, "name": "Device Preference:", "id": "P4"},
-                    {"value": 1, "name": "Tablet_First", "id": "P4"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P4"},
-                    {"value": "P5", "name": "Participant ID", "id": "P5"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P5"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P5"},
-                    {"value": 4, "name": "Easier to Fix:", "id": "P5"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P5"},
-                    {"value": 4, "name": "Easier on Phone:", "id": "P5"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P5"},
-                    {"value": 5, "name": "Device Preference:", "id": "P5"},
-                    {"value": 0, "name": "Tablet_First", "id": "P5"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P5"},
-                    {"value": "P6", "name": "Participant ID", "id": "P6"},
-                    {"value": 1, "name": "Identify Errors:", "id": "P6"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P6"},
-                    {"value": 3, "name": "Easier to Fix:", "id": "P6"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P6"},
-                    {"value": 4, "name": "Easier on Phone:", "id": "P6"},
-                    {"value": 4, "name": "Easier on Tablet:", "id": "P6"},
-                    {"value": 4, "name": "Device Preference:", "id": "P6"},
-                    {"value": 0, "name": "Tablet_First", "id": "P6"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P6"},
-                    {"value": "P7", "name": "Participant ID", "id": "P7"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P7"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P7"},
-                    {"value": 4, "name": "Easier to Fix:", "id": "P7"},
-                    {"value": 5, "name": "Faster to Fix:", "id": "P7"},
-                    {"value": 3, "name": "Easier on Phone:", "id": "P7"},
-                    {"value": 2, "name": "Easier on Tablet:", "id": "P7"},
-                    {"value": 4, "name": "Device Preference:", "id": "P7"},
-                    {"value": 0, "name": "Tablet_First", "id": "P7"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P7"},
-                    {"value": "P8", "name": "Participant ID", "id": "P8"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P8"},
-                    {"value": 1, "name": "Fix Errors:", "id": "P8"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P8"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P8"},
-                    {"value": 2, "name": "Easier on Phone:", "id": "P8"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P8"},
-                    {"value": 5, "name": "Device Preference:", "id": "P8"},
-                    {"value": 0, "name": "Tablet_First", "id": "P8"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P8"},
-                    {"value": "P9", "name": "Participant ID", "id": "P9"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P9"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P9"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P9"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P9"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P9"},
-                    {"value": 4, "name": "Easier on Tablet:", "id": "P9"},
-                    {"value": 4, "name": "Device Preference:", "id": "P9"},
-                    {"value": 1, "name": "Tablet_First", "id": "P9"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P9"},
-                    {"value": "P10", "name": "Participant ID", "id": "P10"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P10"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P10"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P10"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P10"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P10"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P10"},
-                    {"value": 5, "name": "Device Preference:", "id": "P10"},
-                    {"value": 1, "name": "Tablet_First", "id": "P10"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P10"},
-                    {"value": "P11", "name": "Participant ID", "id": "P11"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P11"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P11"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P11"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P11"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P11"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P11"},
-                    {"value": 4, "name": "Device Preference:", "id": "P11"},
-                    {"value": 1, "name": "Tablet_First", "id": "P11"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P11"},
-                    {"value": "P12", "name": "Participant ID", "id": "P12"},
-                    {"value": 1, "name": "Identify Errors:", "id": "P12"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P12"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P12"},
-                    {"value": 3, "name": "Faster to Fix:", "id": "P12"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P12"},
-                    {"value": 3, "name": "Easier on Tablet:", "id": "P12"},
-                    {"value": 3, "name": "Device Preference:", "id": "P12"},
-                    {"value": 0, "name": "Tablet_First", "id": "P12"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P12"},
-                    {"value": "P13", "name": "Participant ID", "id": "P13"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P13"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P13"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P13"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P13"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P13"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P13"},
-                    {"value": 5, "name": "Device Preference:", "id": "P13"},
-                    {"value": 0, "name": "Tablet_First", "id": "P13"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P13"},
-                    {"value": "P14", "name": "Participant ID", "id": "P14"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P14"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P14"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P14"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P14"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P14"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P14"},
-                    {"value": 1, "name": "Device Preference:", "id": "P14"},
-                    {"value": 1, "name": "Tablet_First", "id": "P14"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P14"},
-                    {"value": "P15", "name": "Participant ID", "id": "P15"},
-                    {"value": 4, "name": "Identify Errors:", "id": "P15"},
-                    {"value": 5, "name": "Fix Errors:", "id": "P15"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P15"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P15"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P15"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P15"},
-                    {"value": 5, "name": "Device Preference:", "id": "P15"},
-                    {"value": 1, "name": "Tablet_First", "id": "P15"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P15"},
-                    {"value": "P16", "name": "Participant ID", "id": "P16"},
-                    {"value": 1, "name": "Identify Errors:", "id": "P16"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P16"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P16"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P16"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P16"},
-                    {"value": 4, "name": "Easier on Tablet:", "id": "P16"},
-                    {"value": 5, "name": "Device Preference:", "id": "P16"},
-                    {"value": 0, "name": "Tablet_First", "id": "P16"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P16"},
-                    {"value": "P17", "name": "Participant ID", "id": "P17"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P17"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P17"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P17"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P17"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P17"},
-                    {"value": 3, "name": "Easier on Tablet:", "id": "P17"},
-                    {"value": 2, "name": "Device Preference:", "id": "P17"},
-                    {"value": 0, "name": "Tablet_First", "id": "P17"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P17"},
-                ]
-            )
-
-            y_axis = alt.Y("name").sort(None).axis(
+        y_axis = alt.Y(
+            "name",
+            sort=None,
+            axis=alt.Axis(
                 title=None,
                 offset=50,
                 labelFontWeight="bold",
                 ticks=False,
                 grid=True,
                 domain=False,
+            ),
+        )
+
+        base = alt.Chart(
+            medians,
+        ).encode(y_axis)
+
+        bubbles = (
+            alt.Chart(values)
+            .transform_filter(
+                (alt.datum.name != "Toolbar_First")
+                & (alt.datum.name != "Tablet_First")
+                & (alt.datum.name != "Participant ID")
             )
+            .mark_circle(color="#6EB4FD")
+            .encode(
+                alt.X(
+                    "value:Q",
+                    title=None,
+                ),
+                y_axis,
+                alt.Size(
+                    "count()",
+                    legend=alt.Legend(offset=75, title="Number of ratings"),
+                ),
+                tooltip=[alt.Tooltip("count()", title="Number of ratings")],
+            )
+        )
 
-            base = alt.Chart(
-                medians,
-            ).encode(y_axis)
+        ticks = base.mark_tick(color="black").encode(
+            alt.X(
+                "median:Q",
+                axis=alt.Axis(grid=False, values=[1, 2, 3, 4, 5], format=".0f"),
+                scale=alt.Scale(domain=[0, 6]),
+            )
+        )
 
-            bubbles = (
-                alt.Chart(values)
-                .transform_filter(
-                    (alt.datum.name != "Toolbar_First")
-                    & (alt.datum.name != "Tablet_First")
-                    & (alt.datum.name != "Participant ID")
+
+        texts_lo = base.mark_text(align="right", x=-5).encode(text="lo")
+
+        texts_hi = base.mark_text(align="left", x=255).encode(text="hi")
+
+        (bubbles + ticks + texts_lo + texts_hi).properties(
+            title="Questionnaire Ratings", width=250, height=175
+        ).configure_view(stroke=None)
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+                import altair as alt
+                import pandas as pd
+
+                medians = pd.DataFrame(
+                    [
+                        {"name": "Identify Errors:", "median": 1.999976, "lo": "Easy", "hi": "Hard"},
+                        {"name": "Fix Errors:", "median": 2, "lo": "Easy", "hi": "Hard"},
+                        {
+                            "name": "Easier to Fix:",
+                            "median": 1.999969,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Faster to Fix:",
+                            "median": 2.500045,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Easier on Phone:",
+                            "median": 1.500022,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Easier on Tablet:",
+                            "median": 2.99998,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Device Preference:",
+                            "median": 4.500007,
+                            "lo": "Phone",
+                            "hi": "Tablet",
+                        },
+                    ]
                 )
-                .mark_circle(color="#6EB4FD")
-                .encode(
-                    alt.X(
-                        "value:Q",
-                    ).title(None),
-                    y_axis,
-                    alt.Size("count()").legend(offset=75, title="Number of ratings"),
-                    tooltip=[alt.Tooltip("count()").title("Number of ratings")],
+
+                values = pd.DataFrame(
+                    [
+                        {"value": "P1", "name": "Participant ID", "id": "P1"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P1"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P1"},
+                        {"value": 3, "name": "Easier to Fix:", "id": "P1"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P1"},
+                        {"value": 2, "name": "Easier on Phone:", "id": "P1"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P1"},
+                        {"value": 5, "name": "Device Preference:", "id": "P1"},
+                        {"value": 1, "name": "Tablet_First", "id": "P1"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P1"},
+                        {"value": "P2", "name": "Participant ID", "id": "P2"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P2"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P2"},
+                        {"value": 4, "name": "Easier to Fix:", "id": "P2"},
+                        {"value": 5, "name": "Faster to Fix:", "id": "P2"},
+                        {"value": 5, "name": "Easier on Phone:", "id": "P2"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P2"},
+                        {"value": 5, "name": "Device Preference:", "id": "P2"},
+                        {"value": 1, "name": "Tablet_First", "id": "P2"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P2"},
+                        {"value": "P3", "name": "Participant ID", "id": "P3"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P3"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P3"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P3"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P3"},
+                        {"value": 2, "name": "Easier on Phone:", "id": "P3"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P3"},
+                        {"value": 5, "name": "Device Preference:", "id": "P3"},
+                        {"value": 1, "name": "Tablet_First", "id": "P3"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P3"},
+                        {"value": "P4", "name": "Participant ID", "id": "P4"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P4"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P4"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P4"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P4"},
+                        {"value": 4, "name": "Easier on Phone:", "id": "P4"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P4"},
+                        {"value": 5, "name": "Device Preference:", "id": "P4"},
+                        {"value": 1, "name": "Tablet_First", "id": "P4"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P4"},
+                        {"value": "P5", "name": "Participant ID", "id": "P5"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P5"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P5"},
+                        {"value": 4, "name": "Easier to Fix:", "id": "P5"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P5"},
+                        {"value": 4, "name": "Easier on Phone:", "id": "P5"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P5"},
+                        {"value": 5, "name": "Device Preference:", "id": "P5"},
+                        {"value": 0, "name": "Tablet_First", "id": "P5"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P5"},
+                        {"value": "P6", "name": "Participant ID", "id": "P6"},
+                        {"value": 1, "name": "Identify Errors:", "id": "P6"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P6"},
+                        {"value": 3, "name": "Easier to Fix:", "id": "P6"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P6"},
+                        {"value": 4, "name": "Easier on Phone:", "id": "P6"},
+                        {"value": 4, "name": "Easier on Tablet:", "id": "P6"},
+                        {"value": 4, "name": "Device Preference:", "id": "P6"},
+                        {"value": 0, "name": "Tablet_First", "id": "P6"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P6"},
+                        {"value": "P7", "name": "Participant ID", "id": "P7"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P7"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P7"},
+                        {"value": 4, "name": "Easier to Fix:", "id": "P7"},
+                        {"value": 5, "name": "Faster to Fix:", "id": "P7"},
+                        {"value": 3, "name": "Easier on Phone:", "id": "P7"},
+                        {"value": 2, "name": "Easier on Tablet:", "id": "P7"},
+                        {"value": 4, "name": "Device Preference:", "id": "P7"},
+                        {"value": 0, "name": "Tablet_First", "id": "P7"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P7"},
+                        {"value": "P8", "name": "Participant ID", "id": "P8"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P8"},
+                        {"value": 1, "name": "Fix Errors:", "id": "P8"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P8"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P8"},
+                        {"value": 2, "name": "Easier on Phone:", "id": "P8"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P8"},
+                        {"value": 5, "name": "Device Preference:", "id": "P8"},
+                        {"value": 0, "name": "Tablet_First", "id": "P8"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P8"},
+                        {"value": "P9", "name": "Participant ID", "id": "P9"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P9"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P9"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P9"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P9"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P9"},
+                        {"value": 4, "name": "Easier on Tablet:", "id": "P9"},
+                        {"value": 4, "name": "Device Preference:", "id": "P9"},
+                        {"value": 1, "name": "Tablet_First", "id": "P9"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P9"},
+                        {"value": "P10", "name": "Participant ID", "id": "P10"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P10"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P10"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P10"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P10"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P10"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P10"},
+                        {"value": 5, "name": "Device Preference:", "id": "P10"},
+                        {"value": 1, "name": "Tablet_First", "id": "P10"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P10"},
+                        {"value": "P11", "name": "Participant ID", "id": "P11"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P11"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P11"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P11"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P11"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P11"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P11"},
+                        {"value": 4, "name": "Device Preference:", "id": "P11"},
+                        {"value": 1, "name": "Tablet_First", "id": "P11"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P11"},
+                        {"value": "P12", "name": "Participant ID", "id": "P12"},
+                        {"value": 1, "name": "Identify Errors:", "id": "P12"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P12"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P12"},
+                        {"value": 3, "name": "Faster to Fix:", "id": "P12"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P12"},
+                        {"value": 3, "name": "Easier on Tablet:", "id": "P12"},
+                        {"value": 3, "name": "Device Preference:", "id": "P12"},
+                        {"value": 0, "name": "Tablet_First", "id": "P12"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P12"},
+                        {"value": "P13", "name": "Participant ID", "id": "P13"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P13"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P13"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P13"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P13"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P13"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P13"},
+                        {"value": 5, "name": "Device Preference:", "id": "P13"},
+                        {"value": 0, "name": "Tablet_First", "id": "P13"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P13"},
+                        {"value": "P14", "name": "Participant ID", "id": "P14"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P14"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P14"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P14"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P14"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P14"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P14"},
+                        {"value": 1, "name": "Device Preference:", "id": "P14"},
+                        {"value": 1, "name": "Tablet_First", "id": "P14"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P14"},
+                        {"value": "P15", "name": "Participant ID", "id": "P15"},
+                        {"value": 4, "name": "Identify Errors:", "id": "P15"},
+                        {"value": 5, "name": "Fix Errors:", "id": "P15"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P15"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P15"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P15"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P15"},
+                        {"value": 5, "name": "Device Preference:", "id": "P15"},
+                        {"value": 1, "name": "Tablet_First", "id": "P15"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P15"},
+                        {"value": "P16", "name": "Participant ID", "id": "P16"},
+                        {"value": 1, "name": "Identify Errors:", "id": "P16"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P16"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P16"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P16"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P16"},
+                        {"value": 4, "name": "Easier on Tablet:", "id": "P16"},
+                        {"value": 5, "name": "Device Preference:", "id": "P16"},
+                        {"value": 0, "name": "Tablet_First", "id": "P16"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P16"},
+                        {"value": "P17", "name": "Participant ID", "id": "P17"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P17"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P17"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P17"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P17"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P17"},
+                        {"value": 3, "name": "Easier on Tablet:", "id": "P17"},
+                        {"value": 2, "name": "Device Preference:", "id": "P17"},
+                        {"value": 0, "name": "Tablet_First", "id": "P17"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P17"},
+                    ]
                 )
-            )
 
-            ticks = base.mark_tick(color="black").encode(
-                alt.X("median:Q")
-                .axis(grid=False, values=[1, 2, 3, 4, 5], format=".0f")
-                .scale(domain=[0, 6]),
-            )
-
-
-            texts_lo = base.mark_text(align="right", x=-5).encode(text="lo")
-
-            texts_hi = base.mark_text(align="left", x=255).encode(text="hi")
-
-            (bubbles + ticks + texts_lo + texts_hi).properties(
-                title="Questionnaire Ratings", width=250, height=175
-            ).configure_view(stroke=None)
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            import pandas as pd
-
-            medians = pd.DataFrame(
-                [
-                    {"name": "Identify Errors:", "median": 1.999976, "lo": "Easy", "hi": "Hard"},
-                    {"name": "Fix Errors:", "median": 2, "lo": "Easy", "hi": "Hard"},
-                    {
-                        "name": "Easier to Fix:",
-                        "median": 1.999969,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Faster to Fix:",
-                        "median": 2.500045,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Easier on Phone:",
-                        "median": 1.500022,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Easier on Tablet:",
-                        "median": 2.99998,
-                        "lo": "Toolbar",
-                        "hi": "Gesture",
-                    },
-                    {
-                        "name": "Device Preference:",
-                        "median": 4.500007,
-                        "lo": "Phone",
-                        "hi": "Tablet",
-                    },
-                ]
-            )
-
-            values = pd.DataFrame(
-                [
-                    {"value": "P1", "name": "Participant ID", "id": "P1"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P1"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P1"},
-                    {"value": 3, "name": "Easier to Fix:", "id": "P1"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P1"},
-                    {"value": 2, "name": "Easier on Phone:", "id": "P1"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P1"},
-                    {"value": 5, "name": "Device Preference:", "id": "P1"},
-                    {"value": 1, "name": "Tablet_First", "id": "P1"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P1"},
-                    {"value": "P2", "name": "Participant ID", "id": "P2"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P2"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P2"},
-                    {"value": 4, "name": "Easier to Fix:", "id": "P2"},
-                    {"value": 5, "name": "Faster to Fix:", "id": "P2"},
-                    {"value": 5, "name": "Easier on Phone:", "id": "P2"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P2"},
-                    {"value": 5, "name": "Device Preference:", "id": "P2"},
-                    {"value": 1, "name": "Tablet_First", "id": "P2"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P2"},
-                    {"value": "P3", "name": "Participant ID", "id": "P3"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P3"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P3"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P3"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P3"},
-                    {"value": 2, "name": "Easier on Phone:", "id": "P3"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P3"},
-                    {"value": 5, "name": "Device Preference:", "id": "P3"},
-                    {"value": 1, "name": "Tablet_First", "id": "P3"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P3"},
-                    {"value": "P4", "name": "Participant ID", "id": "P4"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P4"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P4"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P4"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P4"},
-                    {"value": 4, "name": "Easier on Phone:", "id": "P4"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P4"},
-                    {"value": 5, "name": "Device Preference:", "id": "P4"},
-                    {"value": 1, "name": "Tablet_First", "id": "P4"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P4"},
-                    {"value": "P5", "name": "Participant ID", "id": "P5"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P5"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P5"},
-                    {"value": 4, "name": "Easier to Fix:", "id": "P5"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P5"},
-                    {"value": 4, "name": "Easier on Phone:", "id": "P5"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P5"},
-                    {"value": 5, "name": "Device Preference:", "id": "P5"},
-                    {"value": 0, "name": "Tablet_First", "id": "P5"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P5"},
-                    {"value": "P6", "name": "Participant ID", "id": "P6"},
-                    {"value": 1, "name": "Identify Errors:", "id": "P6"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P6"},
-                    {"value": 3, "name": "Easier to Fix:", "id": "P6"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P6"},
-                    {"value": 4, "name": "Easier on Phone:", "id": "P6"},
-                    {"value": 4, "name": "Easier on Tablet:", "id": "P6"},
-                    {"value": 4, "name": "Device Preference:", "id": "P6"},
-                    {"value": 0, "name": "Tablet_First", "id": "P6"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P6"},
-                    {"value": "P7", "name": "Participant ID", "id": "P7"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P7"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P7"},
-                    {"value": 4, "name": "Easier to Fix:", "id": "P7"},
-                    {"value": 5, "name": "Faster to Fix:", "id": "P7"},
-                    {"value": 3, "name": "Easier on Phone:", "id": "P7"},
-                    {"value": 2, "name": "Easier on Tablet:", "id": "P7"},
-                    {"value": 4, "name": "Device Preference:", "id": "P7"},
-                    {"value": 0, "name": "Tablet_First", "id": "P7"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P7"},
-                    {"value": "P8", "name": "Participant ID", "id": "P8"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P8"},
-                    {"value": 1, "name": "Fix Errors:", "id": "P8"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P8"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P8"},
-                    {"value": 2, "name": "Easier on Phone:", "id": "P8"},
-                    {"value": 5, "name": "Easier on Tablet:", "id": "P8"},
-                    {"value": 5, "name": "Device Preference:", "id": "P8"},
-                    {"value": 0, "name": "Tablet_First", "id": "P8"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P8"},
-                    {"value": "P9", "name": "Participant ID", "id": "P9"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P9"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P9"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P9"},
-                    {"value": 4, "name": "Faster to Fix:", "id": "P9"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P9"},
-                    {"value": 4, "name": "Easier on Tablet:", "id": "P9"},
-                    {"value": 4, "name": "Device Preference:", "id": "P9"},
-                    {"value": 1, "name": "Tablet_First", "id": "P9"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P9"},
-                    {"value": "P10", "name": "Participant ID", "id": "P10"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P10"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P10"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P10"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P10"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P10"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P10"},
-                    {"value": 5, "name": "Device Preference:", "id": "P10"},
-                    {"value": 1, "name": "Tablet_First", "id": "P10"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P10"},
-                    {"value": "P11", "name": "Participant ID", "id": "P11"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P11"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P11"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P11"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P11"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P11"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P11"},
-                    {"value": 4, "name": "Device Preference:", "id": "P11"},
-                    {"value": 1, "name": "Tablet_First", "id": "P11"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P11"},
-                    {"value": "P12", "name": "Participant ID", "id": "P12"},
-                    {"value": 1, "name": "Identify Errors:", "id": "P12"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P12"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P12"},
-                    {"value": 3, "name": "Faster to Fix:", "id": "P12"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P12"},
-                    {"value": 3, "name": "Easier on Tablet:", "id": "P12"},
-                    {"value": 3, "name": "Device Preference:", "id": "P12"},
-                    {"value": 0, "name": "Tablet_First", "id": "P12"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P12"},
-                    {"value": "P13", "name": "Participant ID", "id": "P13"},
-                    {"value": 2, "name": "Identify Errors:", "id": "P13"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P13"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P13"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P13"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P13"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P13"},
-                    {"value": 5, "name": "Device Preference:", "id": "P13"},
-                    {"value": 0, "name": "Tablet_First", "id": "P13"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P13"},
-                    {"value": "P14", "name": "Participant ID", "id": "P14"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P14"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P14"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P14"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P14"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P14"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P14"},
-                    {"value": 1, "name": "Device Preference:", "id": "P14"},
-                    {"value": 1, "name": "Tablet_First", "id": "P14"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P14"},
-                    {"value": "P15", "name": "Participant ID", "id": "P15"},
-                    {"value": 4, "name": "Identify Errors:", "id": "P15"},
-                    {"value": 5, "name": "Fix Errors:", "id": "P15"},
-                    {"value": 1, "name": "Easier to Fix:", "id": "P15"},
-                    {"value": 1, "name": "Faster to Fix:", "id": "P15"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P15"},
-                    {"value": 1, "name": "Easier on Tablet:", "id": "P15"},
-                    {"value": 5, "name": "Device Preference:", "id": "P15"},
-                    {"value": 1, "name": "Tablet_First", "id": "P15"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P15"},
-                    {"value": "P16", "name": "Participant ID", "id": "P16"},
-                    {"value": 1, "name": "Identify Errors:", "id": "P16"},
-                    {"value": 3, "name": "Fix Errors:", "id": "P16"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P16"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P16"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P16"},
-                    {"value": 4, "name": "Easier on Tablet:", "id": "P16"},
-                    {"value": 5, "name": "Device Preference:", "id": "P16"},
-                    {"value": 0, "name": "Tablet_First", "id": "P16"},
-                    {"value": 1, "name": "Toolbar_First", "id": "P16"},
-                    {"value": "P17", "name": "Participant ID", "id": "P17"},
-                    {"value": 3, "name": "Identify Errors:", "id": "P17"},
-                    {"value": 2, "name": "Fix Errors:", "id": "P17"},
-                    {"value": 2, "name": "Easier to Fix:", "id": "P17"},
-                    {"value": 2, "name": "Faster to Fix:", "id": "P17"},
-                    {"value": 1, "name": "Easier on Phone:", "id": "P17"},
-                    {"value": 3, "name": "Easier on Tablet:", "id": "P17"},
-                    {"value": 2, "name": "Device Preference:", "id": "P17"},
-                    {"value": 0, "name": "Tablet_First", "id": "P17"},
-                    {"value": 0, "name": "Toolbar_First", "id": "P17"},
-                ]
-            )
-
-            y_axis = alt.Y(
-                "name",
-                sort=None,
-                axis=alt.Axis(
+                y_axis = alt.Y("name").sort(None).axis(
                     title=None,
                     offset=50,
                     labelFontWeight="bold",
                     ticks=False,
                     grid=True,
                     domain=False,
-                ),
-            )
-
-            base = alt.Chart(
-                medians,
-            ).encode(y_axis)
-
-            bubbles = (
-                alt.Chart(values)
-                .transform_filter(
-                    (alt.datum.name != "Toolbar_First")
-                    & (alt.datum.name != "Tablet_First")
-                    & (alt.datum.name != "Participant ID")
                 )
-                .mark_circle(color="#6EB4FD")
-                .encode(
-                    alt.X(
-                        "value:Q",
+
+                base = alt.Chart(
+                    medians,
+                ).encode(y_axis)
+
+                bubbles = (
+                    alt.Chart(values)
+                    .transform_filter(
+                        (alt.datum.name != "Toolbar_First")
+                        & (alt.datum.name != "Tablet_First")
+                        & (alt.datum.name != "Participant ID")
+                    )
+                    .mark_circle(color="#6EB4FD")
+                    .encode(
+                        alt.X(
+                            "value:Q",
+                        ).title(None),
+                        y_axis,
+                        alt.Size("count()").legend(offset=75, title="Number of ratings"),
+                        tooltip=[alt.Tooltip("count()").title("Number of ratings")],
+                    )
+                )
+
+                ticks = base.mark_tick(color="black").encode(
+                    alt.X("median:Q")
+                    .axis(grid=False, values=[1, 2, 3, 4, 5], format=".0f")
+                    .scale(domain=[0, 6]),
+                )
+
+
+                texts_lo = base.mark_text(align="right", x=-5).encode(text="lo")
+
+                texts_hi = base.mark_text(align="left", x=255).encode(text="hi")
+
+                (bubbles + ticks + texts_lo + texts_hi).properties(
+                    title="Questionnaire Ratings", width=250, height=175
+                ).configure_view(stroke=None)
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                import pandas as pd
+
+                medians = pd.DataFrame(
+                    [
+                        {"name": "Identify Errors:", "median": 1.999976, "lo": "Easy", "hi": "Hard"},
+                        {"name": "Fix Errors:", "median": 2, "lo": "Easy", "hi": "Hard"},
+                        {
+                            "name": "Easier to Fix:",
+                            "median": 1.999969,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Faster to Fix:",
+                            "median": 2.500045,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Easier on Phone:",
+                            "median": 1.500022,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Easier on Tablet:",
+                            "median": 2.99998,
+                            "lo": "Toolbar",
+                            "hi": "Gesture",
+                        },
+                        {
+                            "name": "Device Preference:",
+                            "median": 4.500007,
+                            "lo": "Phone",
+                            "hi": "Tablet",
+                        },
+                    ]
+                )
+
+                values = pd.DataFrame(
+                    [
+                        {"value": "P1", "name": "Participant ID", "id": "P1"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P1"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P1"},
+                        {"value": 3, "name": "Easier to Fix:", "id": "P1"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P1"},
+                        {"value": 2, "name": "Easier on Phone:", "id": "P1"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P1"},
+                        {"value": 5, "name": "Device Preference:", "id": "P1"},
+                        {"value": 1, "name": "Tablet_First", "id": "P1"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P1"},
+                        {"value": "P2", "name": "Participant ID", "id": "P2"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P2"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P2"},
+                        {"value": 4, "name": "Easier to Fix:", "id": "P2"},
+                        {"value": 5, "name": "Faster to Fix:", "id": "P2"},
+                        {"value": 5, "name": "Easier on Phone:", "id": "P2"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P2"},
+                        {"value": 5, "name": "Device Preference:", "id": "P2"},
+                        {"value": 1, "name": "Tablet_First", "id": "P2"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P2"},
+                        {"value": "P3", "name": "Participant ID", "id": "P3"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P3"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P3"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P3"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P3"},
+                        {"value": 2, "name": "Easier on Phone:", "id": "P3"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P3"},
+                        {"value": 5, "name": "Device Preference:", "id": "P3"},
+                        {"value": 1, "name": "Tablet_First", "id": "P3"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P3"},
+                        {"value": "P4", "name": "Participant ID", "id": "P4"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P4"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P4"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P4"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P4"},
+                        {"value": 4, "name": "Easier on Phone:", "id": "P4"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P4"},
+                        {"value": 5, "name": "Device Preference:", "id": "P4"},
+                        {"value": 1, "name": "Tablet_First", "id": "P4"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P4"},
+                        {"value": "P5", "name": "Participant ID", "id": "P5"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P5"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P5"},
+                        {"value": 4, "name": "Easier to Fix:", "id": "P5"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P5"},
+                        {"value": 4, "name": "Easier on Phone:", "id": "P5"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P5"},
+                        {"value": 5, "name": "Device Preference:", "id": "P5"},
+                        {"value": 0, "name": "Tablet_First", "id": "P5"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P5"},
+                        {"value": "P6", "name": "Participant ID", "id": "P6"},
+                        {"value": 1, "name": "Identify Errors:", "id": "P6"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P6"},
+                        {"value": 3, "name": "Easier to Fix:", "id": "P6"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P6"},
+                        {"value": 4, "name": "Easier on Phone:", "id": "P6"},
+                        {"value": 4, "name": "Easier on Tablet:", "id": "P6"},
+                        {"value": 4, "name": "Device Preference:", "id": "P6"},
+                        {"value": 0, "name": "Tablet_First", "id": "P6"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P6"},
+                        {"value": "P7", "name": "Participant ID", "id": "P7"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P7"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P7"},
+                        {"value": 4, "name": "Easier to Fix:", "id": "P7"},
+                        {"value": 5, "name": "Faster to Fix:", "id": "P7"},
+                        {"value": 3, "name": "Easier on Phone:", "id": "P7"},
+                        {"value": 2, "name": "Easier on Tablet:", "id": "P7"},
+                        {"value": 4, "name": "Device Preference:", "id": "P7"},
+                        {"value": 0, "name": "Tablet_First", "id": "P7"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P7"},
+                        {"value": "P8", "name": "Participant ID", "id": "P8"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P8"},
+                        {"value": 1, "name": "Fix Errors:", "id": "P8"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P8"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P8"},
+                        {"value": 2, "name": "Easier on Phone:", "id": "P8"},
+                        {"value": 5, "name": "Easier on Tablet:", "id": "P8"},
+                        {"value": 5, "name": "Device Preference:", "id": "P8"},
+                        {"value": 0, "name": "Tablet_First", "id": "P8"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P8"},
+                        {"value": "P9", "name": "Participant ID", "id": "P9"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P9"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P9"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P9"},
+                        {"value": 4, "name": "Faster to Fix:", "id": "P9"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P9"},
+                        {"value": 4, "name": "Easier on Tablet:", "id": "P9"},
+                        {"value": 4, "name": "Device Preference:", "id": "P9"},
+                        {"value": 1, "name": "Tablet_First", "id": "P9"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P9"},
+                        {"value": "P10", "name": "Participant ID", "id": "P10"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P10"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P10"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P10"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P10"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P10"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P10"},
+                        {"value": 5, "name": "Device Preference:", "id": "P10"},
+                        {"value": 1, "name": "Tablet_First", "id": "P10"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P10"},
+                        {"value": "P11", "name": "Participant ID", "id": "P11"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P11"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P11"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P11"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P11"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P11"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P11"},
+                        {"value": 4, "name": "Device Preference:", "id": "P11"},
+                        {"value": 1, "name": "Tablet_First", "id": "P11"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P11"},
+                        {"value": "P12", "name": "Participant ID", "id": "P12"},
+                        {"value": 1, "name": "Identify Errors:", "id": "P12"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P12"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P12"},
+                        {"value": 3, "name": "Faster to Fix:", "id": "P12"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P12"},
+                        {"value": 3, "name": "Easier on Tablet:", "id": "P12"},
+                        {"value": 3, "name": "Device Preference:", "id": "P12"},
+                        {"value": 0, "name": "Tablet_First", "id": "P12"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P12"},
+                        {"value": "P13", "name": "Participant ID", "id": "P13"},
+                        {"value": 2, "name": "Identify Errors:", "id": "P13"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P13"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P13"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P13"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P13"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P13"},
+                        {"value": 5, "name": "Device Preference:", "id": "P13"},
+                        {"value": 0, "name": "Tablet_First", "id": "P13"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P13"},
+                        {"value": "P14", "name": "Participant ID", "id": "P14"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P14"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P14"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P14"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P14"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P14"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P14"},
+                        {"value": 1, "name": "Device Preference:", "id": "P14"},
+                        {"value": 1, "name": "Tablet_First", "id": "P14"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P14"},
+                        {"value": "P15", "name": "Participant ID", "id": "P15"},
+                        {"value": 4, "name": "Identify Errors:", "id": "P15"},
+                        {"value": 5, "name": "Fix Errors:", "id": "P15"},
+                        {"value": 1, "name": "Easier to Fix:", "id": "P15"},
+                        {"value": 1, "name": "Faster to Fix:", "id": "P15"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P15"},
+                        {"value": 1, "name": "Easier on Tablet:", "id": "P15"},
+                        {"value": 5, "name": "Device Preference:", "id": "P15"},
+                        {"value": 1, "name": "Tablet_First", "id": "P15"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P15"},
+                        {"value": "P16", "name": "Participant ID", "id": "P16"},
+                        {"value": 1, "name": "Identify Errors:", "id": "P16"},
+                        {"value": 3, "name": "Fix Errors:", "id": "P16"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P16"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P16"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P16"},
+                        {"value": 4, "name": "Easier on Tablet:", "id": "P16"},
+                        {"value": 5, "name": "Device Preference:", "id": "P16"},
+                        {"value": 0, "name": "Tablet_First", "id": "P16"},
+                        {"value": 1, "name": "Toolbar_First", "id": "P16"},
+                        {"value": "P17", "name": "Participant ID", "id": "P17"},
+                        {"value": 3, "name": "Identify Errors:", "id": "P17"},
+                        {"value": 2, "name": "Fix Errors:", "id": "P17"},
+                        {"value": 2, "name": "Easier to Fix:", "id": "P17"},
+                        {"value": 2, "name": "Faster to Fix:", "id": "P17"},
+                        {"value": 1, "name": "Easier on Phone:", "id": "P17"},
+                        {"value": 3, "name": "Easier on Tablet:", "id": "P17"},
+                        {"value": 2, "name": "Device Preference:", "id": "P17"},
+                        {"value": 0, "name": "Tablet_First", "id": "P17"},
+                        {"value": 0, "name": "Toolbar_First", "id": "P17"},
+                    ]
+                )
+
+                y_axis = alt.Y(
+                    "name",
+                    sort=None,
+                    axis=alt.Axis(
                         title=None,
+                        offset=50,
+                        labelFontWeight="bold",
+                        ticks=False,
+                        grid=True,
+                        domain=False,
                     ),
-                    y_axis,
-                    alt.Size(
-                        "count()",
-                        legend=alt.Legend(offset=75, title="Number of ratings"),
-                    ),
-                    tooltip=[alt.Tooltip("count()", title="Number of ratings")],
                 )
-            )
 
-            ticks = base.mark_tick(color="black").encode(
-                alt.X(
-                    "median:Q",
-                    axis=alt.Axis(grid=False, values=[1, 2, 3, 4, 5], format=".0f"),
-                    scale=alt.Scale(domain=[0, 6]),
+                base = alt.Chart(
+                    medians,
+                ).encode(y_axis)
+
+                bubbles = (
+                    alt.Chart(values)
+                    .transform_filter(
+                        (alt.datum.name != "Toolbar_First")
+                        & (alt.datum.name != "Tablet_First")
+                        & (alt.datum.name != "Participant ID")
+                    )
+                    .mark_circle(color="#6EB4FD")
+                    .encode(
+                        alt.X(
+                            "value:Q",
+                            title=None,
+                        ),
+                        y_axis,
+                        alt.Size(
+                            "count()",
+                            legend=alt.Legend(offset=75, title="Number of ratings"),
+                        ),
+                        tooltip=[alt.Tooltip("count()", title="Number of ratings")],
+                    )
                 )
-            )
+
+                ticks = base.mark_tick(color="black").encode(
+                    alt.X(
+                        "median:Q",
+                        axis=alt.Axis(grid=False, values=[1, 2, 3, 4, 5], format=".0f"),
+                        scale=alt.Scale(domain=[0, 6]),
+                    )
+                )
 
 
-            texts_lo = base.mark_text(align="right", x=-5).encode(text="lo")
+                texts_lo = base.mark_text(align="right", x=-5).encode(text="lo")
 
-            texts_hi = base.mark_text(align="left", x=255).encode(text="hi")
+                texts_hi = base.mark_text(align="left", x=255).encode(text="hi")
 
-            (bubbles + ticks + texts_lo + texts_hi).properties(
-                title="Questionnaire Ratings", width=250, height=175
-            ).configure_view(stroke=None)
+                (bubbles + ticks + texts_lo + texts_hi).properties(
+                    title="Questionnaire Ratings", width=250, height=175
+                ).configure_view(stroke=None)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

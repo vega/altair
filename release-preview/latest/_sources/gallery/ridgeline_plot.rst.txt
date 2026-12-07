@@ -17,175 +17,191 @@ Such a chart can be created in Altair by first transforming the data into a
 suitable representation.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBnPBwVQvRZQFCieQAJgADLsFvEIV5SkweLCFusuABhSiOFA1KDvfy6cEIADmlBQDHhoi6XBQcAMUFa2TsQRQGSweFoCHJ6NeIAAsnRmgByZy0Kg1b5YLqy8VsjlcnlwPkAK2oCFoyjpdOwdIuWBq4tedlBtH5WEyDHl9pqCMyQQcAA81bozaEkNEyAwFLLpYrKLKzK9NZzaNzeUFokbrRLFmGUw6fbLdLKs16jdG8x6kF7lN71bH2fHE7qgiazVgLQi0+mQHE1HgsC6YKFFdNcyAA3ggyGwxGqEPXQZHZlpwW7EW84uK9GNTXtUnlmErTbFjuES7O6pu0OR2PQ+GZVG83bZ6XiyAANZYEP5o2F2hDk-dhho6t8mfBtsGUNt0yNBE4CyLwj3lOhqCsWgsFzfcFlaBBAgAeX0aQUBDFEuAADm0NDoA5ahXxdVR6UZM1vFQ9tyIOV8AHVGmaQiAFYN3EPsRHAiVCQADRqD9syNGYAEVZR6JjXi4LMxKzZChFksiFIFAErXDCsMjwI4ABFNFUMgQAAFSdMRORQKEsBAGoiTVLpSKYwkAE0xN-LBpPU+TFi4PSoBqAA5OhVQ0gLYDUK14zpHsFBZJBdGIJKQAAKhATFoWKEwXLIwkADFMNUMT7wdUtfLk-yQC4QF4okULwuq-zfhgGLlUOTRaFDDgUV0LiTF0WBwTtF1sCEMgAlUag6miU8UJakA2VaZR-DFJiDjqBhCQAJVmsTJ0oGZzL8mr2VFQEmuQpamK4cFlBEOAai8aIAkqWg6UBf9dFe96aLpHrZUBVoUCHHUHCZWUAFIACEzoWNkkAOayBVkQTXi077ZQAZVBFBtJAVj8fBOBGPbWJhSEKAXVaU8oCjDc+1oDC6TsoJVvWjG4Vwo06X-Jm6FZ9m4hkOpuYWeEWJ7MLkMFln6XZrG9zcqQaDgF1xDUjVxWwWy4FoXoEAmIIgmNO1TcYJhmFNhxPyCZg5leQYuDgYVpjQIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather.url
+        source = data.seattle_weather.url
 
-    step = 20
-    overlap = 1
+        step = 20
+        overlap = 1
 
-    alt.Chart(source, height=step).transform_timeunit(
-        Month='month(date)'
-    ).transform_joinaggregate(
-        mean_temp='mean(temp_max)', groupby=['Month']
-    ).transform_bin(
-        ['bin_max', 'bin_min'], 'temp_max'
-    ).transform_aggregate(
-        value='count()', groupby=['Month', 'mean_temp', 'bin_min', 'bin_max']
-    ).transform_impute(
-        impute='value', groupby=['Month', 'mean_temp'], key='bin_min', value=0
-    ).mark_area(
-        interpolate='monotone',
-        fillOpacity=0.8,
-        stroke='lightgray',
-        strokeWidth=0.5
-    ).encode(
-        alt.X('bin_min:Q', bin='binned', title='Maximum Daily Temperature (C)'),
-        alt.Y(
-            'value:Q',
-            scale=alt.Scale(range=[step, -step * overlap]),
-            axis=None
-        ),
-        alt.Fill(
-            'mean_temp:Q',
-            legend=None,
-            scale=alt.Scale(domain=[30, 5], scheme='redyellowblue')
-        )
-    ).facet(
-        row=alt.Row(
-            'Month:T',
-            title=None,
-            header=alt.Header(labelAngle=0, labelAlign='left', format='%B')
-        )
-    ).properties(
-        title='Seattle Weather',
-        bounds='flush'
-    ).configure_facet(
-        spacing=0
-    ).configure_view(
-        stroke=None
-    ).configure_title(
-        anchor='end'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.seattle_weather.url
-
-            step = 20
-            overlap = 1
-
-            alt.Chart(source, height=step).transform_timeunit(
-                Month='month(date)'
-            ).transform_joinaggregate(
-                mean_temp='mean(temp_max)', groupby=['Month']
-            ).transform_bin(
-                ['bin_max', 'bin_min'], 'temp_max'
-            ).transform_aggregate(
-                value='count()', groupby=['Month', 'mean_temp', 'bin_min', 'bin_max']
-            ).transform_impute(
-                impute='value', groupby=['Month', 'mean_temp'], key='bin_min', value=0
-            ).mark_area(
-                interpolate='monotone',
-                fillOpacity=0.8,
-                stroke='lightgray',
-                strokeWidth=0.5
-            ).encode(
-                alt.X('bin_min:Q')
-                    .bin('binned')
-                    .title('Maximum Daily Temperature (C)'),
-                alt.Y('value:Q')
-                    .axis(None)
-                    .scale(range=[step, -step * overlap]),
-                alt.Fill('mean_temp:Q')
-                    .legend(None)
-                    .scale(domain=[30, 5], scheme='redyellowblue')
-            ).facet(
-                row=alt.Row('Month:T')
-                    .title(None)
-                    .header(labelAngle=0, labelAlign='left', format='%B')
-            ).properties(
-                title='Seattle Weather',
-                bounds='flush'
-            ).configure_facet(
-                spacing=0
-            ).configure_view(
-                stroke=None
-            ).configure_title(
-                anchor='end'
+        alt.Chart(source, height=step).transform_timeunit(
+            Month='month(date)'
+        ).transform_joinaggregate(
+            mean_temp='mean(temp_max)', groupby=['Month']
+        ).transform_bin(
+            ['bin_max', 'bin_min'], 'temp_max'
+        ).transform_aggregate(
+            value='count()', groupby=['Month', 'mean_temp', 'bin_min', 'bin_max']
+        ).transform_impute(
+            impute='value', groupby=['Month', 'mean_temp'], key='bin_min', value=0
+        ).mark_area(
+            interpolate='monotone',
+            fillOpacity=0.8,
+            stroke='lightgray',
+            strokeWidth=0.5
+        ).encode(
+            alt.X('bin_min:Q', bin='binned', title='Maximum Daily Temperature (C)'),
+            alt.Y(
+                'value:Q',
+                scale=alt.Scale(range=[step, -step * overlap]),
+                axis=None
+            ),
+            alt.Fill(
+                'mean_temp:Q',
+                legend=None,
+                scale=alt.Scale(domain=[30, 5], scheme='redyellowblue')
             )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.seattle_weather.url
-
-            step = 20
-            overlap = 1
-
-            alt.Chart(source, height=step).transform_timeunit(
-                Month='month(date)'
-            ).transform_joinaggregate(
-                mean_temp='mean(temp_max)', groupby=['Month']
-            ).transform_bin(
-                ['bin_max', 'bin_min'], 'temp_max'
-            ).transform_aggregate(
-                value='count()', groupby=['Month', 'mean_temp', 'bin_min', 'bin_max']
-            ).transform_impute(
-                impute='value', groupby=['Month', 'mean_temp'], key='bin_min', value=0
-            ).mark_area(
-                interpolate='monotone',
-                fillOpacity=0.8,
-                stroke='lightgray',
-                strokeWidth=0.5
-            ).encode(
-                alt.X('bin_min:Q', bin='binned', title='Maximum Daily Temperature (C)'),
-                alt.Y(
-                    'value:Q',
-                    scale=alt.Scale(range=[step, -step * overlap]),
-                    axis=None
-                ),
-                alt.Fill(
-                    'mean_temp:Q',
-                    legend=None,
-                    scale=alt.Scale(domain=[30, 5], scheme='redyellowblue')
-                )
-            ).facet(
-                row=alt.Row(
-                    'Month:T',
-                    title=None,
-                    header=alt.Header(labelAngle=0, labelAlign='left', format='%B')
-                )
-            ).properties(
-                title='Seattle Weather',
-                bounds='flush'
-            ).configure_facet(
-                spacing=0
-            ).configure_view(
-                stroke=None
-            ).configure_title(
-                anchor='end'
+        ).facet(
+            row=alt.Row(
+                'Month:T',
+                title=None,
+                header=alt.Header(labelAngle=0, labelAlign='left', format='%B')
             )
+        ).properties(
+            title='Seattle Weather',
+            bounds='flush'
+        ).configure_facet(
+            spacing=0
+        ).configure_view(
+            stroke=None
+        ).configure_title(
+            anchor='end'
+        )
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather.url
+
+                step = 20
+                overlap = 1
+
+                alt.Chart(source, height=step).transform_timeunit(
+                    Month='month(date)'
+                ).transform_joinaggregate(
+                    mean_temp='mean(temp_max)', groupby=['Month']
+                ).transform_bin(
+                    ['bin_max', 'bin_min'], 'temp_max'
+                ).transform_aggregate(
+                    value='count()', groupby=['Month', 'mean_temp', 'bin_min', 'bin_max']
+                ).transform_impute(
+                    impute='value', groupby=['Month', 'mean_temp'], key='bin_min', value=0
+                ).mark_area(
+                    interpolate='monotone',
+                    fillOpacity=0.8,
+                    stroke='lightgray',
+                    strokeWidth=0.5
+                ).encode(
+                    alt.X('bin_min:Q')
+                        .bin('binned')
+                        .title('Maximum Daily Temperature (C)'),
+                    alt.Y('value:Q')
+                        .axis(None)
+                        .scale(range=[step, -step * overlap]),
+                    alt.Fill('mean_temp:Q')
+                        .legend(None)
+                        .scale(domain=[30, 5], scheme='redyellowblue')
+                ).facet(
+                    row=alt.Row('Month:T')
+                        .title(None)
+                        .header(labelAngle=0, labelAlign='left', format='%B')
+                ).properties(
+                    title='Seattle Weather',
+                    bounds='flush'
+                ).configure_facet(
+                    spacing=0
+                ).configure_view(
+                    stroke=None
+                ).configure_title(
+                    anchor='end'
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather.url
+
+                step = 20
+                overlap = 1
+
+                alt.Chart(source, height=step).transform_timeunit(
+                    Month='month(date)'
+                ).transform_joinaggregate(
+                    mean_temp='mean(temp_max)', groupby=['Month']
+                ).transform_bin(
+                    ['bin_max', 'bin_min'], 'temp_max'
+                ).transform_aggregate(
+                    value='count()', groupby=['Month', 'mean_temp', 'bin_min', 'bin_max']
+                ).transform_impute(
+                    impute='value', groupby=['Month', 'mean_temp'], key='bin_min', value=0
+                ).mark_area(
+                    interpolate='monotone',
+                    fillOpacity=0.8,
+                    stroke='lightgray',
+                    strokeWidth=0.5
+                ).encode(
+                    alt.X('bin_min:Q', bin='binned', title='Maximum Daily Temperature (C)'),
+                    alt.Y(
+                        'value:Q',
+                        scale=alt.Scale(range=[step, -step * overlap]),
+                        axis=None
+                    ),
+                    alt.Fill(
+                        'mean_temp:Q',
+                        legend=None,
+                        scale=alt.Scale(domain=[30, 5], scheme='redyellowblue')
+                    )
+                ).facet(
+                    row=alt.Row(
+                        'Month:T',
+                        title=None,
+                        header=alt.Header(labelAngle=0, labelAlign='left', format='%B')
+                    )
+                ).properties(
+                    title='Seattle Weather',
+                    bounds='flush'
+                ).configure_facet(
+                    spacing=0
+                ).configure_view(
+                    stroke=None
+                ).configure_title(
+                    anchor='end'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

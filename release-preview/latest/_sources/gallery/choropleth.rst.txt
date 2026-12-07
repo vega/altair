@@ -12,81 +12,97 @@ Choropleth Map
 A choropleth map of unemployment rate per county in the US
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIDChtCgyckzrXFZZIKtLAXPDYGqPDRcPBQII8AAMdmhcFUugA5O88J9vmieq8oKE4P55JDlNDaFhMqpqGQ7OIUMjVC9Fn8AMKURwoGqY7GyLr2RwAayCAHMsNQoByxNMuOJ3iIartXgt3tS4Aw0XALlgZgBFNFKkD8lBa2hQVrZOxBanUQV4JCK5WLG12pAaxpo7SG177Q5BBh-AAy1ldABEnjUCWD-OiPboFJrtWiTHjFvykAcAFZYGBc72LFBkMQatTRLBwKAAVSgygNr3TBzEOW+jqdIAaTUoDAArPD4V62yBKFgECLKChOH3DamFtgUGDaL0EBMgkFaMo6avGExmKuHAhaKvmHNXoMuHAsdM0EA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    counties = alt.topo_feature(data.us_10m.url, 'counties')
-    source = data.unemployment.url
+        counties = alt.topo_feature(data.us_10m.url, 'counties')
+        source = data.unemployment.url
 
-    alt.Chart(counties).mark_geoshape().encode(
-        color='rate:Q'
-    ).transform_lookup(
-        lookup='id',
-        from_=alt.LookupData(source, 'id', ['rate'])
-    ).project(
-        type='albersUsa'
-    ).properties(
-        width=500,
-        height=300
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(counties).mark_geoshape().encode(
+            color='rate:Q'
+        ).transform_lookup(
+            lookup='id',
+            from_=alt.LookupData(source, 'id', ['rate'])
+        ).project(
+            type='albersUsa'
+        ).properties(
+            width=500,
+            height=300
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            counties = alt.topo_feature(data.us_10m.url, 'counties')
-            source = data.unemployment.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(counties).mark_geoshape().encode(
-                color='rate:Q'
-            ).transform_lookup(
-                lookup='id',
-                from_=alt.LookupData(source, 'id', ['rate'])
-            ).project(
-                type='albersUsa'
-            ).properties(
-                width=500,
-                height=300
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                counties = alt.topo_feature(data.us_10m.url, 'counties')
+                source = data.unemployment.url
+
+                alt.Chart(counties).mark_geoshape().encode(
+                    color='rate:Q'
+                ).transform_lookup(
+                    lookup='id',
+                    from_=alt.LookupData(source, 'id', ['rate'])
+                ).project(
+                    type='albersUsa'
+                ).properties(
+                    width=500,
+                    height=300
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            counties = alt.topo_feature(data.us_10m.url, 'counties')
-            source = data.unemployment.url
+            .. code:: python
 
-            alt.Chart(counties).mark_geoshape().encode(
-                color='rate:Q'
-            ).transform_lookup(
-                lookup='id',
-                from_=alt.LookupData(source, 'id', ['rate'])
-            ).project(
-                type='albersUsa'
-            ).properties(
-                width=500,
-                height=300
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                counties = alt.topo_feature(data.us_10m.url, 'counties')
+                source = data.unemployment.url
+
+                alt.Chart(counties).mark_geoshape().encode(
+                    color='rate:Q'
+                ).transform_lookup(
+                    lookup='id',
+                    from_=alt.LookupData(source, 'id', ['rate'])
+                ).project(
+                    type='albersUsa'
+                ).properties(
+                    width=500,
+                    height=300
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

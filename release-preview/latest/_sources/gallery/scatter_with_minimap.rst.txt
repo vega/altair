@@ -14,144 +14,160 @@ such that creating a selection in the miniature version
 adjusts the axis limits in another, more detailed view.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRYAL2sRyY61+ASwMBQCDoQQQtBQELiahq4hg1DctAA5lAGEoAB46FhkUw9XYLOzYjLFeQ1ZmvY4oLgAYUojhQNSg738PR5i3sjgA1kEstiRZKpSAuMohEIFY5lHYoDU4YcVVKuESSVguaqedSWt8sDMACo6blWsgtXGZIIOakzACKzqtr2JqmyDCRdXBtAN8K6XCo4hqzBBYIh3S41HjcAaVxqSPxqjwFuYqgQZMoKDJcG83S62hdi2NPK4SAOYhyMn19alDSalAYACYAAyDuuBxbg0vlgfD0djkDogFYFoAWTZDlKxGIIBgJZgsrWEmEVbJ8+oIENR2x8-BwmumlUIDiMjqAdVjaZrxEGwfTEtqqRgrCqK4pYI2rwynA8qKjiUJWqaUjmn+Y5IgAGomdqOmmsBqBaQiHJotAMAA3sw+hVnYzAzOe8JcLQupYLozBmqSZKUSwtIAL61l2PJIgAmomHpIF6yg+v6sbYYCNR4Q42LEaROoUVRF60fRjHMdirFUcwDJcbOY7BqGSagpmr5SmB0ottQbborI9SNM0ABsM4gBOZYoAwAAsLkLoCLQAMomYuIDJpmICbre36Ps+3Tch+ixfveIAAD55GuxTctgKB4HAtC9AgExBEEdF2ECQSMEwzBFbJtBFZR3KDFwcB4FGPRAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    zoom = alt.selection_interval(encodings=["x", "y"])
+        zoom = alt.selection_interval(encodings=["x", "y"])
 
-    minimap = (
-        alt.Chart(source)
-        .mark_point()
-        .add_params(zoom)
-        .encode(
-            x="date:T",
-            y="temp_max:Q",
-            color=alt.when(zoom).then("weather").otherwise(alt.value("lightgray")),
+        minimap = (
+            alt.Chart(source)
+            .mark_point()
+            .add_params(zoom)
+            .encode(
+                x="date:T",
+                y="temp_max:Q",
+                color=alt.when(zoom).then("weather").otherwise(alt.value("lightgray")),
+            )
+            .properties(
+                width=200,
+                height=200,
+                title="Minimap -- click and drag to zoom in the detail view",
+            )
         )
-        .properties(
-            width=200,
-            height=200,
-            title="Minimap -- click and drag to zoom in the detail view",
+
+        detail = (
+            alt.Chart(source)
+            .mark_point()
+            .encode(
+                x=alt.X(
+                    "date:T", scale=alt.Scale(domain={"param": zoom.name, "encoding": "x"})
+                ),
+                y=alt.Y(
+                    "temp_max:Q",
+                    scale=alt.Scale(domain={"param": zoom.name, "encoding": "y"}),
+                ),
+                color="weather",
+            )
+            .properties(width=600, height=400, title="Seattle weather -- detail view")
         )
-    )
 
-    detail = (
-        alt.Chart(source)
-        .mark_point()
-        .encode(
-            x=alt.X(
-                "date:T", scale=alt.Scale(domain={"param": zoom.name, "encoding": "x"})
-            ),
-            y=alt.Y(
-                "temp_max:Q",
-                scale=alt.Scale(domain={"param": zoom.name, "encoding": "y"}),
-            ),
-            color="weather",
-        )
-        .properties(width=600, height=400, title="Seattle weather -- detail view")
-    )
-
-    detail | minimap
+        detail | minimap
 
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.seattle_weather()
+                source = data.seattle_weather()
 
-            zoom = alt.selection_interval(encodings=["x", "y"])
+                zoom = alt.selection_interval(encodings=["x", "y"])
 
-            minimap = (
-                alt.Chart(source)
-                .mark_point()
-                .add_params(zoom)
-                .encode(
-                    x="date:T",
-                    y="temp_max:Q",
-                    color=alt.when(zoom).then("weather").otherwise(alt.value("lightgray")),
+                minimap = (
+                    alt.Chart(source)
+                    .mark_point()
+                    .add_params(zoom)
+                    .encode(
+                        x="date:T",
+                        y="temp_max:Q",
+                        color=alt.when(zoom).then("weather").otherwise(alt.value("lightgray")),
+                    )
+                    .properties(
+                        width=200,
+                        height=200,
+                        title="Minimap -- click and drag to zoom in the detail view",
+                    )
                 )
-                .properties(
-                    width=200,
-                    height=200,
-                    title="Minimap -- click and drag to zoom in the detail view",
+
+                detail = (
+                    alt.Chart(source)
+                    .mark_point()
+                    .encode(
+                        alt.X("date:T").scale(domain={"param": zoom.name, "encoding": "x"}),
+                        alt.Y("temp_max:Q").scale(domain={"param": zoom.name, "encoding": "y"}),
+                        color="weather",
+                    )
+                    .properties(width=600, height=400, title="Seattle weather -- detail view")
                 )
-            )
 
-            detail = (
-                alt.Chart(source)
-                .mark_point()
-                .encode(
-                    alt.X("date:T").scale(domain={"param": zoom.name, "encoding": "x"}),
-                    alt.Y("temp_max:Q").scale(domain={"param": zoom.name, "encoding": "y"}),
-                    color="weather",
+                detail | minimap
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather()
+
+                zoom = alt.selection_interval(encodings=["x", "y"])
+
+                minimap = (
+                    alt.Chart(source)
+                    .mark_point()
+                    .add_params(zoom)
+                    .encode(
+                        x="date:T",
+                        y="temp_max:Q",
+                        color=alt.when(zoom).then("weather").otherwise(alt.value("lightgray")),
+                    )
+                    .properties(
+                        width=200,
+                        height=200,
+                        title="Minimap -- click and drag to zoom in the detail view",
+                    )
                 )
-                .properties(width=600, height=400, title="Seattle weather -- detail view")
-            )
 
-            detail | minimap
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.seattle_weather()
-
-            zoom = alt.selection_interval(encodings=["x", "y"])
-
-            minimap = (
-                alt.Chart(source)
-                .mark_point()
-                .add_params(zoom)
-                .encode(
-                    x="date:T",
-                    y="temp_max:Q",
-                    color=alt.when(zoom).then("weather").otherwise(alt.value("lightgray")),
+                detail = (
+                    alt.Chart(source)
+                    .mark_point()
+                    .encode(
+                        x=alt.X(
+                            "date:T", scale=alt.Scale(domain={"param": zoom.name, "encoding": "x"})
+                        ),
+                        y=alt.Y(
+                            "temp_max:Q",
+                            scale=alt.Scale(domain={"param": zoom.name, "encoding": "y"}),
+                        ),
+                        color="weather",
+                    )
+                    .properties(width=600, height=400, title="Seattle weather -- detail view")
                 )
-                .properties(
-                    width=200,
-                    height=200,
-                    title="Minimap -- click and drag to zoom in the detail view",
-                )
-            )
 
-            detail = (
-                alt.Chart(source)
-                .mark_point()
-                .encode(
-                    x=alt.X(
-                        "date:T", scale=alt.Scale(domain={"param": zoom.name, "encoding": "x"})
-                    ),
-                    y=alt.Y(
-                        "temp_max:Q",
-                        scale=alt.Scale(domain={"param": zoom.name, "encoding": "y"}),
-                    ),
-                    color="weather",
-                )
-                .properties(width=600, height=400, title="Seattle weather -- detail view")
-            )
+                detail | minimap
 
-            detail | minimap
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

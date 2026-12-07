@@ -12,105 +12,121 @@ Bar Chart with Highlighted Segment
 This example shows a bar chart that highlights values beyond a threshold.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQrsLrXDUdmvqmnCuyhpQWChy+6tCz8ppi9ChOD+eTfDRcOqULDPaYXEBUIg0VRCeRnLgAER+ADE4Mo7FgagoAN7MeGyRFCZgzEAATgADABfEw9WHRRxyJjrLgAYUojhQNSggP8XXsjgA1kFWXBplxxDBqCIarD-gAPFpkKFwGYAeR0ysWZBaEKhKBmAEU9f9mf9KAgAOaUVT2yi5Dnqbm8nICoVYEX5CVSmry1TZFrALAAFgArAB2KNR7qyqQK-H6hZqgDkGscOoz2jTIENGdZrydtCw5rzBbIACYGBnjc9K7CRSgcbQoK1snYgq0EOosNKC5zQXg7ODIc8QKwabSW1w2wZO92gjA1DAOs98cwSwEEOWdCw6d0-os4B0sPJOTy+TVSVByX7xUFz6p8SK5Smlf9-kX7+TmytU8FhqKU5AAahAW0HSdB1ckg19fS4JBrjEHIZCgepGmaAA2WlaR6f5sBQPA4FoXoEAmIIgloXEsGoxgmGYaiHH3ajKVhQYuHPWgYSAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    from altair.datasets import data
+        import altair as alt
+        import pandas as pd
+        from altair.datasets import data
 
-    source = data.wheat()
-    threshold = pd.DataFrame([{"threshold": 90}])
+        source = data.wheat()
+        threshold = pd.DataFrame([{"threshold": 90}])
 
-    bars = alt.Chart(source).mark_bar().encode(
-        x="year:O",
-        y="wheat:Q",
-    )
+        bars = alt.Chart(source).mark_bar().encode(
+            x="year:O",
+            y="wheat:Q",
+        )
 
-    highlight = alt.Chart(source).mark_bar(color="#e45755").encode(
-        x='year:O',
-        y='baseline:Q',
-        y2='wheat:Q'
-    ).transform_filter(
-        alt.datum.wheat > 90
-    ).transform_calculate("baseline", "90")
+        highlight = alt.Chart(source).mark_bar(color="#e45755").encode(
+            x='year:O',
+            y='baseline:Q',
+            y2='wheat:Q'
+        ).transform_filter(
+            alt.datum.wheat > 90
+        ).transform_calculate("baseline", "90")
 
-    rule = alt.Chart(threshold).mark_rule().encode(
-        y='threshold:Q'
-    )
+        rule = alt.Chart(threshold).mark_rule().encode(
+            y='threshold:Q'
+        )
 
-    (bars + highlight + rule).properties(width=600)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (bars + highlight + rule).properties(width=600)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            import pandas as pd
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.wheat()
-            threshold = pd.DataFrame([{"threshold": 90}])
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bars = alt.Chart(source).mark_bar().encode(
-                x="year:O",
-                y="wheat:Q",
-            )
-
-            highlight = alt.Chart(source).mark_bar(color="#e45755").encode(
-                x='year:O',
-                y='baseline:Q',
-                y2='wheat:Q'
-            ).transform_filter(
-                alt.datum.wheat > 90
-            ).transform_calculate("baseline", "90")
-
-            rule = alt.Chart(threshold).mark_rule().encode(
-                y='threshold:Q'
-            )
-
-            (bars + highlight + rule).properties(width=600)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.wheat()
+                threshold = pd.DataFrame([{"threshold": 90}])
+
+                bars = alt.Chart(source).mark_bar().encode(
+                    x="year:O",
+                    y="wheat:Q",
+                )
+
+                highlight = alt.Chart(source).mark_bar(color="#e45755").encode(
+                    x='year:O',
+                    y='baseline:Q',
+                    y2='wheat:Q'
+                ).transform_filter(
+                    alt.datum.wheat > 90
+                ).transform_calculate("baseline", "90")
+
+                rule = alt.Chart(threshold).mark_rule().encode(
+                    y='threshold:Q'
+                )
+
+                (bars + highlight + rule).properties(width=600)
 
 
-            import altair as alt
-            import pandas as pd
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.wheat()
-            threshold = pd.DataFrame([{"threshold": 90}])
+            .. code:: python
 
-            bars = alt.Chart(source).mark_bar().encode(
-                x="year:O",
-                y="wheat:Q",
-            )
 
-            highlight = alt.Chart(source).mark_bar(color="#e45755").encode(
-                x='year:O',
-                y='baseline:Q',
-                y2='wheat:Q'
-            ).transform_filter(
-                alt.datum.wheat > 90
-            ).transform_calculate("baseline", "90")
+                import altair as alt
+                import pandas as pd
+                from altair.datasets import data
 
-            rule = alt.Chart(threshold).mark_rule().encode(
-                y='threshold:Q'
-            )
+                source = data.wheat()
+                threshold = pd.DataFrame([{"threshold": 90}])
 
-            (bars + highlight + rule).properties(width=600)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                bars = alt.Chart(source).mark_bar().encode(
+                    x="year:O",
+                    y="wheat:Q",
+                )
+
+                highlight = alt.Chart(source).mark_bar(color="#e45755").encode(
+                    x='year:O',
+                    y='baseline:Q',
+                    y2='wheat:Q'
+                ).transform_filter(
+                    alt.datum.wheat > 90
+                ).transform_calculate("baseline", "90")
+
+                rule = alt.Chart(threshold).mark_rule().encode(
+                    y='threshold:Q'
+                )
+
+                (bars + highlight + rule).properties(width=600)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

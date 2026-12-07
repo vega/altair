@@ -12,60 +12,76 @@ Bubble Plot
 This example shows how to make a bubble plot.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsOOUNMvRbrLgAYUojhQNSg738XXsjgA1kEsghaJC4eIYNQRDVdq8FgAPBgAcgAEtkrlk6lg4MTtHj8WQSQBZBCqWTImlBADialUdDpDNeUAQAC8sCTKjARjSLggBQyeq9sCg8HBaL0EBMgkFaMo7FgdYwmMwdQ5UTrmHNXoMuHA8LQAUA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.cars()
+        source = data.cars()
 
-    alt.Chart(source).mark_point().encode(
-        x='Horsepower',
-        y='Miles_per_Gallon',
-        size='Acceleration'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_point().encode(
+            x='Horsepower',
+            y='Miles_per_Gallon',
+            size='Acceleration'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.cars()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_point().encode(
-                x='Horsepower',
-                y='Miles_per_Gallon',
-                size='Acceleration'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.cars()
+
+                alt.Chart(source).mark_point().encode(
+                    x='Horsepower',
+                    y='Miles_per_Gallon',
+                    size='Acceleration'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.cars()
+            .. code:: python
 
-            alt.Chart(source).mark_point().encode(
-                x='Horsepower',
-                y='Miles_per_Gallon',
-                size='Acceleration'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.cars()
+
+                alt.Chart(source).mark_point().encode(
+                    x='Horsepower',
+                    y='Miles_per_Gallon',
+                    size='Acceleration'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

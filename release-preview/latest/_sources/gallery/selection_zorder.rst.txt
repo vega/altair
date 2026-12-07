@@ -16,105 +16,121 @@ This prevents that the selected points are obscured
 by those that are not selected.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXyr2LIDCOckyPGsMfXHhwVRpV40BJweTrLhXVRYGAoBB0IJZBC0FA1OgMADkyNRWAOYMxuloWEcshQDAAKnA8FhdFhMigyAwAGJqK49V51SjiIKgvEQ9RcLniGp8uA9XYLGCURy5JiQgDCMpyNXecCgunhKBhWIAygFYfC6CBqNFYACsEIQNEyCaqPycTdMV17I4ANZBaRwGAw9H6aSMhg8F3iGDUEQ1SWvEAADyxAAlslcsnU8TMAIqEqOvJmYgCyCBhUCReKCAHE1Ko6Bms9HFmGq3AGMLaLz4niuPbaDVIXE1DSasww3A1N0XdR7XAGlce4K+6oB8xVAgAOaUFArkdkMfabOLKAIABeWGb3NbYs7Z9nKC484HHAADA+uuPJ9OsNfb-2P4+X1GXcoQhCEijjKHYUCRnWCxiv+wL1squQAD5vAhXChuGH57gs2QiE2LZtmCl4ir2341MGr7clO7gfiRC4fs+HKLC6SAHGIOQyBBWEgFqOqYvqMJwgi9DRAceBrrkVggPsdAoJisGvNgKAArQvQIBMQRBLQYFYBpjBMMwGkOCiGnMHMryDFw1Ldj0QA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
 
-    cars = data.cars.url
+        cars = data.cars.url
 
-    hover = alt.selection_point(on='pointerover', nearest=True, empty=False)
-    when_hover = alt.when(hover)
+        hover = alt.selection_point(on='pointerover', nearest=True, empty=False)
+        when_hover = alt.when(hover)
 
-    chart = alt.Chart(cars, title='Selection obscured by other points').mark_circle(opacity=1).encode(
-        x='Horsepower:Q',
-        y='Miles_per_Gallon:Q',
-        color=when_hover.then(alt.value("coral")).otherwise(alt.value("lightgray")),
-        size=when_hover.then(alt.value(300)).otherwise(alt.value(30))
-    ).add_params(
-        hover
-    )
+        chart = alt.Chart(cars, title='Selection obscured by other points').mark_circle(opacity=1).encode(
+            x='Horsepower:Q',
+            y='Miles_per_Gallon:Q',
+            color=when_hover.then(alt.value("coral")).otherwise(alt.value("lightgray")),
+            size=when_hover.then(alt.value(300)).otherwise(alt.value(30))
+        ).add_params(
+            hover
+        )
 
-    chart | chart.encode(
-        order=when_hover.then(alt.value(1)).otherwise(alt.value(0))
-    ).properties(
-        title='Selection brought to front'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        chart | chart.encode(
+            order=when_hover.then(alt.value(1)).otherwise(alt.value(0))
+        ).properties(
+            title='Selection brought to front'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
+        .. tab-item:: Method syntax
+            :sync: method
 
-            import altair as alt
-            from altair.datasets import data
-
-
-            cars = data.cars.url
-
-            hover = alt.selection_point(on='pointerover', nearest=True, empty=False)
-            when_hover = alt.when(hover)
-
-            chart = alt.Chart(cars, title='Selection obscured by other points').mark_circle(opacity=1).encode(
-                x='Horsepower:Q',
-                y='Miles_per_Gallon:Q',
-                color=when_hover.then(alt.value("coral")).otherwise(alt.value("lightgray")),
-                size=when_hover.then(alt.value(300)).otherwise(alt.value(30))
-            ).add_params(
-                hover
-            )
-
-            chart | chart.encode(
-                order=when_hover.then(alt.value(1)).otherwise(alt.value(0))
-            ).properties(
-                title='Selection brought to front'
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
 
-            cars = data.cars.url
+                cars = data.cars.url
 
-            hover = alt.selection_point(on='pointerover', nearest=True, empty=False)
-            when_hover = alt.when(hover)
+                hover = alt.selection_point(on='pointerover', nearest=True, empty=False)
+                when_hover = alt.when(hover)
 
-            chart = alt.Chart(cars, title='Selection obscured by other points').mark_circle(opacity=1).encode(
-                x='Horsepower:Q',
-                y='Miles_per_Gallon:Q',
-                color=when_hover.then(alt.value("coral")).otherwise(alt.value("lightgray")),
-                size=when_hover.then(alt.value(300)).otherwise(alt.value(30))
-            ).add_params(
-                hover
-            )
+                chart = alt.Chart(cars, title='Selection obscured by other points').mark_circle(opacity=1).encode(
+                    x='Horsepower:Q',
+                    y='Miles_per_Gallon:Q',
+                    color=when_hover.then(alt.value("coral")).otherwise(alt.value("lightgray")),
+                    size=when_hover.then(alt.value(300)).otherwise(alt.value(30))
+                ).add_params(
+                    hover
+                )
 
-            chart | chart.encode(
-                order=when_hover.then(alt.value(1)).otherwise(alt.value(0))
-            ).properties(
-                title='Selection brought to front'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                chart | chart.encode(
+                    order=when_hover.then(alt.value(1)).otherwise(alt.value(0))
+                ).properties(
+                    title='Selection brought to front'
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+
+                cars = data.cars.url
+
+                hover = alt.selection_point(on='pointerover', nearest=True, empty=False)
+                when_hover = alt.when(hover)
+
+                chart = alt.Chart(cars, title='Selection obscured by other points').mark_circle(opacity=1).encode(
+                    x='Horsepower:Q',
+                    y='Miles_per_Gallon:Q',
+                    color=when_hover.then(alt.value("coral")).otherwise(alt.value("lightgray")),
+                    size=when_hover.then(alt.value(300)).otherwise(alt.value(30))
+                ).add_params(
+                    hover
+                )
+
+                chart | chart.encode(
+                    order=when_hover.then(alt.value(1)).otherwise(alt.value(0))
+                ).properties(
+                    title='Selection brought to front'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

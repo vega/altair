@@ -18,68 +18,84 @@ They named this
 `"The Morris Mistake." <http://ml.stat.purdue.edu/stat695t/writings/Trellis.User.pdf>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMhcPBwVQvRbrLgAYUojhQNSg738XXsjgA1kEsghaPCUeIYNQRDVdq8FpCABo1Zh2LBuAw1MgyVRCWYARW6XFgaiwNQAXlgDgwAGJqK5dbQk0lkFpxRwyFBkGYAeR0kteBNU2RaZCwjhmADlVaS9sp-CgGJCRWaqVAECgsMqdCANXg7LQoAwAEziyUopAHMQ5GRQYnGhYNJqUL0ABmjErDIEoWAQAHNKOaeLH44seq9sCgQbReggJkEgrRlDSy4wmMwyw5sWXmHNXoMuHA8LRpmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley.url
+        source = data.barley.url
 
-    alt.Chart(source).mark_point().encode(
-        alt.X("median(yield):Q", scale=alt.Scale(zero=False)),
-        y="variety:O",
-        color="year:N",
-        facet=alt.Facet("site:O", columns=2),
-    ).properties(
-        width=200,
-        height=100,
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_point().encode(
+            alt.X("median(yield):Q", scale=alt.Scale(zero=False)),
+            y="variety:O",
+            color="year:N",
+            facet=alt.Facet("site:O", columns=2),
+        ).properties(
+            width=200,
+            height=100,
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.barley.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_point().encode(
-                alt.X("median(yield):Q").scale(zero=False),
-                y="variety:O",
-                color="year:N",
-                facet=alt.Facet("site:O", columns=2),
-            ).properties(
-                width=200,
-                height=100,
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.barley.url
+
+                alt.Chart(source).mark_point().encode(
+                    alt.X("median(yield):Q").scale(zero=False),
+                    y="variety:O",
+                    color="year:N",
+                    facet=alt.Facet("site:O", columns=2),
+                ).properties(
+                    width=200,
+                    height=100,
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.barley.url
+            .. code:: python
 
-            alt.Chart(source).mark_point().encode(
-                alt.X("median(yield):Q", scale=alt.Scale(zero=False)),
-                y="variety:O",
-                color="year:N",
-                facet=alt.Facet("site:O", columns=2),
-            ).properties(
-                width=200,
-                height=100,
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.barley.url
+
+                alt.Chart(source).mark_point().encode(
+                    alt.X("median(yield):Q", scale=alt.Scale(zero=False)),
+                    y="variety:O",
+                    color="year:N",
+                    facet=alt.Facet("site:O", columns=2),
+                ).properties(
+                    width=200,
+                    height=100,
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

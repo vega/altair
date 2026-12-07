@@ -11,272 +11,288 @@ Mosaic Chart with Labels
 ------------------------
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsOOUNMvRbRIxYeQ1XavBbrLgAYUojhQNSg738PUhiy4KDgBigrWydiCygA5kTsESLlgajBQrQUEEWtS8LTpjoQKTQkhomQGEoAPKIIkIWis5gwsiqIUiODGExo9EgTHY2i4-FBKAaGAAa3B8sh6uUWoZNLpOghuq29KU+q1QUZtKC-IQgto-F0zGtmttxodAqFACZTNozbrqK1WlcUC1aPi1AgAF6JIPmxbInI86EAZXuADEZKohDVmI7nSKjP4JEKid0TEnk2yDnhOdyFDXg4s5ejFTi8XACQ0JNQ6jq6wAPFp2IVIjWeu104tCnhdU11kAjv3j5QjqcGmfe+e0P1L2vJpWesUSiRYaUtSRXIKnlnH81udVCmB08+Sq9QG-uFBvxFP0vaUjzbdF2UbLkeSLX1hVbFd9mUOwsB5AA5OgsF0dDaCweC61TSMFEzHM8wLUVxS-aVS1gcQ3FoKsujw9EO0hLtlR7PtJUHYcTwMT19xvcQ7wfUCEOxZC0IwrCMKY80CPTdQuCzHJcwCMj92o8s6IY2TXhY142JVXs1WnHi5OnI0mRNJ9dQgptoI03T5SMS1mDIEUyADJz0VDcNrijGMJQTZd8PuBSUCUki1MLICpWMN0y1oytqxs9swIVLFu1VGA1BgDoKTM3VaG5ZhvjwOwuDIEAAGoQBqMqKtPIJYu-EBiBARcQAAKmEC5ytcP8AOaijgLkHqAAYuHGnhwBADgQuTYr11KvqKs8mq6oargmpa6U2o6rput6lB+pff8pA-Ea4qOybptm+bUvRWgxxWk6KpHDb6tW7a+J9J0hX2zqJqm110teZ7lq2tdPq2pr90Bw7gemhbzRHGAWi+t6uGe6qtohrowADR7ITIdHmEx-ritx76loJon0pYnpAQWbB33kYErnsRxPVZxEui4cRqREQrFjHaEAA1C2emYAEVui4Td3BqbCsC6Ym1yjNcUdeEritl7XFk8qNPINhZqVUbIGGhGEbGyQt9xmVD5dULAiVo5WMLV9LqH0aQUG5aFeV9hB-Ziq7v31-mXbdiQPZwr3dSsGx-yQBzYMdkVdqgfXZKZs0UCwEdciYDmsC5uBPQLoualLi8UOYCchCEF35cF6hhfSiXCzRyOFZHJWVYT5zFIATULUne--FAXbDi84u6Ymq8jci54jp2zSZ15nCgTQYHkXmNqX5mQGyf7aCCLxogCOQS5BcvK8LxFa6FevG+bxNjidWgGXEAu4FbqQ7dKSd0UpLBuk40azDlvzKeM8YJn3lorf4p9f4tCsEgBeICIo2wtnAe2sFnau3doPRej8WgaSfJvRYIsFg1FPs6C+ygr6qDkAAMjyNQHeCAYD6QxEQGwCQ1Q5Rni9KA8JsBCG6OlYYdBWhOjwNgIIcQZBDnVAcTU9cpG6hkbQORRIFFYC9FIC4SJg70QYDwcavCFg6L0QYwk-d-hCEOJob+2Y1BXF0P+LUP53EsMwiAS+18GB+M8fWRoISPGqw3mabAJ04C0F6AgCYQQgi0CQoYoIjAmDMFSQ4IUqTmBzFeIMbaTIARAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.cars()
+        source = data.cars()
 
-    base = (
-        alt.Chart(source)
-        .transform_aggregate(count_="count()", groupby=["Origin", "Cylinders"])
-        .transform_stack(
-            stack="count_",
-            as_=["stack_count_Origin1", "stack_count_Origin2"],
-            offset="normalize",
-            sort=[alt.SortField("Origin", "ascending")],
-            groupby=[],
+        base = (
+            alt.Chart(source)
+            .transform_aggregate(count_="count()", groupby=["Origin", "Cylinders"])
+            .transform_stack(
+                stack="count_",
+                as_=["stack_count_Origin1", "stack_count_Origin2"],
+                offset="normalize",
+                sort=[alt.SortField("Origin", "ascending")],
+                groupby=[],
+            )
+            .transform_window(
+                x="min(stack_count_Origin1)",
+                x2="max(stack_count_Origin2)",
+                rank_Cylinders="dense_rank()",
+                distinct_Cylinders="distinct(Cylinders)",
+                groupby=["Origin"],
+                frame=[None, None],
+                sort=[alt.SortField("Cylinders", "ascending")],
+            )
+            .transform_window(
+                rank_Origin="dense_rank()",
+                frame=[None, None],
+                sort=[alt.SortField("Origin", "ascending")],
+            )
+            .transform_stack(
+                stack="count_",
+                groupby=["Origin"],
+                as_=["y", "y2"],
+                offset="normalize",
+                sort=[alt.SortField("Cylinders", "ascending")],
+            )
+            .transform_calculate(
+                ny="datum.y + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
+                ny2="datum.y2 + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
+                nx="datum.x + (datum.rank_Origin - 1) * 0.01",
+                nx2="datum.x2 + (datum.rank_Origin - 1) * 0.01",
+                xc="(datum.nx+datum.nx2)/2",
+                yc="(datum.ny+datum.ny2)/2",
+            )
         )
-        .transform_window(
-            x="min(stack_count_Origin1)",
-            x2="max(stack_count_Origin2)",
-            rank_Cylinders="dense_rank()",
-            distinct_Cylinders="distinct(Cylinders)",
-            groupby=["Origin"],
-            frame=[None, None],
-            sort=[alt.SortField("Cylinders", "ascending")],
+
+
+        rect = base.mark_rect().encode(
+            x=alt.X("nx:Q", axis=None),
+            x2="nx2",
+            y="ny:Q",
+            y2="ny2",
+            color=alt.Color("Origin:N", legend=None),
+            opacity=alt.Opacity("Cylinders:Q", legend=None),
+            tooltip=["Origin:N", "Cylinders:Q"],
         )
-        .transform_window(
-            rank_Origin="dense_rank()",
-            frame=[None, None],
-            sort=[alt.SortField("Origin", "ascending")],
+
+
+        text = base.mark_text(baseline="middle").encode(
+            x=alt.X("xc:Q", axis=None), y=alt.Y("yc:Q", title="Cylinders"), text="Cylinders:N"
         )
-        .transform_stack(
-            stack="count_",
-            groupby=["Origin"],
-            as_=["y", "y2"],
-            offset="normalize",
-            sort=[alt.SortField("Cylinders", "ascending")],
+
+
+        mosaic = rect + text
+
+        origin_labels = base.mark_text(baseline="middle", align="center").encode(
+            x=alt.X(
+                "min(xc):Q",
+                axis=alt.Axis(title="Origin", orient="top"),
+            ),
+            color=alt.Color("Origin", legend=None),
+            text="Origin",
         )
-        .transform_calculate(
-            ny="datum.y + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
-            ny2="datum.y2 + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
-            nx="datum.x + (datum.rank_Origin - 1) * 0.01",
-            nx2="datum.x2 + (datum.rank_Origin - 1) * 0.01",
-            xc="(datum.nx+datum.nx2)/2",
-            yc="(datum.ny+datum.ny2)/2",
+
+        (
+            (origin_labels & mosaic)
+            .resolve_scale(x="shared")
+            .configure_view(stroke="")
+            .configure_concat(spacing=10)
+            .configure_axis(domain=False, ticks=False, labels=False, grid=False)
         )
-    )
 
 
-    rect = base.mark_rect().encode(
-        x=alt.X("nx:Q", axis=None),
-        x2="nx2",
-        y="ny:Q",
-        y2="ny2",
-        color=alt.Color("Origin:N", legend=None),
-        opacity=alt.Opacity("Cylinders:Q", legend=None),
-        tooltip=["Origin:N", "Cylinders:Q"],
-    )
+    .. tab-set::
 
+        .. tab-item:: Method syntax
+            :sync: method
 
-    text = base.mark_text(baseline="middle").encode(
-        x=alt.X("xc:Q", axis=None), y=alt.Y("yc:Q", title="Cylinders"), text="Cylinders:N"
-    )
-
-
-    mosaic = rect + text
-
-    origin_labels = base.mark_text(baseline="middle", align="center").encode(
-        x=alt.X(
-            "min(xc):Q",
-            axis=alt.Axis(title="Origin", orient="top"),
-        ),
-        color=alt.Color("Origin", legend=None),
-        text="Origin",
-    )
-
-    (
-        (origin_labels & mosaic)
-        .resolve_scale(x="shared")
-        .configure_view(stroke="")
-        .configure_concat(spacing=10)
-        .configure_axis(domain=False, ticks=False, labels=False, grid=False)
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.cars()
+                source = data.cars()
 
-            base = (
-                alt.Chart(source)
-                .transform_aggregate(count_="count()", groupby=["Origin", "Cylinders"])
-                .transform_stack(
-                    stack="count_",
-                    as_=["stack_count_Origin1", "stack_count_Origin2"],
-                    offset="normalize",
-                    sort=[alt.SortField("Origin", "ascending")],
-                    groupby=[],
+                base = (
+                    alt.Chart(source)
+                    .transform_aggregate(count_="count()", groupby=["Origin", "Cylinders"])
+                    .transform_stack(
+                        stack="count_",
+                        as_=["stack_count_Origin1", "stack_count_Origin2"],
+                        offset="normalize",
+                        sort=[alt.SortField("Origin", "ascending")],
+                        groupby=[],
+                    )
+                    .transform_window(
+                        x="min(stack_count_Origin1)",
+                        x2="max(stack_count_Origin2)",
+                        rank_Cylinders="dense_rank()",
+                        distinct_Cylinders="distinct(Cylinders)",
+                        groupby=["Origin"],
+                        frame=[None, None],
+                        sort=[alt.SortField("Cylinders", "ascending")],
+                    )
+                    .transform_window(
+                        rank_Origin="dense_rank()",
+                        frame=[None, None],
+                        sort=[alt.SortField("Origin", "ascending")],
+                    )
+                    .transform_stack(
+                        stack="count_",
+                        groupby=["Origin"],
+                        as_=["y", "y2"],
+                        offset="normalize",
+                        sort=[alt.SortField("Cylinders", "ascending")],
+                    )
+                    .transform_calculate(
+                        ny="datum.y + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
+                        ny2="datum.y2 + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
+                        nx="datum.x + (datum.rank_Origin - 1) * 0.01",
+                        nx2="datum.x2 + (datum.rank_Origin - 1) * 0.01",
+                        xc="(datum.nx+datum.nx2)/2",
+                        yc="(datum.ny+datum.ny2)/2",
+                    )
                 )
-                .transform_window(
-                    x="min(stack_count_Origin1)",
-                    x2="max(stack_count_Origin2)",
-                    rank_Cylinders="dense_rank()",
-                    distinct_Cylinders="distinct(Cylinders)",
-                    groupby=["Origin"],
-                    frame=[None, None],
-                    sort=[alt.SortField("Cylinders", "ascending")],
+
+
+                rect = base.mark_rect().encode(
+                    x=alt.X("nx:Q").axis(None),
+                    x2="nx2",
+                    y="ny:Q",
+                    y2="ny2",
+                    color=alt.Color("Origin:N").legend(None),
+                    opacity=alt.Opacity("Cylinders:Q").legend(None),
+                    tooltip=["Origin:N", "Cylinders:Q"],
                 )
-                .transform_window(
-                    rank_Origin="dense_rank()",
-                    frame=[None, None],
-                    sort=[alt.SortField("Origin", "ascending")],
+
+
+                text = base.mark_text(baseline="middle").encode(
+                    alt.X("xc:Q").axis(None),
+                    alt.Y("yc:Q").title("Cylinders"),
+                    text="Cylinders:N"
                 )
-                .transform_stack(
-                    stack="count_",
-                    groupby=["Origin"],
-                    as_=["y", "y2"],
-                    offset="normalize",
-                    sort=[alt.SortField("Cylinders", "ascending")],
+
+                mosaic = rect + text
+
+                origin_labels = base.mark_text(baseline="middle", align="center").encode(
+                    alt.X("min(xc):Q").title("Origin").axis(orient="top"),
+                    alt.Color("Origin").legend(None),
+                    text="Origin",
                 )
-                .transform_calculate(
-                    ny="datum.y + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
-                    ny2="datum.y2 + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
-                    nx="datum.x + (datum.rank_Origin - 1) * 0.01",
-                    nx2="datum.x2 + (datum.rank_Origin - 1) * 0.01",
-                    xc="(datum.nx+datum.nx2)/2",
-                    yc="(datum.ny+datum.ny2)/2",
+
+                (
+                    (origin_labels & mosaic)
+                    .resolve_scale(x="shared")
+                    .configure_view(stroke="")
+                    .configure_concat(spacing=10)
+                    .configure_axis(domain=False, ticks=False, labels=False, grid=False)
                 )
-            )
 
 
-            rect = base.mark_rect().encode(
-                x=alt.X("nx:Q").axis(None),
-                x2="nx2",
-                y="ny:Q",
-                y2="ny2",
-                color=alt.Color("Origin:N").legend(None),
-                opacity=alt.Opacity("Cylinders:Q").legend(None),
-                tooltip=["Origin:N", "Cylinders:Q"],
-            )
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-
-            text = base.mark_text(baseline="middle").encode(
-                alt.X("xc:Q").axis(None),
-                alt.Y("yc:Q").title("Cylinders"),
-                text="Cylinders:N"
-            )
-
-            mosaic = rect + text
-
-            origin_labels = base.mark_text(baseline="middle", align="center").encode(
-                alt.X("min(xc):Q").title("Origin").axis(orient="top"),
-                alt.Color("Origin").legend(None),
-                text="Origin",
-            )
-
-            (
-                (origin_labels & mosaic)
-                .resolve_scale(x="shared")
-                .configure_view(stroke="")
-                .configure_concat(spacing=10)
-                .configure_axis(domain=False, ticks=False, labels=False, grid=False)
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.cars()
+                source = data.cars()
 
-            base = (
-                alt.Chart(source)
-                .transform_aggregate(count_="count()", groupby=["Origin", "Cylinders"])
-                .transform_stack(
-                    stack="count_",
-                    as_=["stack_count_Origin1", "stack_count_Origin2"],
-                    offset="normalize",
-                    sort=[alt.SortField("Origin", "ascending")],
-                    groupby=[],
+                base = (
+                    alt.Chart(source)
+                    .transform_aggregate(count_="count()", groupby=["Origin", "Cylinders"])
+                    .transform_stack(
+                        stack="count_",
+                        as_=["stack_count_Origin1", "stack_count_Origin2"],
+                        offset="normalize",
+                        sort=[alt.SortField("Origin", "ascending")],
+                        groupby=[],
+                    )
+                    .transform_window(
+                        x="min(stack_count_Origin1)",
+                        x2="max(stack_count_Origin2)",
+                        rank_Cylinders="dense_rank()",
+                        distinct_Cylinders="distinct(Cylinders)",
+                        groupby=["Origin"],
+                        frame=[None, None],
+                        sort=[alt.SortField("Cylinders", "ascending")],
+                    )
+                    .transform_window(
+                        rank_Origin="dense_rank()",
+                        frame=[None, None],
+                        sort=[alt.SortField("Origin", "ascending")],
+                    )
+                    .transform_stack(
+                        stack="count_",
+                        groupby=["Origin"],
+                        as_=["y", "y2"],
+                        offset="normalize",
+                        sort=[alt.SortField("Cylinders", "ascending")],
+                    )
+                    .transform_calculate(
+                        ny="datum.y + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
+                        ny2="datum.y2 + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
+                        nx="datum.x + (datum.rank_Origin - 1) * 0.01",
+                        nx2="datum.x2 + (datum.rank_Origin - 1) * 0.01",
+                        xc="(datum.nx+datum.nx2)/2",
+                        yc="(datum.ny+datum.ny2)/2",
+                    )
                 )
-                .transform_window(
-                    x="min(stack_count_Origin1)",
-                    x2="max(stack_count_Origin2)",
-                    rank_Cylinders="dense_rank()",
-                    distinct_Cylinders="distinct(Cylinders)",
-                    groupby=["Origin"],
-                    frame=[None, None],
-                    sort=[alt.SortField("Cylinders", "ascending")],
+
+
+                rect = base.mark_rect().encode(
+                    x=alt.X("nx:Q", axis=None),
+                    x2="nx2",
+                    y="ny:Q",
+                    y2="ny2",
+                    color=alt.Color("Origin:N", legend=None),
+                    opacity=alt.Opacity("Cylinders:Q", legend=None),
+                    tooltip=["Origin:N", "Cylinders:Q"],
                 )
-                .transform_window(
-                    rank_Origin="dense_rank()",
-                    frame=[None, None],
-                    sort=[alt.SortField("Origin", "ascending")],
+
+
+                text = base.mark_text(baseline="middle").encode(
+                    x=alt.X("xc:Q", axis=None), y=alt.Y("yc:Q", title="Cylinders"), text="Cylinders:N"
                 )
-                .transform_stack(
-                    stack="count_",
-                    groupby=["Origin"],
-                    as_=["y", "y2"],
-                    offset="normalize",
-                    sort=[alt.SortField("Cylinders", "ascending")],
+
+
+                mosaic = rect + text
+
+                origin_labels = base.mark_text(baseline="middle", align="center").encode(
+                    x=alt.X(
+                        "min(xc):Q",
+                        axis=alt.Axis(title="Origin", orient="top"),
+                    ),
+                    color=alt.Color("Origin", legend=None),
+                    text="Origin",
                 )
-                .transform_calculate(
-                    ny="datum.y + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
-                    ny2="datum.y2 + (datum.rank_Cylinders - 1) * datum.distinct_Cylinders * 0.01 / 3",
-                    nx="datum.x + (datum.rank_Origin - 1) * 0.01",
-                    nx2="datum.x2 + (datum.rank_Origin - 1) * 0.01",
-                    xc="(datum.nx+datum.nx2)/2",
-                    yc="(datum.ny+datum.ny2)/2",
+
+                (
+                    (origin_labels & mosaic)
+                    .resolve_scale(x="shared")
+                    .configure_view(stroke="")
+                    .configure_concat(spacing=10)
+                    .configure_axis(domain=False, ticks=False, labels=False, grid=False)
                 )
-            )
 
 
-            rect = base.mark_rect().encode(
-                x=alt.X("nx:Q", axis=None),
-                x2="nx2",
-                y="ny:Q",
-                y2="ny2",
-                color=alt.Color("Origin:N", legend=None),
-                opacity=alt.Opacity("Cylinders:Q", legend=None),
-                tooltip=["Origin:N", "Cylinders:Q"],
-            )
+.. raw:: html
 
-
-            text = base.mark_text(baseline="middle").encode(
-                x=alt.X("xc:Q", axis=None), y=alt.Y("yc:Q", title="Cylinders"), text="Cylinders:N"
-            )
-
-
-            mosaic = rect + text
-
-            origin_labels = base.mark_text(baseline="middle", align="center").encode(
-                x=alt.X(
-                    "min(xc):Q",
-                    axis=alt.Axis(title="Origin", orient="top"),
-                ),
-                color=alt.Color("Origin", legend=None),
-                text="Origin",
-            )
-
-            (
-                (origin_labels & mosaic)
-                .resolve_scale(x="shared")
-                .configure_view(stroke="")
-                .configure_concat(spacing=10)
-                .configure_axis(domain=False, ticks=False, labels=False, grid=False)
-            )
+    <div class="gallery-marimo-example" hidden></div>

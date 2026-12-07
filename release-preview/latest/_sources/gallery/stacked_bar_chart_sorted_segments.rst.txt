@@ -12,71 +12,87 @@ Stacked Bar Chart with Sorted Segments
 This is an example of a stacked-bar chart with the segments of each bar resorted.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMjTF6LdZcADClEcKBqUHe-i69kcAGsgn84NMuOIYNQRDVdq8FgAPBgAcigeDsNTIMlUQi6pO0BMJZDJcUcMhQZEZzNeONU2TJUAQKCwPMJi2yIjgDDBAHk4NL8RLXqAAMr3EBULDQLAAczs4huIGoE21IHRcmiZC1lHcIFatKEvMJ5JFYqZKsWcJyZKM-gkCFoetJLoWPVeEcW2BQeDgtF6CAmQSCtGUhpTjCYzBTDiDKeYc1egy4cDwtGBQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley()
+        source = data.barley()
 
-    alt.Chart(source).mark_bar().encode(
-        x='sum(yield)',
-        y='variety',
-        color='site',
-        order=alt.Order(
-          # Sort the segments of the bars by this field
-          'site',
-          sort='ascending'
+        alt.Chart(source).mark_bar().encode(
+            x='sum(yield)',
+            y='variety',
+            color='site',
+            order=alt.Order(
+              # Sort the segments of the bars by this field
+              'site',
+              sort='ascending'
+            )
         )
-    )
 
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.barley()
+                source = data.barley()
 
-            alt.Chart(source).mark_bar().encode(
-                x='sum(yield)',
-                y='variety',
-                color='site',
-                order=alt.Order(
-                  # Sort the segments of the bars by this field
-                  'site',
-                  sort='ascending'
+                alt.Chart(source).mark_bar().encode(
+                    x='sum(yield)',
+                    y='variety',
+                    color='site',
+                    order=alt.Order(
+                      # Sort the segments of the bars by this field
+                      'site',
+                      sort='ascending'
+                    )
                 )
-            )
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.barley()
+                source = data.barley()
 
-            alt.Chart(source).mark_bar().encode(
-                x='sum(yield)',
-                y='variety',
-                color='site',
-                order=alt.Order(
-                  # Sort the segments of the bars by this field
-                  'site',
-                  sort='ascending'
+                alt.Chart(source).mark_bar().encode(
+                    x='sum(yield)',
+                    y='variety',
+                    color='site',
+                    order=alt.Order(
+                      # Sort the segments of the bars by this field
+                      'site',
+                      sort='ascending'
+                    )
                 )
-            )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

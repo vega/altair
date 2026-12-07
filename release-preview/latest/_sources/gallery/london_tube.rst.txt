@@ -14,171 +14,187 @@ borough boundaries. It is based on the vega-lite example at
 https://vega.github.io/vega-lite/examples/geo_layer_line_london.html.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLILEHeADmlHJM61xWLJBVpYC54bA1R4aLiqOhCOhBd6hb5QLjg1S6ADkSK+P0xPVeKDw0QCCFosnk-0B1GBoKJEKhyhhcIRRJJQVUZNkaLgGJAmM55PxuwW-loKAOjV+wiezIkCLFEuoUp5qhei2iyhgAGtPh8JJT1FwAMKURwoGo4lG6BpNSgMADsAAYnbpKFgEN8UAwAKwurr2RzaoKfLDUKBmsQ1EWvaBK7VYBiYuqUBAoLCY7Qx15QeNYADqjWaACYYwHxDBqCJo7HFpXYXAGP84mo8FgapjgFhu-is68ejGvCTVNL-qbzTVFZKhFAA-lg+mAB4W8tSKvt7OLWG0T5pvAiJMwRczACKmc3Cy8KD3B8xMDIp-PtYWS+92IAMsphzMAHJP59QAgABeibNq27YABxdH2z7UPo0goGQTZGi2qhtjUTpcAAbASiwBhKBhQK02R2EEMBqDAHQXBuz4sNEn7DjoLBkiIi7UBMkJgnYXC0ModhYNomL8l0ICsCAToLAA-NAxK5ogO6cUS3G8fx2iuixWBsa0il4MpfECfywkiTMMpKTx+kCP26qXlyQSwGoWCGigXAAMrkao7bwg4ZIMEoABCygJry1hMcwxriARqihcahAwB5oUACLuBKCAwCgiXvgASjoF60Xl+UsAAEnx-FwFAdhppQIAAGQgDFiGhQAUsSCAeYkujMAAstcBxZJyGi0KFP73O6cCDTBBWTflzAAAqpeRbiBGQoUAGqpVYiDKKF+bUcF1A1XVabLSYE1TQVcAGKGvnMHAnzRDUPAcA62gOhB2gcDhoW3fdxbFq6H3vU6XRfXdNTFj6PraH9WFqcDp1nQjLDfQ92h8AALNoaM8HDSOg66PAOpDBMcDjN2g8WPBEz6HCo4TcO5Yj03IzwTow+jqN-aTzM8BjBPaBBaNc3jamwzljOM2T92usWvNYVBINS6jWHS8Wn0dczrOoxBz0E0DpgDq8goUn8RrjjkNRsqS5KzoGcDBqG4aRjRz6tK1HlCAwABiahXPDixydQCaFnaDClv2XAVuuNbPmONjZB2jS-sKk0AmmHk1MN5K4flMJYKGEg1NkMjikmsQoFYdjEIgXqZiA7GtFc3pAwzixcPZ6dG3Z7lYNnIAGxqWq6vqQggAA1CAQ4BHI49G1AMbYPStC9AgExBEEKlYGvjBMMwa-ebQa-MHMryDFwcB4LQ0xoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    boroughs = alt.topo_feature(data.london_boroughs.url, 'boroughs')
-    tubelines = alt.topo_feature(data.london_tube_lines.url, 'line')
-    centroids = data.london_centroids.url
+        boroughs = alt.topo_feature(data.london_boroughs.url, 'boroughs')
+        tubelines = alt.topo_feature(data.london_tube_lines.url, 'line')
+        centroids = data.london_centroids.url
 
-    background = alt.Chart(boroughs).mark_geoshape(
-        stroke='white',
-        strokeWidth=2
-    ).encode(
-        color=alt.value('#eee'),
-    ).properties(
-        width=700,
-        height=500
-    )
-
-    labels = alt.Chart(centroids).mark_text().encode(
-        longitude='cx:Q',
-        latitude='cy:Q',
-        text='bLabel:N',
-        size=alt.value(8),
-        opacity=alt.value(0.6)
-    ).transform_calculate(
-        "bLabel", "indexof (datum.name,' ') > 0  ? substring(datum.name,0,indexof(datum.name, ' ')) : datum.name"
-    )
-
-    line_scale = alt.Scale(domain=["Bakerloo", "Central", "Circle", "District", "DLR",
-                                   "Hammersmith & City", "Jubilee", "Metropolitan", "Northern",
-                                   "Piccadilly", "Victoria", "Waterloo & City"],
-                           range=["rgb(137,78,36)", "rgb(220,36,30)", "rgb(255,206,0)",
-                                  "rgb(1,114,41)", "rgb(0,175,173)", "rgb(215,153,175)",
-                                  "rgb(106,114,120)", "rgb(114,17,84)", "rgb(0,0,0)",
-                                  "rgb(0,24,168)", "rgb(0,160,226)", "rgb(106,187,170)"])
-
-    lines = alt.Chart(tubelines).mark_geoshape(
-        filled=False,
-        strokeWidth=2
-    ).encode(
-        alt.Color(
-            'id:N',
-            legend=alt.Legend(
-                title=None,
-                orient='bottom-right',
-                offset=0
-            ),
-            scale=line_scale
+        background = alt.Chart(boroughs).mark_geoshape(
+            stroke='white',
+            strokeWidth=2
+        ).encode(
+            color=alt.value('#eee'),
+        ).properties(
+            width=700,
+            height=500
         )
-    )
 
-    background + labels + lines
+        labels = alt.Chart(centroids).mark_text().encode(
+            longitude='cx:Q',
+            latitude='cy:Q',
+            text='bLabel:N',
+            size=alt.value(8),
+            opacity=alt.value(0.6)
+        ).transform_calculate(
+            "bLabel", "indexof (datum.name,' ') > 0  ? substring(datum.name,0,indexof(datum.name, ' ')) : datum.name"
+        )
 
+        line_scale = alt.Scale(domain=["Bakerloo", "Central", "Circle", "District", "DLR",
+                                       "Hammersmith & City", "Jubilee", "Metropolitan", "Northern",
+                                       "Piccadilly", "Victoria", "Waterloo & City"],
+                               range=["rgb(137,78,36)", "rgb(220,36,30)", "rgb(255,206,0)",
+                                      "rgb(1,114,41)", "rgb(0,175,173)", "rgb(215,153,175)",
+                                      "rgb(106,114,120)", "rgb(114,17,84)", "rgb(0,0,0)",
+                                      "rgb(0,24,168)", "rgb(0,160,226)", "rgb(106,187,170)"])
 
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            boroughs = alt.topo_feature(data.london_boroughs.url, 'boroughs')
-            tubelines = alt.topo_feature(data.london_tube_lines.url, 'line')
-            centroids = data.london_centroids.url
-
-            background = alt.Chart(boroughs, width=700, height=500).mark_geoshape(
-                stroke='white',
-                strokeWidth=2
-            ).encode(
-                color=alt.value('#eee'),
+        lines = alt.Chart(tubelines).mark_geoshape(
+            filled=False,
+            strokeWidth=2
+        ).encode(
+            alt.Color(
+                'id:N',
+                legend=alt.Legend(
+                    title=None,
+                    orient='bottom-right',
+                    offset=0
+                ),
+                scale=line_scale
             )
+        )
 
-            labels = alt.Chart(centroids).mark_text().encode(
-                longitude='cx:Q',
-                latitude='cy:Q',
-                text='bLabel:N',
-                size=alt.value(8),
-                opacity=alt.value(0.6)
-            ).transform_calculate(
-                "bLabel", "indexof (datum.name,' ') > 0  ? substring(datum.name,0,indexof(datum.name, ' ')) : datum.name"
-            )
-
-            line_scale = alt.Scale(domain=["Bakerloo", "Central", "Circle", "District", "DLR",
-                                           "Hammersmith & City", "Jubilee", "Metropolitan", "Northern",
-                                           "Piccadilly", "Victoria", "Waterloo & City"],
-                                   range=["rgb(137,78,36)", "rgb(220,36,30)", "rgb(255,206,0)",
-                                          "rgb(1,114,41)", "rgb(0,175,173)", "rgb(215,153,175)",
-                                          "rgb(106,114,120)", "rgb(114,17,84)", "rgb(0,0,0)",
-                                          "rgb(0,24,168)", "rgb(0,160,226)", "rgb(106,187,170)"])
-
-            lines = alt.Chart(tubelines).mark_geoshape(
-                filled=False,
-                strokeWidth=2
-            ).encode(
-                alt.Color('id:N')
-                    .title(None)
-                    .legend(orient='bottom-right', offset=0)
-                    .scale(line_scale)
-            )
-
-            background + labels + lines
+        background + labels + lines
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+    .. tab-set::
 
-        .. code:: python
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            boroughs = alt.topo_feature(data.london_boroughs.url, 'boroughs')
-            tubelines = alt.topo_feature(data.london_tube_lines.url, 'line')
-            centroids = data.london_centroids.url
+                boroughs = alt.topo_feature(data.london_boroughs.url, 'boroughs')
+                tubelines = alt.topo_feature(data.london_tube_lines.url, 'line')
+                centroids = data.london_centroids.url
 
-            background = alt.Chart(boroughs).mark_geoshape(
-                stroke='white',
-                strokeWidth=2
-            ).encode(
-                color=alt.value('#eee'),
-            ).properties(
-                width=700,
-                height=500
-            )
-
-            labels = alt.Chart(centroids).mark_text().encode(
-                longitude='cx:Q',
-                latitude='cy:Q',
-                text='bLabel:N',
-                size=alt.value(8),
-                opacity=alt.value(0.6)
-            ).transform_calculate(
-                "bLabel", "indexof (datum.name,' ') > 0  ? substring(datum.name,0,indexof(datum.name, ' ')) : datum.name"
-            )
-
-            line_scale = alt.Scale(domain=["Bakerloo", "Central", "Circle", "District", "DLR",
-                                           "Hammersmith & City", "Jubilee", "Metropolitan", "Northern",
-                                           "Piccadilly", "Victoria", "Waterloo & City"],
-                                   range=["rgb(137,78,36)", "rgb(220,36,30)", "rgb(255,206,0)",
-                                          "rgb(1,114,41)", "rgb(0,175,173)", "rgb(215,153,175)",
-                                          "rgb(106,114,120)", "rgb(114,17,84)", "rgb(0,0,0)",
-                                          "rgb(0,24,168)", "rgb(0,160,226)", "rgb(106,187,170)"])
-
-            lines = alt.Chart(tubelines).mark_geoshape(
-                filled=False,
-                strokeWidth=2
-            ).encode(
-                alt.Color(
-                    'id:N',
-                    legend=alt.Legend(
-                        title=None,
-                        orient='bottom-right',
-                        offset=0
-                    ),
-                    scale=line_scale
+                background = alt.Chart(boroughs, width=700, height=500).mark_geoshape(
+                    stroke='white',
+                    strokeWidth=2
+                ).encode(
+                    color=alt.value('#eee'),
                 )
-            )
 
-            background + labels + lines
+                labels = alt.Chart(centroids).mark_text().encode(
+                    longitude='cx:Q',
+                    latitude='cy:Q',
+                    text='bLabel:N',
+                    size=alt.value(8),
+                    opacity=alt.value(0.6)
+                ).transform_calculate(
+                    "bLabel", "indexof (datum.name,' ') > 0  ? substring(datum.name,0,indexof(datum.name, ' ')) : datum.name"
+                )
+
+                line_scale = alt.Scale(domain=["Bakerloo", "Central", "Circle", "District", "DLR",
+                                               "Hammersmith & City", "Jubilee", "Metropolitan", "Northern",
+                                               "Piccadilly", "Victoria", "Waterloo & City"],
+                                       range=["rgb(137,78,36)", "rgb(220,36,30)", "rgb(255,206,0)",
+                                              "rgb(1,114,41)", "rgb(0,175,173)", "rgb(215,153,175)",
+                                              "rgb(106,114,120)", "rgb(114,17,84)", "rgb(0,0,0)",
+                                              "rgb(0,24,168)", "rgb(0,160,226)", "rgb(106,187,170)"])
+
+                lines = alt.Chart(tubelines).mark_geoshape(
+                    filled=False,
+                    strokeWidth=2
+                ).encode(
+                    alt.Color('id:N')
+                        .title(None)
+                        .legend(orient='bottom-right', offset=0)
+                        .scale(line_scale)
+                )
+
+                background + labels + lines
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                boroughs = alt.topo_feature(data.london_boroughs.url, 'boroughs')
+                tubelines = alt.topo_feature(data.london_tube_lines.url, 'line')
+                centroids = data.london_centroids.url
+
+                background = alt.Chart(boroughs).mark_geoshape(
+                    stroke='white',
+                    strokeWidth=2
+                ).encode(
+                    color=alt.value('#eee'),
+                ).properties(
+                    width=700,
+                    height=500
+                )
+
+                labels = alt.Chart(centroids).mark_text().encode(
+                    longitude='cx:Q',
+                    latitude='cy:Q',
+                    text='bLabel:N',
+                    size=alt.value(8),
+                    opacity=alt.value(0.6)
+                ).transform_calculate(
+                    "bLabel", "indexof (datum.name,' ') > 0  ? substring(datum.name,0,indexof(datum.name, ' ')) : datum.name"
+                )
+
+                line_scale = alt.Scale(domain=["Bakerloo", "Central", "Circle", "District", "DLR",
+                                               "Hammersmith & City", "Jubilee", "Metropolitan", "Northern",
+                                               "Piccadilly", "Victoria", "Waterloo & City"],
+                                       range=["rgb(137,78,36)", "rgb(220,36,30)", "rgb(255,206,0)",
+                                              "rgb(1,114,41)", "rgb(0,175,173)", "rgb(215,153,175)",
+                                              "rgb(106,114,120)", "rgb(114,17,84)", "rgb(0,0,0)",
+                                              "rgb(0,24,168)", "rgb(0,160,226)", "rgb(106,187,170)"])
+
+                lines = alt.Chart(tubelines).mark_geoshape(
+                    filled=False,
+                    strokeWidth=2
+                ).encode(
+                    alt.Color(
+                        'id:N',
+                        legend=alt.Legend(
+                            title=None,
+                            orient='bottom-right',
+                            offset=0
+                        ),
+                        scale=line_scale
+                    )
+                )
+
+                background + labels + lines
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

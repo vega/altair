@@ -17,89 +17,105 @@ densities by the number of data points in each group, preserving proportional
 differences.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxitADmBFoUGmL0W6y4AGFKI4UDUoO9-F0uCg4AYoK1snYgpIoAgUGQartXgtcfiyAwAOQAIWoQjIIAAskY5DV-l1KdpiST-gc8EhohSFJSAMpiaSySkmXTc15YAAeKHEKCYCgATABWAAMWt0ADZtVrpbLFjBQrQbvIACpwPBYLkkxZQJVIKAMNU67nI-IAayCjiwymmXHEZpERMdCwhAA0apS4mo7TMAIqU5EofGqLBx2n0pkskBsjldGWR44oLgATTjZIJKc50A0MB9VIAXlgDmmHZGIZCbNk42KsBKoDMAHJpr2-A5iHIyEEmhYNJqUBgAFh13cdlCwCH+lBVAA5dYuQBmUFmqQARdyohDRMIIOggagTXMM5lQOSvkAABXEgIIMClJety2AoHgcC0L0CATEEQS0ModhYPBjBMMw8EOEB8HMHMryDFwtq0KCQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.penguins()
+        source = data.penguins()
 
-    alt.Chart(source).transform_density(
-        density='Body Mass (g)',
-        groupby=['Species'], 
-        extent= [2500, 6500],
-        counts = True,
-        steps=200    
-    ).mark_area().encode(
-        alt.X('value:Q').title('Body Mass (g)'), 
-        alt.Y('density:Q', stack='zero'),
-        alt.Color('Species:N')
-    ).properties(
-        width=400,
-        height=80,
-        title='Distribution of Body Mass of Penguins'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_density(
+            density='Body Mass (g)',
+            groupby=['Species'], 
+            extent= [2500, 6500],
+            counts = True,
+            steps=200    
+        ).mark_area().encode(
+            alt.X('value:Q').title('Body Mass (g)'), 
+            alt.Y('density:Q', stack='zero'),
+            alt.Color('Species:N')
+        ).properties(
+            width=400,
+            height=80,
+            title='Distribution of Body Mass of Penguins'
+        )
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.penguins()
-
-            alt.Chart(source).transform_density(
-                density='Body Mass (g)',
-                groupby=['Species'], 
-                extent= [2500, 6500],
-                counts = True,
-                steps=200
-            ).mark_area().encode(
-                alt.X('value:Q').title('Body Mass (g)'), 
-                alt.Y('density:Q', stack='zero'),
-                alt.Color('Species:N')
-            ).properties(
-                width=400,
-                height=80,
-                title='Distribution of Body Mass of Penguins'
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.penguins()
+                source = data.penguins()
 
-            alt.Chart(source).transform_density(
-                density='Body Mass (g)',
-                groupby=['Species'], 
-                extent= [2500, 6500],
-                counts = True,
-                steps=200    
-            ).mark_area().encode(
-                alt.X('value:Q').title('Body Mass (g)'), 
-                alt.Y('density:Q', stack='zero'),
-                alt.Color('Species:N')
-            ).properties(
-                width=400,
-                height=80,
-                title='Distribution of Body Mass of Penguins'
-            )
+                alt.Chart(source).transform_density(
+                    density='Body Mass (g)',
+                    groupby=['Species'], 
+                    extent= [2500, 6500],
+                    counts = True,
+                    steps=200
+                ).mark_area().encode(
+                    alt.X('value:Q').title('Body Mass (g)'), 
+                    alt.Y('density:Q', stack='zero'),
+                    alt.Color('Species:N')
+                ).properties(
+                    width=400,
+                    height=80,
+                    title='Distribution of Body Mass of Penguins'
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.penguins()
+
+                alt.Chart(source).transform_density(
+                    density='Body Mass (g)',
+                    groupby=['Species'], 
+                    extent= [2500, 6500],
+                    counts = True,
+                    steps=200    
+                ).mark_area().encode(
+                    alt.X('value:Q').title('Body Mass (g)'), 
+                    alt.Y('density:Q', stack='zero'),
+                    alt.Color('Species:N')
+                ).properties(
+                    width=400,
+                    height=80,
+                    title='Distribution of Body Mass of Penguins'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

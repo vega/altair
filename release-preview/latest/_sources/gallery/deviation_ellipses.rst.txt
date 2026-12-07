@@ -21,245 +21,261 @@ Inspired by `ggplot2.stat_ellipse`_ and directly based on `Deviation ellipses ex
     https://github.com/essicolo
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUE81jIyzALoZBClNWqquB5YgPUuQghQSKrKZE6gMFiqqgD61HgoSInyKgBG1ABuWAKgEGBoaAhG1HAoIN6+1IXKSEjylcX+AIJ1ABQA7ghCVAzMAGZ4McwAlIVoAAK1SFxRMWgi-SCxbSMAXGggWyDFSKXl+kZkIJYgtEib27v7IGYWcqdIQpdb-XDUBtDS5FxQGihya5lEBLU4AMUK2x2JWBag0hBOD3ULxB70+cM0cACyg0UCwAOhe2BQhxynGUMWIBgdH63XEUVi2AA5gg6LEAExCNo+OC6am0fqxVRYbKqBgABi4AE4AKy6PFMgziAEMGXi9YoqHMbWa7YAYTUMCGOKwVJpdKkpoQtBQWDgmTUIGiqmQeK4kKh2wACj5lErbXAoLqtsRQ2Hw8GTnA4JGoYdyFG4GEQF0qCB2WbVIZaEHPdt+YLhaLY9tVNQOnaQPDVLd3mllGkEC6UGRIwqlTbc3nPYc0pXqEs9taCSJYIhG7QmVXKKbna6sO7uywdUvaLFolgOwSmMLaNzo2Ml6AACJYJnYWQgAeorBYIQfK9LKimmCUBDEKD4Hx34RBFDjxJWXoa1p1NAAqMDDjtHFSggyMhH6egmHZSMTzPC85GvN5b3vT5r2fKk3w-L9sCEX8-gAlAgJ2egCIgyQPmtGC4DgpcELIpg1w3Lc5GIEAeFQkAvTtKIbVuahhxBPApCougTnKAADAshRFaIFMfE56DBM0bWtPAEjkJMJAfB1EAbYVIy-XThXkMEuDqfo2mUotol0BDaAYdy3P6IRPJ8w9uyTQI8DkTiZk-Mo2gzMCQCsqjhQCvNzCZYVQrOGZfUnLA2nFeUzx4kYQBi6L0vshBwGgfLlS7PNpDgGAbLC2YPGzWI-mUGAAGs2jac5mqgblJ1SkZdD6qBrUGlLZBGGbI1EgN5D6pVzH3XkTgADyCCVEs9alMlibxyiavbVt0d4OlMhgwTUPEdqhbAUDwOB6HmysAGoQCChAQqKkAnMIBrTQmUqXVoNQmVmGhUs6sgnKyA6cRGLgABUxg9LZKXPBIxCEWICwtBlmSAgaEL5DxYnWsm4jIKnYixvAkA1JdqVUNKFBZinafCSM5yQPE2acJc8TgNZbiELgAGU7RkKAFH6MscQceQEPZ8n6aQQXu36UoQHVmjKqxIR3iQWIhAZl0YBNAamaXbYeWV-ouDLGAFGFxgmHVqmoAcLg3FieNYZ6MgxAYPr5eoHEADYABY7u7Xm8XkJ4uGPUkwSTJU4YFAmsEZM8gI5LkeRGzNsygBgWagOO8wTrBVbidWlY994GZLLZa6gLhpnELla+rz78Se+hk-5S2UDaDukaIfFYmtER1t6v1ZD6UoRDgUZyXzcn1tSMEXTqSsABlxCZNM2gMAwRgEKEOeOJhmAAIWoIRjgAWUsOQ2iZK+UQ5vX74lmIaQsgBAoh3kwOEXAAAacM4jrSRrANQ2UABedpqBXRulgHad8TjqC4AATVgbEMgCDLbCjaKg94GDWZYN-h4HWEC8F6noXAIh6s0ZQigAkeqpomAkg0PZE+BAcyrACMbMGbQoB4DSHiFADB66c0zMQ2mjcdq13kOrO8eNzSSEJvnOgA0uFPSiLTdaFdt5c3MdTFRLckBWLprYnaQ5OzyEgXqSgPhx5GJ4UjSonU8YA3IeNVBqpcpVncOoZADBkZwDwFgrg9Jn7ZUjGYymkYyAMBpnNFhVjSgoh2qDS8jCUBcHcZ4ieMR5y+J8P4wpbRaQxDvNE2JWBdANNUAAeTMNIFsEouDsiRokkQbQUkMDSUuDJWTmY5JZqUbQkZV52hXnANe19tgcPzB44ETA2iFLkB9ZxAIkZIGNnaKisg2gzgQEySgci1RhK6D0SgoT1S-y2ege6g9nrjAQEsWI-sl7-Pdiwf53hrT-OYBsKE0wuCxL3GMIAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import numpy as np
-    import pandas as pd
-    from scipy.stats import f as F
+        import numpy as np
+        import pandas as pd
+        from scipy.stats import f as F
 
-    import altair as alt
-    from altair.datasets import data
-
-
-    def confidence_region_2d(arr, conf_level=0.95, segments=50):
-        """
-        Calculate confidence interval ellipse.
-
-        Parameters
-        ----------
-        arr
-            numpy array with 2 columns
-        conf_level
-            lower tail probability
-        segments
-            number of points describing the ellipse.
-        """
-        n_elements = len(arr)
-        # Degrees of freedom of the chi-squared distribution in the **numerator**
-        dfn = 2
-        # Degrees of freedom of the chi-squared distribution in the **denominator**
-        dfd = n_elements - 1
-        # Percent point function at `conf_level` of an F continuous random variable
-        quantile = F.ppf(conf_level, dfn=dfn, dfd=dfd)
-        radius = np.sqrt(2 * quantile)
-        angles = np.arange(0, segments) * 2 * np.pi / segments
-        circle = np.column_stack((np.cos(angles), np.sin(angles)))
-        center = np.mean(arr, axis=0)
-        cov_mat = np.cov(arr, rowvar=False)
-        return center + radius * (circle @ np.linalg.cholesky(cov_mat).T)
+        import altair as alt
+        from altair.datasets import data
 
 
-    def grouped_confidence_regions(df, col_x, col_y, col_group):
-        cols = [col_x, col_y]
-        ellipses = []
-        ser: pd.Series[float] = df[col_group]
-        for group in ser.drop_duplicates():
-            arr = df.loc[ser == group, cols].to_numpy(dtype=np.float64)
-            ellipse = pd.DataFrame(confidence_region_2d(arr), columns=cols)
-            ellipse[col_group] = group
-            ellipses.append(ellipse)
-        return pd.concat(ellipses).reset_index(names="order")
+        def confidence_region_2d(arr, conf_level=0.95, segments=50):
+            """
+            Calculate confidence interval ellipse.
+
+            Parameters
+            ----------
+            arr
+                numpy array with 2 columns
+            conf_level
+                lower tail probability
+            segments
+                number of points describing the ellipse.
+            """
+            n_elements = len(arr)
+            # Degrees of freedom of the chi-squared distribution in the **numerator**
+            dfn = 2
+            # Degrees of freedom of the chi-squared distribution in the **denominator**
+            dfd = n_elements - 1
+            # Percent point function at `conf_level` of an F continuous random variable
+            quantile = F.ppf(conf_level, dfn=dfn, dfd=dfd)
+            radius = np.sqrt(2 * quantile)
+            angles = np.arange(0, segments) * 2 * np.pi / segments
+            circle = np.column_stack((np.cos(angles), np.sin(angles)))
+            center = np.mean(arr, axis=0)
+            cov_mat = np.cov(arr, rowvar=False)
+            return center + radius * (circle @ np.linalg.cholesky(cov_mat).T)
 
 
-    col_x = "Flipper Length (mm)"
-    col_y = "Body Mass (g)"
-    col_group = "Species"
-
-    x = alt.X(col_x, scale=alt.Scale(zero=False))
-    y = alt.Y(col_y, scale=alt.Scale(zero=False))
-    color = alt.Color(col_group)
-
-    source = data.penguins().dropna(subset=[col_x, col_y, col_group])
-    ellipse = grouped_confidence_regions(source, col_x=col_x, col_y=col_y, col_group=col_group)
-    points = alt.Chart(source).mark_circle(size=50, tooltip=True).encode(
-        x=x,
-        y=y,
-        color=color
-    )
-    lines = alt.Chart(ellipse).mark_line(filled=True, fillOpacity=0.2).encode(
-        x=x,
-        y=y,
-        color=color,
-        order="order"
-    )
-
-    chart = (lines + points).properties(height=500, width=500)
-    chart
+        def grouped_confidence_regions(df, col_x, col_y, col_group):
+            cols = [col_x, col_y]
+            ellipses = []
+            ser: pd.Series[float] = df[col_group]
+            for group in ser.drop_duplicates():
+                arr = df.loc[ser == group, cols].to_numpy(dtype=np.float64)
+                ellipse = pd.DataFrame(confidence_region_2d(arr), columns=cols)
+                ellipse[col_group] = group
+                ellipses.append(ellipse)
+            return pd.concat(ellipses).reset_index(names="order")
 
 
-.. tab-set::
+        col_x = "Flipper Length (mm)"
+        col_y = "Body Mass (g)"
+        col_group = "Species"
 
-    .. tab-item:: Method syntax
-        :sync: method
+        x = alt.X(col_x, scale=alt.Scale(zero=False))
+        y = alt.Y(col_y, scale=alt.Scale(zero=False))
+        color = alt.Color(col_group)
 
-        .. code:: python
+        source = data.penguins().dropna(subset=[col_x, col_y, col_group])
+        ellipse = grouped_confidence_regions(source, col_x=col_x, col_y=col_y, col_group=col_group)
+        points = alt.Chart(source).mark_circle(size=50, tooltip=True).encode(
+            x=x,
+            y=y,
+            color=color
+        )
+        lines = alt.Chart(ellipse).mark_line(filled=True, fillOpacity=0.2).encode(
+            x=x,
+            y=y,
+            color=color,
+            order="order"
+        )
 
-
-
-            import numpy as np
-            import pandas as pd
-            from scipy.stats import f as F
-
-            import altair as alt
-            from altair.datasets import data
-
-
-            def confidence_region_2d(arr, conf_level=0.95, segments=50):
-                """
-                Calculate confidence interval ellipse.
-
-                Parameters
-                ----------
-                arr
-                    numpy array with 2 columns
-                conf_level
-                    lower tail probability
-                segments
-                    number of points describing the ellipse.
-                """
-                n_elements = len(arr)
-                # Degrees of freedom of the chi-squared distribution in the **numerator**
-                dfn = 2
-                # Degrees of freedom of the chi-squared distribution in the **denominator**
-                dfd = n_elements - 1
-                # Percent point function at `conf_level` of an F continuous random variable
-                quantile = F.ppf(conf_level, dfn=dfn, dfd=dfd)
-                radius = np.sqrt(2 * quantile)
-                angles = np.arange(0, segments) * 2 * np.pi / segments
-                circle = np.column_stack((np.cos(angles), np.sin(angles)))
-                center = np.mean(arr, axis=0)
-                cov_mat = np.cov(arr, rowvar=False)
-                return center + radius * (circle @ np.linalg.cholesky(cov_mat).T)
+        chart = (lines + points).properties(height=500, width=500)
+        chart
 
 
-            def grouped_confidence_regions(df, col_x, col_y, col_group):
-                cols = [col_x, col_y]
-                ellipses = []
-                ser: pd.Series[float] = df[col_group]
-                for group in ser.drop_duplicates():
-                    arr = df.loc[ser == group, cols].to_numpy(dtype=np.float64)
-                    ellipse = pd.DataFrame(confidence_region_2d(arr), columns=cols)
-                    ellipse[col_group] = group
-                    ellipses.append(ellipse)
-                return pd.concat(ellipses).reset_index(names="order")
+    .. tab-set::
 
+        .. tab-item:: Method syntax
+            :sync: method
 
-            col_x = "Flipper Length (mm)"
-            col_y = "Body Mass (g)"
-            col_group = "Species"
-
-            x = alt.X(col_x).scale(zero=False)
-            y = alt.Y(col_y).scale(zero=False)
-            color = alt.Color(col_group)
-
-            source = data.penguins().dropna(subset=[col_x, col_y, col_group])
-            ellipse = grouped_confidence_regions(source, col_x=col_x, col_y=col_y, col_group=col_group)
-            points = alt.Chart(source).mark_circle(size=50, tooltip=True).encode(
-                x=x,
-                y=y,
-                color=color
-            )
-            lines = alt.Chart(ellipse).mark_line(filled=True, fillOpacity=0.2).encode(
-                x=x,
-                y=y,
-                color=color,
-                order="order"
-            )
-
-            chart = (lines + points).properties(height=500, width=500)
-            chart
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import numpy as np
-            import pandas as pd
-            from scipy.stats import f as F
+                import numpy as np
+                import pandas as pd
+                from scipy.stats import f as F
 
-            import altair as alt
-            from altair.datasets import data
-
-
-            def confidence_region_2d(arr, conf_level=0.95, segments=50):
-                """
-                Calculate confidence interval ellipse.
-
-                Parameters
-                ----------
-                arr
-                    numpy array with 2 columns
-                conf_level
-                    lower tail probability
-                segments
-                    number of points describing the ellipse.
-                """
-                n_elements = len(arr)
-                # Degrees of freedom of the chi-squared distribution in the **numerator**
-                dfn = 2
-                # Degrees of freedom of the chi-squared distribution in the **denominator**
-                dfd = n_elements - 1
-                # Percent point function at `conf_level` of an F continuous random variable
-                quantile = F.ppf(conf_level, dfn=dfn, dfd=dfd)
-                radius = np.sqrt(2 * quantile)
-                angles = np.arange(0, segments) * 2 * np.pi / segments
-                circle = np.column_stack((np.cos(angles), np.sin(angles)))
-                center = np.mean(arr, axis=0)
-                cov_mat = np.cov(arr, rowvar=False)
-                return center + radius * (circle @ np.linalg.cholesky(cov_mat).T)
+                import altair as alt
+                from altair.datasets import data
 
 
-            def grouped_confidence_regions(df, col_x, col_y, col_group):
-                cols = [col_x, col_y]
-                ellipses = []
-                ser: pd.Series[float] = df[col_group]
-                for group in ser.drop_duplicates():
-                    arr = df.loc[ser == group, cols].to_numpy(dtype=np.float64)
-                    ellipse = pd.DataFrame(confidence_region_2d(arr), columns=cols)
-                    ellipse[col_group] = group
-                    ellipses.append(ellipse)
-                return pd.concat(ellipses).reset_index(names="order")
+                def confidence_region_2d(arr, conf_level=0.95, segments=50):
+                    """
+                    Calculate confidence interval ellipse.
+
+                    Parameters
+                    ----------
+                    arr
+                        numpy array with 2 columns
+                    conf_level
+                        lower tail probability
+                    segments
+                        number of points describing the ellipse.
+                    """
+                    n_elements = len(arr)
+                    # Degrees of freedom of the chi-squared distribution in the **numerator**
+                    dfn = 2
+                    # Degrees of freedom of the chi-squared distribution in the **denominator**
+                    dfd = n_elements - 1
+                    # Percent point function at `conf_level` of an F continuous random variable
+                    quantile = F.ppf(conf_level, dfn=dfn, dfd=dfd)
+                    radius = np.sqrt(2 * quantile)
+                    angles = np.arange(0, segments) * 2 * np.pi / segments
+                    circle = np.column_stack((np.cos(angles), np.sin(angles)))
+                    center = np.mean(arr, axis=0)
+                    cov_mat = np.cov(arr, rowvar=False)
+                    return center + radius * (circle @ np.linalg.cholesky(cov_mat).T)
 
 
-            col_x = "Flipper Length (mm)"
-            col_y = "Body Mass (g)"
-            col_group = "Species"
+                def grouped_confidence_regions(df, col_x, col_y, col_group):
+                    cols = [col_x, col_y]
+                    ellipses = []
+                    ser: pd.Series[float] = df[col_group]
+                    for group in ser.drop_duplicates():
+                        arr = df.loc[ser == group, cols].to_numpy(dtype=np.float64)
+                        ellipse = pd.DataFrame(confidence_region_2d(arr), columns=cols)
+                        ellipse[col_group] = group
+                        ellipses.append(ellipse)
+                    return pd.concat(ellipses).reset_index(names="order")
 
-            x = alt.X(col_x, scale=alt.Scale(zero=False))
-            y = alt.Y(col_y, scale=alt.Scale(zero=False))
-            color = alt.Color(col_group)
 
-            source = data.penguins().dropna(subset=[col_x, col_y, col_group])
-            ellipse = grouped_confidence_regions(source, col_x=col_x, col_y=col_y, col_group=col_group)
-            points = alt.Chart(source).mark_circle(size=50, tooltip=True).encode(
-                x=x,
-                y=y,
-                color=color
-            )
-            lines = alt.Chart(ellipse).mark_line(filled=True, fillOpacity=0.2).encode(
-                x=x,
-                y=y,
-                color=color,
-                order="order"
-            )
+                col_x = "Flipper Length (mm)"
+                col_y = "Body Mass (g)"
+                col_group = "Species"
 
-            chart = (lines + points).properties(height=500, width=500)
-            chart
+                x = alt.X(col_x).scale(zero=False)
+                y = alt.Y(col_y).scale(zero=False)
+                color = alt.Color(col_group)
+
+                source = data.penguins().dropna(subset=[col_x, col_y, col_group])
+                ellipse = grouped_confidence_regions(source, col_x=col_x, col_y=col_y, col_group=col_group)
+                points = alt.Chart(source).mark_circle(size=50, tooltip=True).encode(
+                    x=x,
+                    y=y,
+                    color=color
+                )
+                lines = alt.Chart(ellipse).mark_line(filled=True, fillOpacity=0.2).encode(
+                    x=x,
+                    y=y,
+                    color=color,
+                    order="order"
+                )
+
+                chart = (lines + points).properties(height=500, width=500)
+                chart
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import numpy as np
+                import pandas as pd
+                from scipy.stats import f as F
+
+                import altair as alt
+                from altair.datasets import data
+
+
+                def confidence_region_2d(arr, conf_level=0.95, segments=50):
+                    """
+                    Calculate confidence interval ellipse.
+
+                    Parameters
+                    ----------
+                    arr
+                        numpy array with 2 columns
+                    conf_level
+                        lower tail probability
+                    segments
+                        number of points describing the ellipse.
+                    """
+                    n_elements = len(arr)
+                    # Degrees of freedom of the chi-squared distribution in the **numerator**
+                    dfn = 2
+                    # Degrees of freedom of the chi-squared distribution in the **denominator**
+                    dfd = n_elements - 1
+                    # Percent point function at `conf_level` of an F continuous random variable
+                    quantile = F.ppf(conf_level, dfn=dfn, dfd=dfd)
+                    radius = np.sqrt(2 * quantile)
+                    angles = np.arange(0, segments) * 2 * np.pi / segments
+                    circle = np.column_stack((np.cos(angles), np.sin(angles)))
+                    center = np.mean(arr, axis=0)
+                    cov_mat = np.cov(arr, rowvar=False)
+                    return center + radius * (circle @ np.linalg.cholesky(cov_mat).T)
+
+
+                def grouped_confidence_regions(df, col_x, col_y, col_group):
+                    cols = [col_x, col_y]
+                    ellipses = []
+                    ser: pd.Series[float] = df[col_group]
+                    for group in ser.drop_duplicates():
+                        arr = df.loc[ser == group, cols].to_numpy(dtype=np.float64)
+                        ellipse = pd.DataFrame(confidence_region_2d(arr), columns=cols)
+                        ellipse[col_group] = group
+                        ellipses.append(ellipse)
+                    return pd.concat(ellipses).reset_index(names="order")
+
+
+                col_x = "Flipper Length (mm)"
+                col_y = "Body Mass (g)"
+                col_group = "Species"
+
+                x = alt.X(col_x, scale=alt.Scale(zero=False))
+                y = alt.Y(col_y, scale=alt.Scale(zero=False))
+                color = alt.Color(col_group)
+
+                source = data.penguins().dropna(subset=[col_x, col_y, col_group])
+                ellipse = grouped_confidence_regions(source, col_x=col_x, col_y=col_y, col_group=col_group)
+                points = alt.Chart(source).mark_circle(size=50, tooltip=True).encode(
+                    x=x,
+                    y=y,
+                    color=color
+                )
+                lines = alt.Chart(ellipse).mark_line(filled=True, fillOpacity=0.2).encode(
+                    x=x,
+                    y=y,
+                    color=color,
+                    order="order"
+                )
+
+                chart = (lines + points).properties(height=500, width=500)
+                chart
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

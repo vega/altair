@@ -12,84 +12,100 @@ Quantile-Quantile Plot
 A quantile-quantile plot comparing input data to theoretical distributions.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGly02Q7BABMQi4eDgqhei2iRiw8nWXAAwpRHCgalB3v4ulwUHADFBWv8gvgDCgEKosDVdq8FgByPA07RU6lQFCiBgABi47J4jOpiyMQXkChpSAZIBpcRpZleWJxeIJcDsQRgahgHQuFKZrzwtAQCqOTBpxNopPJAFVdfqat88HYuEgugytYs-oq1PIjXgSWSsAA5f5qa0XW32x1MrH5ADWQSyCBN0y44hg1BElL5C3hAE0ahKZgBFGk9GWQhbQq6JqQpikADwYdMt-3zhZAAB8QGWsBXk6nazTXQCm0XFtgUGDaL09ZMgrRlHYsEFBQwmMwFw44wvmHNXoMuHAddM0EA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.normal_2d.url
+        source = data.normal_2d.url
 
-    base = alt.Chart(source).transform_quantile(
-        'u',
-        step=0.01,
-        as_ = ['p', 'v']
-    ).transform_calculate(
-        uniform = 'quantileUniform(datum.p)',
-        normal = 'quantileNormal(datum.p)'
-    ).mark_point().encode(
-        alt.Y('v:Q')
-    )
+        base = alt.Chart(source).transform_quantile(
+            'u',
+            step=0.01,
+            as_ = ['p', 'v']
+        ).transform_calculate(
+            uniform = 'quantileUniform(datum.p)',
+            normal = 'quantileNormal(datum.p)'
+        ).mark_point().encode(
+            alt.Y('v:Q')
+        )
 
-    base.encode(x='uniform:Q') | base.encode(x='normal:Q')
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        base.encode(x='uniform:Q') | base.encode(x='normal:Q')
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.normal_2d.url
-
-            base = alt.Chart(source).transform_quantile(
-                'u',
-                step=0.01,
-                as_ = ['p', 'v']
-            ).transform_calculate(
-                uniform = 'quantileUniform(datum.p)',
-                normal = 'quantileNormal(datum.p)'
-            ).mark_point().encode(
-                alt.Y('v:Q')
-            )
-
-            base.encode(x='uniform:Q') | base.encode(x='normal:Q')
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.normal_2d.url
+                source = data.normal_2d.url
 
-            base = alt.Chart(source).transform_quantile(
-                'u',
-                step=0.01,
-                as_ = ['p', 'v']
-            ).transform_calculate(
-                uniform = 'quantileUniform(datum.p)',
-                normal = 'quantileNormal(datum.p)'
-            ).mark_point().encode(
-                alt.Y('v:Q')
-            )
+                base = alt.Chart(source).transform_quantile(
+                    'u',
+                    step=0.01,
+                    as_ = ['p', 'v']
+                ).transform_calculate(
+                    uniform = 'quantileUniform(datum.p)',
+                    normal = 'quantileNormal(datum.p)'
+                ).mark_point().encode(
+                    alt.Y('v:Q')
+                )
 
-            base.encode(x='uniform:Q') | base.encode(x='normal:Q')
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                base.encode(x='uniform:Q') | base.encode(x='normal:Q')
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.normal_2d.url
+
+                base = alt.Chart(source).transform_quantile(
+                    'u',
+                    step=0.01,
+                    as_ = ['p', 'v']
+                ).transform_calculate(
+                    uniform = 'quantileUniform(datum.p)',
+                    normal = 'quantileNormal(datum.p)'
+                ).mark_point().encode(
+                    alt.Y('v:Q')
+                )
+
+                base.encode(x='uniform:Q') | base.encode(x='normal:Q')
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

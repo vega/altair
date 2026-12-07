@@ -12,75 +12,91 @@ Line Chart with Sequence Generator
 This examples shows how to create multiple lines using the sequence generator.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgF0MghSmrVVXALbLEp6lyEIoSVcrK7QMLKtUB9anhRJf8ioARtQAblgCoBBgaGgIpkjUcCgg5pbUscpISPJp8dYAgtkAFADuCEJUDMwAZngezACUsWgAAllIXG4eaCI1IJ7FjQBcaCDjIPGJySBqGoSzcnOxE9A+cG7yc1xQuHjibsVQGskMAAwANNCGSAw8AExcAOxXx6LnvFfKUJ4MAOQADz+zTGE22AGFKBYUEd1m5GmYLABrTyqBC0LBDLgoODKWhQGpJUyeGBqGD1ZQoTGg1bjKDo-702jFISUvCmLgAxp-C402kwahQf4CqAstkcrl-PkInF4glEzyE1RCYp81YKP5MnkgP4iv66VYIg7UESq2kTAH-AHDACK2rVEzI-1Can2tvt5vGAtUSX+SKwZGGADkpYa+dgUHg4LQWgh+p5PLRlKYsAnGExmAnzOiE8xRqsOlw4Hhmc0gA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
+        import altair as alt
 
-    source = alt.sequence(start=0, stop=12.7, step=0.1, as_='x')
+        source = alt.sequence(start=0, stop=12.7, step=0.1, as_='x')
 
-    alt.Chart(source).mark_line().transform_calculate(
-        sin='sin(datum.x)',
-        cos='cos(datum.x)'
-    ).transform_fold(
-        ['sin', 'cos']
-    ).encode(
-        x='x:Q', 
-        y='value:Q', 
-        color='key:N'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line().transform_calculate(
+            sin='sin(datum.x)',
+            cos='cos(datum.x)'
+        ).transform_fold(
+            ['sin', 'cos']
+        ).encode(
+            x='x:Q', 
+            y='value:Q', 
+            color='key:N'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = alt.sequence(start=0, stop=12.7, step=0.1, as_='x')
-
-            alt.Chart(source).mark_line().transform_calculate(
-                sin='sin(datum.x)',
-                cos='cos(datum.x)'
-            ).transform_fold(
-                ['sin', 'cos']
-            ).encode(
-                x='x:Q', 
-                y='value:Q', 
-                color='key:N'
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
+                import altair as alt
 
-            source = alt.sequence(start=0, stop=12.7, step=0.1, as_='x')
+                source = alt.sequence(start=0, stop=12.7, step=0.1, as_='x')
 
-            alt.Chart(source).mark_line().transform_calculate(
-                sin='sin(datum.x)',
-                cos='cos(datum.x)'
-            ).transform_fold(
-                ['sin', 'cos']
-            ).encode(
-                x='x:Q', 
-                y='value:Q', 
-                color='key:N'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.Chart(source).mark_line().transform_calculate(
+                    sin='sin(datum.x)',
+                    cos='cos(datum.x)'
+                ).transform_fold(
+                    ['sin', 'cos']
+                ).encode(
+                    x='x:Q', 
+                    y='value:Q', 
+                    color='key:N'
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+
+                source = alt.sequence(start=0, stop=12.7, step=0.1, as_='x')
+
+                alt.Chart(source).mark_line().transform_calculate(
+                    sin='sin(datum.x)',
+                    cos='cos(datum.x)'
+                ).transform_fold(
+                    ['sin', 'cos']
+                ).encode(
+                    x='x:Q', 
+                    y='value:Q', 
+                    color='key:N'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

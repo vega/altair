@@ -20,429 +20,445 @@ thickens from past to present, clearly indicating the direction of time.
 enabling dynamic, flexible data point selection to enhance exploratory analysis.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKAAIk-QoXD+uwtQH7+eSPDRcADmxTsCAkWDOeDgqhei1AAA1iHE1HgsNBVI04f8QAAPIJQPEiODydZcaIwty0cFBOAGcFYGrQ2gMHgATgArLzdA4iQwAEwABjFAugKFEDCltGUdiwDAA5ABNLCOEAqnqvElXVRYGC5JjUg1GlAIOhBLIwlA1BVKlr6gIWnQgVoyVRCKAMBQqsiauAqky6WkSBj68lw3SY1TYrncgAcYp6hNAAAl4nDoK7jVbaISaAlKab1FxzfnrbbaPa6KrnHgrtng7pPQEfX6VTBQrW4GQQ7osJkUGQGAAxNRXXUokCVXP6ZkykDFnOtbIgKg4ms3aAw4Fbq4gWhYLBCEDD1BjgAqcGxCyLLZt1DtIX00lHVPLlct1ZftZqesVUbZsSxVNsvU7f0ezwPsBxMLoH3TEAAGUgxgSgQFiIkPQ3GC4OPRUsEJK5HAwoJsK-FAuEXRUakJV44wTFVwIYxZwyEBhqQ4mFwRqGEIhQVVSN+ShwJATxlH8GhvThFoAGFexQft3UdZUVTQsjMJ1Qk01eUAACEjBxDDHHQV5omMqiuHkygzJqQEEX8LouHEHsRHo15XmpVEahVVo4UtPFRxmABFHUKxgNQ2QALzhagJynLAXMtFBDT8ozaVkCSczqQ4DBAGorA0VQPUChBgrIEAl2SnVtDYhZqTVPy8QCoIsCJMRjTCiLYGimo4oORLVGnLhUvSlUABkEACi9OotAwYAHLp6q8xZqUU1Rsj87BwQLGYADleqi9LYEoYd1MeOAAGsRQiw1WQkQDEHEISVViFArDsYhDVaFBxPGrBxzoFAUIQOKuQAFl0LxogCYHazBiGeBFFKEDStkVQAJSwPa6Dqhrjmo95rk0VQ-Pw5SyEOnTXhS5laCgdc4DsIITpgDoLjZQndoLFpmGYABvQnXhVMUVRmbUUNCKg5ygBBlFYta1pVHgJe1ABRBFqDEEAADIQHk17mVKyp5cV1bldFu7JY0vBomIFDlDshm532BAoqVq3FhVDh1ZVa9zrnJVECiqAve97VIf9jWjFyM2Ff1kAAAUpJmj2I+9lVeX9gBZRohENEBY6gXIDYO+5MMqd3PcJgBfBRQTwOxhnjUu4RMAWBDpsaGaZ7JWc9dQ4U85XQA1okYHjEQQArnJMIAaWyTU1gkVCZcX5flGEe8rG+JycVBbe4QOOBCeYJuW8p-sQAAQgYJgVTn2Wl+wRX9YNy-hiUm-78f6Wwibzfiqbuiw9KLBEuRBwKAMLZTLNRDqSAzgylLjUakiCzi7UQQ5dClAKLUCJLoZgCBui6GpF-a+ZAZwLB1mnT8TBR5rWpHUc6tAairjgM+V8tCPxkF0JAvB0DYFQGoV5MarC0HliYmyMUXAkxdFEa8Lg1AtxwAaFcSR1FpE1FkTwBRulkLJ3-LuKgFw1jYGOHUbwcg4juAQNEIuNQh4ymwOeaIVUyT4kpAYc8AjRG2Plg4rAXDaxyCYJZK49hHDXTZoQKebJ5bIwlC5Ny1APKEx4ejMcmTRyE3pgYfuLMgjOJHiLRYLpDTGjyVwZQQghA2kcIqKAjDvYcMtpHDhISUBvjoXwspCwKkWgMYSFh4gggcOsqMthHDRGdLxCeayXhAxwBafpEA00FlLIJFbCJWAok3SCMpMm0xXJSDSdzSOjVywAHk4AUj8oGRwPUXKAhyH5Iw-gJC8QJpcomXAkaY0eXAZ5kV+pCHyjCP0PJ+S6HFJKUM1UWTKgUDwXQKMEJcAeuIIQNQK4nhWv0kAOSxxTPGS2cR4hNFcG0bIjgCjlGqPUWyakNKFHtO9j2LacAuJSKxJjYAIpBVCtpsrAlVtQBGLtCALZZ8dnGX2TEncDlwbKl5KmU57kLmXOJQwUlHCKVsJZXynRcj6UqPOmo9wzLeXxhkWyvJwy1kai1LDAIUBCRAqCK6ka8hdkKsOR1e0agEDgk5CqX6-1dBCGFFKIQY5iBSnXIjFVUMUlnPSVbGURI3pApmNc8ShNOXZB5Vo41KoBVCsFSKhY+TGbM0HhVFx7CWzgIWKARSsEqbSuUHDEahJKFep7W66ytl7KOV+Mlf1Wb7SE2DaG1UEbM6vGjQwYgPABSEzjaukUG6rZJtBimngSZ2WvH3QAdSwCGygb1YjehVLpDV5zVnlNVAFHIFUsk9RPYsMc4aZrBMQRaL9hNp2qkoTTb9Cwi3cqNbavyDipLXR+crHVeryVbkNTa7ENQ9EuXNXCJlVLWWiNrYU1mDQJDUDqM+hYDNrqqjozUVqAH5rGi6EuiB9w-TUmljkcckEWr-vaqxyNRK7lyRVCIWA2LvldARYTcEBw8BIHcV2ShIY3gSS8P4OQ3q1hWFKJQK9shcg7iJfQMgxBlBEncOZlcLYH1HLrQPYpjbSlW3IRcZuXA6OMCYDwRzfd61BGUOCRTuMuY0elUJwDxoGzWaYzFkT7HINlXfZVeLRInHlUqilhTSmVNjmgj-eCjr2KIcU72epQKR0u3tOO5yU7A1Rd2fM9S0I6mGg4wsfdAKGDcgAGypZ1bIkUD7UkZuVqBgMQY833p7k5sjrnh4rMJoMqpC2gsudC+FyEMootAsyzUIF7GyttsNoccMOI1ClRle614plVjwMxd4dzysAn2MNF0qAuhPXep+yAAd-3dBzJhFgMMFWlMSCCECh9SCdblVkFFhoTRKByglKl86V6hJqrFKl-QdTeJcjFOd1OhOGQXkZgibK-2PTowfT2WgnpwTU5CzZ5phNvUIwPcjEUqXAbc76yjB9tT6m0TsM0gR+CiStsB3Vwk2AUAIkLGkGakwghqSCEEPzLAtcOBhFr5gcxvIlB87BaYaAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    # Data source
-    source = data.gapminder.url
+        # Data source
+        source = data.gapminder.url
 
-    # X-value slider
-    x_slider = alt.binding_range(min=1955, max=2005, step=5, name='Year ')
-    x_select = alt.selection_point(name="x_select", fields=['year'], bind=x_slider, value=1980)
+        # X-value slider
+        x_slider = alt.binding_range(min=1955, max=2005, step=5, name='Year ')
+        x_select = alt.selection_point(name="x_select", fields=['year'], bind=x_slider, value=1980)
 
-    # Hover selection
-    hover = alt.selection_point(on='mouseover', fields=['country'], empty=False)
-    # A separate hover for the points since these need empty=True  
-    hover_point_opacity = alt.selection_point(on='mouseover', fields=['country'])  
+        # Hover selection
+        hover = alt.selection_point(on='mouseover', fields=['country'], empty=False)
+        # A separate hover for the points since these need empty=True  
+        hover_point_opacity = alt.selection_point(on='mouseover', fields=['country'])  
 
-    # Search box for country name
-    search_box = alt.param(
-        value='',
-        bind=alt.binding(input='search', placeholder="Country", name='Search ')
-    )
+        # Search box for country name
+        search_box = alt.param(
+            value='',
+            bind=alt.binding(input='search', placeholder="Country", name='Search ')
+        )
 
-    # Base chart
-    base = alt.Chart(source).encode(
-        x=alt.X('fertility:Q', scale=alt.Scale(zero=False), title='Babies per woman (total fertility rate)'),
-        y=alt.Y('life_expect:Q', scale=alt.Scale(zero=False), title='Life expectancy'),
-        color=alt.Color('region:N', title='Region', legend=alt.Legend(orient='bottom-left', titleFontSize=14, labelFontSize=12), scale=alt.Scale(scheme='dark2')),
-        detail='country:N'
-    ).transform_calculate(
-        region="""{
-            '0': 'South Asia',
-            '1': 'Europe & Central Asia',
-            '2': 'Sub-Saharan Africa',
-            '3': 'The Americas',
-            '4': 'East Asia & Pacific',
-            '5': 'Middle East & North Africa'
-        }[datum.cluster]"""
-    ).transform_filter(
-        # Exclude North Korea and South Korea due to source data error
-        "datum.country !== 'North Korea' && datum.country !== 'South Korea'"
-    )
+        # Base chart
+        base = alt.Chart(source).encode(
+            x=alt.X('fertility:Q', scale=alt.Scale(zero=False), title='Babies per woman (total fertility rate)'),
+            y=alt.Y('life_expect:Q', scale=alt.Scale(zero=False), title='Life expectancy'),
+            color=alt.Color('region:N', title='Region', legend=alt.Legend(orient='bottom-left', titleFontSize=14, labelFontSize=12), scale=alt.Scale(scheme='dark2')),
+            detail='country:N'
+        ).transform_calculate(
+            region="""{
+                '0': 'South Asia',
+                '1': 'Europe & Central Asia',
+                '2': 'Sub-Saharan Africa',
+                '3': 'The Americas',
+                '4': 'East Asia & Pacific',
+                '5': 'Middle East & North Africa'
+            }[datum.cluster]"""
+        ).transform_filter(
+            # Exclude North Korea and South Korea due to source data error
+            "datum.country !== 'North Korea' && datum.country !== 'South Korea'"
+        )
 
-    search_matches = alt.expr.test(alt.expr.regexp(search_box, "i"), alt.datum.country)
-    opacity = (
-        alt.when(hover_point_opacity, search_matches)
-        .then(alt.value(0.8))
-        .otherwise(alt.value(0.1))
-    )
-    # Points that are always visible (filtered by slider and search)
-    visible_points = base.mark_circle(size=100).encode(
-        opacity=opacity
+        search_matches = alt.expr.test(alt.expr.regexp(search_box, "i"), alt.datum.country)
+        opacity = (
+            alt.when(hover_point_opacity, search_matches)
+            .then(alt.value(0.8))
+            .otherwise(alt.value(0.1))
+        )
+        # Points that are always visible (filtered by slider and search)
+        visible_points = base.mark_circle(size=100).encode(
+            opacity=opacity
+            ).transform_filter(
+                x_select
+            ).add_params(
+                hover,
+                hover_point_opacity,
+                x_select
+        )
+
+        when_hover = alt.when(hover)
+        hover_line = alt.layer(
+            # Line layer
+            base.mark_trail().encode(
+                order=alt.Order(
+                    'year:Q',
+                    sort='ascending'
+                ),
+                size=alt.Size(
+                    'year:Q',
+                    scale=alt.Scale(domain=[1955, 2005], range=[1, 12]),
+                    legend=None
+                ),
+                opacity=when_hover.then(alt.value(0.3)).otherwise(alt.value(0)),
+                color=alt.value('#222222')
+            ),
+            # Point layer
+            base.mark_point(size=50).encode(
+                opacity=when_hover.then(alt.value(0.8)).otherwise(alt.value(0)),
+            )
+        )
+
+        # Year labels
+        year_labels = base.mark_text(align='left', dx=5, dy=-5, fontSize=14).encode(
+            text='year:O', 
+            color=alt.value('#222222')
+        ).transform_filter(hover)
+
+        # Country labels
+        country_labels = alt.Chart(source).mark_text(
+            align='left',
+            dx=-15,
+            dy=-25,
+            fontSize=18,
+            fontWeight='bold'
+        ).encode(
+            x='fertility:Q',
+            y='life_expect:Q',
+            text='country:N',
+            color=alt.value('black'),
+            opacity=when_hover.then(alt.value(1)).otherwise(alt.value(0))
+        ).transform_window(
+            rank='rank(life_expect)',
+            sort=[alt.SortField('life_expect', order='descending')], 
+            groupby=['country'] # places label atop highest point on y-axis on hover
+        ).transform_filter(
+            alt.datum.rank == 1
+        ).transform_aggregate(
+            life_expect='max(life_expect)',
+            fertility='max(fertility)',
+            groupby=['country']
+        )
+
+        background_year = alt.Chart(source).mark_text(
+            baseline='middle',
+            fontSize=96,
+            opacity=0.2
+        ).encode(
+            text='year:O'
         ).transform_filter(
             x_select
-        ).add_params(
-            hover,
-            hover_point_opacity,
-            x_select
-    )
-
-    when_hover = alt.when(hover)
-    hover_line = alt.layer(
-        # Line layer
-        base.mark_trail().encode(
-            order=alt.Order(
-                'year:Q',
-                sort='ascending'
-            ),
-            size=alt.Size(
-                'year:Q',
-                scale=alt.Scale(domain=[1955, 2005], range=[1, 12]),
-                legend=None
-            ),
-            opacity=when_hover.then(alt.value(0.3)).otherwise(alt.value(0)),
-            color=alt.value('#222222')
-        ),
-        # Point layer
-        base.mark_point(size=50).encode(
-            opacity=when_hover.then(alt.value(0.8)).otherwise(alt.value(0)),
+        ).transform_aggregate(
+            year='max(year)'
         )
-    )
 
-    # Year labels
-    year_labels = base.mark_text(align='left', dx=5, dy=-5, fontSize=14).encode(
-        text='year:O', 
-        color=alt.value('#222222')
-    ).transform_filter(hover)
+        # Combine all layers
+        chart = alt.layer(
+            visible_points, year_labels, country_labels, hover_line, background_year
+        ).properties(
+            width=500,
+            height=500,
+            padding=10  # Padding ensures labels fit
+        ).configure_axis(
+            labelFontSize=12,
+            titleFontSize=12
+        ).add_params(search_box)
 
-    # Country labels
-    country_labels = alt.Chart(source).mark_text(
-        align='left',
-        dx=-15,
-        dy=-25,
-        fontSize=18,
-        fontWeight='bold'
-    ).encode(
-        x='fertility:Q',
-        y='life_expect:Q',
-        text='country:N',
-        color=alt.value('black'),
-        opacity=when_hover.then(alt.value(1)).otherwise(alt.value(0))
-    ).transform_window(
-        rank='rank(life_expect)',
-        sort=[alt.SortField('life_expect', order='descending')], 
-        groupby=['country'] # places label atop highest point on y-axis on hover
-    ).transform_filter(
-        alt.datum.rank == 1
-    ).transform_aggregate(
-        life_expect='max(life_expect)',
-        fertility='max(fertility)',
-        groupby=['country']
-    )
-
-    background_year = alt.Chart(source).mark_text(
-        baseline='middle',
-        fontSize=96,
-        opacity=0.2
-    ).encode(
-        text='year:O'
-    ).transform_filter(
-        x_select
-    ).transform_aggregate(
-        year='max(year)'
-    )
-
-    # Combine all layers
-    chart = alt.layer(
-        visible_points, year_labels, country_labels, hover_line, background_year
-    ).properties(
-        width=500,
-        height=500,
-        padding=10  # Padding ensures labels fit
-    ).configure_axis(
-        labelFontSize=12,
-        titleFontSize=12
-    ).add_params(search_box)
-
-    chart
+        chart
 
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            # Data source
-            source = data.gapminder.url
+                # Data source
+                source = data.gapminder.url
 
-            # X-value slider
-            x_slider = alt.binding_range(min=1955, max=2005, step=5, name='Year ')
-            x_select = alt.selection_point(name="x_select", fields=['year'], bind=x_slider, value=1980)
+                # X-value slider
+                x_slider = alt.binding_range(min=1955, max=2005, step=5, name='Year ')
+                x_select = alt.selection_point(name="x_select", fields=['year'], bind=x_slider, value=1980)
 
-            # Hover selection
-            hover = alt.selection_point(on='mouseover', fields=['country'], empty=False)
-            # A separate hover for the points since these need empty=True  
-            hover_point_opacity = alt.selection_point(on='mouseover', fields=['country'])  
+                # Hover selection
+                hover = alt.selection_point(on='mouseover', fields=['country'], empty=False)
+                # A separate hover for the points since these need empty=True  
+                hover_point_opacity = alt.selection_point(on='mouseover', fields=['country'])  
 
-            # Search box for country name
-            search_box = alt.param(
-                value='',
-                bind=alt.binding(input='search', placeholder="Country", name='Search ')
-            )
+                # Search box for country name
+                search_box = alt.param(
+                    value='',
+                    bind=alt.binding(input='search', placeholder="Country", name='Search ')
+                )
 
-            # Base chart
-            base = alt.Chart(source).encode(
-                alt.X('fertility:Q').scale(zero=False).title('Babies per woman (total fertility rate)'),
-                alt.Y('life_expect:Q').scale(zero=False).title('Life expectancy'),
-                alt.Color('region:N').scale(scheme='dark2').legend(orient='bottom-left', titleFontSize=14, labelFontSize=12).title('Region'),
-                alt.Detail('country:N')
-            ).transform_calculate(
-                region="""{
-                    '0': 'South Asia',
-                    '1': 'Europe & Central Asia',
-                    '2': 'Sub-Saharan Africa',
-                    '3': 'The Americas',
-                    '4': 'East Asia & Pacific',
-                    '5': 'Middle East & North Africa'
-                }[datum.cluster]"""
-            ).transform_filter(
-                # Exclude North Korea and South Korea due to source data error
-                "datum.country !== 'North Korea' && datum.country !== 'South Korea'"
-            )
+                # Base chart
+                base = alt.Chart(source).encode(
+                    alt.X('fertility:Q').scale(zero=False).title('Babies per woman (total fertility rate)'),
+                    alt.Y('life_expect:Q').scale(zero=False).title('Life expectancy'),
+                    alt.Color('region:N').scale(scheme='dark2').legend(orient='bottom-left', titleFontSize=14, labelFontSize=12).title('Region'),
+                    alt.Detail('country:N')
+                ).transform_calculate(
+                    region="""{
+                        '0': 'South Asia',
+                        '1': 'Europe & Central Asia',
+                        '2': 'Sub-Saharan Africa',
+                        '3': 'The Americas',
+                        '4': 'East Asia & Pacific',
+                        '5': 'Middle East & North Africa'
+                    }[datum.cluster]"""
+                ).transform_filter(
+                    # Exclude North Korea and South Korea due to source data error
+                    "datum.country !== 'North Korea' && datum.country !== 'South Korea'"
+                )
 
-            search_matches = alt.expr.test(alt.expr.regexp(search_box, "i"), alt.datum.country)
-            opacity = (
-                alt.when(hover_point_opacity, search_matches)
-                .then(alt.value(0.8))
-                .otherwise(alt.value(0.1))
-            )
-            # Points that are always visible (filtered by slider and search)
-            visible_points = base.mark_circle(size=100).encode(
-                opacity=opacity
+                search_matches = alt.expr.test(alt.expr.regexp(search_box, "i"), alt.datum.country)
+                opacity = (
+                    alt.when(hover_point_opacity, search_matches)
+                    .then(alt.value(0.8))
+                    .otherwise(alt.value(0.1))
+                )
+                # Points that are always visible (filtered by slider and search)
+                visible_points = base.mark_circle(size=100).encode(
+                    opacity=opacity
+                    ).transform_filter(
+                        x_select
+                    ).add_params(
+                        hover,
+                        hover_point_opacity,
+                        x_select
+                )
+
+                when_hover = alt.when(hover)
+                hover_line = alt.layer(
+                    # Line layer
+                    base.mark_trail().encode(
+                        alt.Order('year:Q').sort('ascending'),
+                        alt.Size('year:Q').scale(domain=[1955, 2005], range=[1, 12]).legend(None),
+                        opacity=when_hover.then(alt.value(0.3)).otherwise(alt.value(0)),
+                        color=alt.value('#222222')
+                    ),
+                    # Point layer
+                    base.mark_point(size=50).encode(
+                        opacity=when_hover.then(alt.value(0.8)).otherwise(alt.value(0)),
+                    )
+                )
+
+                # Year labels
+                year_labels = base.mark_text(align='left', dx=5, dy=-5, fontSize=14).encode(
+                    text='year:O', 
+                    color=alt.value('#222222')
+                ).transform_filter(hover)
+
+                # Country labels
+                country_labels = alt.Chart(source).mark_text(
+                    align='left',
+                    dx=-15,
+                    dy=-25,
+                    fontSize=18,
+                    fontWeight='bold'
+                ).encode(
+                    x='fertility:Q',
+                    y='life_expect:Q',
+                    text='country:N',
+                    color=alt.value('black'),
+                    opacity=when_hover.then(alt.value(1)).otherwise(alt.value(0))
+                ).transform_window(
+                    rank='rank(life_expect)',
+                    sort=[alt.SortField('life_expect', order='descending')], 
+                    groupby=['country'] # places label atop highest point on y-axis on hover
+                ).transform_filter(
+                    alt.datum.rank == 1
+                ).transform_aggregate(
+                    life_expect='max(life_expect)',
+                    fertility='max(fertility)',
+                    groupby=['country']
+                )
+
+                background_year = alt.Chart(source).mark_text(
+                    baseline='middle',
+                    fontSize=96,
+                    opacity=0.2
+                ).encode(
+                    text='year:O'
                 ).transform_filter(
                     x_select
-                ).add_params(
-                    hover,
-                    hover_point_opacity,
-                    x_select
-            )
-
-            when_hover = alt.when(hover)
-            hover_line = alt.layer(
-                # Line layer
-                base.mark_trail().encode(
-                    alt.Order('year:Q').sort('ascending'),
-                    alt.Size('year:Q').scale(domain=[1955, 2005], range=[1, 12]).legend(None),
-                    opacity=when_hover.then(alt.value(0.3)).otherwise(alt.value(0)),
-                    color=alt.value('#222222')
-                ),
-                # Point layer
-                base.mark_point(size=50).encode(
-                    opacity=when_hover.then(alt.value(0.8)).otherwise(alt.value(0)),
+                ).transform_aggregate(
+                    year='max(year)'
                 )
-            )
 
-            # Year labels
-            year_labels = base.mark_text(align='left', dx=5, dy=-5, fontSize=14).encode(
-                text='year:O', 
-                color=alt.value('#222222')
-            ).transform_filter(hover)
+                # Combine all layers
+                chart = alt.layer(
+                    visible_points, year_labels, country_labels, hover_line, background_year
+                ).properties(
+                    width=500,
+                    height=500,
+                    padding=10  # Padding ensures labels fit
+                ).configure_axis(
+                    labelFontSize=12,
+                    titleFontSize=12
+                ).add_params(search_box)
 
-            # Country labels
-            country_labels = alt.Chart(source).mark_text(
-                align='left',
-                dx=-15,
-                dy=-25,
-                fontSize=18,
-                fontWeight='bold'
-            ).encode(
-                x='fertility:Q',
-                y='life_expect:Q',
-                text='country:N',
-                color=alt.value('black'),
-                opacity=when_hover.then(alt.value(1)).otherwise(alt.value(0))
-            ).transform_window(
-                rank='rank(life_expect)',
-                sort=[alt.SortField('life_expect', order='descending')], 
-                groupby=['country'] # places label atop highest point on y-axis on hover
-            ).transform_filter(
-                alt.datum.rank == 1
-            ).transform_aggregate(
-                life_expect='max(life_expect)',
-                fertility='max(fertility)',
-                groupby=['country']
-            )
-
-            background_year = alt.Chart(source).mark_text(
-                baseline='middle',
-                fontSize=96,
-                opacity=0.2
-            ).encode(
-                text='year:O'
-            ).transform_filter(
-                x_select
-            ).transform_aggregate(
-                year='max(year)'
-            )
-
-            # Combine all layers
-            chart = alt.layer(
-                visible_points, year_labels, country_labels, hover_line, background_year
-            ).properties(
-                width=500,
-                height=500,
-                padding=10  # Padding ensures labels fit
-            ).configure_axis(
-                labelFontSize=12,
-                titleFontSize=12
-            ).add_params(search_box)
-
-            chart
+                chart
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            # Data source
-            source = data.gapminder.url
+                # Data source
+                source = data.gapminder.url
 
-            # X-value slider
-            x_slider = alt.binding_range(min=1955, max=2005, step=5, name='Year ')
-            x_select = alt.selection_point(name="x_select", fields=['year'], bind=x_slider, value=1980)
+                # X-value slider
+                x_slider = alt.binding_range(min=1955, max=2005, step=5, name='Year ')
+                x_select = alt.selection_point(name="x_select", fields=['year'], bind=x_slider, value=1980)
 
-            # Hover selection
-            hover = alt.selection_point(on='mouseover', fields=['country'], empty=False)
-            # A separate hover for the points since these need empty=True  
-            hover_point_opacity = alt.selection_point(on='mouseover', fields=['country'])  
+                # Hover selection
+                hover = alt.selection_point(on='mouseover', fields=['country'], empty=False)
+                # A separate hover for the points since these need empty=True  
+                hover_point_opacity = alt.selection_point(on='mouseover', fields=['country'])  
 
-            # Search box for country name
-            search_box = alt.param(
-                value='',
-                bind=alt.binding(input='search', placeholder="Country", name='Search ')
-            )
+                # Search box for country name
+                search_box = alt.param(
+                    value='',
+                    bind=alt.binding(input='search', placeholder="Country", name='Search ')
+                )
 
-            # Base chart
-            base = alt.Chart(source).encode(
-                x=alt.X('fertility:Q', scale=alt.Scale(zero=False), title='Babies per woman (total fertility rate)'),
-                y=alt.Y('life_expect:Q', scale=alt.Scale(zero=False), title='Life expectancy'),
-                color=alt.Color('region:N', title='Region', legend=alt.Legend(orient='bottom-left', titleFontSize=14, labelFontSize=12), scale=alt.Scale(scheme='dark2')),
-                detail='country:N'
-            ).transform_calculate(
-                region="""{
-                    '0': 'South Asia',
-                    '1': 'Europe & Central Asia',
-                    '2': 'Sub-Saharan Africa',
-                    '3': 'The Americas',
-                    '4': 'East Asia & Pacific',
-                    '5': 'Middle East & North Africa'
-                }[datum.cluster]"""
-            ).transform_filter(
-                # Exclude North Korea and South Korea due to source data error
-                "datum.country !== 'North Korea' && datum.country !== 'South Korea'"
-            )
+                # Base chart
+                base = alt.Chart(source).encode(
+                    x=alt.X('fertility:Q', scale=alt.Scale(zero=False), title='Babies per woman (total fertility rate)'),
+                    y=alt.Y('life_expect:Q', scale=alt.Scale(zero=False), title='Life expectancy'),
+                    color=alt.Color('region:N', title='Region', legend=alt.Legend(orient='bottom-left', titleFontSize=14, labelFontSize=12), scale=alt.Scale(scheme='dark2')),
+                    detail='country:N'
+                ).transform_calculate(
+                    region="""{
+                        '0': 'South Asia',
+                        '1': 'Europe & Central Asia',
+                        '2': 'Sub-Saharan Africa',
+                        '3': 'The Americas',
+                        '4': 'East Asia & Pacific',
+                        '5': 'Middle East & North Africa'
+                    }[datum.cluster]"""
+                ).transform_filter(
+                    # Exclude North Korea and South Korea due to source data error
+                    "datum.country !== 'North Korea' && datum.country !== 'South Korea'"
+                )
 
-            search_matches = alt.expr.test(alt.expr.regexp(search_box, "i"), alt.datum.country)
-            opacity = (
-                alt.when(hover_point_opacity, search_matches)
-                .then(alt.value(0.8))
-                .otherwise(alt.value(0.1))
-            )
-            # Points that are always visible (filtered by slider and search)
-            visible_points = base.mark_circle(size=100).encode(
-                opacity=opacity
+                search_matches = alt.expr.test(alt.expr.regexp(search_box, "i"), alt.datum.country)
+                opacity = (
+                    alt.when(hover_point_opacity, search_matches)
+                    .then(alt.value(0.8))
+                    .otherwise(alt.value(0.1))
+                )
+                # Points that are always visible (filtered by slider and search)
+                visible_points = base.mark_circle(size=100).encode(
+                    opacity=opacity
+                    ).transform_filter(
+                        x_select
+                    ).add_params(
+                        hover,
+                        hover_point_opacity,
+                        x_select
+                )
+
+                when_hover = alt.when(hover)
+                hover_line = alt.layer(
+                    # Line layer
+                    base.mark_trail().encode(
+                        order=alt.Order(
+                            'year:Q',
+                            sort='ascending'
+                        ),
+                        size=alt.Size(
+                            'year:Q',
+                            scale=alt.Scale(domain=[1955, 2005], range=[1, 12]),
+                            legend=None
+                        ),
+                        opacity=when_hover.then(alt.value(0.3)).otherwise(alt.value(0)),
+                        color=alt.value('#222222')
+                    ),
+                    # Point layer
+                    base.mark_point(size=50).encode(
+                        opacity=when_hover.then(alt.value(0.8)).otherwise(alt.value(0)),
+                    )
+                )
+
+                # Year labels
+                year_labels = base.mark_text(align='left', dx=5, dy=-5, fontSize=14).encode(
+                    text='year:O', 
+                    color=alt.value('#222222')
+                ).transform_filter(hover)
+
+                # Country labels
+                country_labels = alt.Chart(source).mark_text(
+                    align='left',
+                    dx=-15,
+                    dy=-25,
+                    fontSize=18,
+                    fontWeight='bold'
+                ).encode(
+                    x='fertility:Q',
+                    y='life_expect:Q',
+                    text='country:N',
+                    color=alt.value('black'),
+                    opacity=when_hover.then(alt.value(1)).otherwise(alt.value(0))
+                ).transform_window(
+                    rank='rank(life_expect)',
+                    sort=[alt.SortField('life_expect', order='descending')], 
+                    groupby=['country'] # places label atop highest point on y-axis on hover
+                ).transform_filter(
+                    alt.datum.rank == 1
+                ).transform_aggregate(
+                    life_expect='max(life_expect)',
+                    fertility='max(fertility)',
+                    groupby=['country']
+                )
+
+                background_year = alt.Chart(source).mark_text(
+                    baseline='middle',
+                    fontSize=96,
+                    opacity=0.2
+                ).encode(
+                    text='year:O'
                 ).transform_filter(
                     x_select
-                ).add_params(
-                    hover,
-                    hover_point_opacity,
-                    x_select
-            )
-
-            when_hover = alt.when(hover)
-            hover_line = alt.layer(
-                # Line layer
-                base.mark_trail().encode(
-                    order=alt.Order(
-                        'year:Q',
-                        sort='ascending'
-                    ),
-                    size=alt.Size(
-                        'year:Q',
-                        scale=alt.Scale(domain=[1955, 2005], range=[1, 12]),
-                        legend=None
-                    ),
-                    opacity=when_hover.then(alt.value(0.3)).otherwise(alt.value(0)),
-                    color=alt.value('#222222')
-                ),
-                # Point layer
-                base.mark_point(size=50).encode(
-                    opacity=when_hover.then(alt.value(0.8)).otherwise(alt.value(0)),
+                ).transform_aggregate(
+                    year='max(year)'
                 )
-            )
 
-            # Year labels
-            year_labels = base.mark_text(align='left', dx=5, dy=-5, fontSize=14).encode(
-                text='year:O', 
-                color=alt.value('#222222')
-            ).transform_filter(hover)
+                # Combine all layers
+                chart = alt.layer(
+                    visible_points, year_labels, country_labels, hover_line, background_year
+                ).properties(
+                    width=500,
+                    height=500,
+                    padding=10  # Padding ensures labels fit
+                ).configure_axis(
+                    labelFontSize=12,
+                    titleFontSize=12
+                ).add_params(search_box)
 
-            # Country labels
-            country_labels = alt.Chart(source).mark_text(
-                align='left',
-                dx=-15,
-                dy=-25,
-                fontSize=18,
-                fontWeight='bold'
-            ).encode(
-                x='fertility:Q',
-                y='life_expect:Q',
-                text='country:N',
-                color=alt.value('black'),
-                opacity=when_hover.then(alt.value(1)).otherwise(alt.value(0))
-            ).transform_window(
-                rank='rank(life_expect)',
-                sort=[alt.SortField('life_expect', order='descending')], 
-                groupby=['country'] # places label atop highest point on y-axis on hover
-            ).transform_filter(
-                alt.datum.rank == 1
-            ).transform_aggregate(
-                life_expect='max(life_expect)',
-                fertility='max(fertility)',
-                groupby=['country']
-            )
+                chart
 
-            background_year = alt.Chart(source).mark_text(
-                baseline='middle',
-                fontSize=96,
-                opacity=0.2
-            ).encode(
-                text='year:O'
-            ).transform_filter(
-                x_select
-            ).transform_aggregate(
-                year='max(year)'
-            )
 
-            # Combine all layers
-            chart = alt.layer(
-                visible_points, year_labels, country_labels, hover_line, background_year
-            ).properties(
-                width=500,
-                height=500,
-                padding=10  # Padding ensures labels fit
-            ).configure_axis(
-                labelFontSize=12,
-                titleFontSize=12
-            ).add_params(search_box)
+.. raw:: html
 
-            chart
+    <div class="gallery-marimo-example" hidden></div>

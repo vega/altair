@@ -12,56 +12,72 @@
 This example shows how to make a 2d histogram scatter plot.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRbrLgAYUojhQNSg738XXsjgA1kFpB9VFhplxxDBqCIartXgtwQANGoAcgAkgBZAAiACEQAAlC4IWgAcxmAEVKUjohzptpiSTwQBNKks6goFDiEAAFUOF2oslZ7K5vP5XEFtGFoteUAQAC8sAxKfi8LRYV1KaKeq9sCggbReggJkEgrRlHYsJ7GExmJ6HBzPcw5q9Blw4FbpmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    alt.Chart(source).mark_circle().encode(
-        alt.X('IMDB Rating:Q', bin=True),
-        alt.Y('Rotten Tomatoes Rating:Q', bin=True),
-        size='count()'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_circle().encode(
+            alt.X('IMDB Rating:Q', bin=True),
+            alt.Y('Rotten Tomatoes Rating:Q', bin=True),
+            size='count()'
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X('IMDB Rating:Q').bin(),
-                alt.Y('Rotten Tomatoes Rating:Q').bin(),
-                size='count()'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.movies.url
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X('IMDB Rating:Q').bin(),
+                    alt.Y('Rotten Tomatoes Rating:Q').bin(),
+                    size='count()'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.movies.url
+            .. code:: python
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X('IMDB Rating:Q', bin=True),
-                alt.Y('Rotten Tomatoes Rating:Q', bin=True),
-                size='count()'
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X('IMDB Rating:Q', bin=True),
+                    alt.Y('Rotten Tomatoes Rating:Q', bin=True),
+                    size='count()'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

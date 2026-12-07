@@ -13,131 +13,147 @@ This example shows the Group F rankings in the 2018 World Cup after each matchda
 A window transformation is used to rank each after each match day, sorting by points and difference.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1u5cLCj+-S4Ab2YKCwH2YMxYAHEsHAHLQyDoWA4UDBKEJvJCQDxdMwsghaChsQAGPFuVqtbHEHgAX20AMBCxBYIhUOYsPhBiReNR6MxSKhACY8QSidiOOSEJTSfTGUyWeC7NiOXCETyUc9+VioZK9NRCcTdVKZVDiEK5Uzfoq2SwALJYAAeCBg1GRzD5GJ1ONFBvFxpYFKpULpDKtwNBSpVDudrvdnoF2JF+sN2IAbCbgyALWHw8zI7bmDGXW7eVqvYKQHr8X6jSAM4HpVmaZa8yAbcr2QBlUJUEAAaWy4Pj5cTId9qahZMbppALdzeY7Kp7YUoA6HyhHaIrSYn-pA0+YQepOflgKX3d7a8H2E3Ze3Y6re7r1ePU9bi4LnZYXbqWEkW7apWuIpvur5NtioZntaX7Ln+AH3kBu6gS+maygu4YXj+8HiIBO4BjWk71mhuofr8ZiXD0AKuqo2RBLAahYPI6xcF2MCMd8VpCNQDiEgwSicuq7rFnGeIrn2N7DmJOG0KYGGXO8tAAOZYPxzDACSmlae6wA8EKADsPAAKwcDpADCACcPCVBwZk6SSZmGZUABCckAlRlwsWZlCOCgNRQNc-hdPYjgANZBKohJfMF4iuiInFMo6LQJt4MwAPLImQLSKaF6XIjR2QMF5NjZDUX4zAAct0XAMaoXwFXA9HsXVPSUVwKCKVArTZHYQQNBI1B1AlgI5dlBihdMOjQQFOT8dBnnqKxBwvDIqhCGVYrEro2QiHALQiLA4huMp3TyUyLE9jkK0BOtR4QdtcC7ftsj+BIhJKad0EmGdCxKXAoRINEWVKClSLfe5XBIP9Yg5DIUA1CgCAoHVLQAOrZGtIBmXgpRCiSPAABxQtC-04yALwgAASuN73GK1izYCgeBwLQvTSpMQS0B8WBBEEjBMMwvO8bQvOQgCgxcHAeC0NMaBAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame(
-        [
-            {"team": "Germany", "matchday": 1, "point": 0, "diff": -1},
-            {"team": "Germany", "matchday": 2, "point": 3, "diff": 0},
-            {"team": "Germany", "matchday": 3, "point": 3, "diff": -2},
-            {"team": "Mexico", "matchday": 1, "point": 3, "diff": 1},
-            {"team": "Mexico", "matchday": 2, "point": 6, "diff": 2},
-            {"team": "Mexico", "matchday": 3, "point": 6, "diff": -1},
-            {"team": "South Korea", "matchday": 1, "point": 0, "diff": -1},
-            {"team": "South Korea", "matchday": 2, "point": 0, "diff": -2},
-            {"team": "South Korea", "matchday": 3, "point": 3, "diff": 0},
-            {"team": "Sweden", "matchday": 1, "point": 3, "diff": 1},
-            {"team": "Sweden", "matchday": 2, "point": 3, "diff": 0},
-            {"team": "Sweden", "matchday": 3, "point": 6, "diff": 3},
-        ]
-    )
+        source = pd.DataFrame(
+            [
+                {"team": "Germany", "matchday": 1, "point": 0, "diff": -1},
+                {"team": "Germany", "matchday": 2, "point": 3, "diff": 0},
+                {"team": "Germany", "matchday": 3, "point": 3, "diff": -2},
+                {"team": "Mexico", "matchday": 1, "point": 3, "diff": 1},
+                {"team": "Mexico", "matchday": 2, "point": 6, "diff": 2},
+                {"team": "Mexico", "matchday": 3, "point": 6, "diff": -1},
+                {"team": "South Korea", "matchday": 1, "point": 0, "diff": -1},
+                {"team": "South Korea", "matchday": 2, "point": 0, "diff": -2},
+                {"team": "South Korea", "matchday": 3, "point": 3, "diff": 0},
+                {"team": "Sweden", "matchday": 1, "point": 3, "diff": 1},
+                {"team": "Sweden", "matchday": 2, "point": 3, "diff": 0},
+                {"team": "Sweden", "matchday": 3, "point": 6, "diff": 3},
+            ]
+        )
 
-    color_scale = alt.Scale(
-        domain=["Germany", "Mexico", "South Korea", "Sweden"],
-        range=["#000000", "#127153", "#C91A3C", "#0C71AB"],
-    )
+        color_scale = alt.Scale(
+            domain=["Germany", "Mexico", "South Korea", "Sweden"],
+            range=["#000000", "#127153", "#C91A3C", "#0C71AB"],
+        )
 
-    alt.Chart(source).mark_line().encode(
-        x="matchday:O", y="rank:O", color=alt.Color("team:N", scale=color_scale)
-    ).transform_window(
-        rank="rank()",
-        sort=[
-            alt.SortField("point", order="descending"),
-            alt.SortField("diff", order="descending"),
-        ],
-        groupby=["matchday"],
-    ).properties(title="World Cup 2018: Group F Rankings")
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line().encode(
+            x="matchday:O", y="rank:O", color=alt.Color("team:N", scale=color_scale)
+        ).transform_window(
+            rank="rank()",
+            sort=[
+                alt.SortField("point", order="descending"),
+                alt.SortField("diff", order="descending"),
+            ],
+            groupby=["matchday"],
+        ).properties(title="World Cup 2018: Group F Rankings")
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame(
-                [
-                    {"team": "Germany", "matchday": 1, "point": 0, "diff": -1},
-                    {"team": "Germany", "matchday": 2, "point": 3, "diff": 0},
-                    {"team": "Germany", "matchday": 3, "point": 3, "diff": -2},
-                    {"team": "Mexico", "matchday": 1, "point": 3, "diff": 1},
-                    {"team": "Mexico", "matchday": 2, "point": 6, "diff": 2},
-                    {"team": "Mexico", "matchday": 3, "point": 6, "diff": -1},
-                    {"team": "South Korea", "matchday": 1, "point": 0, "diff": -1},
-                    {"team": "South Korea", "matchday": 2, "point": 0, "diff": -2},
-                    {"team": "South Korea", "matchday": 3, "point": 3, "diff": 0},
-                    {"team": "Sweden", "matchday": 1, "point": 3, "diff": 1},
-                    {"team": "Sweden", "matchday": 2, "point": 3, "diff": 0},
-                    {"team": "Sweden", "matchday": 3, "point": 6, "diff": 3},
-                ]
-            )
+        .. tab-item:: Method syntax
+            :sync: method
 
-            color_scale = alt.Scale(
-                domain=["Germany", "Mexico", "South Korea", "Sweden"],
-                range=["#000000", "#127153", "#C91A3C", "#0C71AB"],
-            )
-
-            alt.Chart(source).mark_line().encode(
-                x="matchday:O", y="rank:O", color=alt.Color("team:N").scale(color_scale)
-            ).transform_window(
-                rank="rank()",
-                sort=[
-                    alt.SortField("point", order="descending"),
-                    alt.SortField("diff", order="descending"),
-                ],
-                groupby=["matchday"],
-            ).properties(title="World Cup 2018: Group F Rankings")
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame(
+                    [
+                        {"team": "Germany", "matchday": 1, "point": 0, "diff": -1},
+                        {"team": "Germany", "matchday": 2, "point": 3, "diff": 0},
+                        {"team": "Germany", "matchday": 3, "point": 3, "diff": -2},
+                        {"team": "Mexico", "matchday": 1, "point": 3, "diff": 1},
+                        {"team": "Mexico", "matchday": 2, "point": 6, "diff": 2},
+                        {"team": "Mexico", "matchday": 3, "point": 6, "diff": -1},
+                        {"team": "South Korea", "matchday": 1, "point": 0, "diff": -1},
+                        {"team": "South Korea", "matchday": 2, "point": 0, "diff": -2},
+                        {"team": "South Korea", "matchday": 3, "point": 3, "diff": 0},
+                        {"team": "Sweden", "matchday": 1, "point": 3, "diff": 1},
+                        {"team": "Sweden", "matchday": 2, "point": 3, "diff": 0},
+                        {"team": "Sweden", "matchday": 3, "point": 6, "diff": 3},
+                    ]
+                )
+
+                color_scale = alt.Scale(
+                    domain=["Germany", "Mexico", "South Korea", "Sweden"],
+                    range=["#000000", "#127153", "#C91A3C", "#0C71AB"],
+                )
+
+                alt.Chart(source).mark_line().encode(
+                    x="matchday:O", y="rank:O", color=alt.Color("team:N").scale(color_scale)
+                ).transform_window(
+                    rank="rank()",
+                    sort=[
+                        alt.SortField("point", order="descending"),
+                        alt.SortField("diff", order="descending"),
+                    ],
+                    groupby=["matchday"],
+                ).properties(title="World Cup 2018: Group F Rankings")
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame(
-                [
-                    {"team": "Germany", "matchday": 1, "point": 0, "diff": -1},
-                    {"team": "Germany", "matchday": 2, "point": 3, "diff": 0},
-                    {"team": "Germany", "matchday": 3, "point": 3, "diff": -2},
-                    {"team": "Mexico", "matchday": 1, "point": 3, "diff": 1},
-                    {"team": "Mexico", "matchday": 2, "point": 6, "diff": 2},
-                    {"team": "Mexico", "matchday": 3, "point": 6, "diff": -1},
-                    {"team": "South Korea", "matchday": 1, "point": 0, "diff": -1},
-                    {"team": "South Korea", "matchday": 2, "point": 0, "diff": -2},
-                    {"team": "South Korea", "matchday": 3, "point": 3, "diff": 0},
-                    {"team": "Sweden", "matchday": 1, "point": 3, "diff": 1},
-                    {"team": "Sweden", "matchday": 2, "point": 3, "diff": 0},
-                    {"team": "Sweden", "matchday": 3, "point": 6, "diff": 3},
-                ]
-            )
+            .. code:: python
 
-            color_scale = alt.Scale(
-                domain=["Germany", "Mexico", "South Korea", "Sweden"],
-                range=["#000000", "#127153", "#C91A3C", "#0C71AB"],
-            )
 
-            alt.Chart(source).mark_line().encode(
-                x="matchday:O", y="rank:O", color=alt.Color("team:N", scale=color_scale)
-            ).transform_window(
-                rank="rank()",
-                sort=[
-                    alt.SortField("point", order="descending"),
-                    alt.SortField("diff", order="descending"),
-                ],
-                groupby=["matchday"],
-            ).properties(title="World Cup 2018: Group F Rankings")
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame(
+                    [
+                        {"team": "Germany", "matchday": 1, "point": 0, "diff": -1},
+                        {"team": "Germany", "matchday": 2, "point": 3, "diff": 0},
+                        {"team": "Germany", "matchday": 3, "point": 3, "diff": -2},
+                        {"team": "Mexico", "matchday": 1, "point": 3, "diff": 1},
+                        {"team": "Mexico", "matchday": 2, "point": 6, "diff": 2},
+                        {"team": "Mexico", "matchday": 3, "point": 6, "diff": -1},
+                        {"team": "South Korea", "matchday": 1, "point": 0, "diff": -1},
+                        {"team": "South Korea", "matchday": 2, "point": 0, "diff": -2},
+                        {"team": "South Korea", "matchday": 3, "point": 3, "diff": 0},
+                        {"team": "Sweden", "matchday": 1, "point": 3, "diff": 1},
+                        {"team": "Sweden", "matchday": 2, "point": 3, "diff": 0},
+                        {"team": "Sweden", "matchday": 3, "point": 6, "diff": 3},
+                    ]
+                )
+
+                color_scale = alt.Scale(
+                    domain=["Germany", "Mexico", "South Korea", "Sweden"],
+                    range=["#000000", "#127153", "#C91A3C", "#0C71AB"],
+                )
+
+                alt.Chart(source).mark_line().encode(
+                    x="matchday:O", y="rank:O", color=alt.Color("team:N", scale=color_scale)
+                ).transform_window(
+                    rank="rank()",
+                    sort=[
+                        alt.SortField("point", order="descending"),
+                        alt.SortField("diff", order="descending"),
+                    ],
+                    groupby=["matchday"],
+                ).properties(title="World Cup 2018: Group F Rankings")
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

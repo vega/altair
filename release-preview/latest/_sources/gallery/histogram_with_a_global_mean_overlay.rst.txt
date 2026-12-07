@@ -12,80 +12,96 @@ Histogram with a Global Mean Overlay
 This example shows a histogram with a global mean overlay.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRbRIxYeTrLgAYUojhQNSg738PV2C3BcHk4Ku9kcAGsgpjplxxDBqCIaujXscUFwABo1ADkAEkALIAEQAQiAAEoXBC0ADmMwAikyulxooKScoAB7uGoAOToWC62mprzIDCZ5LwtERXSZ1LRrzgHUhTBxWDxcEJ5tUWBq5NU2R12CEEtJUgpTs1izlOrsWAMNXZ3L5AuFs3FGppiygCAAXlgGNC4mo8E6AKw9V6msGOEAAahADqw1OwKCBtF6CAmQSCtGUwcbjCYzEbDkFjeYc1egy45to0zQQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    base = alt.Chart(source)
+        base = alt.Chart(source)
 
-    bar = base.mark_bar().encode(
-        x=alt.X('IMDB Rating:Q', bin=True, axis=None),
-        y='count()'
-    )
+        bar = base.mark_bar().encode(
+            x=alt.X('IMDB Rating:Q', bin=True, axis=None),
+            y='count()'
+        )
 
-    rule = base.mark_rule(color='red').encode(
-        x='mean(IMDB Rating):Q',
-        size=alt.value(5)
-    )
+        rule = base.mark_rule(color='red').encode(
+            x='mean(IMDB Rating):Q',
+            size=alt.value(5)
+        )
 
-    bar + rule
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        bar + rule
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            base = alt.Chart(source)
-
-            bar = base.mark_bar().encode(
-                alt.X('IMDB Rating:Q').bin().axis(None),
-                y='count()'
-            )
-
-            rule = base.mark_rule(color='red').encode(
-                x='mean(IMDB Rating):Q',
-                size=alt.value(5)
-            )
-
-            bar + rule
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.movies.url
+
+                base = alt.Chart(source)
+
+                bar = base.mark_bar().encode(
+                    alt.X('IMDB Rating:Q').bin().axis(None),
+                    y='count()'
+                )
+
+                rule = base.mark_rule(color='red').encode(
+                    x='mean(IMDB Rating):Q',
+                    size=alt.value(5)
+                )
+
+                bar + rule
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.movies.url
+            .. code:: python
 
-            base = alt.Chart(source)
 
-            bar = base.mark_bar().encode(
-                x=alt.X('IMDB Rating:Q', bin=True, axis=None),
-                y='count()'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            rule = base.mark_rule(color='red').encode(
-                x='mean(IMDB Rating):Q',
-                size=alt.value(5)
-            )
+                source = data.movies.url
 
-            bar + rule
+                base = alt.Chart(source)
+
+                bar = base.mark_bar().encode(
+                    x=alt.X('IMDB Rating:Q', bin=True, axis=None),
+                    y='count()'
+                )
+
+                rule = base.mark_rule(color='red').encode(
+                    x='mean(IMDB Rating):Q',
+                    size=alt.value(5)
+                )
+
+                bar + rule
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

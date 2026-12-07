@@ -13,75 +13,91 @@ This chart shows the most basic line chart, made from a dataframe with two
 columns.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIPpGZPtytEjHq6eFIGYWcgdIQjlrIAAe8rdcdzmADmWEaPAADBDBt8oNE4KF5B8uAARZQaABicGUBjBAG97msAOQ-ImLX7aQmrIldRo-fpk87jKAIWh08AgACsMLWAF9BoSdlwAMKUdwoRpwvAIrD9VzuADWEVUrLBcvEMGoIkaVLWPwYJKJlO+3zIBtp9KJhJ5q2wKGltCGCFmEQitBxWFdjCYzFdblZruYy2+Yy4cDwbMGQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import numpy as np
-    import pandas as pd
+        import altair as alt
+        import numpy as np
+        import pandas as pd
 
-    x = np.arange(100)
-    source = pd.DataFrame({
-      'x': x,
-      'f(x)': np.sin(x / 5)
-    })
+        x = np.arange(100)
+        source = pd.DataFrame({
+          'x': x,
+          'f(x)': np.sin(x / 5)
+        })
 
-    alt.Chart(source).mark_line().encode(
-        x='x',
-        y='f(x)'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line().encode(
+            x='x',
+            y='f(x)'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            import numpy as np
-            import pandas as pd
+        .. tab-item:: Method syntax
+            :sync: method
 
-            x = np.arange(100)
-            source = pd.DataFrame({
-              'x': x,
-              'f(x)': np.sin(x / 5)
-            })
-
-            alt.Chart(source).mark_line().encode(
-                x='x',
-                y='f(x)'
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import numpy as np
-            import pandas as pd
+                import altair as alt
+                import numpy as np
+                import pandas as pd
 
-            x = np.arange(100)
-            source = pd.DataFrame({
-              'x': x,
-              'f(x)': np.sin(x / 5)
-            })
+                x = np.arange(100)
+                source = pd.DataFrame({
+                  'x': x,
+                  'f(x)': np.sin(x / 5)
+                })
 
-            alt.Chart(source).mark_line().encode(
-                x='x',
-                y='f(x)'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.Chart(source).mark_line().encode(
+                    x='x',
+                    y='f(x)'
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import numpy as np
+                import pandas as pd
+
+                x = np.arange(100)
+                source = pd.DataFrame({
+                  'x': x,
+                  'f(x)': np.sin(x / 5)
+                })
+
+                alt.Chart(source).mark_line().encode(
+                    x='x',
+                    y='f(x)'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

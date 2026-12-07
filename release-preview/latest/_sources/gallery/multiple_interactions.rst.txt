@@ -19,262 +19,278 @@ This example shows how multiple user inputs can be layered onto a chart. The fou
 
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLefEyckzrXACqcKoAESeNV2rwWjw09nesi4eH+2lBYNa2QcKAY3yBGgAYiiLjV9HArgwAN4AcgASgEsEYsCBMVhSTNSRCGQBfHqvDmLOAXBC0ADmn0UpIA4qTdKSAHIAYWIPAA7OKQKSAApiiVquUcJUU0lmV788REeQKRGvUmVGAoBB0HWVIQJWgoOEMiUAIS8MAA1iBpYcsEIyDq-XYA0GEWDFqS-VIsDkwCq48i4A5YzqAdQYHhQ07HOHlQCeQ4dQAJbIHOA6gCyeCgCBganFZqj5MOBmtMF9-sDOoAKpREIE42AAMq1sS0K46gDqshQcdopMRZkR0Rp8m+0sojhQNWccQ+ugaTUoDAATAAGC+6ShYBD8yhoy8Xrr2RxeoJZPm71oIIdCBhezgPAsFfFAeUnZM7CCBtVCzLx5xBSMFjde8gjdPAhENFAgixP8jiYZgIWzBRVQOIQ8CtG16AwrDrj1EBWBAHgr1Y1iQAAfmVABNWRSRAGZlUlahSR0EBmwWSlVGpK4gl4xwojIak4BqYi7FIqSZNpek9S6HRETAiCoCgoJf3UOMkOQ741NIgBJKsATdEByV5AUGKYi8DK4cCDGMlFTL-ecVIk44UC4PCAiEAB5WgsCi1oVWwNwG0Q39IoYUkqxVSpKmc1z+SVOg4taBgeWtAUoC5BZX3EGBqBESzIwAD3RdQuAADRqUlp2yVQhGPWkRQOKAoBmABFUlX1gNQsFUts+QYGoWLY7QWIAKjWgBOLpdBgLxMkA4DQIjZCyAy+zHLy8r+XGptkJAKwbGtJAMt7BAUGkmZJSXTkXkWUBcqgVRGjjEAzKCxElMcIIgZBuANza6I+TcAUgggw09wWnhNoANk23QHBay8eAADl0KB5xenhdFoZRQwyzT13kysqugYGRDgGGqSougEbCq5pJ52hP2ob8aiRiQGChznYY53Q0r6qAGA0qkaTk5TdL+hZwbjIJpfkNcri4ZQhCET9HDpqBGrBWXdYFrAha8nzIP8nXgvu22Ze5606C8pADjEHIPhqa0PqwDKR3Z0G8PMxA3J6REAeEAOhGoOp6DdxFDVobAgiEFO0-oL5EeRvl+S5wXd2oVBqKV7OiBpunw9FI0GVZ+usArh3cmL-nveokWxYVoQldIqtlAAK2yEARVbvVdAlgCO7zgv04T143aCDuhUNrBjdN82iytkLl-tq0naMky3etg1W678-OS4f3q7ja1ZBD97pIywtq9T9OQBjkFMuk0tYgFAH6VQ08YDbgFGXPI74oCIjKmXNGJsbR8y4IvFBPI3DUBqNXH2k5Sr5SgI3emFJ8ogNeMg1GZ8e6hS4HQgeX4nQ1GHqPTK2VcouWuvPEAi9iHXVQbg9e3J8owRsNPJgN9FjfDqLeWgNQaHlzoazV43kFE1E3JIlSnCcpXTLl9SaXBpLZyEDUYSsUuhqMWFwagVA4wNCuFotqcQ1AgS6sDB8KB+Q8iDNYgyoDKD3koF4x8qDro7xpPvM2BJLYyIWMo++6BH61XqrNEKdVIFwEESgrJ2Q-YB1fsHUOX8KG4JABhFAVh6AlhCWE3hoiFigDdNYaSBhoD915smMGuJcjQIMIaRBrw+QRBwtAh2XpYhNQwVg1GEzvTTJqLTchqF+SVMwthAB+E5BUMWAsqZ1AmrJOohguJdhxbIwYKMsIMFbyLKOU06ACAABencDnTPkAkhh8jxA1A+Uck5dAbELA0X874I5XmzVJGsjZdFcgxzsEYqasFZro3DgoM8ABWXQPAsUXhMAE+6diHFwCcbNb4bjVAeOxUSxYTzoibOuDDV5cCmC7xiYfeJmT7mHOOUw32qSpDpO+XWN5DAxXvN5dMwpL8g7v1Kc3LckzPk4hTBcRpoC2GBV1vrAAPvwplOExVly6CAAAZCAGowSHwNIiWXOQBrN7b1ZtgZ0cBaC9AQBMIIQQVmdyCIwQivqHB8l9cwOYrxBhcGAoonoQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    movies = alt.UrlData(
-        data.movies.url,
-        format=alt.DataFormat(parse={'Release Date':'date'})
-    )
-    ratings = ['G', 'NC-17', 'PG', 'PG-13', 'R']
-    genres = ['Action', 'Adventure', 'Black Comedy', 'Comedy',
-           'Concert/Performance', 'Documentary', 'Drama', 'Horror', 'Musical',
-           'Romantic Comedy', 'Thriller/Suspense', 'Western']
+        movies = alt.UrlData(
+            data.movies.url,
+            format=alt.DataFormat(parse={'Release Date':'date'})
+        )
+        ratings = ['G', 'NC-17', 'PG', 'PG-13', 'R']
+        genres = ['Action', 'Adventure', 'Black Comedy', 'Comedy',
+               'Concert/Performance', 'Documentary', 'Drama', 'Horror', 'Musical',
+               'Romantic Comedy', 'Thriller/Suspense', 'Western']
 
-    base = alt.Chart(movies, width=200, height=200).mark_point(filled=True).transform_calculate(
-        Hundred_Million_Production = "datum['Production Budget'] > 100000000.0 ? 100 : 10",
-        Release_Year = "year(datum['Release Date'])"
-    ).transform_filter(
-        alt.datum['IMDB Rating'] > 0
-    ).transform_filter(
-        alt.FieldOneOfPredicate(field='MPAA Rating', oneOf=ratings)
-    ).encode(
-        x=alt.X('Worldwide Gross:Q', scale=alt.Scale(domain=(100000,10**9), clamp=True)),
-        y='IMDB Rating:Q',
-        tooltip='Title:N'
-    )
+        base = alt.Chart(movies, width=200, height=200).mark_point(filled=True).transform_calculate(
+            Hundred_Million_Production = "datum['Production Budget'] > 100000000.0 ? 100 : 10",
+            Release_Year = "year(datum['Release Date'])"
+        ).transform_filter(
+            alt.datum['IMDB Rating'] > 0
+        ).transform_filter(
+            alt.FieldOneOfPredicate(field='MPAA Rating', oneOf=ratings)
+        ).encode(
+            x=alt.X('Worldwide Gross:Q', scale=alt.Scale(domain=(100000,10**9), clamp=True)),
+            y='IMDB Rating:Q',
+            tooltip='Title:N'
+        )
 
-    # A slider filter
-    year_slider = alt.binding_range(min=1969, max=2018, step=1, name='Release Year')
-    slider_selection = alt.selection_point(bind=year_slider, fields=['Release_Year'])
+        # A slider filter
+        year_slider = alt.binding_range(min=1969, max=2018, step=1, name='Release Year')
+        slider_selection = alt.selection_point(bind=year_slider, fields=['Release_Year'])
 
-    filter_year = base.add_params(
-        slider_selection
-    ).transform_filter(
-        slider_selection
-    ).properties(title='Slider Filtering')
+        filter_year = base.add_params(
+            slider_selection
+        ).transform_filter(
+            slider_selection
+        ).properties(title='Slider Filtering')
 
-    # A dropdown filter
-    genre_dropdown = alt.binding_select(options=genres, name='Genre')
-    genre_select = alt.selection_point(fields=['Major Genre'], bind=genre_dropdown)
+        # A dropdown filter
+        genre_dropdown = alt.binding_select(options=genres, name='Genre')
+        genre_select = alt.selection_point(fields=['Major Genre'], bind=genre_dropdown)
 
-    filter_genres = base.add_params(
-        genre_select
-    ).transform_filter(
-        genre_select
-    ).properties(title='Dropdown Filtering')
+        filter_genres = base.add_params(
+            genre_select
+        ).transform_filter(
+            genre_select
+        ).properties(title='Dropdown Filtering')
 
-    #color changing marks
-    rating_radio = alt.binding_radio(options=ratings, name='Rating')
-    rating_select = alt.selection_point(fields=['MPAA Rating'], bind=rating_radio)
+        #color changing marks
+        rating_radio = alt.binding_radio(options=ratings, name='Rating')
+        rating_select = alt.selection_point(fields=['MPAA Rating'], bind=rating_radio)
 
-    rating_color = (
-        alt.when(rating_select)
-        .then(alt.Color('MPAA Rating:N', legend=None))
-        .otherwise(alt.value('lightgray'))
-    )
+        rating_color = (
+            alt.when(rating_select)
+            .then(alt.Color('MPAA Rating:N', legend=None))
+            .otherwise(alt.value('lightgray'))
+        )
 
-    highlight_ratings = base.add_params(
-        rating_select
-    ).encode(
-        color=rating_color
-    ).properties(title='Radio Button Highlighting')
+        highlight_ratings = base.add_params(
+            rating_select
+        ).encode(
+            color=rating_color
+        ).properties(title='Radio Button Highlighting')
 
-    # Boolean selection for format changes
-    input_checkbox = alt.binding_checkbox(name='Big Budget Films ')
-    checkbox_selection = alt.param(bind=input_checkbox)
+        # Boolean selection for format changes
+        input_checkbox = alt.binding_checkbox(name='Big Budget Films ')
+        checkbox_selection = alt.param(bind=input_checkbox)
 
-    size_checkbox = (
-        alt.when(checkbox_selection)
-        .then(alt.Size('Big Budget Film:N', scale=alt.Scale(range=[25, 150])))
-        .otherwise(alt.value(25))
-    )
+        size_checkbox = (
+            alt.when(checkbox_selection)
+            .then(alt.Size('Big Budget Film:N', scale=alt.Scale(range=[25, 150])))
+            .otherwise(alt.value(25))
+        )
 
-    budget_sizing = base.add_params(
-        checkbox_selection
-    ).encode(
-        size=size_checkbox
-    ).properties(title='Checkbox Formatting')
+        budget_sizing = base.add_params(
+            checkbox_selection
+        ).encode(
+            size=size_checkbox
+        ).properties(title='Checkbox Formatting')
 
-    (filter_year | budget_sizing) & (highlight_ratings | filter_genres)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (filter_year | budget_sizing) & (highlight_ratings | filter_genres)
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            movies = alt.UrlData(
-                data.movies.url,
-                format=alt.DataFormat(parse={'Release Date':'date'})
-            )
-            ratings = ['G', 'NC-17', 'PG', 'PG-13', 'R']
-            genres = [
-                'Action', 'Adventure', 'Black Comedy', 'Comedy',
-                'Concert/Performance', 'Documentary', 'Drama', 'Horror', 'Musical',
-                'Romantic Comedy', 'Thriller/Suspense', 'Western'
-            ]
+        .. tab-item:: Method syntax
+            :sync: method
 
-            base = alt.Chart(movies, width=200, height=200).mark_point(filled=True).transform_calculate(
-                Big_Budget_Film = "datum['Production Budget'] > 100000000 ? 'Yes' : 'No'", 
-                Release_Year = "year(datum['Release Date'])",
-            ).transform_filter(
-                alt.datum['IMDB Rating'] > 0
-            ).transform_filter(
-                alt.FieldOneOfPredicate(field='MPAA Rating', oneOf=ratings)
-            ).encode(
-                x=alt.X('Worldwide Gross:Q').scale(domain=(100000,10**9), clamp=True),
-                y='IMDB Rating:Q',
-                tooltip='Title:N'
-            )
-
-            # A slider filter
-            year_slider = alt.binding_range(min=1969, max=2018, step=1, name='Release Year')
-            slider_selection = alt.selection_point(bind=year_slider, fields=['Release_Year'])
-
-            filter_year = base.add_params(
-                slider_selection
-            ).transform_filter(
-                slider_selection
-            ).properties(title='Slider Filtering')
-
-            # A dropdown filter
-            genre_dropdown = alt.binding_select(options=genres, name='Genre')
-            genre_select = alt.selection_point(fields=['Major Genre'], bind=genre_dropdown)
-
-            filter_genres = base.add_params(
-                genre_select
-            ).transform_filter(
-                genre_select
-            ).properties(title='Dropdown Filtering')
-
-            # Color changing marks
-            rating_radio = alt.binding_radio(options=ratings, name='Rating')
-            rating_select = alt.selection_point(fields=['MPAA Rating'], bind=rating_radio)
-
-            rating_color = (
-                alt.when(rating_select)
-                .then(alt.Color('MPAA Rating:N').legend(None))
-                .otherwise(alt.value('lightgray'))
-            )
-
-            highlight_ratings = base.add_params(
-                rating_select
-            ).encode(
-                color=rating_color
-            ).properties(title='Radio Button Highlighting')
-
-            # Boolean selection for format changes
-            input_checkbox = alt.binding_checkbox(name='Big Budget Films ')
-            checkbox_selection = alt.param(bind=input_checkbox)
-
-            size_checkbox = (
-                alt.when(checkbox_selection)
-                .then(alt.Size('Big Budget Film:N').scale(range=[25, 150]))
-                .otherwise(alt.value(25))
-            )
-
-            budget_sizing = base.add_params(
-                checkbox_selection
-            ).encode(
-                size=size_checkbox
-            ).properties(title='Checkbox Formatting')
-
-            (filter_year | budget_sizing) & (highlight_ratings | filter_genres)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                movies = alt.UrlData(
+                    data.movies.url,
+                    format=alt.DataFormat(parse={'Release Date':'date'})
+                )
+                ratings = ['G', 'NC-17', 'PG', 'PG-13', 'R']
+                genres = [
+                    'Action', 'Adventure', 'Black Comedy', 'Comedy',
+                    'Concert/Performance', 'Documentary', 'Drama', 'Horror', 'Musical',
+                    'Romantic Comedy', 'Thriller/Suspense', 'Western'
+                ]
+
+                base = alt.Chart(movies, width=200, height=200).mark_point(filled=True).transform_calculate(
+                    Big_Budget_Film = "datum['Production Budget'] > 100000000 ? 'Yes' : 'No'", 
+                    Release_Year = "year(datum['Release Date'])",
+                ).transform_filter(
+                    alt.datum['IMDB Rating'] > 0
+                ).transform_filter(
+                    alt.FieldOneOfPredicate(field='MPAA Rating', oneOf=ratings)
+                ).encode(
+                    x=alt.X('Worldwide Gross:Q').scale(domain=(100000,10**9), clamp=True),
+                    y='IMDB Rating:Q',
+                    tooltip='Title:N'
+                )
+
+                # A slider filter
+                year_slider = alt.binding_range(min=1969, max=2018, step=1, name='Release Year')
+                slider_selection = alt.selection_point(bind=year_slider, fields=['Release_Year'])
+
+                filter_year = base.add_params(
+                    slider_selection
+                ).transform_filter(
+                    slider_selection
+                ).properties(title='Slider Filtering')
+
+                # A dropdown filter
+                genre_dropdown = alt.binding_select(options=genres, name='Genre')
+                genre_select = alt.selection_point(fields=['Major Genre'], bind=genre_dropdown)
+
+                filter_genres = base.add_params(
+                    genre_select
+                ).transform_filter(
+                    genre_select
+                ).properties(title='Dropdown Filtering')
+
+                # Color changing marks
+                rating_radio = alt.binding_radio(options=ratings, name='Rating')
+                rating_select = alt.selection_point(fields=['MPAA Rating'], bind=rating_radio)
+
+                rating_color = (
+                    alt.when(rating_select)
+                    .then(alt.Color('MPAA Rating:N').legend(None))
+                    .otherwise(alt.value('lightgray'))
+                )
+
+                highlight_ratings = base.add_params(
+                    rating_select
+                ).encode(
+                    color=rating_color
+                ).properties(title='Radio Button Highlighting')
+
+                # Boolean selection for format changes
+                input_checkbox = alt.binding_checkbox(name='Big Budget Films ')
+                checkbox_selection = alt.param(bind=input_checkbox)
+
+                size_checkbox = (
+                    alt.when(checkbox_selection)
+                    .then(alt.Size('Big Budget Film:N').scale(range=[25, 150]))
+                    .otherwise(alt.value(25))
+                )
+
+                budget_sizing = base.add_params(
+                    checkbox_selection
+                ).encode(
+                    size=size_checkbox
+                ).properties(title='Checkbox Formatting')
+
+                (filter_year | budget_sizing) & (highlight_ratings | filter_genres)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            movies = alt.UrlData(
-                data.movies.url,
-                format=alt.DataFormat(parse={'Release Date':'date'})
-            )
-            ratings = ['G', 'NC-17', 'PG', 'PG-13', 'R']
-            genres = ['Action', 'Adventure', 'Black Comedy', 'Comedy',
-                   'Concert/Performance', 'Documentary', 'Drama', 'Horror', 'Musical',
-                   'Romantic Comedy', 'Thriller/Suspense', 'Western']
+            .. code:: python
 
-            base = alt.Chart(movies, width=200, height=200).mark_point(filled=True).transform_calculate(
-                Hundred_Million_Production = "datum['Production Budget'] > 100000000.0 ? 100 : 10",
-                Release_Year = "year(datum['Release Date'])"
-            ).transform_filter(
-                alt.datum['IMDB Rating'] > 0
-            ).transform_filter(
-                alt.FieldOneOfPredicate(field='MPAA Rating', oneOf=ratings)
-            ).encode(
-                x=alt.X('Worldwide Gross:Q', scale=alt.Scale(domain=(100000,10**9), clamp=True)),
-                y='IMDB Rating:Q',
-                tooltip='Title:N'
-            )
 
-            # A slider filter
-            year_slider = alt.binding_range(min=1969, max=2018, step=1, name='Release Year')
-            slider_selection = alt.selection_point(bind=year_slider, fields=['Release_Year'])
+                import altair as alt
+                from altair.datasets import data
 
-            filter_year = base.add_params(
-                slider_selection
-            ).transform_filter(
-                slider_selection
-            ).properties(title='Slider Filtering')
+                movies = alt.UrlData(
+                    data.movies.url,
+                    format=alt.DataFormat(parse={'Release Date':'date'})
+                )
+                ratings = ['G', 'NC-17', 'PG', 'PG-13', 'R']
+                genres = ['Action', 'Adventure', 'Black Comedy', 'Comedy',
+                       'Concert/Performance', 'Documentary', 'Drama', 'Horror', 'Musical',
+                       'Romantic Comedy', 'Thriller/Suspense', 'Western']
 
-            # A dropdown filter
-            genre_dropdown = alt.binding_select(options=genres, name='Genre')
-            genre_select = alt.selection_point(fields=['Major Genre'], bind=genre_dropdown)
+                base = alt.Chart(movies, width=200, height=200).mark_point(filled=True).transform_calculate(
+                    Hundred_Million_Production = "datum['Production Budget'] > 100000000.0 ? 100 : 10",
+                    Release_Year = "year(datum['Release Date'])"
+                ).transform_filter(
+                    alt.datum['IMDB Rating'] > 0
+                ).transform_filter(
+                    alt.FieldOneOfPredicate(field='MPAA Rating', oneOf=ratings)
+                ).encode(
+                    x=alt.X('Worldwide Gross:Q', scale=alt.Scale(domain=(100000,10**9), clamp=True)),
+                    y='IMDB Rating:Q',
+                    tooltip='Title:N'
+                )
 
-            filter_genres = base.add_params(
-                genre_select
-            ).transform_filter(
-                genre_select
-            ).properties(title='Dropdown Filtering')
+                # A slider filter
+                year_slider = alt.binding_range(min=1969, max=2018, step=1, name='Release Year')
+                slider_selection = alt.selection_point(bind=year_slider, fields=['Release_Year'])
 
-            #color changing marks
-            rating_radio = alt.binding_radio(options=ratings, name='Rating')
-            rating_select = alt.selection_point(fields=['MPAA Rating'], bind=rating_radio)
+                filter_year = base.add_params(
+                    slider_selection
+                ).transform_filter(
+                    slider_selection
+                ).properties(title='Slider Filtering')
 
-            rating_color = (
-                alt.when(rating_select)
-                .then(alt.Color('MPAA Rating:N', legend=None))
-                .otherwise(alt.value('lightgray'))
-            )
+                # A dropdown filter
+                genre_dropdown = alt.binding_select(options=genres, name='Genre')
+                genre_select = alt.selection_point(fields=['Major Genre'], bind=genre_dropdown)
 
-            highlight_ratings = base.add_params(
-                rating_select
-            ).encode(
-                color=rating_color
-            ).properties(title='Radio Button Highlighting')
+                filter_genres = base.add_params(
+                    genre_select
+                ).transform_filter(
+                    genre_select
+                ).properties(title='Dropdown Filtering')
 
-            # Boolean selection for format changes
-            input_checkbox = alt.binding_checkbox(name='Big Budget Films ')
-            checkbox_selection = alt.param(bind=input_checkbox)
+                #color changing marks
+                rating_radio = alt.binding_radio(options=ratings, name='Rating')
+                rating_select = alt.selection_point(fields=['MPAA Rating'], bind=rating_radio)
 
-            size_checkbox = (
-                alt.when(checkbox_selection)
-                .then(alt.Size('Big Budget Film:N', scale=alt.Scale(range=[25, 150])))
-                .otherwise(alt.value(25))
-            )
+                rating_color = (
+                    alt.when(rating_select)
+                    .then(alt.Color('MPAA Rating:N', legend=None))
+                    .otherwise(alt.value('lightgray'))
+                )
 
-            budget_sizing = base.add_params(
-                checkbox_selection
-            ).encode(
-                size=size_checkbox
-            ).properties(title='Checkbox Formatting')
+                highlight_ratings = base.add_params(
+                    rating_select
+                ).encode(
+                    color=rating_color
+                ).properties(title='Radio Button Highlighting')
 
-            (filter_year | budget_sizing) & (highlight_ratings | filter_genres)
+                # Boolean selection for format changes
+                input_checkbox = alt.binding_checkbox(name='Big Budget Films ')
+                checkbox_selection = alt.param(bind=input_checkbox)
+
+                size_checkbox = (
+                    alt.when(checkbox_selection)
+                    .then(alt.Size('Big Budget Film:N', scale=alt.Scale(range=[25, 150])))
+                    .otherwise(alt.value(25))
+                )
+
+                budget_sizing = base.add_params(
+                    checkbox_selection
+                ).encode(
+                    size=size_checkbox
+                ).properties(title='Checkbox Formatting')
+
+                (filter_year | budget_sizing) & (highlight_ratings | filter_genres)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

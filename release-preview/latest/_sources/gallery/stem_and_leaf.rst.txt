@@ -12,127 +12,143 @@ Stem and Leaf Plot
 This example shows how to make a stem and leaf plot.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SHdP43DmQtQGLhQLBYISNAAsACZBl9QABxcRYX4oBC0ADmIF+EgBwmUGi+UGicFC8huXAAInjlAAxX4GLCNADeAHIoMojKpZMzFt8uFj-oDaAU3KpGgBWAAMuh4YulEol-S4lhQZDEjVRKEVytVDKgKDg-QAvjC1iBQABlfwIFAo9HQFBYAz7CQgTnKLoEomhBSsh0GZnWeSEvDErA+tkcrnWIH6hSLYg8Wym4Ohn1uroBoNesOs9n+KMxuAKBO2T0hklMFOhIFbCIpNR4WSNRJkBjhv3M3TM9MBk1rUDkrAOuAGVGojHp87UKDWhB0Mup5mbGcouiZyvZrhouDRJAtxq+x3MxUwQwwaK0FALJVCME8PurUAAYWwePH9sdzqErqw7vOqmodBTR2Lgn0odwryrLBFRKABrCIHQADyvL5gNUBA0VoBhuywLoUE7VC1kSSwwlRLBsNHW9OQI01TSERCGGIMUvkVcRzxERpCNWECAA0D2XWc6EWABFY8uNorgURQTkDzE2j5JAJVEN8RoURgWCoAYak1GBXQAkSMJNO01RdJAbc2i0nToO0cSQIATQPPVHUWAA5OSFNNSTrRk5l3I81YlJUtTYPNBAAC9yIVGyPKQlBsPTVyaLWE86C6DCQywCJlGUqBOI8-SwmpOgUFCiKGEhCUWImVL0uwBCsGQvKFK6YrSvIiqWK+bAUBDWghgQWYIgiWh2UyiJGCYZghrcVEhuYZZgMqPk8FoBY0CAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
-    np.random.seed(42)
+        import altair as alt
+        import pandas as pd
+        import numpy as np
+        np.random.seed(42)
 
-    # Generating random data
-    source = pd.DataFrame({'samples': np.random.normal(50, 15, 100).astype(int).astype(str)})
+        # Generating random data
+        source = pd.DataFrame({'samples': np.random.normal(50, 15, 100).astype(int).astype(str)})
 
-    # Splitting stem and leaf
-    source['stem'] = source['samples'].str[:-1]
-    source['leaf'] = source['samples'].str[-1]
+        # Splitting stem and leaf
+        source['stem'] = source['samples'].str[:-1]
+        source['leaf'] = source['samples'].str[-1]
 
-    source = source.sort_values(by=['stem', 'leaf'])
+        source = source.sort_values(by=['stem', 'leaf'])
 
-    # Determining leaf position
-    source['position'] = source.groupby('stem').cumcount().add(1)
+        # Determining leaf position
+        source['position'] = source.groupby('stem').cumcount().add(1)
 
-    # Creating stem and leaf plot
-    alt.Chart(source).mark_text(
-        align='left',
-        baseline='middle',
-        dx=-5
-    ).encode(
-        alt.X('position:Q', title='',
-            axis=alt.Axis(ticks=False, labels=False, grid=False)
-        ),
-        alt.Y('stem:N', title='', axis=alt.Axis(tickSize=0)),
-        text='leaf:N',
-    ).configure_axis(
-        labelFontSize=20
-    ).configure_text(
-        fontSize=20
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # Creating stem and leaf plot
+        alt.Chart(source).mark_text(
+            align='left',
+            baseline='middle',
+            dx=-5
+        ).encode(
+            alt.X('position:Q', title='',
+                axis=alt.Axis(ticks=False, labels=False, grid=False)
+            ),
+            alt.Y('stem:N', title='', axis=alt.Axis(tickSize=0)),
+            text='leaf:N',
+        ).configure_axis(
+            labelFontSize=20
+        ).configure_text(
+            fontSize=20
+        )
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
-            np.random.seed(42)
+    .. tab-set::
 
-            # Generating random data
-            source = pd.DataFrame({'samples': np.random.normal(50, 15, 100).astype(int).astype(str)})
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # Splitting stem and leaf
-            source['stem'] = source['samples'].str[:-1]
-            source['leaf'] = source['samples'].str[-1]
-
-            source = source.sort_values(by=['stem', 'leaf'])
-
-            # Determining leaf position
-            source['position'] = source.groupby('stem').cumcount().add(1)
-
-            # Creating stem and leaf plot
-            alt.Chart(source).mark_text(
-                align='left',
-                baseline='middle',
-                dx=-5
-            ).encode(
-                alt.X('position:Q')
-                    .title('')
-                    .axis(ticks=False, labels=False, grid=False),
-                alt.Y('stem:N')
-                    .title('')
-                    .axis(tickSize=0),
-                text='leaf:N',
-            ).configure_axis(
-                labelFontSize=20
-            ).configure_text(
-                fontSize=20
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+                np.random.seed(42)
 
-        .. code:: python
+                # Generating random data
+                source = pd.DataFrame({'samples': np.random.normal(50, 15, 100).astype(int).astype(str)})
+
+                # Splitting stem and leaf
+                source['stem'] = source['samples'].str[:-1]
+                source['leaf'] = source['samples'].str[-1]
+
+                source = source.sort_values(by=['stem', 'leaf'])
+
+                # Determining leaf position
+                source['position'] = source.groupby('stem').cumcount().add(1)
+
+                # Creating stem and leaf plot
+                alt.Chart(source).mark_text(
+                    align='left',
+                    baseline='middle',
+                    dx=-5
+                ).encode(
+                    alt.X('position:Q')
+                        .title('')
+                        .axis(ticks=False, labels=False, grid=False),
+                    alt.Y('stem:N')
+                        .title('')
+                        .axis(tickSize=0),
+                    text='leaf:N',
+                ).configure_axis(
+                    labelFontSize=20
+                ).configure_text(
+                    fontSize=20
+                )
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
-            np.random.seed(42)
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Generating random data
-            source = pd.DataFrame({'samples': np.random.normal(50, 15, 100).astype(int).astype(str)})
+            .. code:: python
 
-            # Splitting stem and leaf
-            source['stem'] = source['samples'].str[:-1]
-            source['leaf'] = source['samples'].str[-1]
 
-            source = source.sort_values(by=['stem', 'leaf'])
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+                np.random.seed(42)
 
-            # Determining leaf position
-            source['position'] = source.groupby('stem').cumcount().add(1)
+                # Generating random data
+                source = pd.DataFrame({'samples': np.random.normal(50, 15, 100).astype(int).astype(str)})
 
-            # Creating stem and leaf plot
-            alt.Chart(source).mark_text(
-                align='left',
-                baseline='middle',
-                dx=-5
-            ).encode(
-                alt.X('position:Q', title='',
-                    axis=alt.Axis(ticks=False, labels=False, grid=False)
-                ),
-                alt.Y('stem:N', title='', axis=alt.Axis(tickSize=0)),
-                text='leaf:N',
-            ).configure_axis(
-                labelFontSize=20
-            ).configure_text(
-                fontSize=20
-            )
+                # Splitting stem and leaf
+                source['stem'] = source['samples'].str[:-1]
+                source['leaf'] = source['samples'].str[-1]
+
+                source = source.sort_values(by=['stem', 'leaf'])
+
+                # Determining leaf position
+                source['position'] = source.groupby('stem').cumcount().add(1)
+
+                # Creating stem and leaf plot
+                alt.Chart(source).mark_text(
+                    align='left',
+                    baseline='middle',
+                    dx=-5
+                ).encode(
+                    alt.X('position:Q', title='',
+                        axis=alt.Axis(ticks=False, labels=False, grid=False)
+                    ),
+                    alt.Y('stem:N', title='', axis=alt.Axis(tickSize=0)),
+                    text='leaf:N',
+                ).configure_axis(
+                    labelFontSize=20
+                ).configure_text(
+                    fontSize=20
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

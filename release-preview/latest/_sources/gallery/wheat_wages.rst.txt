@@ -15,217 +15,233 @@ the price of wheat, the wages of a mechanic, and the reigning British monarch.
 This is a more polished version of the simpler chart in :ref:`gallery_bar_and_line_with_dual_axis`.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQrsLrXDUdmvqmnCuyhpQWChy+6tCz8q9iyDRIxYIJ1ShYZ7ydZcADClEcKBq3w0XFB4JQXDwcFUXS4KDgBigrWydiCMDUMA6zywNTI4LgQXEQhaAGokXg7FxaY4QMyQABWbppf6A15BZy0RwwShyJhQ2HwxE-ex0SXSjFYnF4glEuAksmqCleFDUi7-EDUVqtV4oFo1GoAQjZHJgN3FdXB6koIAAZN7hM92VwEBIsAAPEAAUhAACYuiAAPwgYg8GYgHhxgBUMZ5IAAnALtKb-hbWtHbQ6ncNXXR3esvb7-ShA8GROGo7GE0mU2m47z8zoi4syC1+4WzYtQyzK1ANKteTVWQGOYykzzp7OUF0wNGB-8eqbAXAZQCgSCwc97I4ANZBQ81VoIQItYDKV86aB46hXrDP3N-7pcOILoiDUg4LFCAAaNTMFycAzAAigB0TBtByG0LQWBCAByihu497Es8LRYboKAIDAV7QqEtA2nyOKwGo1IAF5YNcDAAGJqK8XRjuOdzogAmtBqLPAh2G4VANSMS2YYMOmPHjpB0bQbBDISN08kgPu-yvDApF0EESLKPIZxcAAIj8bH4nYJq8YoYFmgA3jBdLMKmPAAGwAAyeQAvhptlObBrlpu5fK+f5vGBS5bkAOzeX59n-FFjjBTwMVhQltlJc5KVuQAHPFEULGYe5CosOl6bQQSqMGWDyKBtlynCOQ1BVCD6YZPS2ZecA3nAHTUjO1zfs+3mee+Q1flgADqjTNJ5XDubo1D6NIKDDgtMVdbxgFSNQIGQcpLldNtCxaYsjjgvIIrAsJ6L5Del3KDULqqNkz7KAALP4QjRO+K3KGtG1cFtu3ATZvGHTlcGIdxfFcIJzB1MoADmsiiadmlleB2DKNVtVBDwkK4z1N41RhL02O9zDAGN-2rQg60MJtmNPfjGFBNGxPgqT7PUmQADylrWgwxDRror3U8AACi0t5TweU7udCxWEgt6OMeN1iiqcBSlAvN3pNI003TOJAftEMKeoXBQcwM7whjRXwxBSnMIy6n2VCiNkI7nvW-xrsltaHuNdbbGPqo0EunYboelQMwAHIAaoWBoxINQJ3QWB0fq1L4rQaMMEo0ReOR75I5QjOJCY3GmsrICq0ExqhrkTBa+Kqr6w9TdhgigvC28smfboRLUQAyggzEMLmI90CgY-rSnLSM2oZEAebIF++ituho78OIyW0Z71CAAqvfQRK1mJ4KpWmg1vE1Ieci8m1+nk3VvJPTmbPv4T3+43zTmOZG5P2AStHuLdMb-C4Ega4YgcgyAkg0JolBp7eV0GCBAKNKA2k+t5KBiwqy0AfCjTEwIcJ4VIigJemcMK6BRogIQlE3pwBaKCKu74GGNAFgzJmC1ox8l0EIG4mhaDsU4tneyRCSFkKCHEGQdRWqfmNlqWgHhLrURvosTG2AmxwFoL0BAEwghBEvsCIIjAmDMBMQ4YMJjXKmkGFwfqtBphoCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    from altair.datasets import data
+        import altair as alt
+        import pandas as pd
+        from altair.datasets import data
 
 
-    base_wheat = alt.Chart(data.wheat.url).transform_calculate(year_end="+datum.year + 5")
+        base_wheat = alt.Chart(data.wheat.url).transform_calculate(year_end="+datum.year + 5")
 
-    base_monarchs = alt.Chart(data.monarchs.url).transform_calculate(
-        offset="((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95",
-        off2="((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95",
-        y="95",
-        x="+datum.start + (+datum.end - +datum.start)/2",
-    )
+        base_monarchs = alt.Chart(data.monarchs.url).transform_calculate(
+            offset="((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95",
+            off2="((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95",
+            y="95",
+            x="+datum.start + (+datum.end - +datum.start)/2",
+        )
 
-    bars = base_wheat.mark_bar(fill="#aaa", stroke="#999").encode(
-        x=alt.X("year:Q", bin="binned", axis=alt.Axis(format="d", tickCount=5)).scale(
-            zero=False
-        ),
-        y=alt.Y("wheat:Q", axis=alt.Axis(zindex=1)),
-        x2=alt.X2("year_end"),
-    )
+        bars = base_wheat.mark_bar(fill="#aaa", stroke="#999").encode(
+            x=alt.X("year:Q", bin="binned", axis=alt.Axis(format="d", tickCount=5)).scale(
+                zero=False
+            ),
+            y=alt.Y("wheat:Q", axis=alt.Axis(zindex=1)),
+            x2=alt.X2("year_end"),
+        )
 
-    section_data = pd.DataFrame(
-        [
-            {"year": 1600},
-            {"year": 1650},
-            {"year": 1700},
-            {"year": 1750},
-            {"year": 1800},
-        ]
-    )
+        section_data = pd.DataFrame(
+            [
+                {"year": 1600},
+                {"year": 1650},
+                {"year": 1700},
+                {"year": 1750},
+                {"year": 1800},
+            ]
+        )
 
-    section_line = (
-        alt.Chart(section_data)
-        .mark_rule(stroke="#000", strokeWidth=0.6, opacity=0.7)
-        .encode(x=alt.X("year"))
-    )
+        section_line = (
+            alt.Chart(section_data)
+            .mark_rule(stroke="#000", strokeWidth=0.6, opacity=0.7)
+            .encode(x=alt.X("year"))
+        )
 
-    area = base_wheat.mark_area(color="#a4cedb", opacity=0.7).encode(
-        x=alt.X("year:Q"), y=alt.Y("wages:Q")
-    )
+        area = base_wheat.mark_area(color="#a4cedb", opacity=0.7).encode(
+            x=alt.X("year:Q"), y=alt.Y("wages:Q")
+        )
 
-    area_line_1 = area.mark_line(color="#000", opacity=0.7)
-    area_line_2 = area.mark_line(yOffset=-2, color="#EE8182")
+        area_line_1 = area.mark_line(color="#000", opacity=0.7)
+        area_line_2 = area.mark_line(yOffset=-2, color="#EE8182")
 
-    top_bars = base_monarchs.mark_bar(stroke="#000").encode(
-        x=alt.X("start:Q"),
-        x2=alt.X2("end"),
-        y=alt.Y("y:Q"),
-        y2=alt.Y2("offset"),
-        fill=alt.Fill(
-            "commonwealth:N", legend=None, scale=alt.Scale(range=["black", "white"])
-        ),
-    )
+        top_bars = base_monarchs.mark_bar(stroke="#000").encode(
+            x=alt.X("start:Q"),
+            x2=alt.X2("end"),
+            y=alt.Y("y:Q"),
+            y2=alt.Y2("offset"),
+            fill=alt.Fill(
+                "commonwealth:N", legend=None, scale=alt.Scale(range=["black", "white"])
+            ),
+        )
 
-    top_text = base_monarchs.mark_text(yOffset=14, fontSize=9, fontStyle="italic").encode(
-        x=alt.X("x:Q"), y=alt.Y("off2:Q"), text=alt.Text("name:N")
-    )
+        top_text = base_monarchs.mark_text(yOffset=14, fontSize=9, fontStyle="italic").encode(
+            x=alt.X("x:Q"), y=alt.Y("off2:Q"), text=alt.Text("name:N")
+        )
 
-    (
-        (bars + section_line + area + area_line_1 + area_line_2 + top_bars + top_text)
-        .properties(width=900, height=400)
-        .configure_axis(title=None, gridColor="white", gridOpacity=0.25, domain=False)
-        .configure_view(stroke="transparent")
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (
+            (bars + section_line + area + area_line_1 + area_line_2 + top_bars + top_text)
+            .properties(width=900, height=400)
+            .configure_axis(title=None, gridColor="white", gridOpacity=0.25, domain=False)
+            .configure_view(stroke="transparent")
+        )
 
 
-            import altair as alt
-            import pandas as pd
-            from altair.datasets import data
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
 
 
-            base_wheat = alt.Chart(data.wheat.url).transform_calculate(year_end="+datum.year + 5")
-
-            base_monarchs = alt.Chart(data.monarchs.url).transform_calculate(
-                offset="((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95",
-                off2="((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95",
-                y="95",
-                x="+datum.start + (+datum.end - +datum.start)/2",
-            )
-
-            bars = base_wheat.mark_bar(fill="#aaa", stroke="#999").encode(
-                alt.X("year:Q").bin("binned").axis(format="d", tickCount=5).scale(zero=False),
-                alt.Y("wheat:Q").axis(zindex=1),
-                alt.X2("year_end"),
-            )
-
-            section_data = pd.DataFrame(
-                [
-                    {"year": 1600},
-                    {"year": 1650},
-                    {"year": 1700},
-                    {"year": 1750},
-                    {"year": 1800},
-                ]
-            )
-
-            section_line = (
-                alt.Chart(section_data)
-                .mark_rule(stroke="#000", strokeWidth=0.6, opacity=0.7)
-                .encode(alt.X("year"))
-            )
-
-            area = base_wheat.mark_area(color="#a4cedb", opacity=0.7).encode(
-                alt.X("year:Q"), alt.Y("wages:Q")
-            )
-
-            area_line_1 = area.mark_line(color="#000", opacity=0.7)
-            area_line_2 = area.mark_line(yOffset=-2, color="#EE8182")
-
-            top_bars = base_monarchs.mark_bar(stroke="#000").encode(
-                alt.X("start:Q"),
-                alt.X2("end"),
-                alt.Y("y:Q"),
-                alt.Y2("offset"),
-                alt.Fill("commonwealth:N").legend(None).scale(range=["black", "white"]),
-            )
-
-            top_text = base_monarchs.mark_text(yOffset=14, fontSize=9, fontStyle="italic").encode(
-                alt.X("x:Q"), alt.Y("off2:Q"), alt.Text("name:N")
-            )
-
-            (
-                (bars + section_line + area + area_line_1 + area_line_2 + top_bars + top_text)
-                .properties(width=900, height=400)
-                .configure_axis(title=None, gridColor="white", gridOpacity=0.25, domain=False)
-                .configure_view(stroke="transparent")
-            )
+                import altair as alt
+                import pandas as pd
+                from altair.datasets import data
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                base_wheat = alt.Chart(data.wheat.url).transform_calculate(year_end="+datum.year + 5")
 
-        .. code:: python
+                base_monarchs = alt.Chart(data.monarchs.url).transform_calculate(
+                    offset="((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95",
+                    off2="((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95",
+                    y="95",
+                    x="+datum.start + (+datum.end - +datum.start)/2",
+                )
+
+                bars = base_wheat.mark_bar(fill="#aaa", stroke="#999").encode(
+                    alt.X("year:Q").bin("binned").axis(format="d", tickCount=5).scale(zero=False),
+                    alt.Y("wheat:Q").axis(zindex=1),
+                    alt.X2("year_end"),
+                )
+
+                section_data = pd.DataFrame(
+                    [
+                        {"year": 1600},
+                        {"year": 1650},
+                        {"year": 1700},
+                        {"year": 1750},
+                        {"year": 1800},
+                    ]
+                )
+
+                section_line = (
+                    alt.Chart(section_data)
+                    .mark_rule(stroke="#000", strokeWidth=0.6, opacity=0.7)
+                    .encode(alt.X("year"))
+                )
+
+                area = base_wheat.mark_area(color="#a4cedb", opacity=0.7).encode(
+                    alt.X("year:Q"), alt.Y("wages:Q")
+                )
+
+                area_line_1 = area.mark_line(color="#000", opacity=0.7)
+                area_line_2 = area.mark_line(yOffset=-2, color="#EE8182")
+
+                top_bars = base_monarchs.mark_bar(stroke="#000").encode(
+                    alt.X("start:Q"),
+                    alt.X2("end"),
+                    alt.Y("y:Q"),
+                    alt.Y2("offset"),
+                    alt.Fill("commonwealth:N").legend(None).scale(range=["black", "white"]),
+                )
+
+                top_text = base_monarchs.mark_text(yOffset=14, fontSize=9, fontStyle="italic").encode(
+                    alt.X("x:Q"), alt.Y("off2:Q"), alt.Text("name:N")
+                )
+
+                (
+                    (bars + section_line + area + area_line_1 + area_line_2 + top_bars + top_text)
+                    .properties(width=900, height=400)
+                    .configure_axis(title=None, gridColor="white", gridOpacity=0.25, domain=False)
+                    .configure_view(stroke="transparent")
+                )
 
 
-            import altair as alt
-            import pandas as pd
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
 
 
-            base_wheat = alt.Chart(data.wheat.url).transform_calculate(year_end="+datum.year + 5")
+                import altair as alt
+                import pandas as pd
+                from altair.datasets import data
 
-            base_monarchs = alt.Chart(data.monarchs.url).transform_calculate(
-                offset="((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95",
-                off2="((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95",
-                y="95",
-                x="+datum.start + (+datum.end - +datum.start)/2",
-            )
 
-            bars = base_wheat.mark_bar(fill="#aaa", stroke="#999").encode(
-                x=alt.X("year:Q", bin="binned", axis=alt.Axis(format="d", tickCount=5)).scale(
-                    zero=False
-                ),
-                y=alt.Y("wheat:Q", axis=alt.Axis(zindex=1)),
-                x2=alt.X2("year_end"),
-            )
+                base_wheat = alt.Chart(data.wheat.url).transform_calculate(year_end="+datum.year + 5")
 
-            section_data = pd.DataFrame(
-                [
-                    {"year": 1600},
-                    {"year": 1650},
-                    {"year": 1700},
-                    {"year": 1750},
-                    {"year": 1800},
-                ]
-            )
+                base_monarchs = alt.Chart(data.monarchs.url).transform_calculate(
+                    offset="((!datum.commonwealth && datum.index % 2) ? -1: 1) * 2 + 95",
+                    off2="((!datum.commonwealth && datum.index % 2) ? -1: 1) + 95",
+                    y="95",
+                    x="+datum.start + (+datum.end - +datum.start)/2",
+                )
 
-            section_line = (
-                alt.Chart(section_data)
-                .mark_rule(stroke="#000", strokeWidth=0.6, opacity=0.7)
-                .encode(x=alt.X("year"))
-            )
+                bars = base_wheat.mark_bar(fill="#aaa", stroke="#999").encode(
+                    x=alt.X("year:Q", bin="binned", axis=alt.Axis(format="d", tickCount=5)).scale(
+                        zero=False
+                    ),
+                    y=alt.Y("wheat:Q", axis=alt.Axis(zindex=1)),
+                    x2=alt.X2("year_end"),
+                )
 
-            area = base_wheat.mark_area(color="#a4cedb", opacity=0.7).encode(
-                x=alt.X("year:Q"), y=alt.Y("wages:Q")
-            )
+                section_data = pd.DataFrame(
+                    [
+                        {"year": 1600},
+                        {"year": 1650},
+                        {"year": 1700},
+                        {"year": 1750},
+                        {"year": 1800},
+                    ]
+                )
 
-            area_line_1 = area.mark_line(color="#000", opacity=0.7)
-            area_line_2 = area.mark_line(yOffset=-2, color="#EE8182")
+                section_line = (
+                    alt.Chart(section_data)
+                    .mark_rule(stroke="#000", strokeWidth=0.6, opacity=0.7)
+                    .encode(x=alt.X("year"))
+                )
 
-            top_bars = base_monarchs.mark_bar(stroke="#000").encode(
-                x=alt.X("start:Q"),
-                x2=alt.X2("end"),
-                y=alt.Y("y:Q"),
-                y2=alt.Y2("offset"),
-                fill=alt.Fill(
-                    "commonwealth:N", legend=None, scale=alt.Scale(range=["black", "white"])
-                ),
-            )
+                area = base_wheat.mark_area(color="#a4cedb", opacity=0.7).encode(
+                    x=alt.X("year:Q"), y=alt.Y("wages:Q")
+                )
 
-            top_text = base_monarchs.mark_text(yOffset=14, fontSize=9, fontStyle="italic").encode(
-                x=alt.X("x:Q"), y=alt.Y("off2:Q"), text=alt.Text("name:N")
-            )
+                area_line_1 = area.mark_line(color="#000", opacity=0.7)
+                area_line_2 = area.mark_line(yOffset=-2, color="#EE8182")
 
-            (
-                (bars + section_line + area + area_line_1 + area_line_2 + top_bars + top_text)
-                .properties(width=900, height=400)
-                .configure_axis(title=None, gridColor="white", gridOpacity=0.25, domain=False)
-                .configure_view(stroke="transparent")
-            )
+                top_bars = base_monarchs.mark_bar(stroke="#000").encode(
+                    x=alt.X("start:Q"),
+                    x2=alt.X2("end"),
+                    y=alt.Y("y:Q"),
+                    y2=alt.Y2("offset"),
+                    fill=alt.Fill(
+                        "commonwealth:N", legend=None, scale=alt.Scale(range=["black", "white"])
+                    ),
+                )
+
+                top_text = base_monarchs.mark_text(yOffset=14, fontSize=9, fontStyle="italic").encode(
+                    x=alt.X("x:Q"), y=alt.Y("off2:Q"), text=alt.Text("name:N")
+                )
+
+                (
+                    (bars + section_line + area + area_line_1 + area_line_2 + top_bars + top_text)
+                    .properties(width=900, height=400)
+                    .configure_axis(title=None, gridColor="white", gridOpacity=0.25, domain=False)
+                    .configure_view(stroke="transparent")
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

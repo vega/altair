@@ -12,58 +12,73 @@ Line Chart with Logarithmic Scale
 How to make a line chart on a `Logarithmic scale <https://en.wikipedia.org/wiki/Logarithmic_scale>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxZEV4oBB0aYvRbrLgAYUojhQNSg738XXsjgA1kFVAhaFhplxxDBqCIartXgsAB4MADkZCwjhmAHkKdpiSSyAxwQBNGoUqB4Ow1MTUTxYLoUpGwNTYlBkMQtVTUADm3WZPVe2BQeDgtF6CAmQSCtGUdiwesYTGYeocmL1zDmr0GXDgeFoIKAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.population()
+        source = data.population()
 
-    alt.Chart(source).mark_line().encode(
-        x='year:O',
-        y=alt.Y(
-            'sum(people)',
-            scale=alt.Scale(type="log")  # Here the scale is applied
+        alt.Chart(source).mark_line().encode(
+            x='year:O',
+            y=alt.Y(
+                'sum(people)',
+                scale=alt.Scale(type="log")  # Here the scale is applied
+            )
         )
-    )
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.population()
-
-            alt.Chart(source).mark_line().encode(
-                x='year:O',
-                y=alt.Y('sum(people)').scale(type="log")
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.population()
 
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.population()
-
-            alt.Chart(source).mark_line().encode(
-                x='year:O',
-                y=alt.Y(
-                    'sum(people)',
-                    scale=alt.Scale(type="log")  # Here the scale is applied
+                alt.Chart(source).mark_line().encode(
+                    x='year:O',
+                    y=alt.Y('sum(people)').scale(type="log")
                 )
-            )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.population()
+
+                alt.Chart(source).mark_line().encode(
+                    x='year:O',
+                    y=alt.Y(
+                        'sum(people)',
+                        scale=alt.Scale(type="log")  # Here the scale is applied
+                    )
+                )
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

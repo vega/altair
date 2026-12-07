@@ -12,57 +12,73 @@ Line Chart with Point Markers
 This chart shows a simple line chart with points marking each value.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xei3WXAAwpRHCgalB3v4uvZHACgqoELQsDUshiUAwACpwPBYJHiGDUEQ1XavBYADwYAHJvlgZviGdpqTSyIykIh-DMAIrszmvcmqbKMqBkOyxVQzAByDM5PVe2BQeDgtF6CAmQSCtGUdiwesYTGYeocGL1zDmr0GXCJtBBQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    alt.Chart(source).mark_line(point=True).encode(
-        x='date:T',
-        y='price:Q',
-        color='symbol:N'
-    )# No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line(point=True).encode(
+            x='date:T',
+            y='price:Q',
+            color='symbol:N'
+        )# No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.stocks()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_line(point=True).encode(
-                x='date:T',
-                y='price:Q',
-                color='symbol:N'
-            )
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.stocks()
+                source = data.stocks()
 
-            alt.Chart(source).mark_line(point=True).encode(
-                x='date:T',
-                y='price:Q',
-                color='symbol:N'
-            )# No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                alt.Chart(source).mark_line(point=True).encode(
+                    x='date:T',
+                    y='price:Q',
+                    color='symbol:N'
+                )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.stocks()
+
+                alt.Chart(source).mark_line(point=True).encode(
+                    x='date:T',
+                    y='price:Q',
+                    color='symbol:N'
+                )# No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

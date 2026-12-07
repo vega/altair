@@ -13,117 +13,132 @@ This chart creates one facet per natural disaster and shows the cumulative numbe
 Note the use of different predicates to filter based on both a list and a range.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGq7uRihYOBQaa7BYwGx4Oy0KBBKD3LBCeQKADkABEDngAOaUFDI3TIgCiSEaWDsCBgeJAhMcVHwygA1lhKciAGKqaxCZFmUHHFBcADClBpNTheA+WC6XBQcAMUFa2TsQVaCHUgJqPNe6y4LJkqiEAHlaFh9a0AArYNwwC5YGrKgJCBiE2goBAoMiUujG1oMcGqSHQ2HwoRdXQaxZanX2gBKBkxWHNCPJ1ttuodyIAmlhHJSZbQ4wwFDwAJwABhLugATGWSyYeq9JdLZfK4IqGhJqHV1a9XjBIR0LggEkERBdKFBHVBITVUVmqFAupTMRikNEyAWnS63VyQKB+Wpe14ASBe3Z+y6EtBISBqBMZ6O5KuQATna6yDzJfl6UFVAgjdMuOI4IiDUIBhgsWoABo1BmWZwDMACKlKbqoWAMAAcp6krKAAHu4toKhcjqciGYG8lw6bQSeZ6Dlgw6zmOCFIa6KHoZh2ikVq-I2Nk0HPpuZAzGhlIoXGEisUadaLJKSAHGIOQyMCpENE0lCcGW7HdoslBYAg2IoAwPAAKwlu+XCtMo-goF2mkgOZlkMBGFnXNZNmLBur6CXipGvMhqEYUaGmuYscI5D6EJQjCIUAkIgVBSA2nKCIcAOeoXAABJZklNReNEASVFINDJciUAaDkwnKLlqgsnQKAAMpuixyKumo5LIpJmkka5vkpXyAAqzE2t5iwAth+kovyfaHjRx5GHg6wKSAj5umI14TG4UD-ICzK-iAVBYCAVZUMe4goGK7omLFQUGDAhWOmSQhCChyKkZ1Nm+v644VqZRA2EOOF4WuTUSKI4iSLiujYY6v4iGIwPOm1PLYKdcC0L0CATEEQS0Modi0UEjBMMwmMOL+mPMHMmolFwcB4LQIJAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.disasters()
-    columns_sorted = ['Drought', 'Epidemic', 'Earthquake', 'Flood']
+        source = data.disasters()
+        columns_sorted = ['Drought', 'Epidemic', 'Earthquake', 'Flood']
 
-    alt.Chart(source).transform_filter(
-        alt.FieldOneOfPredicate(field='Entity', oneOf=columns_sorted), 
-        alt.FieldRangePredicate(field='Year', range=[1900, 2000])
-    ).transform_window(
-        cumulative_deaths='sum(Deaths)', groupby=['Entity'] # Calculate cumulative sum of Deaths by Entity
-    ).mark_line().encode( 
-        alt.X('Year:Q', title=None, axis=alt.Axis(format='d')),
-        alt.Y('cumulative_deaths:Q', title=None),
-        alt.Color('Entity:N', legend=None)
-    ).properties(
-        width=300,
-        height=150
-    ).facet(
-        facet=alt.Facet(
-            'Entity:N',
-            title=None,
-            sort=columns_sorted,
-            header=alt.Header(labelAnchor='start', labelFontStyle='italic')
-        ),
-        title=alt.Title(
-            text=['Cumulative casualties by type of disaster', 'in the 20th century'],
-            anchor='middle'
-        ),
-        columns=2
-    ).resolve_axis(y='independent', x='independent')
+        alt.Chart(source).transform_filter(
+            alt.FieldOneOfPredicate(field='Entity', oneOf=columns_sorted), 
+            alt.FieldRangePredicate(field='Year', range=[1900, 2000])
+        ).transform_window(
+            cumulative_deaths='sum(Deaths)', groupby=['Entity'] # Calculate cumulative sum of Deaths by Entity
+        ).mark_line().encode( 
+            alt.X('Year:Q', title=None, axis=alt.Axis(format='d')),
+            alt.Y('cumulative_deaths:Q', title=None),
+            alt.Color('Entity:N', legend=None)
+        ).properties(
+            width=300,
+            height=150
+        ).facet(
+            facet=alt.Facet(
+                'Entity:N',
+                title=None,
+                sort=columns_sorted,
+                header=alt.Header(labelAnchor='start', labelFontStyle='italic')
+            ),
+            title=alt.Title(
+                text=['Cumulative casualties by type of disaster', 'in the 20th century'],
+                anchor='middle'
+            ),
+            columns=2
+        ).resolve_axis(y='independent', x='independent')
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.disasters()
-            columns_sorted = ['Drought', 'Epidemic', 'Earthquake', 'Flood']
-
-            alt.Chart(source).transform_filter(
-                alt.FieldOneOfPredicate(field='Entity', oneOf=columns_sorted), 
-                alt.FieldRangePredicate(field='Year', range=[1900, 2000])
-            ).transform_window(
-                cumulative_deaths='sum(Deaths)', groupby=['Entity'] # Calculate cumulative sum of Deaths by Entity
-            ).mark_line().encode( 
-                alt.X('Year:Q', title=None).axis(format='d'),
-                alt.Y('cumulative_deaths:Q', title=None),
-                alt.Color('Entity:N', legend=None)
-            ).properties(
-                width=300,
-                height=150
-            ).facet(
-                facet=alt.Facet(
-                    'Entity:N',
-                    title=None,
-                    sort=columns_sorted,
-                    header=alt.Header(labelAnchor='start', labelFontStyle='italic')
-                ),
-                title=alt.Title(
-                    text=['Cumulative casualties by type of disaster', 'in the 20th century'],
-                    anchor='middle'
-                ),
-                columns=2
-            ).resolve_axis(y='independent', x='independent')
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.disasters()
-            columns_sorted = ['Drought', 'Epidemic', 'Earthquake', 'Flood']
+                source = data.disasters()
+                columns_sorted = ['Drought', 'Epidemic', 'Earthquake', 'Flood']
 
-            alt.Chart(source).transform_filter(
-                alt.FieldOneOfPredicate(field='Entity', oneOf=columns_sorted), 
-                alt.FieldRangePredicate(field='Year', range=[1900, 2000])
-            ).transform_window(
-                cumulative_deaths='sum(Deaths)', groupby=['Entity'] # Calculate cumulative sum of Deaths by Entity
-            ).mark_line().encode( 
-                alt.X('Year:Q', title=None, axis=alt.Axis(format='d')),
-                alt.Y('cumulative_deaths:Q', title=None),
-                alt.Color('Entity:N', legend=None)
-            ).properties(
-                width=300,
-                height=150
-            ).facet(
-                facet=alt.Facet(
-                    'Entity:N',
-                    title=None,
-                    sort=columns_sorted,
-                    header=alt.Header(labelAnchor='start', labelFontStyle='italic')
-                ),
-                title=alt.Title(
-                    text=['Cumulative casualties by type of disaster', 'in the 20th century'],
-                    anchor='middle'
-                ),
-                columns=2
-            ).resolve_axis(y='independent', x='independent')
+                alt.Chart(source).transform_filter(
+                    alt.FieldOneOfPredicate(field='Entity', oneOf=columns_sorted), 
+                    alt.FieldRangePredicate(field='Year', range=[1900, 2000])
+                ).transform_window(
+                    cumulative_deaths='sum(Deaths)', groupby=['Entity'] # Calculate cumulative sum of Deaths by Entity
+                ).mark_line().encode( 
+                    alt.X('Year:Q', title=None).axis(format='d'),
+                    alt.Y('cumulative_deaths:Q', title=None),
+                    alt.Color('Entity:N', legend=None)
+                ).properties(
+                    width=300,
+                    height=150
+                ).facet(
+                    facet=alt.Facet(
+                        'Entity:N',
+                        title=None,
+                        sort=columns_sorted,
+                        header=alt.Header(labelAnchor='start', labelFontStyle='italic')
+                    ),
+                    title=alt.Title(
+                        text=['Cumulative casualties by type of disaster', 'in the 20th century'],
+                        anchor='middle'
+                    ),
+                    columns=2
+                ).resolve_axis(y='independent', x='independent')
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.disasters()
+                columns_sorted = ['Drought', 'Epidemic', 'Earthquake', 'Flood']
+
+                alt.Chart(source).transform_filter(
+                    alt.FieldOneOfPredicate(field='Entity', oneOf=columns_sorted), 
+                    alt.FieldRangePredicate(field='Year', range=[1900, 2000])
+                ).transform_window(
+                    cumulative_deaths='sum(Deaths)', groupby=['Entity'] # Calculate cumulative sum of Deaths by Entity
+                ).mark_line().encode( 
+                    alt.X('Year:Q', title=None, axis=alt.Axis(format='d')),
+                    alt.Y('cumulative_deaths:Q', title=None),
+                    alt.Color('Entity:N', legend=None)
+                ).properties(
+                    width=300,
+                    height=150
+                ).facet(
+                    facet=alt.Facet(
+                        'Entity:N',
+                        title=None,
+                        sort=columns_sorted,
+                        header=alt.Header(labelAnchor='start', labelFontStyle='italic')
+                    ),
+                    title=alt.Title(
+                        text=['Cumulative casualties by type of disaster', 'in the 20th century'],
+                        anchor='middle'
+                    ),
+                    columns=2
+                ).resolve_axis(y='independent', x='independent')
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

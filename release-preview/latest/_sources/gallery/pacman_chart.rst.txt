@@ -14,53 +14,69 @@ This could also be made using
 ``alt.Chart(source).mark_arc(color = "gold", theta = (5/8)*np.pi, theta2 = (19/8)*np.pi,radius=100)``.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyzALoZBClNWqquB5YgPUuQhFCSrlZM6BhZVqgD61HgoSKHyKgBG1ABuWAKgEGBoaAhG1HAoIPaO1KnKSEjyuenOAIJFABQA7ghCVAzMAGZ4AcwAlKloAAKFSFx+AWgizSCBVR0AXGggcyDpSJnZ+kZkIMpytEiz84vLG+qacBtyaui7c+dcAMKUDiiTdg4A1oEOMFUwNplNAOY2ISdLjib4iKqXeZzKhYDQMa4AFUosOUABFlChDFUqgBWcAgAAcHRAACoQNsuEgEB0uLA1FgqgA5OhYDraSFQmEaABM8PUXCRKO56MxBmxPAAnPiiaTyQMqWyOfM4MpXHgoHyUFwAEqqhDqkVYngABmNNLpqgZzNorPZUK6UOwmLgtG6CDGgUCtGUBiwnsYTGYnvsCFonuYMyh-S4cDwtEmaCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import numpy as np
-    import altair as alt
+        import numpy as np
+        import altair as alt
 
-    alt.Chart().mark_arc(color="gold").encode(
-        theta=alt.datum((5 / 8) * np.pi, scale=None),
-        theta2=alt.datum((19 / 8) * np.pi),
-        radius=alt.datum(100, scale=None),
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart().mark_arc(color="gold").encode(
+            theta=alt.datum((5 / 8) * np.pi, scale=None),
+            theta2=alt.datum((19 / 8) * np.pi),
+            radius=alt.datum(100, scale=None),
+        )
 
 
+    .. tab-set::
 
-            import numpy as np
-            import altair as alt
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart().mark_arc(color="gold").encode(
-                theta=alt.ThetaDatum((5 / 8) * np.pi).scale(None),
-                theta2=alt.Theta2Datum((19 / 8) * np.pi),
-                radius=alt.RadiusDatum(100).scale(None),
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import numpy as np
-            import altair as alt
+                import numpy as np
+                import altair as alt
 
-            alt.Chart().mark_arc(color="gold").encode(
-                theta=alt.datum((5 / 8) * np.pi, scale=None),
-                theta2=alt.datum((19 / 8) * np.pi),
-                radius=alt.datum(100, scale=None),
-            )
+                alt.Chart().mark_arc(color="gold").encode(
+                    theta=alt.ThetaDatum((5 / 8) * np.pi).scale(None),
+                    theta2=alt.Theta2Datum((19 / 8) * np.pi),
+                    radius=alt.RadiusDatum(100).scale(None),
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import numpy as np
+                import altair as alt
+
+                alt.Chart().mark_arc(color="gold").encode(
+                    theta=alt.datum((5 / 8) * np.pi, scale=None),
+                    theta2=alt.datum((19 / 8) * np.pi),
+                    radius=alt.datum(100, scale=None),
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

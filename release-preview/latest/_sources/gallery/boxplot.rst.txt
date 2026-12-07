@@ -15,57 +15,73 @@ which represents the convention of extending the whiskers
 to the furthest points within 1.5 * IQR from the first and third quartile.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxZEV4oBB0Lh4OCqF6LdZcADClEcKBqUHe-i69kcAGsgrEAB6eagIrDYlDiFAMADkdgQtGIDmxZNR4hg1BENV2rwW2PJygA5lgZgB5MnaNnssjksTUTx8gCKZJFPVe2BQoNovQQEyCQVoyjsWE1jCYzE1DipmuYc1egy4cDwtGmaCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.population.url
+        source = data.population.url
 
-    alt.Chart(source).mark_boxplot(extent='min-max').encode(
-        x='age:O',
-        y='people:Q'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_boxplot(extent='min-max').encode(
+            x='age:O',
+            y='people:Q'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.population.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_boxplot(extent='min-max').encode(
-                x='age:O',
-                y='people:Q'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.population.url
+
+                alt.Chart(source).mark_boxplot(extent='min-max').encode(
+                    x='age:O',
+                    y='people:Q'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.population.url
+            .. code:: python
 
-            alt.Chart(source).mark_boxplot(extent='min-max').encode(
-                x='age:O',
-                y='people:Q'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.population.url
+
+                alt.Chart(source).mark_boxplot(extent='min-max').encode(
+                    x='age:O',
+                    y='people:Q'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -12,60 +12,76 @@ Simple Stacked Area Chart
 This example shows how to make a simple stacked area chart.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlwI1HXKIIBLAwFCIaQoMjTF6LdZcADClEcKBqUHe-i69kcAGsgo4sMpplxxDBqCIartXgsAB4tMgEuAzAAqOkpVLILVo1yCAHNxFg4Bc-rQZgBFVlUxak1TZFpovAfLAzAByAlePVe2BQCtovQQEyCQVoyjsWENjCYzENDgQtENzDmr0GXDgeFo0KAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.iowa_electricity()
+        source = data.iowa_electricity()
 
-    alt.Chart(source).mark_area().encode(
-        x="year:T",
-        y="net_generation:Q",
-        color="source:N"
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_area().encode(
+            x="year:T",
+            y="net_generation:Q",
+            color="source:N"
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.iowa_electricity()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_area().encode(
-                x="year:T",
-                y="net_generation:Q",
-                color="source:N"
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.iowa_electricity()
+
+                alt.Chart(source).mark_area().encode(
+                    x="year:T",
+                    y="net_generation:Q",
+                    color="source:N"
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.iowa_electricity()
+            .. code:: python
 
-            alt.Chart(source).mark_area().encode(
-                x="year:T",
-                y="net_generation:Q",
-                color="source:N"
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.iowa_electricity()
+
+                alt.Chart(source).mark_area().encode(
+                    x="year:T",
+                    y="net_generation:Q",
+                    color="source:N"
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

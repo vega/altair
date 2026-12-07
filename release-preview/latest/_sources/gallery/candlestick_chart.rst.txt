@@ -15,129 +15,144 @@ in the summer of 2009. The thick bar represents the opening and closing prices,
 while the thin bar shows intraday high and low prices; if the index closed higher on a given day, the bars are colored green rather than red.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzUlKowaYvRbUMS0IIwVTUK4QmzZeQ1XavBbrLh1SjiGrMb54Oy-MEgAA8TBxeMh0MSPWRiy4VExqLiajwWCxwAADAA2ACcAA4AExCbpU6kgX50uANK41BlMlnMYDKLA8Dh8gCsQqRIGFC2iRiw8lRAGFKI4UDUoO9-F0uOIYNQRIiRccUFwABo1ADk3ywMwAKh7tU7RcoAB7uGqtbIOFAMD0AUjsYDjQg9ui80QClVoAHNVFgGMQACyqwNO2kIFB5z0AEQu+oQ9D5bLZXID2k1rztULgDFB4ghUJhXeymp6mrgHX1TF1V3sjgA1kEJ1Xrbb7SyO4tUQBNT1QuozACKAc31PLlZZHoACoh-CegzTYGoWQAvLAHBgAMTUVy67adO58p6lAINmlBHveixjq8upwPIM5YHOcCLrB0w2lI66OiKO6en2tAQX+p7Olw25AR65JXARo7Agsy76gA1CAsHjtceBwLQvQIBMQRBLQyh2FgPGMEwzA8Q4DY8cwcyvIMXATrQQJAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.ohlc()
+        source = data.ohlc()
 
-    open_close_color = (
-        alt.when("datum.open <= datum.close")
-        .then(alt.value("#06982d"))
-        .otherwise(alt.value("#ae1325"))
-    )
+        open_close_color = (
+            alt.when("datum.open <= datum.close")
+            .then(alt.value("#06982d"))
+            .otherwise(alt.value("#ae1325"))
+        )
 
-    base = alt.Chart(source).encode(
-        alt.X('date:T',
-              axis=alt.Axis(
-                  format='%m/%d', 
-                  labelAngle=-45, 
-                  title='Date in 2009'
-              )
-        ),
-        color=open_close_color
-    )
+        base = alt.Chart(source).encode(
+            alt.X('date:T',
+                  axis=alt.Axis(
+                      format='%m/%d', 
+                      labelAngle=-45, 
+                      title='Date in 2009'
+                  )
+            ),
+            color=open_close_color
+        )
 
-    rule = base.mark_rule().encode(
-        alt.Y(
-            'low:Q',
-            title='Price',
-            scale=alt.Scale(zero=False),
-        ),
-        alt.Y2('high:Q')
-    )
+        rule = base.mark_rule().encode(
+            alt.Y(
+                'low:Q',
+                title='Price',
+                scale=alt.Scale(zero=False),
+            ),
+            alt.Y2('high:Q')
+        )
 
-    bar = base.mark_bar().encode(
-        alt.Y('open:Q'),
-        alt.Y2('close:Q')
-    )
+        bar = base.mark_bar().encode(
+            alt.Y('open:Q'),
+            alt.Y2('close:Q')
+        )
 
-    rule + bar
+        rule + bar
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.ohlc()
-
-            open_close_color = (
-                alt.when("datum.open <= datum.close")
-                .then(alt.value("#06982d"))
-                .otherwise(alt.value("#ae1325"))
-            )
-            base = alt.Chart(source).encode(
-                alt.X('date:T')
-                    .axis(format='%m/%d', labelAngle=-45)
-                    .title('Date in 2009'),
-                color=open_close_color
-            )
-
-            rule = base.mark_rule().encode(
-                alt.Y('low:Q')
-                    .title('Price')
-                    .scale(zero=False),
-                alt.Y2('high:Q')
-            )
-
-            bar = base.mark_bar().encode(
-                alt.Y('open:Q'),
-                alt.Y2('close:Q')
-            )
-
-            rule + bar
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.ohlc()
+
+                open_close_color = (
+                    alt.when("datum.open <= datum.close")
+                    .then(alt.value("#06982d"))
+                    .otherwise(alt.value("#ae1325"))
+                )
+                base = alt.Chart(source).encode(
+                    alt.X('date:T')
+                        .axis(format='%m/%d', labelAngle=-45)
+                        .title('Date in 2009'),
+                    color=open_close_color
+                )
+
+                rule = base.mark_rule().encode(
+                    alt.Y('low:Q')
+                        .title('Price')
+                        .scale(zero=False),
+                    alt.Y2('high:Q')
+                )
+
+                bar = base.mark_bar().encode(
+                    alt.Y('open:Q'),
+                    alt.Y2('close:Q')
+                )
+
+                rule + bar
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.ohlc()
+            .. code:: python
 
-            open_close_color = (
-                alt.when("datum.open <= datum.close")
-                .then(alt.value("#06982d"))
-                .otherwise(alt.value("#ae1325"))
-            )
 
-            base = alt.Chart(source).encode(
-                alt.X('date:T',
-                      axis=alt.Axis(
-                          format='%m/%d', 
-                          labelAngle=-45, 
-                          title='Date in 2009'
-                      )
-                ),
-                color=open_close_color
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            rule = base.mark_rule().encode(
-                alt.Y(
-                    'low:Q',
-                    title='Price',
-                    scale=alt.Scale(zero=False),
-                ),
-                alt.Y2('high:Q')
-            )
+                source = data.ohlc()
 
-            bar = base.mark_bar().encode(
-                alt.Y('open:Q'),
-                alt.Y2('close:Q')
-            )
+                open_close_color = (
+                    alt.when("datum.open <= datum.close")
+                    .then(alt.value("#06982d"))
+                    .otherwise(alt.value("#ae1325"))
+                )
 
-            rule + bar
+                base = alt.Chart(source).encode(
+                    alt.X('date:T',
+                          axis=alt.Axis(
+                              format='%m/%d', 
+                              labelAngle=-45, 
+                              title='Date in 2009'
+                          )
+                    ),
+                    color=open_close_color
+                )
+
+                rule = base.mark_rule().encode(
+                    alt.Y(
+                        'low:Q',
+                        title='Price',
+                        scale=alt.Scale(zero=False),
+                    ),
+                    alt.Y2('high:Q')
+                )
+
+                bar = base.mark_bar().encode(
+                    alt.Y('open:Q'),
+                    alt.Y2('close:Q')
+                )
+
+                rule + bar
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

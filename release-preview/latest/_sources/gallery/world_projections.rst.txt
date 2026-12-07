@@ -13,117 +13,133 @@ This example shows a map of the countries of the world.
 Use the dropdown menu to compare projections. For more details on the `project` arguments, see the API of `altair.Projection <https://altair-viz.github.io/user_guide/generated/core/altair.Projection.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vLrXFZZQa1YC54bA1R4aLh1bKqIRBPgABjsXGBql0AHIYKFaChELJUT1dgsELQIiggkIDkghNQ6vQmN9okS3LQAOZBK6qLAwFA1aioBB0KAMBQE14sNTRLBwYzaEWvFSqCVSgCqUGUOllixUAC8MmFKGoAKL4NSVbBqmWizXKHV2PWG-CNdwaLHqy0LZgY2gIGBGvAms2ut0euje32OqDOlCBy3MXB+1QGxxUaOi2MO7BcgzMjqOFNy5m0Q4hmB5zV2SUwC7ZUvu2hAuCGpOUfgWoP3GjMhtISjemssCOSrDUTvFHsl1sx7EGKAJKVYACyFarcAErxMujr5YYqIACgcAFaclD8+h4kX6Bt2IJIA9Hk9fdRcC-KOw1OJqPBYFpxxs5Sg6EAGQkBgiRJMkKSpGl8Veb4AGF9RyGooHefxdAaJpKAYABWOE4V0SgsAQZlKBQThcK6exHAAayCZkhygfUxBqDUFlaBBAm3VQiJIkcyFRCdRQjA4qK-VFeNREUKJvahDy5Zi3RAFAyDEBhviwAAPG8amfK9pNk486C4TcsB6V4KOUIQYR0qBtMcF9r1vLkT1MxZsBQYFaF6BAJiCIJjN8xgmGYXyHCJXzmDmGCSi4OA8FoaY0CAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = alt.topo_feature(data.world_110m.url, 'countries')
+        source = alt.topo_feature(data.world_110m.url, 'countries')
 
-    input_dropdown = alt.binding_select(options=[
-        "albers",
-        "albersUsa",
-        "azimuthalEqualArea",
-        "azimuthalEquidistant",
-        "conicEqualArea",
-        "conicEquidistant",
-        "equalEarth",
-        "equirectangular",
-        "gnomonic",
-        "mercator",
-        "naturalEarth1",
-        "orthographic",
-        "stereographic",
-        "transverseMercator"
-    ], name='Projection ')
-    param_projection = alt.param(value="equalEarth", bind=input_dropdown)
+        input_dropdown = alt.binding_select(options=[
+            "albers",
+            "albersUsa",
+            "azimuthalEqualArea",
+            "azimuthalEquidistant",
+            "conicEqualArea",
+            "conicEquidistant",
+            "equalEarth",
+            "equirectangular",
+            "gnomonic",
+            "mercator",
+            "naturalEarth1",
+            "orthographic",
+            "stereographic",
+            "transverseMercator"
+        ], name='Projection ')
+        param_projection = alt.param(value="equalEarth", bind=input_dropdown)
 
-    alt.Chart(source, width=500, height=300).mark_geoshape(
-        fill='lightgray',
-        stroke='gray'
-    ).project(
-        type=alt.expr(param_projection.name)
-    ).add_params(param_projection)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source, width=500, height=300).mark_geoshape(
+            fill='lightgray',
+            stroke='gray'
+        ).project(
+            type=alt.expr(param_projection.name)
+        ).add_params(param_projection)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = alt.topo_feature(data.world_110m.url, 'countries')
+        .. tab-item:: Method syntax
+            :sync: method
 
-            input_dropdown = alt.binding_select(options=[
-                "albers",
-                "albersUsa",
-                "azimuthalEqualArea",
-                "azimuthalEquidistant",
-                "conicEqualArea",
-                "conicEquidistant",
-                "equalEarth",
-                "equirectangular",
-                "gnomonic",
-                "mercator",
-                "naturalEarth1",
-                "orthographic",
-                "stereographic",
-                "transverseMercator"
-            ], name='Projection ')
-            param_projection = alt.param(value="equalEarth", bind=input_dropdown)
-
-            alt.Chart(source, width=500, height=300).mark_geoshape(
-                fill='lightgray',
-                stroke='gray'
-            ).project(
-                type=alt.expr(param_projection.name)
-            ).add_params(param_projection)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = alt.topo_feature(data.world_110m.url, 'countries')
+
+                input_dropdown = alt.binding_select(options=[
+                    "albers",
+                    "albersUsa",
+                    "azimuthalEqualArea",
+                    "azimuthalEquidistant",
+                    "conicEqualArea",
+                    "conicEquidistant",
+                    "equalEarth",
+                    "equirectangular",
+                    "gnomonic",
+                    "mercator",
+                    "naturalEarth1",
+                    "orthographic",
+                    "stereographic",
+                    "transverseMercator"
+                ], name='Projection ')
+                param_projection = alt.param(value="equalEarth", bind=input_dropdown)
+
+                alt.Chart(source, width=500, height=300).mark_geoshape(
+                    fill='lightgray',
+                    stroke='gray'
+                ).project(
+                    type=alt.expr(param_projection.name)
+                ).add_params(param_projection)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = alt.topo_feature(data.world_110m.url, 'countries')
+            .. code:: python
 
-            input_dropdown = alt.binding_select(options=[
-                "albers",
-                "albersUsa",
-                "azimuthalEqualArea",
-                "azimuthalEquidistant",
-                "conicEqualArea",
-                "conicEquidistant",
-                "equalEarth",
-                "equirectangular",
-                "gnomonic",
-                "mercator",
-                "naturalEarth1",
-                "orthographic",
-                "stereographic",
-                "transverseMercator"
-            ], name='Projection ')
-            param_projection = alt.param(value="equalEarth", bind=input_dropdown)
 
-            alt.Chart(source, width=500, height=300).mark_geoshape(
-                fill='lightgray',
-                stroke='gray'
-            ).project(
-                type=alt.expr(param_projection.name)
-            ).add_params(param_projection)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                import altair as alt
+                from altair.datasets import data
+
+                source = alt.topo_feature(data.world_110m.url, 'countries')
+
+                input_dropdown = alt.binding_select(options=[
+                    "albers",
+                    "albersUsa",
+                    "azimuthalEqualArea",
+                    "azimuthalEquidistant",
+                    "conicEqualArea",
+                    "conicEquidistant",
+                    "equalEarth",
+                    "equirectangular",
+                    "gnomonic",
+                    "mercator",
+                    "naturalEarth1",
+                    "orthographic",
+                    "stereographic",
+                    "transverseMercator"
+                ], name='Projection ')
+                param_projection = alt.param(value="equalEarth", bind=input_dropdown)
+
+                alt.Chart(source, width=500, height=300).mark_geoshape(
+                    fill='lightgray',
+                    stroke='gray'
+                ).project(
+                    type=alt.expr(param_projection.name)
+                ).add_params(param_projection)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

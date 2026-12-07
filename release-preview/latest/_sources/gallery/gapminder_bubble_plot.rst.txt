@@ -14,56 +14,72 @@ health and income for 187 countries in the world (modified from an example
 in Lisa Charlotte Rost's blog post `'One Chart, Twelve Charting Libraries' <http://lisacharlotterost.github.io/2016/05/17/one-chart-code/>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlwA5sV2BASLBwIKULDrShBIEwQ5YLh4OCqF6LdZcADClEcKBqUHe-i69kcAGsgtIPqosNMuOJYSIartXgs0QANGoAchhcJmAEV2YTYGoqSgyGIGOzVNRfvztIymWiAJoc8GQ3n8riCyk1ABeIOoDAAYmorl1ZUzFlAELrxVkIl4UAg6Gq5T1XtgUIjaL0EBMgkFaMo7Fg-YwmMw-Q4gX7mHNXoMuHA8LRpmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.gapminder_health_income.url
+        source = data.gapminder_health_income.url
 
-    alt.Chart(source).mark_circle().encode(
-        alt.X('income:Q', scale=alt.Scale(type='log')),
-        alt.Y('health:Q', scale=alt.Scale(zero=False)),
-        size='population:Q'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_circle().encode(
+            alt.X('income:Q', scale=alt.Scale(type='log')),
+            alt.Y('health:Q', scale=alt.Scale(zero=False)),
+            size='population:Q'
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.gapminder_health_income.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X('income:Q').scale(type='log'),
-                alt.Y('health:Q').scale(zero=False),
-                size='population:Q'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.gapminder_health_income.url
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X('income:Q').scale(type='log'),
+                    alt.Y('health:Q').scale(zero=False),
+                    size='population:Q'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.gapminder_health_income.url
+            .. code:: python
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X('income:Q', scale=alt.Scale(type='log')),
-                alt.Y('health:Q', scale=alt.Scale(zero=False)),
-                size='population:Q'
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.gapminder_health_income.url
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X('income:Q', scale=alt.Scale(type='log')),
+                    alt.Y('health:Q', scale=alt.Scale(zero=False)),
+                    size='population:Q'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

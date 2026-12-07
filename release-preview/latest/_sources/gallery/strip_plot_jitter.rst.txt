@@ -18,101 +18,117 @@ on the left side using normally distributed and on the right side using
 uniformally distributed jitter.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRYAc2UeCgUAQBiCACsECgUFg4PJ1lwAMKURwoGpQd7+XQoJGqLAMADkADlsg5AmRhO4UIhomEsEIQIjkaiKV17I4ANZBaQfMn4hAAL3JAA4+eIYNQRDVdq8FmQWgBZZTw7IgADi4mwMypOhVqoAHi0AJIagAiACEQAAlC4IWhgmYARVNqsWZAA8q1WlcUC0uSi4F6fb6QArVNkGBjMTZsjUKVqdWiDbQjVTeVwyWDxEIajTaFgeq8+cyDFBWrThWoYB0LlhlTGQKBs6jW-rIdDYfRw6iQA0qGsQPbqObiBqOmS0TXaHXaWbXsO4C0oDgcjViAAmABU8bBNTgBiEh2mXS6h4VUBqR4AClbD+eJFebwIq6CFnhaAg9ZwHYCJIhG8gQlCMJwhuXBLiuwGNqozZeCi7Yxl24g9iiID-oBtKcmBqJrosG6Uu+l52NMFJmnKUiKm2JELBiACaaYZrq2a5vmyjmu4pZ0BWtFcEgBxiDk-zob6JIoGSlIAKoAUBdiqAybhQMyCCsiiHIbjRP5mjUkEDjBRFogAPrhSkNhufJEDYCRBLAahtgGQYhpSboiGIEjiCgvJmtgKBArQvSAZMQS0ModhYEEQSMEwzBxQ4bpxcwcyvIMXBwP+0xoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    gaussian_jitter = alt.Chart(source, title='Normally distributed jitter').mark_circle(size=8).encode(
-        y="Major Genre:N",
-        x="IMDB Rating:Q",
-        yOffset="jitter:Q",
-        color=alt.Color('Major Genre:N', legend=None)
-    ).transform_calculate(
-        # Generate Gaussian jitter with a Box-Muller transform
-        jitter="sqrt(-2*log(random()))*cos(2*PI*random())"
-    )
+        gaussian_jitter = alt.Chart(source, title='Normally distributed jitter').mark_circle(size=8).encode(
+            y="Major Genre:N",
+            x="IMDB Rating:Q",
+            yOffset="jitter:Q",
+            color=alt.Color('Major Genre:N', legend=None)
+        ).transform_calculate(
+            # Generate Gaussian jitter with a Box-Muller transform
+            jitter="sqrt(-2*log(random()))*cos(2*PI*random())"
+        )
 
-    uniform_jitter = gaussian_jitter.transform_calculate(
-        # Generate uniform jitter
-        jitter='random()'
-    ).encode(
-        y=alt.Y('Major Genre:N', axis=None)
-    ).properties(
-        title='Uniformly distributed jitter'
-    )
+        uniform_jitter = gaussian_jitter.transform_calculate(
+            # Generate uniform jitter
+            jitter='random()'
+        ).encode(
+            y=alt.Y('Major Genre:N', axis=None)
+        ).properties(
+            title='Uniformly distributed jitter'
+        )
 
-    (gaussian_jitter | uniform_jitter).resolve_scale(yOffset='independent')
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (gaussian_jitter | uniform_jitter).resolve_scale(yOffset='independent')
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            gaussian_jitter = alt.Chart(source, title='Normally distributed jitter').mark_circle(size=8).encode(
-                y="Major Genre:N",
-                x="IMDB Rating:Q",
-                yOffset="jitter:Q",
-                color=alt.Color('Major Genre:N').legend(None)
-            ).transform_calculate(
-                # Generate Gaussian jitter with a Box-Muller transform
-                jitter="sqrt(-2*log(random()))*cos(2*PI*random())"
-            )
-
-            uniform_jitter = gaussian_jitter.transform_calculate(
-                # Generate uniform jitter
-                jitter='random()'
-            ).encode(
-                alt.Y('Major Genre:N').axis(None)
-            ).properties(
-                title='Uniformly distributed jitter'
-            )
-
-            (gaussian_jitter | uniform_jitter).resolve_scale(yOffset='independent')
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.movies.url
+
+                gaussian_jitter = alt.Chart(source, title='Normally distributed jitter').mark_circle(size=8).encode(
+                    y="Major Genre:N",
+                    x="IMDB Rating:Q",
+                    yOffset="jitter:Q",
+                    color=alt.Color('Major Genre:N').legend(None)
+                ).transform_calculate(
+                    # Generate Gaussian jitter with a Box-Muller transform
+                    jitter="sqrt(-2*log(random()))*cos(2*PI*random())"
+                )
+
+                uniform_jitter = gaussian_jitter.transform_calculate(
+                    # Generate uniform jitter
+                    jitter='random()'
+                ).encode(
+                    alt.Y('Major Genre:N').axis(None)
+                ).properties(
+                    title='Uniformly distributed jitter'
+                )
+
+                (gaussian_jitter | uniform_jitter).resolve_scale(yOffset='independent')
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.movies.url
+            .. code:: python
 
-            gaussian_jitter = alt.Chart(source, title='Normally distributed jitter').mark_circle(size=8).encode(
-                y="Major Genre:N",
-                x="IMDB Rating:Q",
-                yOffset="jitter:Q",
-                color=alt.Color('Major Genre:N', legend=None)
-            ).transform_calculate(
-                # Generate Gaussian jitter with a Box-Muller transform
-                jitter="sqrt(-2*log(random()))*cos(2*PI*random())"
-            )
 
-            uniform_jitter = gaussian_jitter.transform_calculate(
-                # Generate uniform jitter
-                jitter='random()'
-            ).encode(
-                y=alt.Y('Major Genre:N', axis=None)
-            ).properties(
-                title='Uniformly distributed jitter'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            (gaussian_jitter | uniform_jitter).resolve_scale(yOffset='independent')
+                source = data.movies.url
+
+                gaussian_jitter = alt.Chart(source, title='Normally distributed jitter').mark_circle(size=8).encode(
+                    y="Major Genre:N",
+                    x="IMDB Rating:Q",
+                    yOffset="jitter:Q",
+                    color=alt.Color('Major Genre:N', legend=None)
+                ).transform_calculate(
+                    # Generate Gaussian jitter with a Box-Muller transform
+                    jitter="sqrt(-2*log(random()))*cos(2*PI*random())"
+                )
+
+                uniform_jitter = gaussian_jitter.transform_calculate(
+                    # Generate uniform jitter
+                    jitter='random()'
+                ).encode(
+                    y=alt.Y('Major Genre:N', axis=None)
+                ).properties(
+                    title='Uniformly distributed jitter'
+                )
+
+                (gaussian_jitter | uniform_jitter).resolve_scale(yOffset='independent')
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

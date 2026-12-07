@@ -12,95 +12,111 @@ Layered Histogram
 This example shows how to use opacity to make a layered histogram in Altair.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWYWcpYgSEIraxtbIGoahOd76serp4Ug+kZk109Id+9ccOZC1AZcKBYLBCRoAFgATINPqAAOLiLA-FAIWgAcxAABFlBpPlBonBQvJDlwsRoAGI-AxYRoAb0+axAAHIACqINQgOqMxZfH4Sf5cWgFNyqRoABl0oq4AA5dDxRfL+tp6WsWWzVCAAEJcnm-fmCuDCxrECGy2Xy0WK5WrVUIdkAYW1tHGvL+AP1ho4uhNIDlCs+AF9oQyLlw7ZR3ChGni8ASsP0uCheVAukKIinVKCrYobezOboc+qtfnWbb1Q7rEqGcGoBEGApGQBRAAeYg84hQjPzAFksJYY1gqbQO7YGfGSgBrCKJdyNLPUMzSFBkBiSz1ZxIogDKC5RqJXn3j4hg1BEs6raxDAA1Goye33sIOUIsAIqM+Mb2iNNxNj9QBi+y1z1WEMAE0b2PPAhwWN9AQ0GBx0aAA5Og40rICQztZwChvZtWzydtFkQt8D0+bAUBjWghgQWYIgiWhlCpWjGCYZhaLcFFaOYZZg0qb5IIWNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import pandas as pd
-    import altair as alt
-    import numpy as np
-    np.random.seed(42)
+        import pandas as pd
+        import altair as alt
+        import numpy as np
+        np.random.seed(42)
 
-    # Generating Data
-    source = pd.DataFrame({
-        'Trial A': np.random.normal(0, 0.8, 1000),
-        'Trial B': np.random.normal(-2, 1, 1000),
-        'Trial C': np.random.normal(3, 2, 1000)
-    })
+        # Generating Data
+        source = pd.DataFrame({
+            'Trial A': np.random.normal(0, 0.8, 1000),
+            'Trial B': np.random.normal(-2, 1, 1000),
+            'Trial C': np.random.normal(3, 2, 1000)
+        })
 
-    alt.Chart(source).transform_fold(
-        ['Trial A', 'Trial B', 'Trial C'],
-        as_=['Experiment', 'Measurement']
-    ).mark_bar(
-        opacity=0.3,
-        binSpacing=0
-    ).encode(
-        alt.X('Measurement:Q', bin=alt.Bin(maxbins=100)),
-        alt.Y('count()', stack=None),
-        alt.Color('Experiment:N')
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_fold(
+            ['Trial A', 'Trial B', 'Trial C'],
+            as_=['Experiment', 'Measurement']
+        ).mark_bar(
+            opacity=0.3,
+            binSpacing=0
+        ).encode(
+            alt.X('Measurement:Q', bin=alt.Bin(maxbins=100)),
+            alt.Y('count()', stack=None),
+            alt.Color('Experiment:N')
+        )
 
 
-            import pandas as pd
-            import altair as alt
-            import numpy as np
-            np.random.seed(42)
+    .. tab-set::
 
-            # Generating Data
-            source = pd.DataFrame({
-                'Trial A': np.random.normal(0, 0.8, 1000),
-                'Trial B': np.random.normal(-2, 1, 1000),
-                'Trial C': np.random.normal(3, 2, 1000)
-            })
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).transform_fold(
-                ['Trial A', 'Trial B', 'Trial C'],
-                as_=['Experiment', 'Measurement']
-            ).mark_bar(
-                opacity=0.3,
-                binSpacing=0
-            ).encode(
-                alt.X('Measurement:Q').bin(maxbins=100),
-                alt.Y('count()').stack(None),
-                alt.Color('Experiment:N')
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import pandas as pd
+                import altair as alt
+                import numpy as np
+                np.random.seed(42)
 
-        .. code:: python
+                # Generating Data
+                source = pd.DataFrame({
+                    'Trial A': np.random.normal(0, 0.8, 1000),
+                    'Trial B': np.random.normal(-2, 1, 1000),
+                    'Trial C': np.random.normal(3, 2, 1000)
+                })
+
+                alt.Chart(source).transform_fold(
+                    ['Trial A', 'Trial B', 'Trial C'],
+                    as_=['Experiment', 'Measurement']
+                ).mark_bar(
+                    opacity=0.3,
+                    binSpacing=0
+                ).encode(
+                    alt.X('Measurement:Q').bin(maxbins=100),
+                    alt.Y('count()').stack(None),
+                    alt.Color('Experiment:N')
+                )
 
 
-            import pandas as pd
-            import altair as alt
-            import numpy as np
-            np.random.seed(42)
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Generating Data
-            source = pd.DataFrame({
-                'Trial A': np.random.normal(0, 0.8, 1000),
-                'Trial B': np.random.normal(-2, 1, 1000),
-                'Trial C': np.random.normal(3, 2, 1000)
-            })
+            .. code:: python
 
-            alt.Chart(source).transform_fold(
-                ['Trial A', 'Trial B', 'Trial C'],
-                as_=['Experiment', 'Measurement']
-            ).mark_bar(
-                opacity=0.3,
-                binSpacing=0
-            ).encode(
-                alt.X('Measurement:Q', bin=alt.Bin(maxbins=100)),
-                alt.Y('count()', stack=None),
-                alt.Color('Experiment:N')
-            )
+
+                import pandas as pd
+                import altair as alt
+                import numpy as np
+                np.random.seed(42)
+
+                # Generating Data
+                source = pd.DataFrame({
+                    'Trial A': np.random.normal(0, 0.8, 1000),
+                    'Trial B': np.random.normal(-2, 1, 1000),
+                    'Trial C': np.random.normal(3, 2, 1000)
+                })
+
+                alt.Chart(source).transform_fold(
+                    ['Trial A', 'Trial B', 'Trial C'],
+                    as_=['Experiment', 'Measurement']
+                ).mark_bar(
+                    opacity=0.3,
+                    binSpacing=0
+                ).encode(
+                    alt.X('Measurement:Q', bin=alt.Bin(maxbins=100)),
+                    alt.Y('count()', stack=None),
+                    alt.Color('Experiment:N')
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

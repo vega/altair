@@ -12,96 +12,112 @@ Layered chart with Dual-Axis
 This example shows how to create a second independent y axis.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaYvRbRIxYeTrLgAYUojhQNSg738XS44hg1BENV2rwWiIAGjUAOTOWhUGrfLCzAAqlJxKAQAKwNQAcnRGcSQD0BY5QfJYVd7I4ANZBEXKGrUfTSFBkBgABi4HF0+NU2QYlOAAFYAOyVAAsZqRrNxUgJXIFr0RAE0qcoEnBlABzLkoLCZIIOAAeXWtykD7hq7M5+sqcU9XBATL9Yg9KDw2BANQADUiQ7oo4CkTY9QaTebLaztA7Fs6AEyu91en3JgMIWghnqvIWvVRt+FMcVYSVwGW92hcqAoA5SrD6o2140ANkqxspujbvrgWS8vv1NOoVnH1rxdqJJJr6i4LspbohTZqSGw0iQHIuCDoHa4YYjBdnlIACk+yCvuydCZm2MDglAeYgL+Ra6nAc6Gguy6rp2izdheKBcF4ZAQjUcq6GOjJcEQNgJEEsBqPa54LKqlJtiIYgSOIKCUgK6ELNgaZwLQvQIBMQRBLQyh2ECQSMEwzBCQ4bZCcwcyOiUpF4LQUJAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
+        source = data.seattle_weather()
 
-    base = alt.Chart(source).encode(
-        alt.X('month(date):T', axis=alt.Axis(title=None))
-    )
+        base = alt.Chart(source).encode(
+            alt.X('month(date):T', axis=alt.Axis(title=None))
+        )
 
-    area = base.mark_area(opacity=0.3, color='#57A44C').encode(
-        alt.Y('average(temp_max)',
-              axis=alt.Axis(title='Avg. Temperature (°C)', titleColor='#57A44C')),
-        alt.Y2('average(temp_min)')
-    )
+        area = base.mark_area(opacity=0.3, color='#57A44C').encode(
+            alt.Y('average(temp_max)',
+                  axis=alt.Axis(title='Avg. Temperature (°C)', titleColor='#57A44C')),
+            alt.Y2('average(temp_min)')
+        )
 
-    line = base.mark_line(stroke='#5276A7', interpolate='monotone').encode(
-        alt.Y('average(precipitation)',
-              axis=alt.Axis(title='Precipitation (inches)', titleColor='#5276A7'))
-    )
+        line = base.mark_line(stroke='#5276A7', interpolate='monotone').encode(
+            alt.Y('average(precipitation)',
+                  axis=alt.Axis(title='Precipitation (inches)', titleColor='#5276A7'))
+        )
 
-    alt.layer(area, line).resolve_scale(
-        y = 'independent'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(area, line).resolve_scale(
+            y = 'independent'
+        )
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = data.seattle_weather()
-
-            base = alt.Chart(source).encode(
-                alt.X('month(date):T').title(None)
-            )
-
-            area = base.mark_area(opacity=0.3, color='#57A44C').encode(
-                alt.Y('average(temp_max)').axis(title='Avg. Temperature (°C)', titleColor='#57A44C'),
-                alt.Y2('average(temp_min)')
-            )
-
-            line = base.mark_line(stroke='#5276A7', interpolate='monotone').encode(
-                alt.Y('average(precipitation)').axis(title='Precipitation (inches)', titleColor='#5276A7')
-            )
-
-            alt.layer(area, line).resolve_scale(
-                y='independent'
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.seattle_weather()
+                source = data.seattle_weather()
 
-            base = alt.Chart(source).encode(
-                alt.X('month(date):T', axis=alt.Axis(title=None))
-            )
+                base = alt.Chart(source).encode(
+                    alt.X('month(date):T').title(None)
+                )
 
-            area = base.mark_area(opacity=0.3, color='#57A44C').encode(
-                alt.Y('average(temp_max)',
-                      axis=alt.Axis(title='Avg. Temperature (°C)', titleColor='#57A44C')),
-                alt.Y2('average(temp_min)')
-            )
+                area = base.mark_area(opacity=0.3, color='#57A44C').encode(
+                    alt.Y('average(temp_max)').axis(title='Avg. Temperature (°C)', titleColor='#57A44C'),
+                    alt.Y2('average(temp_min)')
+                )
 
-            line = base.mark_line(stroke='#5276A7', interpolate='monotone').encode(
-                alt.Y('average(precipitation)',
-                      axis=alt.Axis(title='Precipitation (inches)', titleColor='#5276A7'))
-            )
+                line = base.mark_line(stroke='#5276A7', interpolate='monotone').encode(
+                    alt.Y('average(precipitation)').axis(title='Precipitation (inches)', titleColor='#5276A7')
+                )
 
-            alt.layer(area, line).resolve_scale(
-                y = 'independent'
-            )
+                alt.layer(area, line).resolve_scale(
+                    y='independent'
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.seattle_weather()
+
+                base = alt.Chart(source).encode(
+                    alt.X('month(date):T', axis=alt.Axis(title=None))
+                )
+
+                area = base.mark_area(opacity=0.3, color='#57A44C').encode(
+                    alt.Y('average(temp_max)',
+                          axis=alt.Axis(title='Avg. Temperature (°C)', titleColor='#57A44C')),
+                    alt.Y2('average(temp_min)')
+                )
+
+                line = base.mark_line(stroke='#5276A7', interpolate='monotone').encode(
+                    alt.Y('average(precipitation)',
+                          axis=alt.Axis(title='Precipitation (inches)', titleColor='#5276A7'))
+                )
+
+                alt.layer(area, line).resolve_scale(
+                    y = 'independent'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

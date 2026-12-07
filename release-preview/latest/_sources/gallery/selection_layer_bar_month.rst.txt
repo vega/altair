@@ -14,96 +14,112 @@ The plot below uses an interval selection, which causes the chart to include an 
 value within the selected interval.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxXFyiqLBBOpYC6ULBwaa7BbROB4KCUeTrX4BLAwFAIOhBBC0FAQuJqGriGDUNy0ADmUAYCgA5AAPGkmHrQkDRRxyJjIgDClEcKGm9kcAGsgmzIV0uMTSVgaizXnSGDTnLjKDVvlhZgB5GnaOWLMiKuyg2g1JDYaRIBAaDF0WYARR1eoW1H00hQZCR6i4dXBJth8MoEqo4hqyIJqjwMp4XQl1GDcAaV1DXvDkZqAAYuAB2GO614S5RCIRBfRwZR2KCy16vf0IlnM16qHFYT0oLg8vkC-IiuGAmok1TZRWtQhYWEIGBCmkSqUiKvVhYGpXG03m5BWi6Y2j2x0LhZQBAALywDGRAGUj1gAGpqNMcHr5rgoMu0KCtbJ2IIj9QQ+cL2uUPWLyLMiXhkL+YpQLoTa0FgujfMoDBQO8-gPos2AoHgcC0L0CATEEQS0OWQJBIwTDMARDg4gRzBzK8gxcHCJo9EAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.seattle_weather()
-    brush = alt.selection_interval(encodings=['x'])
+        source = data.seattle_weather()
+        brush = alt.selection_interval(encodings=['x'])
 
-    bars = alt.Chart().mark_bar().encode(
-        x='month(date):O',
-        y='mean(precipitation):Q',
-        opacity = alt.when(brush).then(alt.value(1)).otherwise(alt.value(0.7)),
-    ).add_params(
-        brush
-    )
+        bars = alt.Chart().mark_bar().encode(
+            x='month(date):O',
+            y='mean(precipitation):Q',
+            opacity = alt.when(brush).then(alt.value(1)).otherwise(alt.value(0.7)),
+        ).add_params(
+            brush
+        )
 
-    line = alt.Chart().mark_rule(color='firebrick').encode(
-        y='mean(precipitation):Q',
-        size=alt.SizeValue(3)
-    ).transform_filter(
-        brush
-    )
+        line = alt.Chart().mark_rule(color='firebrick').encode(
+            y='mean(precipitation):Q',
+            size=alt.SizeValue(3)
+        ).transform_filter(
+            brush
+        )
 
-    alt.layer(bars, line, data=source)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.layer(bars, line, data=source)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.seattle_weather()
-            brush = alt.selection_interval(encodings=['x'])
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bars = alt.Chart().mark_bar().encode(
-                x='month(date):O',
-                y='mean(precipitation):Q',
-                opacity = alt.when(brush).then(alt.value(1)).otherwise(alt.value(0.7)),
-            ).add_params(
-                brush
-            )
-
-            line = alt.Chart().mark_rule(color='firebrick').encode(
-                y='mean(precipitation):Q',
-                size=alt.SizeValue(3)
-            ).transform_filter(
-                brush
-            )
-
-            alt.layer(bars, line, data=source)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.seattle_weather()
+                brush = alt.selection_interval(encodings=['x'])
+
+                bars = alt.Chart().mark_bar().encode(
+                    x='month(date):O',
+                    y='mean(precipitation):Q',
+                    opacity = alt.when(brush).then(alt.value(1)).otherwise(alt.value(0.7)),
+                ).add_params(
+                    brush
+                )
+
+                line = alt.Chart().mark_rule(color='firebrick').encode(
+                    y='mean(precipitation):Q',
+                    size=alt.SizeValue(3)
+                ).transform_filter(
+                    brush
+                )
+
+                alt.layer(bars, line, data=source)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.seattle_weather()
-            brush = alt.selection_interval(encodings=['x'])
+            .. code:: python
 
-            bars = alt.Chart().mark_bar().encode(
-                x='month(date):O',
-                y='mean(precipitation):Q',
-                opacity = alt.when(brush).then(alt.value(1)).otherwise(alt.value(0.7)),
-            ).add_params(
-                brush
-            )
 
-            line = alt.Chart().mark_rule(color='firebrick').encode(
-                y='mean(precipitation):Q',
-                size=alt.SizeValue(3)
-            ).transform_filter(
-                brush
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            alt.layer(bars, line, data=source)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                source = data.seattle_weather()
+                brush = alt.selection_interval(encodings=['x'])
+
+                bars = alt.Chart().mark_bar().encode(
+                    x='month(date):O',
+                    y='mean(precipitation):Q',
+                    opacity = alt.when(brush).then(alt.value(1)).otherwise(alt.value(0.7)),
+                ).add_params(
+                    brush
+                )
+
+                line = alt.Chart().mark_rule(color='firebrick').encode(
+                    y='mean(precipitation):Q',
+                    size=alt.SizeValue(3)
+                ).transform_filter(
+                    brush
+                )
+
+                alt.layer(bars, line, data=source)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

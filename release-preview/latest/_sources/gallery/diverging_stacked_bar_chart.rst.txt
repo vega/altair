@@ -12,796 +12,812 @@ Diverging Stacked Bar Chart
 This example shows a diverging stacked bar chart for sentiments towards a set of eight questions, displayed as percentages with neutral responses straddling the 0% mark.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSaquVwozALoZBClNQNcAtkYR3qXIQihJDZc6BhZVqgD61HgoSKHyKgBG1ABuWAKgEGBoaE76cCggDojOqcpISPI5Ti4AgoUAFADuCEJUDMwAZngBzACUqWgAAgVIXH4BaCJNIIGV7QBcaCCzIOnUmSBqGoTLciszcwtL+obG6yCeW7M7WXtGUFxQ-lgw1gfKcjBQqXMg2DCLQnJMCifvEAAbwBgLmzHwshQCDozEmLAAingoTD6PxtKCwSwUGQxHCWABlFBwOgAc1UZGE7mUpOwCQxWMBzFiamR+IATAAWBlYgC+PLBIMZ7whyKg0Nh8OYSJRdBA6MxYOYOLxUoAItTaVh6YqmSzVGz4eyAJzc3X83VC4WzUWy2j46ViiVonS6kUqhJSgByWAQVCwcGWWqwIFoiypUBpdNd1pt+sNIAArKaBYCLYyrdbbeLUQ6ZTm5QrY9jcZ6WGVgzHY8zWWWeMb2QB2VPvdNYzPC7POvNO1HyqtZj0Ookk2jkylR7UDzvxsscRsANhbczbgrd4MhBftUvzzpA7OnjOVpeHxLJFIjk51xZrBrL7OXs1XgI7R833Z3vblB8fTKH6s1aNfxFWcOV-Z93lfLEu1zT87X3Q9oP-FgfT9SgAyDOlQ3DNxI0rYDwVA+EAAZwN-KClXfWDES-egf3XG1kOYCsgIYlgiJAZtzXItiYMlGj4Pom8mJHc8J3w3iOL4MjLV4qj+MdeCOEQpURLPMcL1wq8VL1WswO42Sb3k7cBK3EBlIIxiTwAvDWJvDjSIMjM5NonslJ091rJQ31-UDK9sMDLSJPsvSjRk5yjNcuCzIs3imJYqdLPY0KQDNRkILmCimWMtyYo88E1NHcdMMSySUofJz2xcu1cr3Tl8qs1VCXU4qgrs6sHPCqrIpq6K6oaksmuYDVbNKkK7309KeJ6rdar7eqkuPIbUN8kqQzDQLALGjqUp4Lq1xmj9TP6xb4uCnaJvhLipsM6scr6+aBqWstmFEjTxParMOKXSqDruqLjr7RMnsKsTL3Or6Uscm6Iv+3rAblYHTq84atuvC6Ez236X2q2aHsRkGUZW9C-ODALwc+mcUo4faccO6jFLMpG4pRhL0chy75R+mHurhvGEfoZnhJRt7iu0xaOLSvlpr5o7Gb3BdCaG0XNLRp6pNpyDcbl3c+0V5GhpG8Wys5rGeb+rN7oFkB9ZZ5afJJtbyba7aOYTCrzbp2WGd1uVbeFoa2fVlLjU1zLtZ92ibaVl6VY+12qc5mnsa1+mFN9+hGxj08itV0b2cThNoel27LYB+W+yzg2XqNiHC7LYuwQy2YspFK2K7lKu7Ze4mMP8jaKYTo8NZT8O05MjvM+zqUg4llKpabmWy-hyfOOn5rc-jgvh6hsOW4j9Oo4ADnX16Wrz43xqLvfgQPieM5AE-q4dWvKZ3znG7TJfO3bh+n+7h0vdSZYQHi7be0FOqj33uPOacp-4BxerPE218oG3xgfjeg8Dqyg3emtYOnMPYl3eOYAEUAQhwD8PITwXA1TKA0AAMTgMoOwWBKifG+FATo7wPSBC+CIX4aDoJx0HmWYghClSvynPCYgZtoJAKdqAtWJFfzMUrPCWRSphHaTCgCXkbw5izioaoAYBhKi3jZFwuYYgKFGJMaoMx1i-C0A0KSBIljZhQDwHYQIYCqEBhgFwJoCB1ABkqNQr4xiPRcHcIEBAtBKhKGEWAnQLBJEJFMO0do1wvETABI48QLisCBHEEIPxFCBheMCJ4uwEwQDEBAJUXU1SfFoxAAAaiOP4wJwSUChI9I0eR-ccJqyyX6LANT2jgH3ACTopDyGUKYI0xk1DaEMKYSwthdwOHuMBFwWoVBeEGC8bQKASzYw8L4VgBg4TbBROwJ4ZQfgqnEgQPcSoFzqD8PaElfJziaRXMqJUQxYAQCzmyRMyZAAqeUxFiJZLiKEvi9pvm6h2e8LgtIQhIECFEMgZicpormFwGkpIznWmoWoexKLiy-MKcUiQ1z-EFP+fSoQPymV-Ncc8owKAGBhI5XSkpdTOkUOpViQlswuBYAAB6eE+awl4XBVDuBQBMCVIBriLFVUilJz1DkiA6DM-RswVhcAAMKUB5ZUMheAKFYCyTkAA1jiowEwpVSHlWSwE0qGCmoABoOIFSy8UPKOhcGhCgVQrDmAAAUg2uI6L+aV7JGi0pZSUnSZBfXqC4AATXxbRSYXow3KGle4L1jII1RoYF6OgWBdDUCaE0G4vLEy6GhDAR1UAGD0LUDcXQdg4kAFFpW9OcQwBcpFhDUAcHEntfasCot-BExY2aUDmoMIsMxHoi2GsZOGv0UazEACVZD6BOW43U1wYBqFYWxIQM7NC0AYMq8U7zSz6tkGK60TCxxXKUMAGAHBiJCC5Lq4ATQODKETEfCyLBAMwEQ4h8DpoYALiEMocDPBGyNmIsoKIZhfzfpADs7AKBbW0C6AgUYgRAi0GYUUwIjAmDMFo7O2gtG4QAj6FwOAeB4mdCAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import polars as pl
-    import polars.selectors as cs
+        import altair as alt
+        import polars as pl
+        import polars.selectors as cs
 
-    records = [
-        {
-            "question": "Question 1",
-            "type": "Strongly disagree",
-            "value": 24,
-        },
-        {
-            "question": "Question 1",
-            "type": "Disagree",
-            "value": 294,
-        },
-        {
-            "question": "Question 1",
-            "type": "Neither agree nor disagree",
-            "value": 594,
-        },
-        {
-            "question": "Question 1",
-            "type": "Agree",
-            "value": 1927,
-        },
-        {
-            "question": "Question 1",
-            "type": "Strongly agree",
-            "value": 376,
-        },
-        {
-            "question": "Question 2",
-            "type": "Strongly disagree",
-            "value": 2,
-        },
-        {
-            "question": "Question 2",
-            "type": "Disagree",
-            "value": 2,
-        },
-        {
-            "question": "Question 2",
-            "type": "Neither agree nor disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 2",
-            "type": "Agree",
-            "value": 7,
-        },
-        {
-            "question": "Question 2",
-            "type": "Strongly agree",
-            "value": 11,
-        },
-        {
-            "question": "Question 3",
-            "type": "Strongly disagree",
-            "value": 2,
-        },
-        {
-            "question": "Question 3",
-            "type": "Disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 3",
-            "type": "Neither agree nor disagree",
-            "value": 2,
-        },
-        {
-            "question": "Question 3",
-            "type": "Agree",
-            "value": 4,
-        },
-        {
-            "question": "Question 3",
-            "type": "Strongly agree",
-            "value": 2,
-        },
-        {
-            "question": "Question 4",
-            "type": "Strongly disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 4",
-            "type": "Disagree",
-            "value": 2,
-        },
-        {
-            "question": "Question 4",
-            "type": "Neither agree nor disagree",
-            "value": 1,
-        },
-        {
-            "question": "Question 4",
-            "type": "Agree",
-            "value": 7,
-        },
-        {
-            "question": "Question 4",
-            "type": "Strongly agree",
-            "value": 6,
-        },
-        {
-            "question": "Question 5",
-            "type": "Strongly disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 5",
-            "type": "Disagree",
-            "value": 1,
-        },
-        {
-            "question": "Question 5",
-            "type": "Neither agree nor disagree",
-            "value": 3,
-        },
-        {
-            "question": "Question 5",
-            "type": "Agree",
-            "value": 16,
-        },
-        {
-            "question": "Question 5",
-            "type": "Strongly agree",
-            "value": 4,
-        },
-        {
-            "question": "Question 6",
-            "type": "Strongly disagree",
-            "value": 1,
-        },
-        {
-            "question": "Question 6",
-            "type": "Disagree",
-            "value": 1,
-        },
-        {
-            "question": "Question 6",
-            "type": "Neither agree nor disagree",
-            "value": 2,
-        },
-        {
-            "question": "Question 6",
-            "type": "Agree",
-            "value": 9,
-        },
-        {
-            "question": "Question 6",
-            "type": "Strongly agree",
-            "value": 3,
-        },
-        {
-            "question": "Question 7",
-            "type": "Strongly disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 7",
-            "type": "Disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 7",
-            "type": "Neither agree nor disagree",
-            "value": 1,
-        },
-        {
-            "question": "Question 7",
-            "type": "Agree",
-            "value": 4,
-        },
-        {
-            "question": "Question 7",
-            "type": "Strongly agree",
-            "value": 0,
-        },
-        {
-            "question": "Question 8",
-            "type": "Strongly disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 8",
-            "type": "Disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 8",
-            "type": "Neither agree nor disagree",
-            "value": 0,
-        },
-        {
-            "question": "Question 8",
-            "type": "Agree",
-            "value": 0,
-        },
-        {
-            "question": "Question 8",
-            "type": "Strongly agree",
-            "value": 2,
-        },
-    ]
+        records = [
+            {
+                "question": "Question 1",
+                "type": "Strongly disagree",
+                "value": 24,
+            },
+            {
+                "question": "Question 1",
+                "type": "Disagree",
+                "value": 294,
+            },
+            {
+                "question": "Question 1",
+                "type": "Neither agree nor disagree",
+                "value": 594,
+            },
+            {
+                "question": "Question 1",
+                "type": "Agree",
+                "value": 1927,
+            },
+            {
+                "question": "Question 1",
+                "type": "Strongly agree",
+                "value": 376,
+            },
+            {
+                "question": "Question 2",
+                "type": "Strongly disagree",
+                "value": 2,
+            },
+            {
+                "question": "Question 2",
+                "type": "Disagree",
+                "value": 2,
+            },
+            {
+                "question": "Question 2",
+                "type": "Neither agree nor disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 2",
+                "type": "Agree",
+                "value": 7,
+            },
+            {
+                "question": "Question 2",
+                "type": "Strongly agree",
+                "value": 11,
+            },
+            {
+                "question": "Question 3",
+                "type": "Strongly disagree",
+                "value": 2,
+            },
+            {
+                "question": "Question 3",
+                "type": "Disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 3",
+                "type": "Neither agree nor disagree",
+                "value": 2,
+            },
+            {
+                "question": "Question 3",
+                "type": "Agree",
+                "value": 4,
+            },
+            {
+                "question": "Question 3",
+                "type": "Strongly agree",
+                "value": 2,
+            },
+            {
+                "question": "Question 4",
+                "type": "Strongly disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 4",
+                "type": "Disagree",
+                "value": 2,
+            },
+            {
+                "question": "Question 4",
+                "type": "Neither agree nor disagree",
+                "value": 1,
+            },
+            {
+                "question": "Question 4",
+                "type": "Agree",
+                "value": 7,
+            },
+            {
+                "question": "Question 4",
+                "type": "Strongly agree",
+                "value": 6,
+            },
+            {
+                "question": "Question 5",
+                "type": "Strongly disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 5",
+                "type": "Disagree",
+                "value": 1,
+            },
+            {
+                "question": "Question 5",
+                "type": "Neither agree nor disagree",
+                "value": 3,
+            },
+            {
+                "question": "Question 5",
+                "type": "Agree",
+                "value": 16,
+            },
+            {
+                "question": "Question 5",
+                "type": "Strongly agree",
+                "value": 4,
+            },
+            {
+                "question": "Question 6",
+                "type": "Strongly disagree",
+                "value": 1,
+            },
+            {
+                "question": "Question 6",
+                "type": "Disagree",
+                "value": 1,
+            },
+            {
+                "question": "Question 6",
+                "type": "Neither agree nor disagree",
+                "value": 2,
+            },
+            {
+                "question": "Question 6",
+                "type": "Agree",
+                "value": 9,
+            },
+            {
+                "question": "Question 6",
+                "type": "Strongly agree",
+                "value": 3,
+            },
+            {
+                "question": "Question 7",
+                "type": "Strongly disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 7",
+                "type": "Disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 7",
+                "type": "Neither agree nor disagree",
+                "value": 1,
+            },
+            {
+                "question": "Question 7",
+                "type": "Agree",
+                "value": 4,
+            },
+            {
+                "question": "Question 7",
+                "type": "Strongly agree",
+                "value": 0,
+            },
+            {
+                "question": "Question 8",
+                "type": "Strongly disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 8",
+                "type": "Disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 8",
+                "type": "Neither agree nor disagree",
+                "value": 0,
+            },
+            {
+                "question": "Question 8",
+                "type": "Agree",
+                "value": 0,
+            },
+            {
+                "question": "Question 8",
+                "type": "Strongly agree",
+                "value": 2,
+            },
+        ]
 
-    source = pl.DataFrame(records)
-    type_codes = {
-        "Strongly disagree": -2,
-        "Disagree": -1,
-        "Neither agree nor disagree": 0,
-        "Agree": 1,
-        "Strongly agree": 2,
-    }
+        source = pl.DataFrame(records)
+        type_codes = {
+            "Strongly disagree": -2,
+            "Disagree": -1,
+            "Neither agree nor disagree": 0,
+            "Agree": 1,
+            "Strongly agree": 2,
+        }
 
-    value = pl.col("value")
-    perc = pl.col("percentage")
-    sum_disagree = perc.filter(pl.col.type.is_in(["Strongly disagree", "Disagree"])).sum()
-    percentage_end = perc.cum_sum() - (
-        sum_disagree + perc.filter(type="Neither agree nor disagree").item() / 2
-    )
-
-    source = (
-        pl.DataFrame(records)
-        .with_columns(
-            type_code=pl.col.type.replace_strict(type_codes),
-            percentage=((value / value.sum()) * 100).over("question"),
+        value = pl.col("value")
+        perc = pl.col("percentage")
+        sum_disagree = perc.filter(pl.col.type.is_in(["Strongly disagree", "Disagree"])).sum()
+        percentage_end = perc.cum_sum() - (
+            sum_disagree + perc.filter(type="Neither agree nor disagree").item() / 2
         )
-        .group_by("question")
-        .agg(
-            pl.all(),
-            percentage_end=percentage_end,
-            percentage_start=(percentage_end - perc),
+
+        source = (
+            pl.DataFrame(records)
+            .with_columns(
+                type_code=pl.col.type.replace_strict(type_codes),
+                percentage=((value / value.sum()) * 100).over("question"),
+            )
+            .group_by("question")
+            .agg(
+                pl.all(),
+                percentage_end=percentage_end,
+                percentage_start=(percentage_end - perc),
+            )
+            .explode(cs.list())
+            .sort("question", "type_code")
         )
-        .explode(cs.list())
-        .sort("question", "type_code")
-    )
 
 
-    color_scale = alt.Scale(
-        domain=[
-            "Strongly disagree",
-            "Disagree",
-            "Neither agree nor disagree",
-            "Agree",
-            "Strongly agree",
-        ],
-        range=["#c30d24", "#f3a583", "#cccccc", "#94c6da", "#1770ab"],
-    )
+        color_scale = alt.Scale(
+            domain=[
+                "Strongly disagree",
+                "Disagree",
+                "Neither agree nor disagree",
+                "Agree",
+                "Strongly agree",
+            ],
+            range=["#c30d24", "#f3a583", "#cccccc", "#94c6da", "#1770ab"],
+        )
 
-    y_axis = alt.Axis(title=None, offset=5, ticks=False, minExtent=60, domain=False)
+        y_axis = alt.Axis(title=None, offset=5, ticks=False, minExtent=60, domain=False)
 
-    alt.Chart(source).mark_bar().encode(
-        x=alt.X("percentage_start:Q", title='Percentage'),
-        x2="percentage_end:Q",
-        y=alt.Y("question:N", axis=y_axis),
-        color=alt.Color("type:N", title="Response", scale=color_scale),
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x=alt.X("percentage_start:Q", title='Percentage'),
+            x2="percentage_end:Q",
+            y=alt.Y("question:N", axis=y_axis),
+            color=alt.Color("type:N", title="Response", scale=color_scale),
+        )
 
 
-            import altair as alt
-            import polars as pl
-            import polars.selectors as cs
+    .. tab-set::
 
-            records = [
-                {
-                    "question": "Question 1",
-                    "type": "Strongly disagree",
-                    "value": 24,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Disagree",
-                    "value": 294,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Neither agree nor disagree",
-                    "value": 594,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Agree",
-                    "value": 1927,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Strongly agree",
-                    "value": 376,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Strongly disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Neither agree nor disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Agree",
-                    "value": 7,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Strongly agree",
-                    "value": 11,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Strongly disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Neither agree nor disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Agree",
-                    "value": 4,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Strongly agree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Neither agree nor disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Agree",
-                    "value": 7,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Strongly agree",
-                    "value": 6,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Neither agree nor disagree",
-                    "value": 3,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Agree",
-                    "value": 16,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Strongly agree",
-                    "value": 4,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Strongly disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Neither agree nor disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Agree",
-                    "value": 9,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Strongly agree",
-                    "value": 3,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Neither agree nor disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Agree",
-                    "value": 4,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Strongly agree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Neither agree nor disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Agree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Strongly agree",
-                    "value": 2,
-                },
-            ]
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pl.DataFrame(records)
-            type_codes = {
-                "Strongly disagree": -2,
-                "Disagree": -1,
-                "Neither agree nor disagree": 0,
-                "Agree": 1,
-                "Strongly agree": 2,
-            }
+            .. code:: python
 
-            value = pl.col("value")
-            perc = pl.col("percentage")
-            sum_disagree = perc.filter(pl.col.type.is_in(["Strongly disagree", "Disagree"])).sum()
-            percentage_end = perc.cum_sum() - (
-                sum_disagree + perc.filter(type="Neither agree nor disagree").item() / 2
-            )
 
-            source = (
-                pl.DataFrame(records)
-                .with_columns(
-                    type_code=pl.col.type.replace_strict(type_codes),
-                    percentage=((value / value.sum()) * 100).over("question"),
+                import altair as alt
+                import polars as pl
+                import polars.selectors as cs
+
+                records = [
+                    {
+                        "question": "Question 1",
+                        "type": "Strongly disagree",
+                        "value": 24,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Disagree",
+                        "value": 294,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Neither agree nor disagree",
+                        "value": 594,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Agree",
+                        "value": 1927,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Strongly agree",
+                        "value": 376,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Strongly disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Neither agree nor disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Agree",
+                        "value": 7,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Strongly agree",
+                        "value": 11,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Strongly disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Neither agree nor disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Agree",
+                        "value": 4,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Strongly agree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Neither agree nor disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Agree",
+                        "value": 7,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Strongly agree",
+                        "value": 6,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Neither agree nor disagree",
+                        "value": 3,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Agree",
+                        "value": 16,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Strongly agree",
+                        "value": 4,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Strongly disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Neither agree nor disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Agree",
+                        "value": 9,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Strongly agree",
+                        "value": 3,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Neither agree nor disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Agree",
+                        "value": 4,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Strongly agree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Neither agree nor disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Agree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Strongly agree",
+                        "value": 2,
+                    },
+                ]
+
+                source = pl.DataFrame(records)
+                type_codes = {
+                    "Strongly disagree": -2,
+                    "Disagree": -1,
+                    "Neither agree nor disagree": 0,
+                    "Agree": 1,
+                    "Strongly agree": 2,
+                }
+
+                value = pl.col("value")
+                perc = pl.col("percentage")
+                sum_disagree = perc.filter(pl.col.type.is_in(["Strongly disagree", "Disagree"])).sum()
+                percentage_end = perc.cum_sum() - (
+                    sum_disagree + perc.filter(type="Neither agree nor disagree").item() / 2
                 )
-                .group_by("question")
-                .agg(
-                    pl.all(),
-                    percentage_end=percentage_end,
-                    percentage_start=(percentage_end - perc),
-                )
-                .explode(cs.list())
-                .sort("question", "type_code")
-            )
 
-            alt.Chart(source).mark_bar().encode(
-                x=alt.X("percentage_start").title("Percentage"),
-                x2="percentage_end",
-                y=alt.Y("question:N").axis(
-                    title=None, offset=5, ticks=False, minExtent=60, domain=False
-                ),
-                color=alt.Color("type:N")
-                .title("Response")
-                .scale(
-                    domain=list(type_codes),
+                source = (
+                    pl.DataFrame(records)
+                    .with_columns(
+                        type_code=pl.col.type.replace_strict(type_codes),
+                        percentage=((value / value.sum()) * 100).over("question"),
+                    )
+                    .group_by("question")
+                    .agg(
+                        pl.all(),
+                        percentage_end=percentage_end,
+                        percentage_start=(percentage_end - perc),
+                    )
+                    .explode(cs.list())
+                    .sort("question", "type_code")
+                )
+
+                alt.Chart(source).mark_bar().encode(
+                    x=alt.X("percentage_start").title("Percentage"),
+                    x2="percentage_end",
+                    y=alt.Y("question:N").axis(
+                        title=None, offset=5, ticks=False, minExtent=60, domain=False
+                    ),
+                    color=alt.Color("type:N")
+                    .title("Response")
+                    .scale(
+                        domain=list(type_codes),
+                        range=["#c30d24", "#f3a583", "#cccccc", "#94c6da", "#1770ab"],
+                    ),
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                import polars as pl
+                import polars.selectors as cs
+
+                records = [
+                    {
+                        "question": "Question 1",
+                        "type": "Strongly disagree",
+                        "value": 24,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Disagree",
+                        "value": 294,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Neither agree nor disagree",
+                        "value": 594,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Agree",
+                        "value": 1927,
+                    },
+                    {
+                        "question": "Question 1",
+                        "type": "Strongly agree",
+                        "value": 376,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Strongly disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Neither agree nor disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Agree",
+                        "value": 7,
+                    },
+                    {
+                        "question": "Question 2",
+                        "type": "Strongly agree",
+                        "value": 11,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Strongly disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Neither agree nor disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Agree",
+                        "value": 4,
+                    },
+                    {
+                        "question": "Question 3",
+                        "type": "Strongly agree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Neither agree nor disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Agree",
+                        "value": 7,
+                    },
+                    {
+                        "question": "Question 4",
+                        "type": "Strongly agree",
+                        "value": 6,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Neither agree nor disagree",
+                        "value": 3,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Agree",
+                        "value": 16,
+                    },
+                    {
+                        "question": "Question 5",
+                        "type": "Strongly agree",
+                        "value": 4,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Strongly disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Neither agree nor disagree",
+                        "value": 2,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Agree",
+                        "value": 9,
+                    },
+                    {
+                        "question": "Question 6",
+                        "type": "Strongly agree",
+                        "value": 3,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Neither agree nor disagree",
+                        "value": 1,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Agree",
+                        "value": 4,
+                    },
+                    {
+                        "question": "Question 7",
+                        "type": "Strongly agree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Strongly disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Neither agree nor disagree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Agree",
+                        "value": 0,
+                    },
+                    {
+                        "question": "Question 8",
+                        "type": "Strongly agree",
+                        "value": 2,
+                    },
+                ]
+
+                source = pl.DataFrame(records)
+                type_codes = {
+                    "Strongly disagree": -2,
+                    "Disagree": -1,
+                    "Neither agree nor disagree": 0,
+                    "Agree": 1,
+                    "Strongly agree": 2,
+                }
+
+                value = pl.col("value")
+                perc = pl.col("percentage")
+                sum_disagree = perc.filter(pl.col.type.is_in(["Strongly disagree", "Disagree"])).sum()
+                percentage_end = perc.cum_sum() - (
+                    sum_disagree + perc.filter(type="Neither agree nor disagree").item() / 2
+                )
+
+                source = (
+                    pl.DataFrame(records)
+                    .with_columns(
+                        type_code=pl.col.type.replace_strict(type_codes),
+                        percentage=((value / value.sum()) * 100).over("question"),
+                    )
+                    .group_by("question")
+                    .agg(
+                        pl.all(),
+                        percentage_end=percentage_end,
+                        percentage_start=(percentage_end - perc),
+                    )
+                    .explode(cs.list())
+                    .sort("question", "type_code")
+                )
+
+
+                color_scale = alt.Scale(
+                    domain=[
+                        "Strongly disagree",
+                        "Disagree",
+                        "Neither agree nor disagree",
+                        "Agree",
+                        "Strongly agree",
+                    ],
                     range=["#c30d24", "#f3a583", "#cccccc", "#94c6da", "#1770ab"],
-                ),
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            import polars as pl
-            import polars.selectors as cs
-
-            records = [
-                {
-                    "question": "Question 1",
-                    "type": "Strongly disagree",
-                    "value": 24,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Disagree",
-                    "value": 294,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Neither agree nor disagree",
-                    "value": 594,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Agree",
-                    "value": 1927,
-                },
-                {
-                    "question": "Question 1",
-                    "type": "Strongly agree",
-                    "value": 376,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Strongly disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Neither agree nor disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Agree",
-                    "value": 7,
-                },
-                {
-                    "question": "Question 2",
-                    "type": "Strongly agree",
-                    "value": 11,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Strongly disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Neither agree nor disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Agree",
-                    "value": 4,
-                },
-                {
-                    "question": "Question 3",
-                    "type": "Strongly agree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Neither agree nor disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Agree",
-                    "value": 7,
-                },
-                {
-                    "question": "Question 4",
-                    "type": "Strongly agree",
-                    "value": 6,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Neither agree nor disagree",
-                    "value": 3,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Agree",
-                    "value": 16,
-                },
-                {
-                    "question": "Question 5",
-                    "type": "Strongly agree",
-                    "value": 4,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Strongly disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Neither agree nor disagree",
-                    "value": 2,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Agree",
-                    "value": 9,
-                },
-                {
-                    "question": "Question 6",
-                    "type": "Strongly agree",
-                    "value": 3,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Neither agree nor disagree",
-                    "value": 1,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Agree",
-                    "value": 4,
-                },
-                {
-                    "question": "Question 7",
-                    "type": "Strongly agree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Strongly disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Neither agree nor disagree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Agree",
-                    "value": 0,
-                },
-                {
-                    "question": "Question 8",
-                    "type": "Strongly agree",
-                    "value": 2,
-                },
-            ]
-
-            source = pl.DataFrame(records)
-            type_codes = {
-                "Strongly disagree": -2,
-                "Disagree": -1,
-                "Neither agree nor disagree": 0,
-                "Agree": 1,
-                "Strongly agree": 2,
-            }
-
-            value = pl.col("value")
-            perc = pl.col("percentage")
-            sum_disagree = perc.filter(pl.col.type.is_in(["Strongly disagree", "Disagree"])).sum()
-            percentage_end = perc.cum_sum() - (
-                sum_disagree + perc.filter(type="Neither agree nor disagree").item() / 2
-            )
-
-            source = (
-                pl.DataFrame(records)
-                .with_columns(
-                    type_code=pl.col.type.replace_strict(type_codes),
-                    percentage=((value / value.sum()) * 100).over("question"),
                 )
-                .group_by("question")
-                .agg(
-                    pl.all(),
-                    percentage_end=percentage_end,
-                    percentage_start=(percentage_end - perc),
+
+                y_axis = alt.Axis(title=None, offset=5, ticks=False, minExtent=60, domain=False)
+
+                alt.Chart(source).mark_bar().encode(
+                    x=alt.X("percentage_start:Q", title='Percentage'),
+                    x2="percentage_end:Q",
+                    y=alt.Y("question:N", axis=y_axis),
+                    color=alt.Color("type:N", title="Response", scale=color_scale),
                 )
-                .explode(cs.list())
-                .sort("question", "type_code")
-            )
 
 
-            color_scale = alt.Scale(
-                domain=[
-                    "Strongly disagree",
-                    "Disagree",
-                    "Neither agree nor disagree",
-                    "Agree",
-                    "Strongly agree",
-                ],
-                range=["#c30d24", "#f3a583", "#cccccc", "#94c6da", "#1770ab"],
-            )
+.. raw:: html
 
-            y_axis = alt.Axis(title=None, offset=5, ticks=False, minExtent=60, domain=False)
-
-            alt.Chart(source).mark_bar().encode(
-                x=alt.X("percentage_start:Q", title='Percentage'),
-                x2="percentage_end:Q",
-                y=alt.Y("question:N", axis=y_axis),
-                color=alt.Color("type:N", title="Response", scale=color_scale),
-            )
+    <div class="gallery-marimo-example" hidden></div>

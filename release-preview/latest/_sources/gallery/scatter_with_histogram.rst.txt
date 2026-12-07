@@ -20,168 +20,184 @@ not passed to the `Chart()` instances creating the subplots, but
 directly in the `hconcat()` function, which joins the two plots together.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrIAAe8h9cODmITUAxcWgFNyqRpQBAALywDB4AAZkYNvq8mACgRJQeDIWoYfDESi0V81gZ-uMcSCwRC4FDGjwAKy6Hi6WEIpGowZ3aDROCheQ3LgAEWUGgAYkCDFhGgBvZg-ZiLX66ZhkFVkdUGFUGAC+vO+oAQtBQWDgKTU0DCWBgKAQdHW9CoWGgMAl5rg51U1HQ31QciYOy4UFt9sdtAipq9Vuh4hg1B8tAA5lAGEpldYjWtQKosF0ihcwqrYJ6LT6-XzNjGg4cUFwAMKUdwoBaudwAawiNbNjS6CHCWCEDAAKnA8FhdInfXBOokAjBOwMuAmk3K+d8fgwAOQ-HfaTdrMi7sg7vn9LgoHFQLqQiID9QWxpH1aBi9cJBwahiQoyKAvt83ytO0lCcKih5AWslBYAgKaUCg4HIhe5KrJgcEIec5gliAlC+I4KYynybgpvIIbNq27YlN2iTuO2a4iIBUG-LuBiJKaiwAHIHq+IAnswiZ4H2-Q6LxM4FAwIbNDBtCNIGl6urJIZxpOjTMAuyhLgMl5+jBcCtGGjTKWoqnMKoGEoIRgTaR+X4-haDqyExUEgR0HAQbxMEWUhH7KEIQg9u4ygGAB8moSAoCJAQqhCCArogDALaFMs3whpQiZSBKzlAb2KBQJBzEkQVUFCBKygMFAAqhB+17mLe97sbJvHMGxpqicxIADmEI4te1zGNZJ6hcAAQqajRuD8jXpgATGS3zoms2AoHgcC0EMCCzBEES0MFWBbYwTDMFtbimltKp8mMgJCQsaBAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    x = np.random.normal(size=100)
-    y = np.random.normal(size=100)
+        x = np.random.normal(size=100)
+        y = np.random.normal(size=100)
 
-    m = np.random.normal(15, 1, size=100)
+        m = np.random.normal(15, 1, size=100)
 
-    source = pd.DataFrame({"x": x, "y":y, "m":m})
+        source = pd.DataFrame({"x": x, "y":y, "m":m})
 
-    # interval selection in the scatter plot
-    pts = alt.selection_interval(encodings=["x"])
+        # interval selection in the scatter plot
+        pts = alt.selection_interval(encodings=["x"])
 
-    # left panel: scatter plot
-    points = alt.Chart().mark_point(filled=True, color="black").encode(
-        x='x',
-        y='y'
-    ).transform_filter(
-        pts
-    ).properties(
-        width=300,
-        height=300
-    )
+        # left panel: scatter plot
+        points = alt.Chart().mark_point(filled=True, color="black").encode(
+            x='x',
+            y='y'
+        ).transform_filter(
+            pts
+        ).properties(
+            width=300,
+            height=300
+        )
 
-    # right panel: histogram
-    mag = alt.Chart().mark_bar().encode(
-        x='mbin:N',
-        y="count()",
-        color=alt.when(pts).then(alt.value("black")).otherwise(alt.value("lightgray"))
-    ).properties(
-        width=300,
-        height=300
-    ).add_params(pts)
+        # right panel: histogram
+        mag = alt.Chart().mark_bar().encode(
+            x='mbin:N',
+            y="count()",
+            color=alt.when(pts).then(alt.value("black")).otherwise(alt.value("lightgray"))
+        ).properties(
+            width=300,
+            height=300
+        ).add_params(pts)
 
-    # build the chart:
-    alt.hconcat(
-        points,
-        mag,
-        data=source
-    ).transform_bin(
-        "mbin",
-        field="m",
-        bin=alt.Bin(maxbins=20)
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # build the chart:
+        alt.hconcat(
+            points,
+            mag,
+            data=source
+        ).transform_bin(
+            "mbin",
+            field="m",
+            bin=alt.Bin(maxbins=20)
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
+    .. tab-set::
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        .. tab-item:: Method syntax
+            :sync: method
 
-            x = np.random.normal(size=100)
-            y = np.random.normal(size=100)
-
-            m = np.random.normal(15, 1, size=100)
-
-            source = pd.DataFrame({"x": x, "y":y, "m":m})
-
-            # interval selection in the scatter plot
-            pts = alt.selection_interval(encodings=["x"])
-
-            # left panel: scatter plot
-            points = alt.Chart().mark_point(filled=True, color="black").encode(
-                x='x',
-                y='y'
-            ).transform_filter(
-                pts
-            ).properties(
-                width=300,
-                height=300
-            )
-
-            # right panel: histogram
-            mag = alt.Chart().mark_bar().encode(
-                x='mbin:N',
-                y="count()",
-                color=alt.when(pts).then(alt.value("black")).otherwise(alt.value("lightgray"))
-            ).properties(
-                width=300,
-                height=300
-            ).add_params(pts)
-
-            # build the chart:
-            alt.hconcat(
-                points,
-                mag,
-                data=source
-            ).transform_bin(
-                "mbin",
-                field="m",
-                bin=alt.Bin(maxbins=20)
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            x = np.random.normal(size=100)
-            y = np.random.normal(size=100)
+                x = np.random.normal(size=100)
+                y = np.random.normal(size=100)
 
-            m = np.random.normal(15, 1, size=100)
+                m = np.random.normal(15, 1, size=100)
 
-            source = pd.DataFrame({"x": x, "y":y, "m":m})
+                source = pd.DataFrame({"x": x, "y":y, "m":m})
 
-            # interval selection in the scatter plot
-            pts = alt.selection_interval(encodings=["x"])
+                # interval selection in the scatter plot
+                pts = alt.selection_interval(encodings=["x"])
 
-            # left panel: scatter plot
-            points = alt.Chart().mark_point(filled=True, color="black").encode(
-                x='x',
-                y='y'
-            ).transform_filter(
-                pts
-            ).properties(
-                width=300,
-                height=300
-            )
+                # left panel: scatter plot
+                points = alt.Chart().mark_point(filled=True, color="black").encode(
+                    x='x',
+                    y='y'
+                ).transform_filter(
+                    pts
+                ).properties(
+                    width=300,
+                    height=300
+                )
 
-            # right panel: histogram
-            mag = alt.Chart().mark_bar().encode(
-                x='mbin:N',
-                y="count()",
-                color=alt.when(pts).then(alt.value("black")).otherwise(alt.value("lightgray"))
-            ).properties(
-                width=300,
-                height=300
-            ).add_params(pts)
+                # right panel: histogram
+                mag = alt.Chart().mark_bar().encode(
+                    x='mbin:N',
+                    y="count()",
+                    color=alt.when(pts).then(alt.value("black")).otherwise(alt.value("lightgray"))
+                ).properties(
+                    width=300,
+                    height=300
+                ).add_params(pts)
 
-            # build the chart:
-            alt.hconcat(
-                points,
-                mag,
-                data=source
-            ).transform_bin(
-                "mbin",
-                field="m",
-                bin=alt.Bin(maxbins=20)
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                # build the chart:
+                alt.hconcat(
+                    points,
+                    mag,
+                    data=source
+                ).transform_bin(
+                    "mbin",
+                    field="m",
+                    bin=alt.Bin(maxbins=20)
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                x = np.random.normal(size=100)
+                y = np.random.normal(size=100)
+
+                m = np.random.normal(15, 1, size=100)
+
+                source = pd.DataFrame({"x": x, "y":y, "m":m})
+
+                # interval selection in the scatter plot
+                pts = alt.selection_interval(encodings=["x"])
+
+                # left panel: scatter plot
+                points = alt.Chart().mark_point(filled=True, color="black").encode(
+                    x='x',
+                    y='y'
+                ).transform_filter(
+                    pts
+                ).properties(
+                    width=300,
+                    height=300
+                )
+
+                # right panel: histogram
+                mag = alt.Chart().mark_bar().encode(
+                    x='mbin:N',
+                    y="count()",
+                    color=alt.when(pts).then(alt.value("black")).otherwise(alt.value("lightgray"))
+                ).properties(
+                    width=300,
+                    height=300
+                ).add_params(pts)
+
+                # build the chart:
+                alt.hconcat(
+                    points,
+                    mag,
+                    data=source
+                ).transform_bin(
+                    "mbin",
+                    field="m",
+                    bin=alt.Bin(maxbins=20)
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

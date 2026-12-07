@@ -12,164 +12,180 @@ Global Deaths from Natural Disasters
 This example shows a proportional symbols visualization of deaths from natural disasters by year and type.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGq7uRihYOBQLh4OCqF6LdZcADClEcKBqUHe-i6XBQcAMUFa2TsQVaCHUgJqu1eCyh3zwdi4AFFaCgECgyCAAIRMADklUCIFoF1BamEfygAKBbJJIFR+QA1kFpB9VFhiaTFtR9NJGQwAAxcAAc2jFryFB0lWAYbOiXhgkrZeqVC0N1GNAHVGs0eDbbfbjQB5VUMsiargAFjFqPEMGoIkVtqhAA0amyAJpYRwzAAqbJ6ttJaIZ8pqADk6FhM1nFlxYGoFUJDppaAwFGyeNqAJzN61sgBMGqbbJMXXdSqhCfjtPpjJm+Yz+ttOZQecLtGL06V5fuNXxASELQAIsmqMZdCqWlBKToQNkRHBTSJYOI3LQAOYZgekqEAZQQAC8FWzdxdKFAMwAIpTqWZYVnmGKPiaCgaroHYAKwahqfbLtmY55r+e4AaBYEgFw8oPneNQwKoyAABJYAgD6UCgnBwSA2JwA4dFslAz5oVC0I2NkI50n6E4ZgRWBERIBZFv2aFWDY9JIPWaGvMwo4CfmOgKZC6hcKm1jqMgNTMEmKapmeTEsaaACkCYcXhxwoFpOmyfpf77sBJk4hcpoAH7sSWSomC+qJIAcYg5DIUBRkqDRNJQDCBkhL6vJQVE0XRHBdgliwYSaUKprmCrqQsAIAB50cwADiqjUNE-LOQBjEHEc+a8hiqggNugrCnINQ8M2yHEF2PAAOxdGpNkntEWUtKmSXQF+WDnhMVDzdEeDROa83YEFsjiDcIBLXt1AaK1Ij-iA4Z4HSIAhSAZDJnAujREyjJiAtApQP8gKjXhBgwDQV5sRoOSilmvnisMdD4g+oJYEEyhFe4w5odWDgIHWABiahXBlhUIJaUAMBjqhY2h1CtK0Vx0TwGohuDtCQ9DsPw1AcZoQ+iBboTxOvKi4Z09RDNxDIdQRaSnomguWAhmK2AoKCtC9AgExBEEPJ2DDQSMEwzDKyjtDK8wcyvIMXBwBd0xoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.disasters.url
+        source = data.disasters.url
 
-    alt.Chart(source).transform_filter(
-        alt.datum.Entity != 'All natural disasters'
-    ).mark_circle(
-        opacity=0.8,
-        stroke='black',
-        strokeWidth=1,
-        strokeOpacity=0.4
-    ).encode(
-        x=alt.X('Year:T', title=None, scale=alt.Scale(domain=['1899','2018'])),
-        y=alt.Y(
-            'Entity:N',
-            sort=alt.EncodingSortField(field="Deaths", op="sum", order='descending'),
-            title=None
-        ),
-        size=alt.Size('Deaths:Q',
-            scale=alt.Scale(range=[0, 2500]),
-            legend=alt.Legend(title='Deaths', clipHeight=30, format='s')
-        ),
-        color=alt.Color('Entity:N', legend=None),
-        tooltip=[
-            "Entity:N", 
-            alt.Tooltip("Year:T", format='%Y'), 
-            alt.Tooltip("Deaths:Q", format='~s')
-        ],
-    ).properties(
-        width=450,
-        height=320,
-        title=alt.Title(
-            text="Global Deaths from Natural Disasters (1900-2017)",
-            subtitle="The size of the bubble represents the total death count per year, by type of disaster",
-            anchor='start'
+        alt.Chart(source).transform_filter(
+            alt.datum.Entity != 'All natural disasters'
+        ).mark_circle(
+            opacity=0.8,
+            stroke='black',
+            strokeWidth=1,
+            strokeOpacity=0.4
+        ).encode(
+            x=alt.X('Year:T', title=None, scale=alt.Scale(domain=['1899','2018'])),
+            y=alt.Y(
+                'Entity:N',
+                sort=alt.EncodingSortField(field="Deaths", op="sum", order='descending'),
+                title=None
+            ),
+            size=alt.Size('Deaths:Q',
+                scale=alt.Scale(range=[0, 2500]),
+                legend=alt.Legend(title='Deaths', clipHeight=30, format='s')
+            ),
+            color=alt.Color('Entity:N', legend=None),
+            tooltip=[
+                "Entity:N", 
+                alt.Tooltip("Year:T", format='%Y'), 
+                alt.Tooltip("Deaths:Q", format='~s')
+            ],
+        ).properties(
+            width=450,
+            height=320,
+            title=alt.Title(
+                text="Global Deaths from Natural Disasters (1900-2017)",
+                subtitle="The size of the bubble represents the total death count per year, by type of disaster",
+                anchor='start'
+            )
+        ).configure_axisY(
+            domain=False,
+            ticks=False,
+            offset=10
+        ).configure_axisX(
+            grid=False,
+        ).configure_view(
+            stroke=None
         )
-    ).configure_axisY(
-        domain=False,
-        ticks=False,
-        offset=10
-    ).configure_axisX(
-        grid=False,
-    ).configure_view(
-        stroke=None
-    )
 
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.disasters.url
+                source = data.disasters.url
 
-            alt.Chart(source).transform_filter(
-                alt.datum.Entity != 'All natural disasters'
-            ).mark_circle(
-                opacity=0.8,
-                stroke='black',
-                strokeWidth=1,
-                strokeOpacity=0.4
-            ).encode(
-                alt.X('Year:T')
-                    .title(None)
-                    .scale(domain=['1899','2018']),
-                alt.Y('Entity:N')
-                    .title(None)
-                    .sort(field="Deaths", op="sum", order='descending'),
-                alt.Size('Deaths:Q')
-                    .scale(range=[0, 2500])
-                    .title('Deaths')
-                    .legend(clipHeight=30, format='s'),
-                alt.Color('Entity:N').legend(None),
-                tooltip=[
-                    "Entity:N",
-                    alt.Tooltip("Year:T", format='%Y'),
-                    alt.Tooltip("Deaths:Q", format='~s')
-                ],
-            ).properties(
-                width=450,
-                height=320,
-                title=alt.Title(
-                    text="Global Deaths from Natural Disasters (1900-2017)",
-                    subtitle="The size of the bubble represents the total death count per year, by type of disaster",
-                    anchor='start'
+                alt.Chart(source).transform_filter(
+                    alt.datum.Entity != 'All natural disasters'
+                ).mark_circle(
+                    opacity=0.8,
+                    stroke='black',
+                    strokeWidth=1,
+                    strokeOpacity=0.4
+                ).encode(
+                    alt.X('Year:T')
+                        .title(None)
+                        .scale(domain=['1899','2018']),
+                    alt.Y('Entity:N')
+                        .title(None)
+                        .sort(field="Deaths", op="sum", order='descending'),
+                    alt.Size('Deaths:Q')
+                        .scale(range=[0, 2500])
+                        .title('Deaths')
+                        .legend(clipHeight=30, format='s'),
+                    alt.Color('Entity:N').legend(None),
+                    tooltip=[
+                        "Entity:N",
+                        alt.Tooltip("Year:T", format='%Y'),
+                        alt.Tooltip("Deaths:Q", format='~s')
+                    ],
+                ).properties(
+                    width=450,
+                    height=320,
+                    title=alt.Title(
+                        text="Global Deaths from Natural Disasters (1900-2017)",
+                        subtitle="The size of the bubble represents the total death count per year, by type of disaster",
+                        anchor='start'
+                    )
+                ).configure_axisY(
+                    domain=False,
+                    ticks=False,
+                    offset=10
+                ).configure_axisX(
+                    grid=False,
+                ).configure_view(
+                    stroke=None
                 )
-            ).configure_axisY(
-                domain=False,
-                ticks=False,
-                offset=10
-            ).configure_axisX(
-                grid=False,
-            ).configure_view(
-                stroke=None
-            )
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-        .. code:: python
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.disasters.url
+                source = data.disasters.url
 
-            alt.Chart(source).transform_filter(
-                alt.datum.Entity != 'All natural disasters'
-            ).mark_circle(
-                opacity=0.8,
-                stroke='black',
-                strokeWidth=1,
-                strokeOpacity=0.4
-            ).encode(
-                x=alt.X('Year:T', title=None, scale=alt.Scale(domain=['1899','2018'])),
-                y=alt.Y(
-                    'Entity:N',
-                    sort=alt.EncodingSortField(field="Deaths", op="sum", order='descending'),
-                    title=None
-                ),
-                size=alt.Size('Deaths:Q',
-                    scale=alt.Scale(range=[0, 2500]),
-                    legend=alt.Legend(title='Deaths', clipHeight=30, format='s')
-                ),
-                color=alt.Color('Entity:N', legend=None),
-                tooltip=[
-                    "Entity:N", 
-                    alt.Tooltip("Year:T", format='%Y'), 
-                    alt.Tooltip("Deaths:Q", format='~s')
-                ],
-            ).properties(
-                width=450,
-                height=320,
-                title=alt.Title(
-                    text="Global Deaths from Natural Disasters (1900-2017)",
-                    subtitle="The size of the bubble represents the total death count per year, by type of disaster",
-                    anchor='start'
+                alt.Chart(source).transform_filter(
+                    alt.datum.Entity != 'All natural disasters'
+                ).mark_circle(
+                    opacity=0.8,
+                    stroke='black',
+                    strokeWidth=1,
+                    strokeOpacity=0.4
+                ).encode(
+                    x=alt.X('Year:T', title=None, scale=alt.Scale(domain=['1899','2018'])),
+                    y=alt.Y(
+                        'Entity:N',
+                        sort=alt.EncodingSortField(field="Deaths", op="sum", order='descending'),
+                        title=None
+                    ),
+                    size=alt.Size('Deaths:Q',
+                        scale=alt.Scale(range=[0, 2500]),
+                        legend=alt.Legend(title='Deaths', clipHeight=30, format='s')
+                    ),
+                    color=alt.Color('Entity:N', legend=None),
+                    tooltip=[
+                        "Entity:N", 
+                        alt.Tooltip("Year:T", format='%Y'), 
+                        alt.Tooltip("Deaths:Q", format='~s')
+                    ],
+                ).properties(
+                    width=450,
+                    height=320,
+                    title=alt.Title(
+                        text="Global Deaths from Natural Disasters (1900-2017)",
+                        subtitle="The size of the bubble represents the total death count per year, by type of disaster",
+                        anchor='start'
+                    )
+                ).configure_axisY(
+                    domain=False,
+                    ticks=False,
+                    offset=10
+                ).configure_axisX(
+                    grid=False,
+                ).configure_view(
+                    stroke=None
                 )
-            ).configure_axisY(
-                domain=False,
-                ticks=False,
-                offset=10
-            ).configure_axisX(
-                grid=False,
-            ).configure_view(
-                stroke=None
-            )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Grouped Points with Proportional Symbols Map &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Grouped Points with Proportional Symbols Map &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -454,13 +455,19 @@
   <section id="grouped-points-with-proportional-symbols-map">
 <span id="gallery-groupby-map"></span><h1>Grouped Points with Proportional Symbols Map<a class="headerlink" href="#grouped-points-with-proportional-symbols-map" title="Link to this heading">#</a></h1>
 <p>This is a layered geographic visualization that groups points by state.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLa4QrN-KPGlynH1BcPBwVS7BZQDQoWTydZcKxZIKtLAXIFYGrfZSAqBBHgABjsgOBukRyOwDAA5OCLrIyT1QSBQABVADK0AhUOiyhgAGsAOYHPASOkc7l80ISaHqLgAYUojhQNUpkKgXXsji5QR5WGoUFlYhqdNerQQgXJqgQPMoKD53jJ2gNi3BBy5WHJdUoCEhZLpKqQBzEORkUH1r1eDSalAYAFYcTi7SHFpQsObLZwY96uL7qAArLAweVktTRLBwKAMqDKGkvRagSrve5yUV4MRCEDRMisql0rIIWifJgwmVymp-eu6FAe1QuskAOTwdiLcBA1AmI5yt3ozJpsLgBigrWydiCyh5fKwPKpNRA9oWXnHKDwInJdiRtBqt49D6wXVt15AqjoPIfo+ZLPgYb4AUBX4-vGCwwGKKDknBAryt+cYwY2SBtgwCgUmyZJmK8Kr5Oq0hwDAk7TFw4hwSIwYwf+tCAfewEMUxn4zAAitB9EXJBpq8cxWCcdx8ZQAgABeLowkyEmomSSG9sJKp3hRM5zguS4TLWcD-DSaHxnB-5wAwMJxGoeByeCWABNEqgWXpv5WDY45INhuFUjM062vJ8HCQRiy0q8wq8vy4oANQgN2vZQHS2D3nAtC9AgExBEEtDKM+qWMEwzCpQ4PapcwcyvIMXBwAK0xoEAA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="groupby-map-rst-altair-plot-0">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "layer": [{"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/us-10m.json", "format": {"feature": "states", "type": "topojson"}}, "mark": {"type": "geoshape", "fill": "lightgray", "stroke": "white"}, "projection": {"type": "albersUsa"}}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/airports.csv"}, "mark": {"type": "circle"}, "encoding": {"color": {"value": "steelblue"}, "latitude": {"field": "latitude", "type": "quantitative"}, "longitude": {"field": "longitude", "type": "quantitative"}, "size": {"field": "count", "title": "Number of Airports", "type": "quantitative"}, "tooltip": [{"field": "state", "type": "nominal"}, {"field": "count", "type": "quantitative"}]}, "title": "Number of airports in US", "transform": [{"aggregate": [{"op": "mean", "field": "latitude", "as": "latitude"}, {"op": "mean", "field": "longitude", "as": "longitude"}, {"op": "count", "as": "count"}], "groupby": ["state"]}]}], "height": 300, "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "layer": [{"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/us-10m.json", "format": {"feature": "states", "type": "topojson"}}, "mark": {"type": "geoshape", "fill": "lightgray", "stroke": "white"}, "projection": {"type": "albersUsa"}}, {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/airports.csv"}, "mark": {"type": "circle"}, "encoding": {"color": {"value": "steelblue"}, "latitude": {"field": "latitude", "type": "quantitative"}, "longitude": {"field": "longitude", "type": "quantitative"}, "size": {"field": "count", "title": "Number of Airports", "type": "quantitative"}, "tooltip": [{"field": "state", "type": "nominal"}, {"field": "count", "type": "quantitative"}]}, "title": "Number of airports in US", "transform": [{"aggregate": [{"op": "mean", "field": "latitude", "as": "latitude"}, {"op": "mean", "field": "longitude", "as": "longitude"}, {"op": "count", "as": "count"}], "groupby": ["state"]}]}], "height": 300, "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -545,7 +552,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

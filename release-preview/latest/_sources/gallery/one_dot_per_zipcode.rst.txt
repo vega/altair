@@ -12,87 +12,103 @@ One Dot Per Zipcode
 This example shows a geographical plot with one dot per zipcode.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKAAyghSWCBUP48aJZyZzYX6UAwgACs2gADHCQAc6nI6lgAOSBJaZe5LXL7Q5rEAAVQASgAZXYLKChOD+eQA5RcABeyBg1BEUC4eDgqhei3WXAAwuCcjUqVz-F0uCg4AYoK1snYgjA1DAOhcsDUKa8WKosMo3LQAObCBCGhAoHTHFBcLAADyQZygeGiUGlX0NNX5ALwdiZyCVbKwuhhuh4PVekvyAGslYQYLrRQhGVhOJLxKyRJrtYtVHQzSg8CIGOi8+bC1gZgBFVHaLWvLwoMtF9EXJsV6u17MLVm5uDF3X690m-MzAByNbriysNkbSGLzKQAZEY9RWslDuoACssDAUFmuygyGJi2polg4FBCVBlKuI1wN2IcjIoPvsw0mpQGAA2SEhycLSgsFNSgUAYAAWOE1y1bACzgWhegQCYgiCWhlDsLBkMYJhmGQhwvmQ5g5leQYuDgPBaGmNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    # Since the data is more than 5,000 rows we'll import it from a URL
-    source = data.zipcodes.url
+        # Since the data is more than 5,000 rows we'll import it from a URL
+        source = data.zipcodes.url
 
-    alt.Chart(source).transform_calculate(
-        "leading digit", alt.expr.substring(alt.datum.zip_code, 0, 1)
-    ).mark_circle(size=3).encode(
-        longitude='longitude:Q',
-        latitude='latitude:Q',
-        color='leading digit:N',
-        tooltip='zip_code:N'
-    ).project(
-        type='albersUsa'
-    ).properties(
-        width=650,
-        height=400
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).transform_calculate(
+            "leading digit", alt.expr.substring(alt.datum.zip_code, 0, 1)
+        ).mark_circle(size=3).encode(
+            longitude='longitude:Q',
+            latitude='latitude:Q',
+            color='leading digit:N',
+            tooltip='zip_code:N'
+        ).project(
+            type='albersUsa'
+        ).properties(
+            width=650,
+            height=400
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            # Since the data is more than 5,000 rows we'll import it from a URL
-            source = data.zipcodes.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).transform_calculate(
-                "leading digit", alt.expr.substring(alt.datum.zip_code, 0, 1)
-            ).mark_circle(size=3).encode(
-                longitude='longitude:Q',
-                latitude='latitude:Q',
-                color='leading digit:N',
-                tooltip='zip_code:N'
-            ).project(
-                type='albersUsa'
-            ).properties(
-                width=650,
-                height=400
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                # Since the data is more than 5,000 rows we'll import it from a URL
+                source = data.zipcodes.url
+
+                alt.Chart(source).transform_calculate(
+                    "leading digit", alt.expr.substring(alt.datum.zip_code, 0, 1)
+                ).mark_circle(size=3).encode(
+                    longitude='longitude:Q',
+                    latitude='latitude:Q',
+                    color='leading digit:N',
+                    tooltip='zip_code:N'
+                ).project(
+                    type='albersUsa'
+                ).properties(
+                    width=650,
+                    height=400
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            # Since the data is more than 5,000 rows we'll import it from a URL
-            source = data.zipcodes.url
+            .. code:: python
 
-            alt.Chart(source).transform_calculate(
-                "leading digit", alt.expr.substring(alt.datum.zip_code, 0, 1)
-            ).mark_circle(size=3).encode(
-                longitude='longitude:Q',
-                latitude='latitude:Q',
-                color='leading digit:N',
-                tooltip='zip_code:N'
-            ).project(
-                type='albersUsa'
-            ).properties(
-                width=650,
-                height=400
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                from altair.datasets import data
+
+                # Since the data is more than 5,000 rows we'll import it from a URL
+                source = data.zipcodes.url
+
+                alt.Chart(source).transform_calculate(
+                    "leading digit", alt.expr.substring(alt.datum.zip_code, 0, 1)
+                ).mark_circle(size=3).encode(
+                    longitude='longitude:Q',
+                    latitude='latitude:Q',
+                    color='leading digit:N',
+                    tooltip='zip_code:N'
+                ).project(
+                    type='albersUsa'
+                ).properties(
+                    width=650,
+                    height=400
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

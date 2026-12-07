@@ -13,67 +13,83 @@ Like :ref:`gallery_grouped_bar_chart`, this example shows a grouped bar chart.  
 `Grouped Bar Chart <https://vega.github.io/vega-lite/examples/bar_grouped.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1AN67lwvMADCzywAHNsmRmDNVO4UDVmJVEQAhFGAtHdbR-f7MADicFCSChMKgcOYAA8yAAvCnUqkYrGXZgANTUeESMwUAAZeLpuQA2XlcACcgoA7IKAEy6Hg8kD8wU8SVmS4AXx6WPWXEBlEccKg138XXsjgA1kFoo5plxxDBqCIagzFmSWsCUGCITMAHI6R0LMgtFmqNkzACKPv+ToA8q1WlAsCgWniCV7wxGQLbVNlE-i8EgU1iepdsCg8HBaL0EBMgkFaB8sNXGExmNWHAhaNWoRqSlw4HhaNM0EA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame({"Category":list("AAABBBCCC"),
-                         "Group":list("xyzxyzxyz"),
-                         "Value":[0.1, 0.6, 0.9, 0.7, 0.2, 1.1, 0.6, 0.1, 0.2]})
+        source = pd.DataFrame({"Category":list("AAABBBCCC"),
+                             "Group":list("xyzxyzxyz"),
+                             "Value":[0.1, 0.6, 0.9, 0.7, 0.2, 1.1, 0.6, 0.1, 0.2]})
 
-    alt.Chart(source).mark_bar().encode(
-        x="Category:N",
-        y="Value:Q",
-        xOffset="Group:N",
-        color="Group:N"
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x="Category:N",
+            y="Value:Q",
+            xOffset="Group:N",
+            color="Group:N"
+        )
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame({
-                "Category":list("AAABBBCCC"),
-                "Group":list("xyzxyzxyz"),
-                "Value":[0.1, 0.6, 0.9, 0.7, 0.2, 1.1, 0.6, 0.1, 0.2]
-            })
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar().encode(
-                x="Category:N",
-                y="Value:Q",
-                xOffset="Group:N",
-                color="Group:N"
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame({
+                    "Category":list("AAABBBCCC"),
+                    "Group":list("xyzxyzxyz"),
+                    "Value":[0.1, 0.6, 0.9, 0.7, 0.2, 1.1, 0.6, 0.1, 0.2]
+                })
+
+                alt.Chart(source).mark_bar().encode(
+                    x="Category:N",
+                    y="Value:Q",
+                    xOffset="Group:N",
+                    color="Group:N"
+                )
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame({"Category":list("AAABBBCCC"),
-                                 "Group":list("xyzxyzxyz"),
-                                 "Value":[0.1, 0.6, 0.9, 0.7, 0.2, 1.1, 0.6, 0.1, 0.2]})
+            .. code:: python
 
-            alt.Chart(source).mark_bar().encode(
-                x="Category:N",
-                y="Value:Q",
-                xOffset="Group:N",
-                color="Group:N"
-            )
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame({"Category":list("AAABBBCCC"),
+                                     "Group":list("xyzxyzxyz"),
+                                     "Value":[0.1, 0.6, 0.9, 0.7, 0.2, 1.1, 0.6, 0.1, 0.2]})
+
+                alt.Chart(source).mark_bar().encode(
+                    x="Category:N",
+                    y="Value:Q",
+                    xOffset="Group:N",
+                    color="Group:N"
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

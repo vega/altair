@@ -12,66 +12,82 @@ Simple Bar Chart
 This example shows a basic bar chart created with Altair.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1AN67lwsAcmUAJmigBlQBugBACFISAAQBhOEAh7IgCiyJeyIA4siABLIgCSAJM2j+-wB0RBigATAAOXQAVkZugALBxdABOHi6Ok8kCMjkgHic3kAdiZNLMlwAvj1yesuAjKI4UDUoNd-F17I4ANZBaKOaZccQwagiGrky4ADwYQMhVsWZDtVPJPUu2BQeDgtF6CAmQSCtA+WEDjCYzEDDgQtEDzDml0GXDgeFo0zQQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame({
-        'a': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'],
-        'b': [28, 55, 43, 91, 81, 53, 19, 87, 52]
-    })
+        source = pd.DataFrame({
+            'a': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'],
+            'b': [28, 55, 43, 91, 81, 53, 19, 87, 52]
+        })
 
-    alt.Chart(source).mark_bar().encode(
-        x='a',
-        y='b'
-    )
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_bar().encode(
+            x='a',
+            y='b'
+        )
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame({
-                'a': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'],
-                'b': [28, 55, 43, 91, 81, 53, 19, 87, 52]
-            })
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_bar().encode(
-                x='a',
-                y='b'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame({
+                    'a': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'],
+                    'b': [28, 55, 43, 91, 81, 53, 19, 87, 52]
+                })
+
+                alt.Chart(source).mark_bar().encode(
+                    x='a',
+                    y='b'
+                )
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame({
-                'a': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'],
-                'b': [28, 55, 43, 91, 81, 53, 19, 87, 52]
-            })
+            .. code:: python
 
-            alt.Chart(source).mark_bar().encode(
-                x='a',
-                y='b'
-            )
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+
+                import altair as alt
+                import pandas as pd
+
+                source = pd.DataFrame({
+                    'a': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'],
+                    'b': [28, 55, 43, 91, 81, 53, 19, 87, 52]
+                })
+
+                alt.Chart(source).mark_bar().encode(
+                    x='a',
+                    y='b'
+                )
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

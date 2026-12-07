@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>US Population Pyramid Over Time &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>US Population Pyramid Over Time &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -456,13 +457,19 @@
 <p>A population pyramid shows the distribution of age groups within a population.
 It uses a slider widget that is bound to the year to visualize the age
 distribution over time.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxZEV4oBB0Lh4OCqF6LKCqRpYODydZcaIICTIgDmQTgBlRWBqdmRDB4AA4AKwABl0DgAHgwAEyk+m6KAoUQE0k9V5XVRYGAoIJkLCOeHqLic7mAuhBLLIlA1WjKOxYBgAcn5jiVulaMlUQigDAUKoFcCVJm0u1e5otlqtlqREgYUJhcF0cTUeEVdPpPTNIGiRiwQpQXAAwpRHDKoO9-F0uMohEJJY55VAat6OQExXzDd7oyhMbQoK1snYgpr1LCU1bRTzM45s1xcwYC0WgjA1DAOhccanFtiJLCGAisJSkGcEK0pgjvng7CKh4wmDxdEqALJqLDqkBKgBiWAcXKV7MW0ZH1DEORkye7CwaTUotLJ2d6rxgNmyQVga4DXAAyq2uTUhEOTRaD1Fc1w3bdd3Ak0r2tOCFjzbFQOAHhWgAdjQ6IABYIOALAOAwmAaWNL1Xi5VpciYX0rnrPMmzgYtS2ZOAK0tScLmnLhexEOEGCYSC93XOtxBfERWItBEAE0aiVZRsRmAB5A8Y0pdwagAOToLAulNK0EQADRkqBpxqMRTy5WYAEUD1g156wQFB-yVP4O3FWgbPgkARXuGSRFgcQ3FoVED10tjhSDV8WKVbjYRmdSPPgkU-xxF9VDfD8LNsxYuC5biNK0w8FmjfIAGsgl9FjjwOM9AVkGpAUcxUBPA0jFjxOMuXkaisC4ETqDE2CpJkuSsEU5TlFU5NNNobTQok4UABUhxlWT5OsnS61KoJmUpGUqtPWFauTG9mjpVqEIQVFKEon0-VoxtCwYksEDLFjBuFKcZxi3j+NXfdhKkfquz04VpNW0alOjCa1Om2b3sDQylWMuxTKwcztJmdb7MamSXIBIF3I2kHAwitKou+uLlIylLIvfZLo1ygL8pmwqQGKxwyoq6Zfmqw6L3qhyuWVP713O45AxfKQLhqciUApRohC5XRECuuXoH0aQgoYYlWewFBQVoXox0mII5QVIIgnnFgLYcZELeYOZXkGLg4DwWhpjQIA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="us_population_pyramid_over_time-rst-altair-plot-0">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "concat": [{"mark": {"type": "bar"}, "encoding": {"color": {"field": "gender", "legend": null, "scale": {"domain": ["Male", "Female"], "range": ["#1f77b4", "#e377c2"]}, "type": "nominal"}, "x": {"aggregate": "sum", "field": "people", "sort": "descending", "title": "population", "type": "quantitative"}, "y": {"axis": null, "field": "age", "type": "ordinal"}}, "name": "view_6132d1bb8805d03b_0", "title": "Female", "transform": [{"filter": {"param": "year"}}, {"calculate": "if((datum.sex === 1),'Male','Female')", "as": "gender"}, {"filter": "(datum.gender === 'Female')"}], "width": 250}, {"mark": {"type": "text"}, "encoding": {"text": {"field": "age", "type": "quantitative"}, "y": {"axis": null, "field": "age", "type": "ordinal"}}, "name": "view_5260a80854b09468_1", "transform": [{"filter": {"param": "year"}}, {"calculate": "if((datum.sex === 1),'Male','Female')", "as": "gender"}], "width": 20}, {"mark": {"type": "bar"}, "encoding": {"color": {"field": "gender", "legend": null, "scale": {"domain": ["Male", "Female"], "range": ["#1f77b4", "#e377c2"]}, "type": "nominal"}, "x": {"aggregate": "sum", "field": "people", "title": "population", "type": "quantitative"}, "y": {"axis": null, "field": "age", "type": "ordinal"}}, "name": "view_bdf77c0c5788e5ac_2", "title": "Male", "transform": [{"filter": {"param": "year"}}, {"calculate": "if((datum.sex === 1),'Male','Female')", "as": "gender"}, {"filter": "(datum.gender === 'Male')"}], "width": 250}], "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/population.json"}, "params": [{"name": "year", "select": {"type": "point", "fields": ["year"]}, "bind": {"input": "range", "max": 2000, "min": 1850, "step": 10}, "value": 2000, "views": ["view_6132d1bb8805d03b_0", "view_5260a80854b09468_1", "view_bdf77c0c5788e5ac_2"]}], "spacing": 5, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "concat": [{"mark": {"type": "bar"}, "encoding": {"color": {"field": "gender", "legend": null, "scale": {"domain": ["Male", "Female"], "range": ["#1f77b4", "#e377c2"]}, "type": "nominal"}, "x": {"aggregate": "sum", "field": "people", "sort": "descending", "title": "population", "type": "quantitative"}, "y": {"axis": null, "field": "age", "type": "ordinal"}}, "name": "view_e60157531864ce87_0", "title": "Female", "transform": [{"filter": {"param": "year"}}, {"calculate": "if((datum.sex === 1),'Male','Female')", "as": "gender"}, {"filter": "(datum.gender === 'Female')"}], "width": 250}, {"mark": {"type": "text"}, "encoding": {"text": {"field": "age", "type": "quantitative"}, "y": {"axis": null, "field": "age", "type": "ordinal"}}, "name": "view_fde313877b25b8b7_1", "transform": [{"filter": {"param": "year"}}, {"calculate": "if((datum.sex === 1),'Male','Female')", "as": "gender"}], "width": 20}, {"mark": {"type": "bar"}, "encoding": {"color": {"field": "gender", "legend": null, "scale": {"domain": ["Male", "Female"], "range": ["#1f77b4", "#e377c2"]}, "type": "nominal"}, "x": {"aggregate": "sum", "field": "people", "title": "population", "type": "quantitative"}, "y": {"axis": null, "field": "age", "type": "ordinal"}}, "name": "view_22c34cdd8a42d6c5_2", "title": "Male", "transform": [{"filter": {"param": "year"}}, {"calculate": "if((datum.sex === 1),'Male','Female')", "as": "gender"}, {"filter": "(datum.gender === 'Male')"}], "width": 250}], "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/population.json"}, "params": [{"name": "year", "select": {"type": "point", "fields": ["year"]}, "bind": {"input": "range", "max": 2000, "min": 1850, "step": 10}, "value": 2000, "views": ["view_e60157531864ce87_0", "view_fde313877b25b8b7_1", "view_22c34cdd8a42d6c5_2"]}], "spacing": 5, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -581,7 +588,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

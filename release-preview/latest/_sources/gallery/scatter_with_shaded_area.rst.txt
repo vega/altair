@@ -13,150 +13,166 @@ This example shows a scatter plot with shaded area,
 constructed using :ref:`area mark <user-guide-area-marks>` and :ref:`rect mark <user-guide-rect-marks>`.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrwsoa8jdcAAiv2UADE4MoDFhGgBvO7fFgAD2Yiye4whEmoBi4eFoCC6BQMjWIABZdABWXRQBAALywDHJAAZ+tp4d9mGQUWiuBihFicXiCXAiQAmClU2n0pks+EAX0G8OwMBQESEIP+QiBIPBkOhcIRa2YiP4qIUxBF1lZBtWRpFXLNPFs33lXzWoBmCFoWBAVF861oKCwcBSahAiSwKGaWHEIFeTGIiP2Elj8gTIHhQlmTABwI0OqhsPT1qRXIxAHNoQB2GXFjkGT2l8wVxrVq3WuvKZGo8vQnjaAAcg2dCu+m09KDkTB2XAAwpR3ChGmqNP1XO4ANYRMcBhZccQwagiRpstaIzrItsGsidTnwkcnANBkOqeTTucLpddVclTfuLDKRpqDMaQUGvRkuA4Vd90PaET1WM8jUWABFHQ4NjG961oZDUOLMgRQwztsLvIZviVIop3UWd50KRoyNVEFvw3CIyMA4CEFAhhwMgvcpBg49iwQ40cOtRF8NtYSDQPVQCgYN9nAKAA1NQ8GhZhgFBUFGS0xkBmI+FtwnEAAGp-UDYNQxMsjFQjPA4FoIZ8TmCJaF1CIIkYJhmDctxPTclF4TGHlcQWNAgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    data = pd.DataFrame({
-        "x": np.random.uniform(-4, 5, size=50),
-        "y": np.random.uniform(2, 5, size=50),
-    })
+        data = pd.DataFrame({
+            "x": np.random.uniform(-4, 5, size=50),
+            "y": np.random.uniform(2, 5, size=50),
+        })
 
-    rect_data = pd.DataFrame({
-        "x1": [-2],
-        "x2": [-1]
-    })
+        rect_data = pd.DataFrame({
+            "x1": [-2],
+            "x2": [-1]
+        })
 
-    # define this interval between y = -x and y = -x 
-    df = pd.DataFrame({ 
-        "x": range(7),
-        "ymin": range(7),
-        "ymax": range(1,8)
-    })
+        # define this interval between y = -x and y = -x 
+        df = pd.DataFrame({ 
+            "x": range(7),
+            "ymin": range(7),
+            "ymax": range(1,8)
+        })
 
-    points = alt.Chart(data).mark_point().encode(
-        x="x",
-        y="y"
-    )
+        points = alt.Chart(data).mark_point().encode(
+            x="x",
+            y="y"
+        )
 
-    interval = alt.Chart(df).mark_area(opacity=0.3).encode(
-        x="x:Q",
-        y="ymin:Q",
-        y2="ymax:Q"
-    )
-
-
-    rect = alt.Chart(rect_data).mark_rect(opacity=0.3).encode(
-        x="x1",
-        x2="x2",
-        color=alt.ColorValue("#FF0000")
-    )
-
-    points + interval + rect# No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
+        interval = alt.Chart(df).mark_area(opacity=0.3).encode(
+            x="x:Q",
+            y="ymin:Q",
+            y2="ymax:Q"
+        )
 
 
-.. tab-set::
+        rect = alt.Chart(rect_data).mark_rect(opacity=0.3).encode(
+            x="x1",
+            x2="x2",
+            color=alt.ColorValue("#FF0000")
+        )
 
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-
-            import altair as alt
-            import pandas as pd
-            import numpy as np
-
-            data = pd.DataFrame({
-                "x": np.random.uniform(-4, 5, size=50),
-                "y": np.random.uniform(2, 5, size=50),
-            })
-
-            rect_data = pd.DataFrame({
-                "x1": [-2],
-                "x2": [-1]
-            })
-
-            # define this interval between y = -x and y = -x 
-            df = pd.DataFrame({ 
-                "x": range(7),
-                "ymin": range(7),
-                "ymax": range(1,8)
-            })
-
-            points = alt.Chart(data).mark_point().encode(
-                x="x",
-                y="y"
-            )
-
-            interval = alt.Chart(df).mark_area(opacity=0.3).encode(
-                x="x:Q",
-                y="ymin:Q",
-                y2="ymax:Q"
-            )
+        points + interval + rect# No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            rect = alt.Chart(rect_data).mark_rect(opacity=0.3).encode(
-                x="x1",
-                x2="x2",
-                color=alt.ColorValue("#FF0000")
-            )
+    .. tab-set::
 
-            points + interval + rect
+        .. tab-item:: Method syntax
+            :sync: method
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-            data = pd.DataFrame({
-                "x": np.random.uniform(-4, 5, size=50),
-                "y": np.random.uniform(2, 5, size=50),
-            })
+                data = pd.DataFrame({
+                    "x": np.random.uniform(-4, 5, size=50),
+                    "y": np.random.uniform(2, 5, size=50),
+                })
 
-            rect_data = pd.DataFrame({
-                "x1": [-2],
-                "x2": [-1]
-            })
+                rect_data = pd.DataFrame({
+                    "x1": [-2],
+                    "x2": [-1]
+                })
 
-            # define this interval between y = -x and y = -x 
-            df = pd.DataFrame({ 
-                "x": range(7),
-                "ymin": range(7),
-                "ymax": range(1,8)
-            })
+                # define this interval between y = -x and y = -x 
+                df = pd.DataFrame({ 
+                    "x": range(7),
+                    "ymin": range(7),
+                    "ymax": range(1,8)
+                })
 
-            points = alt.Chart(data).mark_point().encode(
-                x="x",
-                y="y"
-            )
+                points = alt.Chart(data).mark_point().encode(
+                    x="x",
+                    y="y"
+                )
 
-            interval = alt.Chart(df).mark_area(opacity=0.3).encode(
-                x="x:Q",
-                y="ymin:Q",
-                y2="ymax:Q"
-            )
+                interval = alt.Chart(df).mark_area(opacity=0.3).encode(
+                    x="x:Q",
+                    y="ymin:Q",
+                    y2="ymax:Q"
+                )
 
 
-            rect = alt.Chart(rect_data).mark_rect(opacity=0.3).encode(
-                x="x1",
-                x2="x2",
-                color=alt.ColorValue("#FF0000")
-            )
+                rect = alt.Chart(rect_data).mark_rect(opacity=0.3).encode(
+                    x="x1",
+                    x2="x2",
+                    color=alt.ColorValue("#FF0000")
+                )
 
-            points + interval + rect# No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                points + interval + rect
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                data = pd.DataFrame({
+                    "x": np.random.uniform(-4, 5, size=50),
+                    "y": np.random.uniform(2, 5, size=50),
+                })
+
+                rect_data = pd.DataFrame({
+                    "x1": [-2],
+                    "x2": [-1]
+                })
+
+                # define this interval between y = -x and y = -x 
+                df = pd.DataFrame({ 
+                    "x": range(7),
+                    "ymin": range(7),
+                    "ymax": range(1,8)
+                })
+
+                points = alt.Chart(data).mark_point().encode(
+                    x="x",
+                    y="y"
+                )
+
+                interval = alt.Chart(df).mark_area(opacity=0.3).encode(
+                    x="x:Q",
+                    y="ymin:Q",
+                    y2="ymax:Q"
+                )
+
+
+                rect = alt.Chart(rect_data).mark_rect(opacity=0.3).encode(
+                    x="x1",
+                    x2="x2",
+                    color=alt.ColorValue("#FF0000")
+                )
+
+                points + interval + rect# No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

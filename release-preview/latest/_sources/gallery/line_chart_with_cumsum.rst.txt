@@ -12,79 +12,94 @@ Line Chart with Cumulative Sum
 This chart creates a simple line chart from the cumulative sum of a fields.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlx1lFgXaYvRbrLgAYUojhQNSg738ugaTUoDAAbAAGNFdeyOADWQVUCFoWGmXBQcAMUFa2TsQQaEmodRqu1eC1AAGV7iAqFhhE8QDBKAdaDZqABzBAwNSqMjMlmwnIMBQAbwA5K0ZKohCqZiAVWQAXAVQBfEzaWWvUAASSkqjwImOqhASGwcQQoTk2Bg2SEcmiWCp2C5-35eDg2FouU93rWEhAwqJa1aKCwcHNi1ANQAKpR3Es5NzhP7lB1cnE1HgebCQGRQvzQproDjkEtcgYhC2QHV6+2oCgEIFO9kcVweiy9uS7FhFQA5OhYXRo01p1kgADqkNyVjWQnbeFKRmrtdFhTHCxgeDsHQuCAStP+FwYKqgF-q95QXRVsqx4i9IiZp5AAAPR99UcGYAHkVTNADQAABVUahN2DSVVHPLxk3bdUAnbeAAQwkBojIIMeTJCkAwcPs6GXatH3PS90JvLA7zwmYAEVP1eUdFmwFBQ1oXoEAmIIgloZRJ2ExgmGYYSHEJYTmDmV5Bi4OA8FoIEgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.wheat()
+        source = data.wheat()
 
-    alt.Chart(source).mark_line().transform_window(
-        # Sort the data chronologically
-        sort=[{'field': 'year'}],
-        # Include all previous records before the current record and none after
-        # (This is the default value so you could skip it and it would still work.)
-        frame=[None, 0],
-        # What to add up as you go
-        cumulative_wheat='sum(wheat)'
-    ).encode(
-        x='year:O',
-        # Plot the calculated field created by the transformation
-        y='cumulative_wheat:Q'
-    ).properties(width=600)
+        alt.Chart(source).mark_line().transform_window(
+            # Sort the data chronologically
+            sort=[{'field': 'year'}],
+            # Include all previous records before the current record and none after
+            # (This is the default value so you could skip it and it would still work.)
+            frame=[None, 0],
+            # What to add up as you go
+            cumulative_wheat='sum(wheat)'
+        ).encode(
+            x='year:O',
+            # Plot the calculated field created by the transformation
+            y='cumulative_wheat:Q'
+        ).properties(width=600)
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.wheat()
-
-            alt.Chart(source, width=600).mark_line().transform_window(
-                # Sort the data chronologically
-                sort=[{'field': 'year'}],
-                # Include all previous records before the current record and none after
-                # (This is the default value so you could skip it and it would still work.)
-                frame=[None, 0],
-                # What to add up as you go
-                cumulative_wheat='sum(wheat)'
-            ).encode(
-                x='year:O',
-                # Plot the calculated field created by the transformation
-                y='cumulative_wheat:Q'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.wheat()
+
+                alt.Chart(source, width=600).mark_line().transform_window(
+                    # Sort the data chronologically
+                    sort=[{'field': 'year'}],
+                    # Include all previous records before the current record and none after
+                    # (This is the default value so you could skip it and it would still work.)
+                    frame=[None, 0],
+                    # What to add up as you go
+                    cumulative_wheat='sum(wheat)'
+                ).encode(
+                    x='year:O',
+                    # Plot the calculated field created by the transformation
+                    y='cumulative_wheat:Q'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.wheat()
+            .. code:: python
 
-            alt.Chart(source).mark_line().transform_window(
-                # Sort the data chronologically
-                sort=[{'field': 'year'}],
-                # Include all previous records before the current record and none after
-                # (This is the default value so you could skip it and it would still work.)
-                frame=[None, 0],
-                # What to add up as you go
-                cumulative_wheat='sum(wheat)'
-            ).encode(
-                x='year:O',
-                # Plot the calculated field created by the transformation
-                y='cumulative_wheat:Q'
-            ).properties(width=600)
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.wheat()
+
+                alt.Chart(source).mark_line().transform_window(
+                    # Sort the data chronologically
+                    sort=[{'field': 'year'}],
+                    # Include all previous records before the current record and none after
+                    # (This is the default value so you could skip it and it would still work.)
+                    frame=[None, 0],
+                    # What to add up as you go
+                    cumulative_wheat='sum(wheat)'
+                ).encode(
+                    x='year:O',
+                    # Plot the calculated field created by the transformation
+                    y='cumulative_wheat:Q'
+                ).properties(width=600)
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

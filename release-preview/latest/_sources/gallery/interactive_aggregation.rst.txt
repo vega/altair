@@ -16,114 +16,130 @@ The ability to slide back and fourth may help you understand how the visualizati
 represents the aggregation. Adapted from an example by @dwootton.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGvbxMlBcPBwVQvRZQVSNLBweTrLjRBASBEAcyCcAMSKwNTsCIYAAZdA4AB4MHj46AoUR43g9V5UIg0VRCGHqLj6NF2Gq0ZR2LAtOmyBlCHQgOJqPC8gCsunhEgY4MhcB6uwWsK8ZChNWVr2OKC4AGFKI4UDUoO9-F17I4ANZBaQfVSYi3iGDUESa7UekDE2EADRqzAAkgBZAAiACEQAAlC7ImYARW6XBQCBQDv9wfDUZjtCR3W0Ws9IDIDFhAE1-ZHqCgKfQACqHC7UWRZ5M5+OJ5OpzHMSvV8QgesOKzN6Ot3M0z0WlBo2hQVrZOxBVoIdQague2HfPB2JQZiOj5GmEDsED8qCC9cLLr5y86-WGnIms1YC35G12mBpp1SV2Y2+vb0WT9QNQ33bMkXbC0ZSxZRCRlKASVxa9-0WYsywrKsawHBthzkA82wTKCERguCEQQ0lkMLV4oAQAAvXlYQAZTo7sXTwWhjVmQiuFgNRMSEBscQUfEeAANlxEwJw9KcZznBclxXCk4HdKiVRZLcdxAzN8NzEwQAAHlPSh6RsIRb2Q29YQNI1pktOAbTgDpMRdVRshaJE0TIRNnV-FTVKgadqCtLAAHVGmaJjAuCsKmkoGpRVUcUGFEyjVK9EsgJqDSMt1LBCSQZSz0FLguR5a9TzIMQWnwAxOxjBJunMrULWUIQhCCNluSgGoitMqSQGwFAgVoXoEAmIIglKrAJsYJhmAmhwEQm5g5leQYuEc2hpjQIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.movies.url
+        source = data.movies.url
 
-    slider = alt.binding_range(min=0, max=10, step=0.1)
-    threshold = alt.param(name="threshold", value=5, bind=slider)
+        slider = alt.binding_range(min=0, max=10, step=0.1)
+        threshold = alt.param(name="threshold", value=5, bind=slider)
 
-    alt.layer(
-        alt.Chart(source).mark_circle().encode(
-            x=alt.X("IMDB Rating:Q", title="IMDB Rating"),
-            y=alt.Y("Rotten Tomatoes Rating:Q", title="Rotten Tomatoes Rating")
-        ).transform_filter(
-            alt.datum["IMDB Rating"] >= threshold
-        ),
+        alt.layer(
+            alt.Chart(source).mark_circle().encode(
+                x=alt.X("IMDB Rating:Q", title="IMDB Rating"),
+                y=alt.Y("Rotten Tomatoes Rating:Q", title="Rotten Tomatoes Rating")
+            ).transform_filter(
+                alt.datum["IMDB Rating"] >= threshold
+            ),
 
-        alt.Chart(source).mark_circle().encode(
-            x=alt.X("IMDB Rating:Q", bin=alt.Bin(maxbins=10)),
-            y=alt.Y("Rotten Tomatoes Rating:Q", bin=alt.Bin(maxbins=10)),
-            size=alt.Size("count():Q", scale=alt.Scale(domain=[0,160]))
-        ).transform_filter(
-            alt.datum["IMDB Rating"] < threshold
-        ),
+            alt.Chart(source).mark_circle().encode(
+                x=alt.X("IMDB Rating:Q", bin=alt.Bin(maxbins=10)),
+                y=alt.Y("Rotten Tomatoes Rating:Q", bin=alt.Bin(maxbins=10)),
+                size=alt.Size("count():Q", scale=alt.Scale(domain=[0,160]))
+            ).transform_filter(
+                alt.datum["IMDB Rating"] < threshold
+            ),
 
-        alt.Chart().mark_rule(color="gray").encode(
-            strokeWidth=alt.StrokeWidth(value=6),
-            x=alt.X(datum=alt.expr(threshold.name), type="quantitative")
-        )
-    ).add_params(threshold)
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+            alt.Chart().mark_rule(color="gray").encode(
+                strokeWidth=alt.StrokeWidth(value=6),
+                x=alt.X(datum=alt.expr(threshold.name), type="quantitative")
+            )
+        ).add_params(threshold)
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.movies.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            slider = alt.binding_range(min=0, max=10, step=0.1)
-            threshold = alt.param(name="threshold", value=5, bind=slider)
-
-            alt.layer(
-                alt.Chart(source).mark_circle().encode(
-                    x=alt.X("IMDB Rating:Q").title("IMDB Rating"),
-                    y=alt.Y("Rotten Tomatoes Rating:Q").title("Rotten Tomatoes Rating")
-                ).transform_filter(
-                    alt.datum["IMDB Rating"] >= threshold
-                ),
-
-                alt.Chart(source).mark_circle().encode(
-                    x=alt.X("IMDB Rating:Q").bin(maxbins=10),
-                    y=alt.Y("Rotten Tomatoes Rating:Q").bin(maxbins=10),
-                    size=alt.Size("count():Q").scale(domain=[0,160])
-                ).transform_filter(
-                    alt.datum["IMDB Rating"] < threshold
-                ),
-
-                alt.Chart().mark_rule(color="gray").encode(
-                    strokeWidth=alt.StrokeWidth(value=6),
-                    x=alt.X(datum=alt.expr(threshold.name), type="quantitative")
-                )
-            ).add_params(threshold)
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
+                import altair as alt
+                from altair.datasets import data
 
-            import altair as alt
-            from altair.datasets import data
+                source = data.movies.url
 
-            source = data.movies.url
+                slider = alt.binding_range(min=0, max=10, step=0.1)
+                threshold = alt.param(name="threshold", value=5, bind=slider)
 
-            slider = alt.binding_range(min=0, max=10, step=0.1)
-            threshold = alt.param(name="threshold", value=5, bind=slider)
+                alt.layer(
+                    alt.Chart(source).mark_circle().encode(
+                        x=alt.X("IMDB Rating:Q").title("IMDB Rating"),
+                        y=alt.Y("Rotten Tomatoes Rating:Q").title("Rotten Tomatoes Rating")
+                    ).transform_filter(
+                        alt.datum["IMDB Rating"] >= threshold
+                    ),
 
-            alt.layer(
-                alt.Chart(source).mark_circle().encode(
-                    x=alt.X("IMDB Rating:Q", title="IMDB Rating"),
-                    y=alt.Y("Rotten Tomatoes Rating:Q", title="Rotten Tomatoes Rating")
-                ).transform_filter(
-                    alt.datum["IMDB Rating"] >= threshold
-                ),
+                    alt.Chart(source).mark_circle().encode(
+                        x=alt.X("IMDB Rating:Q").bin(maxbins=10),
+                        y=alt.Y("Rotten Tomatoes Rating:Q").bin(maxbins=10),
+                        size=alt.Size("count():Q").scale(domain=[0,160])
+                    ).transform_filter(
+                        alt.datum["IMDB Rating"] < threshold
+                    ),
 
-                alt.Chart(source).mark_circle().encode(
-                    x=alt.X("IMDB Rating:Q", bin=alt.Bin(maxbins=10)),
-                    y=alt.Y("Rotten Tomatoes Rating:Q", bin=alt.Bin(maxbins=10)),
-                    size=alt.Size("count():Q", scale=alt.Scale(domain=[0,160]))
-                ).transform_filter(
-                    alt.datum["IMDB Rating"] < threshold
-                ),
+                    alt.Chart().mark_rule(color="gray").encode(
+                        strokeWidth=alt.StrokeWidth(value=6),
+                        x=alt.X(datum=alt.expr(threshold.name), type="quantitative")
+                    )
+                ).add_params(threshold)
 
-                alt.Chart().mark_rule(color="gray").encode(
-                    strokeWidth=alt.StrokeWidth(value=6),
-                    x=alt.X(datum=alt.expr(threshold.name), type="quantitative")
-                )
-            ).add_params(threshold)
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.movies.url
+
+                slider = alt.binding_range(min=0, max=10, step=0.1)
+                threshold = alt.param(name="threshold", value=5, bind=slider)
+
+                alt.layer(
+                    alt.Chart(source).mark_circle().encode(
+                        x=alt.X("IMDB Rating:Q", title="IMDB Rating"),
+                        y=alt.Y("Rotten Tomatoes Rating:Q", title="Rotten Tomatoes Rating")
+                    ).transform_filter(
+                        alt.datum["IMDB Rating"] >= threshold
+                    ),
+
+                    alt.Chart(source).mark_circle().encode(
+                        x=alt.X("IMDB Rating:Q", bin=alt.Bin(maxbins=10)),
+                        y=alt.Y("Rotten Tomatoes Rating:Q", bin=alt.Bin(maxbins=10)),
+                        size=alt.Size("count():Q", scale=alt.Scale(domain=[0,160]))
+                    ).transform_filter(
+                        alt.datum["IMDB Rating"] < threshold
+                    ),
+
+                    alt.Chart().mark_rule(color="gray").encode(
+                        strokeWidth=alt.StrokeWidth(value=6),
+                        x=alt.X(datum=alt.expr(threshold.name), type="quantitative")
+                    )
+                ).add_params(threshold)
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

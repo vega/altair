@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Faceted County-Level Choropleth Maps &#8212; Vega-Altair 6.3.0.post17+g4fe3e583 documentation</title>
+    <title>Faceted County-Level Choropleth Maps &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
   
   
   
@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/altair-plot.css?v=a673d9d3" />
-    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=cf4dead5" />
+    <link rel="stylesheet" type="text/css" href="../_static/altair-gallery.css?v=85aa3190" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9524fec3" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=25f8e8d1" />
@@ -43,9 +43,10 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=78387043"></script>
+    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/gallery-marimo.js?v=30441977"></script>
     <script defer="defer" type="module" src="https://pyscript.net/releases/2025.2.2/core.js"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -61,7 +62,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post17+g4fe3e583" />
+  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -106,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.3.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -134,8 +135,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post17+g4fe3e583 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
   
   
 </a></div>
@@ -454,13 +455,19 @@
   <section id="faceted-county-level-choropleth-maps">
 <span id="gallery-maps-faceted-species"></span><h1>Faceted County-Level Choropleth Maps<a class="headerlink" href="#faceted-county-level-choropleth-maps" title="Link to this heading">#</a></h1>
 <p>A set of maps arranged in a grid, each showing the distribution of a species’ projected habitat across US counties. Each choropleth map uses color intensity to represent the percentage values within county boundaries.</p>
+<button
+  type="button"
+  class="gallery-marimo-toggle"
+  title="Edit and run Python in your browser. Powered by marimo."
+  data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKAAMtTKQtBi0rLCJ4gBpUEAwUK0FBkIKNLYgWh4OzRLBwXYLGBQOJBR4aeTrLgAVTgqgAIk8ajjlFwPFh-lAuHhibpWtkHCgGPiAMKYskaABirIuNX0cCuDAA3gBycF4SHQxqSmYgSUIpEoyUAXy6PTRbxAn2+IAJAGUwRCUDI5FYsqpqABzMi6mWQy149Rca3UIKtLAXRlYClPBlQII8AAMdgZTOVzotsklOteMEojlyTC5KZyNQxWMpXXsjgA1kE7VhqFAU2JplxxOCRDVda8K8UsAxJaXqDMAOKS3R6rtlu1wYqUBAwaCVrAgWvUNy0O0gFlwPLFEDYCQohDzxuLcG2uAc92cmzZGqSlPRBAaFBBMi+uAHWVCIJIGAoGYARQTO4W1JgagDIRDk0WgGAUMNdB4ExdFgSgsDsVtJTiQhGncXsQAALxRagGAAFTgPAsF0Wgx1bPk1CuHpXleD0r1UAMFElY0CA0aJ6JAAAJZRL2vdDJQAUhAagJmPWUoUlEwqOo396NLCQaiXNk2y4MN+ITbQfxAKwbAtJAwM0158Vw6x1GQM9Y3lIQZgAOQTWiUHos9RLlEAAEkSXUgzFiMkzdLPC8rwuW970fCQXzfT87ItByA0lLieIuEA1PzRShUlLgACZks06DNNaZR-HZfFyMK8zDmcWggloZQEJs9C90RWgoAYDL82ixzrLoLAug0142uHJrFKCW1qELPAkAbaSFhGsa9Olc1LN7PKDjsIJDxQLhPlG8beWUQMNAYWNLV0QssDINsFR6zSjDW9sy0lBZQAAKWoLczTEsgQA7BCUDgT7KV1fMkAOAArWkUBqKExDbNRkVFOzgeoMQcktepGmaDgwwgkA4IQO1KHZDKscTRZQBJdxPG8LS4LBTN0CTOndWwFBGVoXoEAmIIqpqrAucYJhmC5hwty55g5kMkouAI2hpjQIA"
+>Try this example</button><div class="gallery-static-example docutils container">
 
 <div id="maps_faceted_species-rst-altair-plot-0">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
   document.addEventListener("DOMContentLoaded", function(event) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/species.csv", "format": {"parse": {"county_id": "number"}}}, "mark": {"type": "geoshape"}, "encoding": {"color": {"field": "habitat_yearround_pct", "legend": {"format": ".0%"}, "scale": {"domain": [0, 1], "nice": false, "scheme": "viridis", "zero": true}, "title": ["Suitable Habitat", "% of County"], "type": "quantitative"}, "facet": {"columns": 2, "field": "common_name", "title": null, "type": "nominal"}, "shape": {"field": "geo", "type": "geojson"}, "tooltip": [{"field": "county_id", "title": "County ID", "type": "nominal"}, {"field": "habitat_yearround_pct", "format": ".2%", "title": "Habitat %", "type": "quantitative"}]}, "height": 200, "projection": {"type": "albers"}, "transform": [{"lookup": "county_id", "as": "geo", "from": {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/us-10m.json", "format": {"feature": "counties", "type": "topojson"}}, "key": "id"}}], "width": 300, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/species.csv", "format": {"parse": {"county_id": "number"}}}, "mark": {"type": "geoshape"}, "encoding": {"color": {"field": "habitat_yearround_pct", "legend": {"format": ".0%"}, "scale": {"domain": [0, 1], "nice": false, "scheme": "viridis", "zero": true}, "title": ["Suitable Habitat", "% of County"], "type": "quantitative"}, "facet": {"columns": 2, "field": "common_name", "title": null, "type": "nominal"}, "shape": {"field": "geo", "type": "geojson"}, "tooltip": [{"field": "county_id", "title": "County ID", "type": "nominal"}, {"field": "habitat_yearround_pct", "format": ".2%", "title": "Habitat %", "type": "quantitative"}]}, "height": 200, "projection": {"type": "albers"}, "transform": [{"lookup": "county_id", "as": "geo", "from": {"data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/us-10m.json", "format": {"feature": "counties", "type": "topojson"}}, "key": "id"}}], "width": 300, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
       var opt = {
         "mode": "vega-lite",
         "renderer": "canvas",
@@ -541,7 +548,8 @@ Attribute syntax</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-</section>
+</div>
+<div class="gallery-marimo-example" hidden></div></section>
 <div class="gallery-backlinks docutils container">
 <p></p><p></p><p>Learn more in these related doc sections:</p>
 <ul class="simple">

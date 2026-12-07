@@ -12,100 +12,116 @@ Bar Chart with Labels based on Measured Luminance
 This example shows a basic horizontal bar chart with labels where the measured luminance to decides if the text overlay is be colored ``black`` or ``white``.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMjTF6LP5XeTrLgAYUojhQNSg738XS44hg1BENV2rwWAA8GJCABo1ADkUDwdhqZBkqiEswAiiSUVANDAANakgBeWAOTO02JxZAJ6i4AE1SVAECgsDMAPJMriInKk4i4vkC17S3EoYUoLgAFSw2olFKpNLpM0Zula2QcOpJXAADK0mQKegK-nA5EwwVh7I42UFPVicYsrDYUMhdajcUg4DVmKoKQhaAZ-AiYGosKT0apsiTdN8KYqKUFqQE6V1um7UVIMdmNYtc9kGGTTeXaQySW6QQstbkfUY-flA-2Q6HjggAOa0VuIKeUFAFxsLIT44gcfkTkDNuDRo1xhNJuwptPZ2BZnM2fOFi7F8l2MvmrpdECsECOrgAVhAAH4QCS0ReOyJIgDMAF1JQUpYCS1avO6ryenIADUID9gK2AoHgcC0L0CATEEQSpnYWCEYwTDMIRDgpoRzBzK8gxcHAeC0MCQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley()
+        source = data.barley()
 
-    base = alt.Chart(source).encode(
-        x=alt.X('sum(yield):Q', stack='zero'),
-        y=alt.Y('site:O', sort='-x'),
-        text=alt.Text('sum(yield):Q', format='.0f')
-    )
+        base = alt.Chart(source).encode(
+            x=alt.X('sum(yield):Q', stack='zero'),
+            y=alt.Y('site:O', sort='-x'),
+            text=alt.Text('sum(yield):Q', format='.0f')
+        )
 
-    bars = base.mark_bar(
-        tooltip=alt.expr("luminance(scale('color', datum.sum_yield))")
-    ).encode(
-        color='sum(yield):Q'
-    )
+        bars = base.mark_bar(
+            tooltip=alt.expr("luminance(scale('color', datum.sum_yield))")
+        ).encode(
+            color='sum(yield):Q'
+        )
 
-    text = base.mark_text(
-        align='right',
-        dx=-3,
-        color=alt.expr("luminance(scale('color', datum.sum_yield)) > 0.5 ? 'black' : 'white'")
-    )
+        text = base.mark_text(
+            align='right',
+            dx=-3,
+            color=alt.expr("luminance(scale('color', datum.sum_yield)) > 0.5 ? 'black' : 'white'")
+        )
 
-    bars + text
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        bars + text
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.barley()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            base = alt.Chart(source).encode(
-                x=alt.X('sum(yield):Q').stack('zero'),
-                y=alt.Y('site:O').sort('-x'),
-                text=alt.Text('sum(yield):Q', format='.0f')
-            )
-
-            bars = base.mark_bar(
-                tooltip=alt.expr("luminance(scale('color', datum.sum_yield))")
-            ).encode(
-                color='sum(yield):Q'
-            )
-
-            text = base.mark_text(
-                align='right',
-                dx=-3,
-                color=alt.expr("luminance(scale('color', datum.sum_yield)) > 0.5 ? 'black' : 'white'")
-            )
-
-            bars + text
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.barley()
+
+                base = alt.Chart(source).encode(
+                    x=alt.X('sum(yield):Q').stack('zero'),
+                    y=alt.Y('site:O').sort('-x'),
+                    text=alt.Text('sum(yield):Q', format='.0f')
+                )
+
+                bars = base.mark_bar(
+                    tooltip=alt.expr("luminance(scale('color', datum.sum_yield))")
+                ).encode(
+                    color='sum(yield):Q'
+                )
+
+                text = base.mark_text(
+                    align='right',
+                    dx=-3,
+                    color=alt.expr("luminance(scale('color', datum.sum_yield)) > 0.5 ? 'black' : 'white'")
+                )
+
+                bars + text
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
 
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.barley()
+                source = data.barley()
 
-            base = alt.Chart(source).encode(
-                x=alt.X('sum(yield):Q', stack='zero'),
-                y=alt.Y('site:O', sort='-x'),
-                text=alt.Text('sum(yield):Q', format='.0f')
-            )
+                base = alt.Chart(source).encode(
+                    x=alt.X('sum(yield):Q', stack='zero'),
+                    y=alt.Y('site:O', sort='-x'),
+                    text=alt.Text('sum(yield):Q', format='.0f')
+                )
 
-            bars = base.mark_bar(
-                tooltip=alt.expr("luminance(scale('color', datum.sum_yield))")
-            ).encode(
-                color='sum(yield):Q'
-            )
+                bars = base.mark_bar(
+                    tooltip=alt.expr("luminance(scale('color', datum.sum_yield))")
+                ).encode(
+                    color='sum(yield):Q'
+                )
 
-            text = base.mark_text(
-                align='right',
-                dx=-3,
-                color=alt.expr("luminance(scale('color', datum.sum_yield)) > 0.5 ? 'black' : 'white'")
-            )
+                text = base.mark_text(
+                    align='right',
+                    dx=-3,
+                    color=alt.expr("luminance(scale('color', datum.sum_yield)) > 0.5 ? 'black' : 'white'")
+                )
 
-            bars + text
+                bars + text
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

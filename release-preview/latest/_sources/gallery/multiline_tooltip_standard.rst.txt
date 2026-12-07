@@ -14,165 +14,180 @@ as in :ref:`gallery_multiline_tooltip`. You can find another example
 using this approach in the documentation on the :ref:`user-guide-pivot-transform` transformation.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWtPAFtyOlkmUTlUZgF0MghSmrVVXA8sQHqXIQihJVymS2oDBYqqoA+tR4KEgx8ioARtQAblgCoBBgaGgIRtRwKCBuHtQ5ykhI8iV5XgCClQAUAO4IQlQMzABmeOHMAJQ5aAACFUhcoeFoIl0gEY39AFxoIKsgeUgFRWoahCCW++oraxtbIGYWcgdIQserp4Ug+kZk+3K0SDlrT+Nw5kLUAxcKBYLBCRoAFgATINvjBnIZaHImEo6iZmAAhdEAYRsd2g0TgoXkNy4ABFlBoAGJ-AxYRr474fCaGKCGRrMv4SQFcLlCWiNHgABiFug4-V0Qv6vOiEkaMO0jLW8NUiKgDBVat0CAkWAAHgxSQAlcwAcywAEldXrBSLdLRlHTOnqBorvrC1lBCcSmF68ESsLzZFgUBEdSIbdK6epGswXboUu4Ig6ncwYJSsKaCmQTInVVhk46sJ0c4N8aBsdgM-toGEsDAUAg6CAqJSQDAaNQQXIqFgnlh3LIipsdUUAGS11T1lByRKWMEgZt64h5vBYfG0AdEIpMHbAusNpu0CIj2goDlbocMAAqcDXujonVPKCwcFSr5MSu+35-v5-XRkVQhHVJQXWsXQsCMFAyAYKk1BBMtvlAa9KD7OcoAQGAQFUHV12+HDN3kPdsUodxzz9AMo3cABrCICPpUdX02AIX06dDfAGLhxHhEQGT-A040WABFHQvxAGDmDIYTRL-FUCk6dMXyzOApIAOQEd18WaVDj03dwiPULhtPEC9BygFBELWUAyT+ZpzmoUc5GbXtsNw3R-hASgEFNSgcJ8op0IXZsQSnQ86HxZ9kVczdXBok8HLPBYuKkaheLE6gzGkaCGGM3Sty4XsBT3Vd6R4fppWoXs4FaEFGmKtQ10aKUPVWSzVms2yazvKd9iKFzVGoRSj0XWYXJC6cj3xbrZAMlAuBIsjGgo0JpRQLkoC6AoDBPBAUkqvjfzTDNlJzN1fxKksZN-U03zwJBEhg0C8XdWK4Fo6bGjkuBOhuwJOO41L6TEgS9Wks6fwy5Qspg3Lk3ywq6sMkqmq4cUKqqmr6Xq-MmvK8Hv0cZxGyQBgFD3a8nHUZBPt0aCxE6fBzEbDRGzSAYQE2uB23WehNQMJFwPxaVlCEIQT3cR0oFM7cy3LEAAAV4hcgC0mwwJXzkUdqBrDsyP2CQQEScMW1Q4RKWUfE9wCMhXwOn96N0SLdGmqAha4JA3zEQoZClsTWnaSgGAANjtTysG8ygUE4EUhamkN-VoIYEFmCJCzpVPGCYZhU7cHVU+YZZvjGXk8AFQYgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
-    import numpy as np
+        import altair as alt
+        import pandas as pd
+        import numpy as np
 
-    np.random.seed(42)
-    columns = ["A", "B", "C"]
-    source = pd.DataFrame(
-        np.cumsum(np.random.randn(100, 3), 0).round(2),
-        columns=columns, index=pd.RangeIndex(100, name="x"),
-    )
-    source = source.reset_index().melt("x", var_name="category", value_name="y")
+        np.random.seed(42)
+        columns = ["A", "B", "C"]
+        source = pd.DataFrame(
+            np.cumsum(np.random.randn(100, 3), 0).round(2),
+            columns=columns, index=pd.RangeIndex(100, name="x"),
+        )
+        source = source.reset_index().melt("x", var_name="category", value_name="y")
 
-    # Create a selection that chooses the nearest point & selects based on x-value
-    nearest = alt.selection_point(nearest=True, on="pointerover", 
-                                  fields=["x"], empty=False)
+        # Create a selection that chooses the nearest point & selects based on x-value
+        nearest = alt.selection_point(nearest=True, on="pointerover", 
+                                      fields=["x"], empty=False)
 
-    # The basic line
-    line = alt.Chart(source).mark_line(interpolate="basis").encode(
-        x="x:Q",
-        y="y:Q",
-        color="category:N"
-    )
-    when_near = alt.when(nearest)
+        # The basic line
+        line = alt.Chart(source).mark_line(interpolate="basis").encode(
+            x="x:Q",
+            y="y:Q",
+            color="category:N"
+        )
+        when_near = alt.when(nearest)
 
-    # Draw points on the line, and highlight based on selection
-    points = line.mark_point().encode(
-        opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
-    )
+        # Draw points on the line, and highlight based on selection
+        points = line.mark_point().encode(
+            opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
+        )
 
-    # Draw a rule at the location of the selection
-    rules = alt.Chart(source).transform_pivot(
-        "category",
-        value="y",
-        groupby=["x"]
-    ).mark_rule(color="gray").encode(
-        x="x:Q",
-        opacity=when_near.then(alt.value(0.3)).otherwise(alt.value(0)),
-        tooltip=[alt.Tooltip(c, type="quantitative") for c in columns],
-    ).add_params(nearest)
-
-
-    # Put the five layers into a chart and bind the data
-    alt.layer(
-        line, points, rules
-    ).properties(
-        width=600, height=300
-    )
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # Draw a rule at the location of the selection
+        rules = alt.Chart(source).transform_pivot(
+            "category",
+            value="y",
+            groupby=["x"]
+        ).mark_rule(color="gray").encode(
+            x="x:Q",
+            opacity=when_near.then(alt.value(0.3)).otherwise(alt.value(0)),
+            tooltip=[alt.Tooltip(c, type="quantitative") for c in columns],
+        ).add_params(nearest)
 
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+        # Put the five layers into a chart and bind the data
+        alt.layer(
+            line, points, rules
+        ).properties(
+            width=600, height=300
+        )
 
-            np.random.seed(42)
-            columns = ["A", "B", "C"]
-            source = pd.DataFrame(
-                np.cumsum(np.random.randn(100, 3), 0).round(2),
-                columns=columns, index=pd.RangeIndex(100, name="x"),
-            )
-            source = source.reset_index().melt("x", var_name="category", value_name="y")
+    .. tab-set::
 
-            # Create a selection that chooses the nearest point & selects based on x-value
-            nearest = alt.selection_point(nearest=True, on="pointerover", 
-                                          fields=["x"], empty=False)
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # The basic line
-            line = alt.Chart(source).mark_line(interpolate="basis").encode(
-                x="x:Q",
-                y="y:Q",
-                color="category:N"
-            )
-            when_near = alt.when(nearest)
-
-            # Draw points on the line, and highlight based on selection
-            points = line.mark_point().encode(
-                opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
-            )
-
-            # Draw a rule at the location of the selection
-            rules = alt.Chart(source).transform_pivot(
-                "category",
-                value="y",
-                groupby=["x"]
-            ).mark_rule(color="gray").encode(
-                x="x:Q",
-                opacity=when_near.then(alt.value(0.3)).otherwise(alt.value(0)),
-                tooltip=[alt.Tooltip(c, type="quantitative") for c in columns],
-            ).add_params(nearest)
+            .. code:: python
 
 
-            # Put the five layers into a chart and bind the data
-            alt.layer(
-                line, points, rules
-            ).properties(
-                width=600, height=300
-            )
+                import altair as alt
+                import pandas as pd
+                import numpy as np
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                np.random.seed(42)
+                columns = ["A", "B", "C"]
+                source = pd.DataFrame(
+                    np.cumsum(np.random.randn(100, 3), 0).round(2),
+                    columns=columns, index=pd.RangeIndex(100, name="x"),
+                )
+                source = source.reset_index().melt("x", var_name="category", value_name="y")
 
-        .. code:: python
+                # Create a selection that chooses the nearest point & selects based on x-value
+                nearest = alt.selection_point(nearest=True, on="pointerover", 
+                                              fields=["x"], empty=False)
 
+                # The basic line
+                line = alt.Chart(source).mark_line(interpolate="basis").encode(
+                    x="x:Q",
+                    y="y:Q",
+                    color="category:N"
+                )
+                when_near = alt.when(nearest)
 
-            import altair as alt
-            import pandas as pd
-            import numpy as np
+                # Draw points on the line, and highlight based on selection
+                points = line.mark_point().encode(
+                    opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
+                )
 
-            np.random.seed(42)
-            columns = ["A", "B", "C"]
-            source = pd.DataFrame(
-                np.cumsum(np.random.randn(100, 3), 0).round(2),
-                columns=columns, index=pd.RangeIndex(100, name="x"),
-            )
-            source = source.reset_index().melt("x", var_name="category", value_name="y")
-
-            # Create a selection that chooses the nearest point & selects based on x-value
-            nearest = alt.selection_point(nearest=True, on="pointerover", 
-                                          fields=["x"], empty=False)
-
-            # The basic line
-            line = alt.Chart(source).mark_line(interpolate="basis").encode(
-                x="x:Q",
-                y="y:Q",
-                color="category:N"
-            )
-            when_near = alt.when(nearest)
-
-            # Draw points on the line, and highlight based on selection
-            points = line.mark_point().encode(
-                opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
-            )
-
-            # Draw a rule at the location of the selection
-            rules = alt.Chart(source).transform_pivot(
-                "category",
-                value="y",
-                groupby=["x"]
-            ).mark_rule(color="gray").encode(
-                x="x:Q",
-                opacity=when_near.then(alt.value(0.3)).otherwise(alt.value(0)),
-                tooltip=[alt.Tooltip(c, type="quantitative") for c in columns],
-            ).add_params(nearest)
+                # Draw a rule at the location of the selection
+                rules = alt.Chart(source).transform_pivot(
+                    "category",
+                    value="y",
+                    groupby=["x"]
+                ).mark_rule(color="gray").encode(
+                    x="x:Q",
+                    opacity=when_near.then(alt.value(0.3)).otherwise(alt.value(0)),
+                    tooltip=[alt.Tooltip(c, type="quantitative") for c in columns],
+                ).add_params(nearest)
 
 
-            # Put the five layers into a chart and bind the data
-            alt.layer(
-                line, points, rules
-            ).properties(
-                width=600, height=300
-            )
+                # Put the five layers into a chart and bind the data
+                alt.layer(
+                    line, points, rules
+                ).properties(
+                    width=600, height=300
+                )
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                import pandas as pd
+                import numpy as np
+
+                np.random.seed(42)
+                columns = ["A", "B", "C"]
+                source = pd.DataFrame(
+                    np.cumsum(np.random.randn(100, 3), 0).round(2),
+                    columns=columns, index=pd.RangeIndex(100, name="x"),
+                )
+                source = source.reset_index().melt("x", var_name="category", value_name="y")
+
+                # Create a selection that chooses the nearest point & selects based on x-value
+                nearest = alt.selection_point(nearest=True, on="pointerover", 
+                                              fields=["x"], empty=False)
+
+                # The basic line
+                line = alt.Chart(source).mark_line(interpolate="basis").encode(
+                    x="x:Q",
+                    y="y:Q",
+                    color="category:N"
+                )
+                when_near = alt.when(nearest)
+
+                # Draw points on the line, and highlight based on selection
+                points = line.mark_point().encode(
+                    opacity=when_near.then(alt.value(1)).otherwise(alt.value(0))
+                )
+
+                # Draw a rule at the location of the selection
+                rules = alt.Chart(source).transform_pivot(
+                    "category",
+                    value="y",
+                    groupby=["x"]
+                ).mark_rule(color="gray").encode(
+                    x="x:Q",
+                    opacity=when_near.then(alt.value(0.3)).otherwise(alt.value(0)),
+                    tooltip=[alt.Tooltip(c, type="quantitative") for c in columns],
+                ).add_params(nearest)
+
+
+                # Put the five layers into a chart and bind the data
+                alt.layer(
+                    line, points, rules
+                ).properties(
+                    width=600, height=300
+                )
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

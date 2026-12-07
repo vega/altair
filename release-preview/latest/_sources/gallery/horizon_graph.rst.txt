@@ -12,131 +12,147 @@ Horizon Graph
 This example shows how to make a Horizon Graph with 2 layers. (See https://idl.cs.washington.edu/papers/horizon/ for more details on Horizon Graphs.)
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi8vZufqG23JIQmmL0KFw-vJnXAAiyhoAYnDKdlg1CruXCwDezAAHswZiAeLoWGRQSAAEwADgAvrpASCwbDIcxoWCAKw45G-P6omEcTHYkAAFg4yJAxLBFLJMIAnDwCX9FnSQDjGWD4ayUcCYQA2Hlc6naQmXTkAdlFPCZNM58NF8OlbPZtMFYKZopxsMVWvBAAZdFiYRSkRKNZq0eCIVCYbCKQbbTwMQ76QqrRrOTxSR6QKqXTCeAyA0Kher2b7uQGeGqBa6RQHYQnJRzDfHTeShZabSHlXHI97o5mdQGKV78+iTXH8YSTD1CY4sMoePJ1lwAMKURwoGpQa7+Lr2RwAayCLeUNXTCxgqmQDAAKnA8FgS38ELQUFg4FkvDuGAByZy0ahWWhYI8by7UfTSFBkBhGrhCwkj8QwagiGfWzsADRqI8gSPEdYDUL4AC9d2oBgXjUKB1xAWgEH8OCEKwLob0WTsAE0gLIUCuHA1QviEagHC3BgFFrHEjUbLgUAQFBSII0CNxHJA4DvXcmNkX8NQaJpKAYOiTVnEBKCwBAAHNKBQBhpRxd8Lhw7BlFhDt1J4LhP2-L4JLwoDaDIGYAEUiJIsiKM0WhqNo+iekuEcUHeWgoFabI7CCGA1BgDpngM61mBMnQ1nUVxnjwOwuDIEBiC5I0VObbSQAAajWdTYUJbAUDwOBaF6BAJiCIJaA+LBSsYJhmFKyjaFK0FmxKLhV1oaY0CAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    import pandas as pd
+        import altair as alt
+        import pandas as pd
 
-    source = pd.DataFrame([
-        {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
-        {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
-        {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
-        {"x": 7,  "y": 19}, {"x": 8,  "y": 87},
-        {"x": 9,  "y": 52}, {"x": 10, "y": 48},
-        {"x": 11, "y": 24}, {"x": 12, "y": 49},
-        {"x": 13, "y": 87}, {"x": 14, "y": 66},
-        {"x": 15, "y": 17}, {"x": 16, "y": 27},
-        {"x": 17, "y": 68}, {"x": 18, "y": 16},
-        {"x": 19, "y": 49}, {"x": 20, "y": 15}
-    ])
+        source = pd.DataFrame([
+            {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
+            {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
+            {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
+            {"x": 7,  "y": 19}, {"x": 8,  "y": 87},
+            {"x": 9,  "y": 52}, {"x": 10, "y": 48},
+            {"x": 11, "y": 24}, {"x": 12, "y": 49},
+            {"x": 13, "y": 87}, {"x": 14, "y": 66},
+            {"x": 15, "y": 17}, {"x": 16, "y": 27},
+            {"x": 17, "y": 68}, {"x": 18, "y": 16},
+            {"x": 19, "y": 49}, {"x": 20, "y": 15}
+        ])
 
-    area1 = alt.Chart(source).mark_area(
-        clip=True,
-        interpolate='monotone'
-    ).encode(
-        alt.X('x', scale=alt.Scale(zero=False, nice=False)),
-        alt.Y('y', scale=alt.Scale(domain=[0, 50]), title='y'),
-        opacity=alt.value(0.6)
-    ).properties(
-        width=500,
-        height=75
-    )
+        area1 = alt.Chart(source).mark_area(
+            clip=True,
+            interpolate='monotone'
+        ).encode(
+            alt.X('x', scale=alt.Scale(zero=False, nice=False)),
+            alt.Y('y', scale=alt.Scale(domain=[0, 50]), title='y'),
+            opacity=alt.value(0.6)
+        ).properties(
+            width=500,
+            height=75
+        )
 
-    area2 = area1.encode(
-        alt.Y('ny:Q', scale=alt.Scale(domain=[0, 50]))
-    ).transform_calculate(
-        "ny", alt.datum.y - 50
-    )
+        area2 = area1.encode(
+            alt.Y('ny:Q', scale=alt.Scale(domain=[0, 50]))
+        ).transform_calculate(
+            "ny", alt.datum.y - 50
+        )
 
-    area1 + area2
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        area1 + area2
 
 
-            import altair as alt
-            import pandas as pd
+    .. tab-set::
 
-            source = pd.DataFrame([
-                {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
-                {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
-                {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
-                {"x": 7,  "y": 19}, {"x": 8,  "y": 87},
-                {"x": 9,  "y": 52}, {"x": 10, "y": 48},
-                {"x": 11, "y": 24}, {"x": 12, "y": 49},
-                {"x": 13, "y": 87}, {"x": 14, "y": 66},
-                {"x": 15, "y": 17}, {"x": 16, "y": 27},
-                {"x": 17, "y": 68}, {"x": 18, "y": 16},
-                {"x": 19, "y": 49}, {"x": 20, "y": 15}
-            ])
+        .. tab-item:: Method syntax
+            :sync: method
 
-            area1 = alt.Chart(source).mark_area(
-                clip=True,
-                interpolate='monotone',
-                opacity=0.6
-            ).encode(
-                alt.X('x').scale(zero=False, nice=False),
-                alt.Y('y').scale(domain=[0, 50]).title('y'),
-            ).properties(
-                width=500,
-                height=75
-            )
-
-            area2 = area1.encode(
-                alt.Y('ny:Q').scale(domain=[0, 50])
-            ).transform_calculate(
-                "ny", alt.datum.y - 50
-            )
-
-            area1 + area2
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                import pandas as pd
 
-        .. code:: python
+                source = pd.DataFrame([
+                    {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
+                    {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
+                    {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
+                    {"x": 7,  "y": 19}, {"x": 8,  "y": 87},
+                    {"x": 9,  "y": 52}, {"x": 10, "y": 48},
+                    {"x": 11, "y": 24}, {"x": 12, "y": 49},
+                    {"x": 13, "y": 87}, {"x": 14, "y": 66},
+                    {"x": 15, "y": 17}, {"x": 16, "y": 27},
+                    {"x": 17, "y": 68}, {"x": 18, "y": 16},
+                    {"x": 19, "y": 49}, {"x": 20, "y": 15}
+                ])
+
+                area1 = alt.Chart(source).mark_area(
+                    clip=True,
+                    interpolate='monotone',
+                    opacity=0.6
+                ).encode(
+                    alt.X('x').scale(zero=False, nice=False),
+                    alt.Y('y').scale(domain=[0, 50]).title('y'),
+                ).properties(
+                    width=500,
+                    height=75
+                )
+
+                area2 = area1.encode(
+                    alt.Y('ny:Q').scale(domain=[0, 50])
+                ).transform_calculate(
+                    "ny", alt.datum.y - 50
+                )
+
+                area1 + area2
 
 
-            import altair as alt
-            import pandas as pd
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = pd.DataFrame([
-                {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
-                {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
-                {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
-                {"x": 7,  "y": 19}, {"x": 8,  "y": 87},
-                {"x": 9,  "y": 52}, {"x": 10, "y": 48},
-                {"x": 11, "y": 24}, {"x": 12, "y": 49},
-                {"x": 13, "y": 87}, {"x": 14, "y": 66},
-                {"x": 15, "y": 17}, {"x": 16, "y": 27},
-                {"x": 17, "y": 68}, {"x": 18, "y": 16},
-                {"x": 19, "y": 49}, {"x": 20, "y": 15}
-            ])
+            .. code:: python
 
-            area1 = alt.Chart(source).mark_area(
-                clip=True,
-                interpolate='monotone'
-            ).encode(
-                alt.X('x', scale=alt.Scale(zero=False, nice=False)),
-                alt.Y('y', scale=alt.Scale(domain=[0, 50]), title='y'),
-                opacity=alt.value(0.6)
-            ).properties(
-                width=500,
-                height=75
-            )
 
-            area2 = area1.encode(
-                alt.Y('ny:Q', scale=alt.Scale(domain=[0, 50]))
-            ).transform_calculate(
-                "ny", alt.datum.y - 50
-            )
+                import altair as alt
+                import pandas as pd
 
-            area1 + area2
+                source = pd.DataFrame([
+                    {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
+                    {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
+                    {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
+                    {"x": 7,  "y": 19}, {"x": 8,  "y": 87},
+                    {"x": 9,  "y": 52}, {"x": 10, "y": 48},
+                    {"x": 11, "y": 24}, {"x": 12, "y": 49},
+                    {"x": 13, "y": 87}, {"x": 14, "y": 66},
+                    {"x": 15, "y": 17}, {"x": 16, "y": 27},
+                    {"x": 17, "y": 68}, {"x": 18, "y": 16},
+                    {"x": 19, "y": 49}, {"x": 20, "y": 15}
+                ])
+
+                area1 = alt.Chart(source).mark_area(
+                    clip=True,
+                    interpolate='monotone'
+                ).encode(
+                    alt.X('x', scale=alt.Scale(zero=False, nice=False)),
+                    alt.Y('y', scale=alt.Scale(domain=[0, 50]), title='y'),
+                    opacity=alt.value(0.6)
+                ).properties(
+                    width=500,
+                    height=75
+                )
+
+                area2 = area1.encode(
+                    alt.Y('ny:Q', scale=alt.Scale(domain=[0, 50]))
+                ).transform_calculate(
+                    "ny", alt.datum.y - 50
+                )
+
+                area1 + area2
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

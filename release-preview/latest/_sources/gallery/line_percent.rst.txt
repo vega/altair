@@ -12,62 +12,78 @@ Line Chart with Percent axis
 This example shows how to format the tick labels of the y-axis of a chart as percentages.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlwAVtTRKBcPBwVQvRbrLgAYUojhQNSg738XXsjgA1kFVAhaFhplxxDBqCIartXgtIQANGoAcjIWEcMwA8tSutpSWTIQBNGliD4zACKLK4ygAHu4aq1sg4UAxqQBSFlsskQ9TQmzZGlXEUzAByLPZKJQcAMUElcDsQVaCHUWDgJOV5NV3zwdj+AMYTGpAHUAiI4NSDezsCgQbReggJkEgrRlHYsFGPSwow5sVHmHNXoMuHA8LRpmggA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.jobs.url
+        source = data.jobs.url
 
-    alt.Chart(source).mark_line().encode(
-        alt.X('year:O'),
-        alt.Y('perc:Q', axis=alt.Axis(format='%')),
-        color='sex:N'
-    ).transform_filter(
-        alt.datum.job == 'Welder'
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_line().encode(
+            alt.X('year:O'),
+            alt.Y('perc:Q', axis=alt.Axis(format='%')),
+            color='sex:N'
+        ).transform_filter(
+            alt.datum.job == 'Welder'
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.jobs.url
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_line().encode(
-                alt.X('year:O'),
-                alt.Y('perc:Q').axis(format='%'),
-                alt.Color('sex:N')
-            ).transform_filter(
-                alt.datum.job == 'Welder'
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.jobs.url
+
+                alt.Chart(source).mark_line().encode(
+                    alt.X('year:O'),
+                    alt.Y('perc:Q').axis(format='%'),
+                    alt.Color('sex:N')
+                ).transform_filter(
+                    alt.datum.job == 'Welder'
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.jobs.url
+            .. code:: python
 
-            alt.Chart(source).mark_line().encode(
-                alt.X('year:O'),
-                alt.Y('perc:Q', axis=alt.Axis(format='%')),
-                color='sex:N'
-            ).transform_filter(
-                alt.datum.job == 'Welder'
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.jobs.url
+
+                alt.Chart(source).mark_line().encode(
+                    alt.X('year:O'),
+                    alt.Y('perc:Q', axis=alt.Axis(format='%')),
+                    color='sex:N'
+                ).transform_filter(
+                    alt.datum.job == 'Welder'
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

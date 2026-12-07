@@ -12,120 +12,136 @@ Grouped Points with Proportional Symbols Map
 This is a layered geographic visualization that groups points by state.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLa4QrN-KPGlynH1BcPBwVS7BZQDQoWTydZcKxZIKtLAXIFYGrfZSAqBBHgABjsgOBukRyOwDAA5OCLrIyT1QSBQABVADK0AhUOiyhgAGsAOYHPASOkc7l80ISaHqLgAYUojhQNUpkKgXXsji5QR5WGoUFlYhqdNerQQgXJqgQPMoKD53jJ2gNi3BBy5WHJdUoCEhZLpKqQBzEORkUH1r1eDSalAYAFYcTi7SHFpQsObLZwY96uL7qAArLAweVktTRLBwKAMqDKGkvRagSrve5yUV4MRCEDRMisql0rIIWifJgwmVymp-eu6FAe1QuskAOTwdiLcBA1AmI5yt3ozJpsLgBigrWydiCyh5fKwPKpNRA9oWXnHKDwInJdiRtBqt49D6wXVt15AqjoPIfo+ZLPgYb4AUBX4-vGCwwGKKDknBAryt+cYwY2SBtgwCgUmyZJmK8Kr5Oq0hwDAk7TFw4hwSIwYwf+tCAfewEMUxn4zAAitB9EXJBpq8cxWCcdx8ZQAgABeLowkyEmomSSG9sJKp3hRM5zguS4TLWcD-DSaHxnB-5wAwMJxGoeByeCWABNEqgWXpv5WDY45INhuFUjM062vJ8HCQRiy0q8wq8vy4oANQgN2vZQHS2D3nAtC9AgExBEEtDKM+qWMEwzCpQ4PapcwcyvIMXBwAK0xoEAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    airports = data.airports.url
-    states = alt.topo_feature(data.us_10m.url, feature='states')
+        airports = data.airports.url
+        states = alt.topo_feature(data.us_10m.url, feature='states')
 
-    # US states background
-    background = alt.Chart(states).mark_geoshape(
-        fill='lightgray',
-        stroke='white'
-    ).properties(
-        width=500,
-        height=300
-    ).project('albersUsa')
+        # US states background
+        background = alt.Chart(states).mark_geoshape(
+            fill='lightgray',
+            stroke='white'
+        ).properties(
+            width=500,
+            height=300
+        ).project('albersUsa')
 
-    # Airports grouped by state
-    points = alt.Chart(airports).transform_aggregate(
-        latitude='mean(latitude)',
-        longitude='mean(longitude)',
-        count='count()',
-        groupby=['state']
-    ).mark_circle().encode(
-        longitude='longitude:Q',
-        latitude='latitude:Q',
-        size=alt.Size('count:Q', title='Number of Airports'),
-        color=alt.value('steelblue'),
-        tooltip=['state:N','count:Q']
-    ).properties(
-        title='Number of airports in US'
-    )
+        # Airports grouped by state
+        points = alt.Chart(airports).transform_aggregate(
+            latitude='mean(latitude)',
+            longitude='mean(longitude)',
+            count='count()',
+            groupby=['state']
+        ).mark_circle().encode(
+            longitude='longitude:Q',
+            latitude='latitude:Q',
+            size=alt.Size('count:Q', title='Number of Airports'),
+            color=alt.value('steelblue'),
+            tooltip=['state:N','count:Q']
+        ).properties(
+            title='Number of airports in US'
+        )
 
-    background + points
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        background + points
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            airports = data.airports.url
-            states = alt.topo_feature(data.us_10m.url, feature='states')
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # US states background
-            background = alt.Chart(states).mark_geoshape(
-                fill='lightgray',
-                stroke='white'
-            ).properties(
-                width=500,
-                height=300
-            ).project('albersUsa')
-
-            # Airports grouped by state
-            points = alt.Chart(airports, title='Number of airports in US').transform_aggregate( 
-                latitude='mean(latitude)',
-                longitude='mean(longitude)',
-                count='count()',
-                groupby=['state']
-            ).mark_circle().encode(
-                longitude='longitude:Q',
-                latitude='latitude:Q',
-                size=alt.Size('count:Q').title('Number of Airports'),
-                color=alt.value('steelblue'),
-                tooltip=['state:N','count:Q']
-            )
-
-            background + points
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                airports = data.airports.url
+                states = alt.topo_feature(data.us_10m.url, feature='states')
+
+                # US states background
+                background = alt.Chart(states).mark_geoshape(
+                    fill='lightgray',
+                    stroke='white'
+                ).properties(
+                    width=500,
+                    height=300
+                ).project('albersUsa')
+
+                # Airports grouped by state
+                points = alt.Chart(airports, title='Number of airports in US').transform_aggregate( 
+                    latitude='mean(latitude)',
+                    longitude='mean(longitude)',
+                    count='count()',
+                    groupby=['state']
+                ).mark_circle().encode(
+                    longitude='longitude:Q',
+                    latitude='latitude:Q',
+                    size=alt.Size('count:Q').title('Number of Airports'),
+                    color=alt.value('steelblue'),
+                    tooltip=['state:N','count:Q']
+                )
+
+                background + points
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            airports = data.airports.url
-            states = alt.topo_feature(data.us_10m.url, feature='states')
+            .. code:: python
 
-            # US states background
-            background = alt.Chart(states).mark_geoshape(
-                fill='lightgray',
-                stroke='white'
-            ).properties(
-                width=500,
-                height=300
-            ).project('albersUsa')
 
-            # Airports grouped by state
-            points = alt.Chart(airports).transform_aggregate(
-                latitude='mean(latitude)',
-                longitude='mean(longitude)',
-                count='count()',
-                groupby=['state']
-            ).mark_circle().encode(
-                longitude='longitude:Q',
-                latitude='latitude:Q',
-                size=alt.Size('count:Q', title='Number of Airports'),
-                color=alt.value('steelblue'),
-                tooltip=['state:N','count:Q']
-            ).properties(
-                title='Number of airports in US'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            background + points
+                airports = data.airports.url
+                states = alt.topo_feature(data.us_10m.url, feature='states')
+
+                # US states background
+                background = alt.Chart(states).mark_geoshape(
+                    fill='lightgray',
+                    stroke='white'
+                ).properties(
+                    width=500,
+                    height=300
+                ).project('albersUsa')
+
+                # Airports grouped by state
+                points = alt.Chart(airports).transform_aggregate(
+                    latitude='mean(latitude)',
+                    longitude='mean(longitude)',
+                    count='count()',
+                    groupby=['state']
+                ).mark_circle().encode(
+                    longitude='longitude:Q',
+                    latitude='latitude:Q',
+                    size=alt.Size('count:Q', title='Number of Airports'),
+                    color=alt.value('steelblue'),
+                    tooltip=['state:N','count:Q']
+                ).properties(
+                    title='Number of airports in US'
+                )
+
+                background + points
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

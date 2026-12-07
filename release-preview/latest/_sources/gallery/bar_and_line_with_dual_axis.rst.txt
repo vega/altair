@@ -14,72 +14,88 @@ This example shows how to combine two plots and keep their axes.
 For a more polished version of this chart, see :ref:`gallery_wheat_wages`.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlx1lFgXaYvRbRIxYeTrLgAYUojhQNSg738XS44hg1BENQAHgwAORkAFwGYAeVxPV2C1BcHkoKu9kcAGsglTpqipBisDUyHi-gCUDMAIpk4ELVQIWjgpggWlYelwJliiU1dGqbJ47BCMls9GYimvEDc3F1ZQAc1kgtxevJrxqVJAAGoQIqsCikAcxDkZFB6o1mgA2AAMAZ6r2wKDwcFovQQEyCQVoyjsWDjjCYzDjDnFceYc1egy4cDwtCBQA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.wheat()
+        source = data.wheat()
 
-    base = alt.Chart(source).encode(x='year:O')
+        base = alt.Chart(source).encode(x='year:O')
 
-    bar = base.mark_bar().encode(y='wheat:Q')
+        bar = base.mark_bar().encode(y='wheat:Q')
 
-    line =  base.mark_line(color='red').encode(
-        y='wages:Q'
-    )
+        line =  base.mark_line(color='red').encode(
+            y='wages:Q'
+        )
 
-    (bar + line).properties(width=600)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (bar + line).properties(width=600)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.wheat()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            base = alt.Chart(source).encode(x='year:O')
-
-            bar = base.mark_bar().encode(y='wheat:Q')
-
-            line =  base.mark_line(color='red').encode(
-                y='wages:Q'
-            )
-
-            (bar + line).properties(width=600)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.wheat()
+
+                base = alt.Chart(source).encode(x='year:O')
+
+                bar = base.mark_bar().encode(y='wheat:Q')
+
+                line =  base.mark_line(color='red').encode(
+                    y='wages:Q'
+                )
+
+                (bar + line).properties(width=600)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.wheat()
+            .. code:: python
 
-            base = alt.Chart(source).encode(x='year:O')
 
-            bar = base.mark_bar().encode(y='wheat:Q')
+                import altair as alt
+                from altair.datasets import data
 
-            line =  base.mark_line(color='red').encode(
-                y='wages:Q'
-            )
+                source = data.wheat()
 
-            (bar + line).properties(width=600)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                base = alt.Chart(source).encode(x='year:O')
+
+                bar = base.mark_bar().encode(y='wheat:Q')
+
+                line =  base.mark_line(color='red').encode(
+                    y='wages:Q'
+                )
+
+                (bar + line).properties(width=600)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

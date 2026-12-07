@@ -20,65 +20,81 @@ This example shows how to make a faceted plot, with each facet
 showing a different subset of the data.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlwGsIfRLDTF6LdZcADClEcKBqUHe-i69kcAGsgtIPqogYjxDBqCIartXgswQANGrMEndLiwNRAgBeWAODAAYmorl1tISiWCAJrknlUmmYmoMpms1TszlE0HqLis-ww5gAZUZMmMulxqjwdloUAYACYOVzEUgDmIcmqCdKFg0mpQGDwABwABil1soWAQAHNKCgHS63Qseq9sCg8HBaL0EBMgkFaMo7FhY4wmMxYw4ELRY8w5q9Blw4HhaMCgA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.anscombe()
+        source = data.anscombe()
 
-    alt.Chart(source).mark_circle().encode(
-        alt.X("X", scale=alt.Scale(zero=False)),
-        alt.Y("Y", scale=alt.Scale(zero=False)),
-        alt.Facet("Series", columns=2),
-    ).properties(
-        width=180,
-        height=180,
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        alt.Chart(source).mark_circle().encode(
+            alt.X("X", scale=alt.Scale(zero=False)),
+            alt.Y("Y", scale=alt.Scale(zero=False)),
+            alt.Facet("Series", columns=2),
+        ).properties(
+            width=180,
+            height=180,
+        )
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.anscombe()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X("X").scale(zero=False),
-                alt.Y("Y").scale(zero=False),
-                alt.Facet("Series", columns=2),
-            ).properties(
-                width=180,
-                height=180,
-            )
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.anscombe()
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X("X").scale(zero=False),
+                    alt.Y("Y").scale(zero=False),
+                    alt.Facet("Series", columns=2),
+                ).properties(
+                    width=180,
+                    height=180,
+                )
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.anscombe()
+            .. code:: python
 
-            alt.Chart(source).mark_circle().encode(
-                alt.X("X", scale=alt.Scale(zero=False)),
-                alt.Y("Y", scale=alt.Scale(zero=False)),
-                alt.Facet("Series", columns=2),
-            ).properties(
-                width=180,
-                height=180,
-            )
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.anscombe()
+
+                alt.Chart(source).mark_circle().encode(
+                    alt.X("X", scale=alt.Scale(zero=False)),
+                    alt.Y("Y", scale=alt.Scale(zero=False)),
+                    alt.Facet("Series", columns=2),
+                ).properties(
+                    width=180,
+                    height=180,
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

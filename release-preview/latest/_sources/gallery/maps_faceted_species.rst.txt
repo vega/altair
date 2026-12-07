@@ -12,119 +12,135 @@ Faceted County-Level Choropleth Maps
 A set of maps arranged in a grid, each showing the distribution of a species' projected habitat across US counties. Each choropleth map uses color intensity to represent the percentage values within county boundaries.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmLIKAAMtTKQtBi0rLCJ4gBpUEAwUK0FBkIKNLYgWh4OzRLBwXYLGBQOJBR4aeTrLgAVTgqgAIk8ajjlFwPFh-lAuHhibpWtkHCgGPiAMKYskaABirIuNX0cCuDAA3gBycF4SHQxqSmYgSUIpEoyUAXy6PTRbxAn2+IAJAGUwRCUDI5FYsqpqABzMi6mWQy149Rca3UIKtLAXRlYClPBlQII8AAMdgZTOVzotsklOteMEojlyTC5KZyNQxWMpXXsjgA1kE7VhqFAU2JplxxOCRDVda8K8UsAxJaXqDMAOKS3R6rtlu1wYqUBAwaCVrAgWvUNy0O0gFlwPLFEDYCQohDzxuLcG2uAc92cmzZGqSlPRBAaFBBMi+uAHWVCIJIGAoGYARQTO4W1JgagDIRDk0WgGAUMNdB4ExdFgSgsDsVtJTiQhGncXsQAALxRagGAAFTgPAsF0Wgx1bPk1CuHpXleD0r1UAMFElY0CA0aJ6JAAAJZRL2vdDJQAUhAagJmPWUoUlEwqOo396NLCQaiXNk2y4MN+ITbQfxAKwbAtJAwM0158Vw6x1GQM9Y3lIQZgAOQTWiUHos9RLlEAAEkSXUgzFiMkzdLPC8rwuW970fCQXzfT87ItByA0lLieIuEA1PzRShUlLgACZks06DNNaZR-HZfFyMK8zDmcWggloZQEJs9C90RWgoAYDL82ixzrLoLAug0142uHJrFKCW1qELPAkAbaSFhGsa9Olc1LN7PKDjsIJDxQLhPlG8beWUQMNAYWNLV0QssDINsFR6zSjDW9sy0lBZQAAKWoLczTEsgQA7BCUDgT7KV1fMkAOAArWkUBqKExDbNRkVFOzgeoMQcktepGmaDgwwgkA4IQO1KHZDKscTRZQBJdxPG8LS4LBTN0CTOndWwFBGVoXoEAmIIqpqrAucYJhmC5hwty55g5kMkouAI2hpjQIA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    # Load species data with county_id as number
-    csv_data = alt.UrlData(data.species.url, format=alt.CsvDataFormat(parse={'county_id': 'number'}))
+        # Load species data with county_id as number
+        csv_data = alt.UrlData(data.species.url, format=alt.CsvDataFormat(parse={'county_id': 'number'}))
 
-    # Load US counties topology
-    counties = alt.topo_feature(data.us_10m.url, 'counties')
+        # Load US counties topology
+        counties = alt.topo_feature(data.us_10m.url, 'counties')
 
-    chart = alt.Chart(csv_data).mark_geoshape().encode(
-        shape='geo:G',  # Geographic shape encoding for map rendering
-        color=alt.Color(
-            'habitat_yearround_pct:Q', 
-            scale=alt.Scale(domain=[0, 1], scheme='viridis', zero=True, nice=False), 
-            title=['Suitable Habitat', '% of County'], 
-            legend=alt.Legend(format='.0%')
-        ),
-        tooltip=[
-            alt.Tooltip('county_id:N', title='County ID'),
-            alt.Tooltip('habitat_yearround_pct:Q', title='Habitat %', format='.2%')
-        ],
-        facet=alt.Facet('common_name:N', columns=2, title=None),
-    ).transform_lookup(
-        lookup='county_id',
-        from_=alt.LookupData(data=counties, key='id'),
-        as_='geo'  # Join county geometry data
-    ).project(type='albers').properties(width=300, height=200)
+        chart = alt.Chart(csv_data).mark_geoshape().encode(
+            shape='geo:G',  # Geographic shape encoding for map rendering
+            color=alt.Color(
+                'habitat_yearround_pct:Q', 
+                scale=alt.Scale(domain=[0, 1], scheme='viridis', zero=True, nice=False), 
+                title=['Suitable Habitat', '% of County'], 
+                legend=alt.Legend(format='.0%')
+            ),
+            tooltip=[
+                alt.Tooltip('county_id:N', title='County ID'),
+                alt.Tooltip('habitat_yearround_pct:Q', title='Habitat %', format='.2%')
+            ],
+            facet=alt.Facet('common_name:N', columns=2, title=None),
+        ).transform_lookup(
+            lookup='county_id',
+            from_=alt.LookupData(data=counties, key='id'),
+            as_='geo'  # Join county geometry data
+        ).project(type='albers').properties(width=300, height=200)
 
-    # Display the chart
-    chart
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        # Display the chart
+        chart
 
 
+    .. tab-set::
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Method syntax
+            :sync: method
 
-            # Load species data with county_id as number
-            csv_data = alt.UrlData(data.species.url, format=alt.CsvDataFormat(parse={'county_id': 'number'}))
-
-            # Load US counties topology
-            counties = alt.topo_feature(data.us_10m.url, 'counties')
-
-            chart = alt.Chart(csv_data).mark_geoshape().encode(
-                shape='geo:G',  # Geographic shape encoding for map rendering
-                color=alt.Color('habitat_yearround_pct:Q')
-                .scale(domain=[0, 1], scheme='viridis', zero=True, nice=False)
-                .title(['Suitable Habitat', '% of County'])
-                .legend(format='.0%'),
-                tooltip=[
-                    alt.Tooltip('county_id:N').title('County ID'),
-                    alt.Tooltip('habitat_yearround_pct:Q').title('Habitat %').format('.2%')
-                ],
-                facet=alt.Facet('common_name:N', columns=2).title(None),
-            ).transform_lookup(
-                lookup='county_id',
-                from_=alt.LookupData(data=counties, key='id'),
-                as_='geo'  # Join county geometry data
-            ).project(type='albers').properties(width=300, height=200)
-
-            # Display the chart
-            chart
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
+                import altair as alt
+                from altair.datasets import data
 
-            import altair as alt
-            from altair.datasets import data
+                # Load species data with county_id as number
+                csv_data = alt.UrlData(data.species.url, format=alt.CsvDataFormat(parse={'county_id': 'number'}))
 
-            # Load species data with county_id as number
-            csv_data = alt.UrlData(data.species.url, format=alt.CsvDataFormat(parse={'county_id': 'number'}))
+                # Load US counties topology
+                counties = alt.topo_feature(data.us_10m.url, 'counties')
 
-            # Load US counties topology
-            counties = alt.topo_feature(data.us_10m.url, 'counties')
+                chart = alt.Chart(csv_data).mark_geoshape().encode(
+                    shape='geo:G',  # Geographic shape encoding for map rendering
+                    color=alt.Color('habitat_yearround_pct:Q')
+                    .scale(domain=[0, 1], scheme='viridis', zero=True, nice=False)
+                    .title(['Suitable Habitat', '% of County'])
+                    .legend(format='.0%'),
+                    tooltip=[
+                        alt.Tooltip('county_id:N').title('County ID'),
+                        alt.Tooltip('habitat_yearround_pct:Q').title('Habitat %').format('.2%')
+                    ],
+                    facet=alt.Facet('common_name:N', columns=2).title(None),
+                ).transform_lookup(
+                    lookup='county_id',
+                    from_=alt.LookupData(data=counties, key='id'),
+                    as_='geo'  # Join county geometry data
+                ).project(type='albers').properties(width=300, height=200)
 
-            chart = alt.Chart(csv_data).mark_geoshape().encode(
-                shape='geo:G',  # Geographic shape encoding for map rendering
-                color=alt.Color(
-                    'habitat_yearround_pct:Q', 
-                    scale=alt.Scale(domain=[0, 1], scheme='viridis', zero=True, nice=False), 
-                    title=['Suitable Habitat', '% of County'], 
-                    legend=alt.Legend(format='.0%')
-                ),
-                tooltip=[
-                    alt.Tooltip('county_id:N', title='County ID'),
-                    alt.Tooltip('habitat_yearround_pct:Q', title='Habitat %', format='.2%')
-                ],
-                facet=alt.Facet('common_name:N', columns=2, title=None),
-            ).transform_lookup(
-                lookup='county_id',
-                from_=alt.LookupData(data=counties, key='id'),
-                as_='geo'  # Join county geometry data
-            ).project(type='albers').properties(width=300, height=200)
+                # Display the chart
+                chart
 
-            # Display the chart
-            chart
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                # Load species data with county_id as number
+                csv_data = alt.UrlData(data.species.url, format=alt.CsvDataFormat(parse={'county_id': 'number'}))
+
+                # Load US counties topology
+                counties = alt.topo_feature(data.us_10m.url, 'counties')
+
+                chart = alt.Chart(csv_data).mark_geoshape().encode(
+                    shape='geo:G',  # Geographic shape encoding for map rendering
+                    color=alt.Color(
+                        'habitat_yearround_pct:Q', 
+                        scale=alt.Scale(domain=[0, 1], scheme='viridis', zero=True, nice=False), 
+                        title=['Suitable Habitat', '% of County'], 
+                        legend=alt.Legend(format='.0%')
+                    ),
+                    tooltip=[
+                        alt.Tooltip('county_id:N', title='County ID'),
+                        alt.Tooltip('habitat_yearround_pct:Q', title='Habitat %', format='.2%')
+                    ],
+                    facet=alt.Facet('common_name:N', columns=2, title=None),
+                ).transform_lookup(
+                    lookup='county_id',
+                    from_=alt.LookupData(data=counties, key='id'),
+                    as_='geo'  # Join county geometry data
+                ).project(type='albers').properties(width=300, height=200)
+
+                # Display the chart
+                chart
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

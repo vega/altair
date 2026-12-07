@@ -12,93 +12,109 @@ Bar Chart with Rolling Mean
 A bar chart overlaid with a rolling mean. In this example the average of values over the previous decade is displayed as a line.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlx1lFgXaYvRbRRzydZcADClEcKBqUHe-i69kcAGsgqC4NMuOIYNQRDVdq8FgAPBgAcjIALgMwA8uTtETiWQKX8ASgZgBFclMnpM1QIWhYcHqKEwnLwxFYZH5dECoU1PGqbIU7BCcnIlBwAxQVrZOxBBoSah1QnExagAAq-xArRkqiEICsawS2oA5lgma8DoFBW6gnYAbQKYGDPV-hcugyvRaQNbhbQ8HZolg4CBqBM4mo8LIQCm9dg1hI1q0UKmnTaYHg4NhaLks6oc07qEspI2RFwYwt9spAwwFMQAJy6AAMZleyNx+KwZvNIDJlOpdOjc5ALPJPvl-tDtC5PInwIWNUxIAA1CB5dKuEgDmIcjIoPVGs0AGwjkc9b3Xau0XoICZBEEtC9lggGMEwzCAQ4gqAcwcyvIMXBwHgtBAkAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.wheat()
+        source = data.wheat()
 
-    bar = alt.Chart(source).mark_bar().encode(
-        x='year:O',
-        y='wheat:Q'
-    )
+        bar = alt.Chart(source).mark_bar().encode(
+            x='year:O',
+            y='wheat:Q'
+        )
 
-    line = alt.Chart(source).mark_line(color='red').transform_window(
-        # The field to average
-        rolling_mean='mean(wheat)',
-        # The number of values before and after the current value to include.
-        frame=[-9, 0]
-    ).encode(
-        x='year:O',
-        y='rolling_mean:Q'
-    )
+        line = alt.Chart(source).mark_line(color='red').transform_window(
+            # The field to average
+            rolling_mean='mean(wheat)',
+            # The number of values before and after the current value to include.
+            frame=[-9, 0]
+        ).encode(
+            x='year:O',
+            y='rolling_mean:Q'
+        )
 
-    (bar + line).properties(width=600)
-    # No channel encoding options are specified in this chart
-    # so the code is the same as for the method-based syntax.
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        (bar + line).properties(width=600)
+        # No channel encoding options are specified in this chart
+        # so the code is the same as for the method-based syntax.
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.wheat()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            bar = alt.Chart(source).mark_bar().encode(
-                x='year:O',
-                y='wheat:Q'
-            )
-
-            line = alt.Chart(source).mark_line(color='red').transform_window(
-                # The field to average
-                rolling_mean='mean(wheat)',
-                # The number of values before and after the current value to include.
-                frame=[-9, 0]
-            ).encode(
-                x='year:O',
-                y='rolling_mean:Q'
-            )
-
-            (bar + line).properties(width=600)
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.wheat()
+
+                bar = alt.Chart(source).mark_bar().encode(
+                    x='year:O',
+                    y='wheat:Q'
+                )
+
+                line = alt.Chart(source).mark_line(color='red').transform_window(
+                    # The field to average
+                    rolling_mean='mean(wheat)',
+                    # The number of values before and after the current value to include.
+                    frame=[-9, 0]
+                ).encode(
+                    x='year:O',
+                    y='rolling_mean:Q'
+                )
+
+                (bar + line).properties(width=600)
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.wheat()
+            .. code:: python
 
-            bar = alt.Chart(source).mark_bar().encode(
-                x='year:O',
-                y='wheat:Q'
-            )
 
-            line = alt.Chart(source).mark_line(color='red').transform_window(
-                # The field to average
-                rolling_mean='mean(wheat)',
-                # The number of values before and after the current value to include.
-                frame=[-9, 0]
-            ).encode(
-                x='year:O',
-                y='rolling_mean:Q'
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            (bar + line).properties(width=600)
-            # No channel encoding options are specified in this chart
-            # so the code is the same as for the method-based syntax.
+                source = data.wheat()
+
+                bar = alt.Chart(source).mark_bar().encode(
+                    x='year:O',
+                    y='wheat:Q'
+                )
+
+                line = alt.Chart(source).mark_line(color='red').transform_window(
+                    # The field to average
+                    rolling_mean='mean(wheat)',
+                    # The number of values before and after the current value to include.
+                    frame=[-9, 0]
+                ).encode(
+                    x='year:O',
+                    y='rolling_mean:Q'
+                )
+
+                (bar + line).properties(width=600)
+                # No channel encoding options are specified in this chart
+                # so the code is the same as for the method-based syntax.
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

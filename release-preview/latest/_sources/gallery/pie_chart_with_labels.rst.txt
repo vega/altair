@@ -14,75 +14,91 @@ This is adapted from a corresponding Vega-Lite Example:
 `Pie Chart with Labels <https://vega.github.io/vega-lite/examples/layer_arc_label.html>`_.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSD6hnJGa0Lzi8vZuWoahCBbR2mL0KFw-vJIQlwAIsoaAGJwynZYNbuXCwDezBgLywAHNsmRmDNFCodCxonCgYihIjEro2qZ0XE1HhEtCFAAWXQANl0PAADLoOLoAOy6AAcJgAvr8QD1WdEjFh5EcuABhSiOFA1KDXfxdLjiGDUEQ-P6LXkAFUoWA0NWY2NUuJmAEVulwoBoYABrGqKuC4rraVmXXl8mzZdXAlBgiEzABy+tUYPEQhq7roWB6l3ZlyQMnknKgWHsjmNQUcMBqoRdcAASso3HgoAweAAmcnBxYugAeuSYUZj+XjpeFHyzOZ4BMp0AQAC8sAwCxKpTLvrWWs7XXAyB7uhdFuHuQBqEC11nYFB4OC0XoICZBIK0T5YTeMJjMTcOBC0TdQ1mDLgW2jTNBAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
 
-    import pandas as pd
-    import altair as alt
+        import pandas as pd
+        import altair as alt
 
-    source = pd.DataFrame(
-        {"category": ["a", "b", "c", "d", "e", "f"], "value": [4, 6, 10, 3, 7, 8]}
-    )
+        source = pd.DataFrame(
+            {"category": ["a", "b", "c", "d", "e", "f"], "value": [4, 6, 10, 3, 7, 8]}
+        )
 
-    base = alt.Chart(source).encode(
-        theta=alt.Theta("value:Q", stack=True), color=alt.Color("category:N", legend=None)
-    )
+        base = alt.Chart(source).encode(
+            theta=alt.Theta("value:Q", stack=True), color=alt.Color("category:N", legend=None)
+        )
 
-    pie = base.mark_arc(outerRadius=120)
-    text = base.mark_text(radius=140, size=20).encode(text="category:N")
+        pie = base.mark_arc(outerRadius=120)
+        text = base.mark_text(radius=140, size=20).encode(text="category:N")
 
-    pie + text
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        pie + text
 
 
+    .. tab-set::
 
-            import pandas as pd
-            import altair as alt
+        .. tab-item:: Method syntax
+            :sync: method
 
-            source = pd.DataFrame(
-                {"category": ["a", "b", "c", "d", "e", "f"], "value": [4, 6, 10, 3, 7, 8]}
-            )
-
-            base = alt.Chart(source).encode(
-                alt.Theta("value:Q").stack(True),
-                alt.Color("category:N").legend(None)
-            )
-
-            pie = base.mark_arc(outerRadius=120)
-            text = base.mark_text(radius=140, size=20).encode(text="category:N")
-
-            pie + text
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
 
-            import pandas as pd
-            import altair as alt
+                import pandas as pd
+                import altair as alt
 
-            source = pd.DataFrame(
-                {"category": ["a", "b", "c", "d", "e", "f"], "value": [4, 6, 10, 3, 7, 8]}
-            )
+                source = pd.DataFrame(
+                    {"category": ["a", "b", "c", "d", "e", "f"], "value": [4, 6, 10, 3, 7, 8]}
+                )
 
-            base = alt.Chart(source).encode(
-                theta=alt.Theta("value:Q", stack=True), color=alt.Color("category:N", legend=None)
-            )
+                base = alt.Chart(source).encode(
+                    alt.Theta("value:Q").stack(True),
+                    alt.Color("category:N").legend(None)
+                )
 
-            pie = base.mark_arc(outerRadius=120)
-            text = base.mark_text(radius=140, size=20).encode(text="category:N")
+                pie = base.mark_arc(outerRadius=120)
+                text = base.mark_text(radius=140, size=20).encode(text="category:N")
 
-            pie + text
+                pie + text
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+
+                import pandas as pd
+                import altair as alt
+
+                source = pd.DataFrame(
+                    {"category": ["a", "b", "c", "d", "e", "f"], "value": [4, 6, 10, 3, 7, 8]}
+                )
+
+                base = alt.Chart(source).encode(
+                    theta=alt.Theta("value:Q", stack=True), color=alt.Color("category:N", legend=None)
+                )
+
+                pie = base.mark_arc(outerRadius=120)
+                text = base.mark_text(radius=140, size=20).encode(text="category:N")
+
+                pie + text
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

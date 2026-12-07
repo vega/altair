@@ -12,123 +12,138 @@ Bar Chart Highlighting Values beyond a Threshold
 This example shows a bar chart highlighting values beyond a threshold.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSD6hnJGa0Lzi8vZuWoahCBbR2mL0KFw-vJIQlwAIsoaAGJwynZYNQDeu5cLZjPMjMGaKHi6ABMug4ugALLoAKy6ABsugA7LoABy6ACcuh4AAYCRCQDxoWTYWSEWTESZdP8AcwAGpqPCJMEKRHIsnk1E8jg4kBY4mUoXk0VEqkcXE8yGE0XoimI0l8Ck8dE8ngcHhmS4AXx6lyoRBoqiE8g4Coui2ijjkTCOXAAwpRHCgalBrv4uvZHABrIJ2uA1GA2bItKAoLABaKqdndLjiMMiGqMy4ADxawJmAHkdOnFmQWqz41gZgBFAuXHqMygIADmlFUjcouSYwagfrggeDofDcBawCwcMRmsRieT1FThYWZEhDCdAE1ITUhC88HYGCbZGahEbFr6UB9aFBWtk7EFWgh1FgQ7PTupXBu7FxS+yQKwQDuoHvGbXLjgDosHkJ1XXdaZu0DIDVG+X0pxnAEi0XJ8lzXF9t0oU0bH3f8bQWLxogCeQYKwKCgmjDMPQfLNmAaJpKGrJDhCzYhoQfNRG1oFpECbFAmKQu0oACBBaCwFpYhQKw7AEgFKJQFo3QAL0cIRQmMPDGRqTsQAAahAesmxbPi9JAUjTMIgIDwWbAUDwOBaF6BAJiCIJaE+LBXMYJhmFchxRNc0FGUGLggNoaY0CAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import pandas as pd
-    import altair as alt
+        import pandas as pd
+        import altair as alt
 
-    source = pd.DataFrame({
-        "Day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 
-        "Value": [55, 112, 65, 38, 80, 138, 120, 103, 395, 200, 72, 51, 112, 175, 131]
-    })
-    threshold = 300
+        source = pd.DataFrame({
+            "Day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 
+            "Value": [55, 112, 65, 38, 80, 138, 120, 103, 395, 200, 72, 51, 112, 175, 131]
+        })
+        threshold = 300
 
-    bars = alt.Chart(source).mark_bar(color="steelblue").encode(
-        x="Day:O",
-        y="Value:Q",
-    )
+        bars = alt.Chart(source).mark_bar(color="steelblue").encode(
+            x="Day:O",
+            y="Value:Q",
+        )
 
-    highlight = bars.mark_bar(color="#e45755").encode(
-        y2=alt.Y2(datum=threshold)
-    ).transform_filter(
-        alt.datum.Value > threshold
-    )
+        highlight = bars.mark_bar(color="#e45755").encode(
+            y2=alt.Y2(datum=threshold)
+        ).transform_filter(
+            alt.datum.Value > threshold
+        )
 
-    rule = alt.Chart().mark_rule().encode(
-        y=alt.Y(datum=threshold)
-    )
+        rule = alt.Chart().mark_rule().encode(
+            y=alt.Y(datum=threshold)
+        )
 
-    label = rule.mark_text(
-        x="width",
-        dx=-2,
-        align="right",
-        baseline="bottom",
-        text="hazardous"
-    )
+        label = rule.mark_text(
+            x="width",
+            dx=-2,
+            align="right",
+            baseline="bottom",
+            text="hazardous"
+        )
 
-    (bars + highlight + rule + label)
+        (bars + highlight + rule + label)
 
-.. tab-set::
+    .. tab-set::
 
-    .. tab-item:: Method syntax
-        :sync: method
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
-
-
-            import pandas as pd
-            import altair as alt
-
-            source = pd.DataFrame({
-                "Day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 
-                "Value": [55, 112, 65, 38, 80, 138, 120, 103, 395, 200, 72, 51, 112, 175, 131]
-            })
-            threshold = 300
-
-            bars = alt.Chart(source).mark_bar(color="steelblue").encode(
-                x="Day:O",
-                y="Value:Q",
-            )
-
-            highlight = bars.mark_bar(color="#e45755").encode(
-                y2=alt.Y2(datum=threshold)
-            ).transform_filter(
-                alt.datum.Value > threshold
-            )
-
-            rule = alt.Chart().mark_rule().encode(
-                y=alt.Y(datum=threshold)
-            )
-
-            label = rule.mark_text(
-                x="width",
-                dx=-2,
-                align="right",
-                baseline="bottom",
-                text="hazardous"
-            )
-
-            (bars + highlight + rule + label)
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
+            .. code:: python
 
 
-            import pandas as pd
-            import altair as alt
+                import pandas as pd
+                import altair as alt
 
-            source = pd.DataFrame({
-                "Day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 
-                "Value": [55, 112, 65, 38, 80, 138, 120, 103, 395, 200, 72, 51, 112, 175, 131]
-            })
-            threshold = 300
+                source = pd.DataFrame({
+                    "Day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 
+                    "Value": [55, 112, 65, 38, 80, 138, 120, 103, 395, 200, 72, 51, 112, 175, 131]
+                })
+                threshold = 300
 
-            bars = alt.Chart(source).mark_bar(color="steelblue").encode(
-                x="Day:O",
-                y="Value:Q",
-            )
+                bars = alt.Chart(source).mark_bar(color="steelblue").encode(
+                    x="Day:O",
+                    y="Value:Q",
+                )
 
-            highlight = bars.mark_bar(color="#e45755").encode(
-                y2=alt.Y2(datum=threshold)
-            ).transform_filter(
-                alt.datum.Value > threshold
-            )
+                highlight = bars.mark_bar(color="#e45755").encode(
+                    y2=alt.Y2(datum=threshold)
+                ).transform_filter(
+                    alt.datum.Value > threshold
+                )
 
-            rule = alt.Chart().mark_rule().encode(
-                y=alt.Y(datum=threshold)
-            )
+                rule = alt.Chart().mark_rule().encode(
+                    y=alt.Y(datum=threshold)
+                )
 
-            label = rule.mark_text(
-                x="width",
-                dx=-2,
-                align="right",
-                baseline="bottom",
-                text="hazardous"
-            )
+                label = rule.mark_text(
+                    x="width",
+                    dx=-2,
+                    align="right",
+                    baseline="bottom",
+                    text="hazardous"
+                )
 
-            (bars + highlight + rule + label)
+                (bars + highlight + rule + label)
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import pandas as pd
+                import altair as alt
+
+                source = pd.DataFrame({
+                    "Day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 
+                    "Value": [55, 112, 65, 38, 80, 138, 120, 103, 395, 200, 72, 51, 112, 175, 131]
+                })
+                threshold = 300
+
+                bars = alt.Chart(source).mark_bar(color="steelblue").encode(
+                    x="Day:O",
+                    y="Value:Q",
+                )
+
+                highlight = bars.mark_bar(color="#e45755").encode(
+                    y2=alt.Y2(datum=threshold)
+                ).transform_filter(
+                    alt.datum.Value > threshold
+                )
+
+                rule = alt.Chart().mark_rule().encode(
+                    y=alt.Y(datum=threshold)
+                )
+
+                label = rule.mark_text(
+                    x="width",
+                    dx=-2,
+                    align="right",
+                    baseline="bottom",
+                    text="hazardous"
+                )
+
+                (bars + highlight + rule + label)
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

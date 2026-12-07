@@ -13,131 +13,147 @@ Text over a Heatmap
 An example of a layered chart of text over a heatmap using the cars dataset.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGsOOUNMvRagADCdFaCAA5nhsCAYIdnPRqKgEHQoFwQAB1LDQMTSVpkEBUbHKCEQ7AQi4o2i7BagIxrQlwAxQVrZI6ULAwqDUEB1bEwAwgbB4K5LXIIeixKggLxkTlomkgaJGbFMdZcYGURwoGrc6H+LpcFBM2gstlBElkrAUlBYGqK152LAGII0OBXLJ8uAMADkToMNQAEtkPdQvV0fdoHYsyaEkNEyAwFD6APKICESyMgH3AsiqCUid0+syvQ3iOEie2vV7qgAaNRzeYL8pmKZ9XSj1cW6oAmg205CJa3253Fj1FSCwZDodiORcHEhFXOUAv5MqrvZHABrILYGA6stSaiV6MLdWg1TZBv+2iukOiMOcmYARXbp+rXFgajtsA5Tt9cSEI07hvl2XZGggKCqHazAALLOoiEzBu6D5et0irjq8cKXnA8hVmB6p1BytA1Oq3x4HY9gIXeKGepyICsCAPAAKwAAw9GBIBGsRpHqFwcRqHgMHRF4MBbt0HFgVw1BEnADRXLxKD8YJMFEZBiRdJJCyYUCICgrQ4JQjCtoAB7oK8pm5Ew65YJucA7pZNQ2fmtBYL6diNEI0Htlw5bHna77qgAKlgZnXtRbqhl6L5ZqycAOCgLRcKxrTdLo2HZAwGVwBhgK0iAAAiTJ1ISHKwlqORLs6K7FCAADUhKheZizYCg0LUmkCATEEQS0MoTo9YwTDMD1DgSj1zBzDWJRcHAeAkT0QA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.cars()
+        source = data.cars()
 
-    # Configure common options. We specify the aggregation
-    # as a transform here so we can reuse it in both layers.
-    base = alt.Chart(source).transform_aggregate(
-        mean_horsepower='mean(Horsepower)',
-        groupby=['Origin', 'Cylinders']
-    ).encode(
-        alt.X('Cylinders:O'),
-        alt.Y('Origin:O'),
-    )
-
-    # Configure heatmap
-    heatmap = base.mark_rect().encode(
-        color=alt.Color('mean_horsepower:Q',
-            scale=alt.Scale(scheme='viridis'),
-            legend=alt.Legend(title="Mean of Horsepower"),
+        # Configure common options. We specify the aggregation
+        # as a transform here so we can reuse it in both layers.
+        base = alt.Chart(source).transform_aggregate(
+            mean_horsepower='mean(Horsepower)',
+            groupby=['Origin', 'Cylinders']
+        ).encode(
+            alt.X('Cylinders:O'),
+            alt.Y('Origin:O'),
         )
-    )
 
-    color = (
-        alt.when(alt.datum.mean_horsepower > 150)
-        .then(alt.value("black"))
-        .otherwise(alt.value("white"))
-    )
-    # Configure text
-    text = base.mark_text(baseline='middle').encode(
-        text=alt.Text('mean_horsepower:Q', format=".0f"), color=color
-    )
-
-    # Draw the chart
-    heatmap + text
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.cars()
-
-            # Configure common options. We specify the aggregation
-            # as a transform here so we can reuse it in both layers.
-            base = alt.Chart(source).transform_aggregate(
-                mean_horsepower='mean(Horsepower)',
-                groupby=['Origin', 'Cylinders']
-            ).encode(
-                alt.X('Cylinders:O'),
-                alt.Y('Origin:O'),
+        # Configure heatmap
+        heatmap = base.mark_rect().encode(
+            color=alt.Color('mean_horsepower:Q',
+                scale=alt.Scale(scheme='viridis'),
+                legend=alt.Legend(title="Mean of Horsepower"),
             )
+        )
 
-            # Configure heatmap
-            heatmap = base.mark_rect().encode(
-                alt.Color('mean_horsepower:Q')
-                    .scale(scheme='viridis')
-                    .title("Mean of Horsepower")
-            )
+        color = (
+            alt.when(alt.datum.mean_horsepower > 150)
+            .then(alt.value("black"))
+            .otherwise(alt.value("white"))
+        )
+        # Configure text
+        text = base.mark_text(baseline='middle').encode(
+            text=alt.Text('mean_horsepower:Q', format=".0f"), color=color
+        )
 
-            color = (
-                alt.when(alt.datum.mean_horsepower > 150)
-                .then(alt.value("black"))
-                .otherwise(alt.value("white"))
-            )
-
-            # Configure text
-            text = base.mark_text(baseline='middle').encode(
-                alt.Text('mean_horsepower:Q', format=".0f"), color=color
-            )
-
-            # Draw the chart
-            heatmap + text
+        # Draw the chart
+        heatmap + text
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+    .. tab-set::
 
-        .. code:: python
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
 
 
-            import altair as alt
-            from altair.datasets import data
+                import altair as alt
+                from altair.datasets import data
 
-            source = data.cars()
+                source = data.cars()
 
-            # Configure common options. We specify the aggregation
-            # as a transform here so we can reuse it in both layers.
-            base = alt.Chart(source).transform_aggregate(
-                mean_horsepower='mean(Horsepower)',
-                groupby=['Origin', 'Cylinders']
-            ).encode(
-                alt.X('Cylinders:O'),
-                alt.Y('Origin:O'),
-            )
-
-            # Configure heatmap
-            heatmap = base.mark_rect().encode(
-                color=alt.Color('mean_horsepower:Q',
-                    scale=alt.Scale(scheme='viridis'),
-                    legend=alt.Legend(title="Mean of Horsepower"),
+                # Configure common options. We specify the aggregation
+                # as a transform here so we can reuse it in both layers.
+                base = alt.Chart(source).transform_aggregate(
+                    mean_horsepower='mean(Horsepower)',
+                    groupby=['Origin', 'Cylinders']
+                ).encode(
+                    alt.X('Cylinders:O'),
+                    alt.Y('Origin:O'),
                 )
-            )
 
-            color = (
-                alt.when(alt.datum.mean_horsepower > 150)
-                .then(alt.value("black"))
-                .otherwise(alt.value("white"))
-            )
-            # Configure text
-            text = base.mark_text(baseline='middle').encode(
-                text=alt.Text('mean_horsepower:Q', format=".0f"), color=color
-            )
+                # Configure heatmap
+                heatmap = base.mark_rect().encode(
+                    alt.Color('mean_horsepower:Q')
+                        .scale(scheme='viridis')
+                        .title("Mean of Horsepower")
+                )
 
-            # Draw the chart
-            heatmap + text
+                color = (
+                    alt.when(alt.datum.mean_horsepower > 150)
+                    .then(alt.value("black"))
+                    .otherwise(alt.value("white"))
+                )
+
+                # Configure text
+                text = base.mark_text(baseline='middle').encode(
+                    alt.Text('mean_horsepower:Q', format=".0f"), color=color
+                )
+
+                # Draw the chart
+                heatmap + text
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.cars()
+
+                # Configure common options. We specify the aggregation
+                # as a transform here so we can reuse it in both layers.
+                base = alt.Chart(source).transform_aggregate(
+                    mean_horsepower='mean(Horsepower)',
+                    groupby=['Origin', 'Cylinders']
+                ).encode(
+                    alt.X('Cylinders:O'),
+                    alt.Y('Origin:O'),
+                )
+
+                # Configure heatmap
+                heatmap = base.mark_rect().encode(
+                    color=alt.Color('mean_horsepower:Q',
+                        scale=alt.Scale(scheme='viridis'),
+                        legend=alt.Legend(title="Mean of Horsepower"),
+                    )
+                )
+
+                color = (
+                    alt.when(alt.datum.mean_horsepower > 150)
+                    .then(alt.value("black"))
+                    .otherwise(alt.value("white"))
+                )
+                # Configure text
+                text = base.mark_text(baseline='middle').encode(
+                    text=alt.Text('mean_horsepower:Q', format=".0f"), color=color
+                )
+
+                # Draw the chart
+                heatmap + text
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

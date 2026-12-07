@@ -11,108 +11,124 @@ Lasagna Plot (Dense Time-Series Heatmap)
 ----------------------------------------
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlxQVjAAayg0xeixgNmyQXBEgQKAQdHkNV2rwW6y4dUo4hqaKwAA8kGdnLQqDVmN88HYuHE1HhEl1GEweLocfizt8sKTyZTqapad0GSAeD0UYsuFQsWiebTSdEvIDusKRSAuNRxXAGldseoqTSOQA5OhYLqKhY9ZHHFBcADClEcKBqUHe-l0DSalE4AAYPbpMQgAOaUFAMHherpiuAGKCtbJ2IKtBDqLBwJFKi3nFAU35kOyxVQgACETGYAHEAPKl4sCV5h-IAoLYGD2sPicEiFNKtEADVJZCwjiJVHZNXZs1L3XNqbFsNUHOYABUMnSJ0quMpce526mRdG4A4g8wAKQATR0y63IC80QClVofpnDG9Z63l4CpYScC8SAYADE1FdtE+qYvqoVoQnADDgqokLQm4cJ0AB54inCgKgVB4GQdBdCwfCtAIYhXR4SKaJHqSUDZrmMx6t0U4oDONQGrQRqESiaKodkpEUjUBIIP4XTUXCtGzgACog-jjtW5rYBmcC0L0CATEEQS0ModhYIpArMIpDgILQinMHMryDFwcB4LQIJAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.stocks()
+        source = data.stocks()
 
-    color_condition = (
-        alt.when(alt.expr.month("datum.value") == 1, alt.expr.date("datum.value") == 1)
-        .then(alt.value("black"))
-        .otherwise(alt.value(None))
-    )
+        color_condition = (
+            alt.when(alt.expr.month("datum.value") == 1, alt.expr.date("datum.value") == 1)
+            .then(alt.value("black"))
+            .otherwise(alt.value(None))
+        )
 
-    alt.Chart(source, width=300, height=100).transform_filter(
-        alt.datum.symbol != "GOOG"
-    ).mark_rect().encode(
-        x=alt.X(
-            "yearmonthdate(date):O",
-            axis=alt.Axis(
-                format="%Y",
-                labelAngle=0,
-                labelOverlap=False,
-                labelColor=color_condition,
-                tickColor=color_condition,
-            ),
-            title="Time",
-        ),
-        y=alt.Y("symbol:N", title=None),
-        color=alt.Color("sum(price)", title="Price"),
-    )
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.stocks()
-
-            color_condition = (
-                alt.when(alt.expr.month("datum.value") == 1, alt.expr.date("datum.value") == 1)
-                .then(alt.value("black"))
-                .otherwise(alt.value(None))
-            )
-
-            alt.Chart(source, width=300, height=100).transform_filter(
-                alt.datum.symbol != "GOOG"
-            ).mark_rect().encode(
-                alt.X("yearmonthdate(date):O")
-                    .title("Time")
-                    .axis(
-                        format="%Y",
-                        labelAngle=0,
-                        labelOverlap=False,
-                        labelColor=color_condition,
-                        tickColor=color_condition,
-                    ),
-                alt.Y("symbol:N").title(None),
-                alt.Color("sum(price)").title("Price")
-            )
-
-
-    .. tab-item:: Attribute syntax
-        :sync: attribute
-
-        .. code:: python
-
-
-            import altair as alt
-            from altair.datasets import data
-
-            source = data.stocks()
-
-            color_condition = (
-                alt.when(alt.expr.month("datum.value") == 1, alt.expr.date("datum.value") == 1)
-                .then(alt.value("black"))
-                .otherwise(alt.value(None))
-            )
-
-            alt.Chart(source, width=300, height=100).transform_filter(
-                alt.datum.symbol != "GOOG"
-            ).mark_rect().encode(
-                x=alt.X(
-                    "yearmonthdate(date):O",
-                    axis=alt.Axis(
-                        format="%Y",
-                        labelAngle=0,
-                        labelOverlap=False,
-                        labelColor=color_condition,
-                        tickColor=color_condition,
-                    ),
-                    title="Time",
+        alt.Chart(source, width=300, height=100).transform_filter(
+            alt.datum.symbol != "GOOG"
+        ).mark_rect().encode(
+            x=alt.X(
+                "yearmonthdate(date):O",
+                axis=alt.Axis(
+                    format="%Y",
+                    labelAngle=0,
+                    labelOverlap=False,
+                    labelColor=color_condition,
+                    tickColor=color_condition,
                 ),
-                y=alt.Y("symbol:N", title=None),
-                color=alt.Color("sum(price)", title="Price"),
-            )
+                title="Time",
+            ),
+            y=alt.Y("symbol:N", title=None),
+            color=alt.Color("sum(price)", title="Price"),
+        )
+
+
+    .. tab-set::
+
+        .. tab-item:: Method syntax
+            :sync: method
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.stocks()
+
+                color_condition = (
+                    alt.when(alt.expr.month("datum.value") == 1, alt.expr.date("datum.value") == 1)
+                    .then(alt.value("black"))
+                    .otherwise(alt.value(None))
+                )
+
+                alt.Chart(source, width=300, height=100).transform_filter(
+                    alt.datum.symbol != "GOOG"
+                ).mark_rect().encode(
+                    alt.X("yearmonthdate(date):O")
+                        .title("Time")
+                        .axis(
+                            format="%Y",
+                            labelAngle=0,
+                            labelOverlap=False,
+                            labelColor=color_condition,
+                            tickColor=color_condition,
+                        ),
+                    alt.Y("symbol:N").title(None),
+                    alt.Color("sum(price)").title("Price")
+                )
+
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+
+                import altair as alt
+                from altair.datasets import data
+
+                source = data.stocks()
+
+                color_condition = (
+                    alt.when(alt.expr.month("datum.value") == 1, alt.expr.date("datum.value") == 1)
+                    .then(alt.value("black"))
+                    .otherwise(alt.value(None))
+                )
+
+                alt.Chart(source, width=300, height=100).transform_filter(
+                    alt.datum.symbol != "GOOG"
+                ).mark_rect().encode(
+                    x=alt.X(
+                        "yearmonthdate(date):O",
+                        axis=alt.Axis(
+                            format="%Y",
+                            labelAngle=0,
+                            labelOverlap=False,
+                            labelColor=color_condition,
+                            tickColor=color_condition,
+                        ),
+                        title="Time",
+                    ),
+                    y=alt.Y("symbol:N", title=None),
+                    color=alt.Color("sum(price)", title="Price"),
+                )
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>

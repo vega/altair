@@ -13,74 +13,90 @@ This example shows how to show error bars with standard deviation using crop yie
 in the years of 1930s.
 
 
-.. altair-plot::
-    :remove-code:
-    
+.. raw:: html
+
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="../_static/gallery-marimo.html?embed=true&amp;show-chrome=false#code/MQAg9BIM4MYE4EsAOAXAUKOBTAjgVwWygFokBPFACwHsA7EAXhACIA+BgZgDoBGH5jCAAmWJFlojaMBFiiMQAbWYBDADYplhZgBoWSZROVRmAXQyCFKatVVcAtssR3qXIQihJVysmdAwsqqoA+tR4KEhh8ioARtQAblgCoBBgaGgIdkjUcCggDk7UacpISPL5GS4AgiUAFADuCEJUDMwAZniBzACUaWgAAsVIXP6BaCKtIEE1XQBcaCALIBlZOSBqGoRrcuvzi61w1HZr6ppwrsoaUFgocsvZuUIXymmL0KFw-vKPGlzRjqpYMjTF6LLBwA5wIJ-OByJjrLgAYUojhQNSg738XXsjgA1kEwRDoTUsAAPFDiFAMADkUBQIjiVKx4hg1BENV2rxJDHhAA0alSyDJVEJGVxYGosDUAF5g6gMABiaiuXW0HMWZG56i4AE1+XFHDIUGRGWqemqsghaDd5PCkSi0RisFj8niLVaaq0EIEsEIGAAVOB4LC6FmqbLU6JeGA40XM1mStULLm8-l2LAGGqCgJCLqM1WvBYa+G6qn6xDXY0q00ghYE7JQxxyADUIDdNzV2BQeDgtF6CAmQSCtGUacHjCYzEHDktg+Yc1egy4gdowKAA"
+    >Try this example</button>
+
+.. container:: gallery-static-example
+
+    .. altair-plot::
+        :remove-code:
+        
 
 
-    import altair as alt
-    from altair.datasets import data
+        import altair as alt
+        from altair.datasets import data
 
-    source = data.barley()
+        source = data.barley()
 
-    error_bars = alt.Chart(source).mark_errorbar(extent='stdev').encode(
-      x=alt.X('yield:Q', scale=alt.Scale(zero=False)),
-      y=alt.Y('variety:N')
-    )
+        error_bars = alt.Chart(source).mark_errorbar(extent='stdev').encode(
+          x=alt.X('yield:Q', scale=alt.Scale(zero=False)),
+          y=alt.Y('variety:N')
+        )
 
-    points = alt.Chart(source).mark_point(filled=True, color='black').encode(
-      x=alt.X('yield:Q', aggregate='mean'),
-      y=alt.Y('variety:N'),
-    )
+        points = alt.Chart(source).mark_point(filled=True, color='black').encode(
+          x=alt.X('yield:Q', aggregate='mean'),
+          y=alt.Y('variety:N'),
+        )
 
-    error_bars + points
-
-
-.. tab-set::
-
-    .. tab-item:: Method syntax
-        :sync: method
-
-        .. code:: python
+        error_bars + points
 
 
-            import altair as alt
-            from altair.datasets import data
+    .. tab-set::
 
-            source = data.barley()
+        .. tab-item:: Method syntax
+            :sync: method
 
-            error_bars = alt.Chart(source).mark_errorbar(extent='stdev').encode(
-              x=alt.X('yield').scale(zero=False),
-              y=alt.Y('variety')
-            )
-
-            points = alt.Chart(source).mark_point(filled=True, color='black').encode(
-              x=alt.X('mean(yield)'),
-              y=alt.Y('variety'),
-            )
-
-            error_bars + points
+            .. code:: python
 
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+                import altair as alt
+                from altair.datasets import data
 
-        .. code:: python
+                source = data.barley()
+
+                error_bars = alt.Chart(source).mark_errorbar(extent='stdev').encode(
+                  x=alt.X('yield').scale(zero=False),
+                  y=alt.Y('variety')
+                )
+
+                points = alt.Chart(source).mark_point(filled=True, color='black').encode(
+                  x=alt.X('mean(yield)'),
+                  y=alt.Y('variety'),
+                )
+
+                error_bars + points
 
 
-            import altair as alt
-            from altair.datasets import data
+        .. tab-item:: Attribute syntax
+            :sync: attribute
 
-            source = data.barley()
+            .. code:: python
 
-            error_bars = alt.Chart(source).mark_errorbar(extent='stdev').encode(
-              x=alt.X('yield:Q', scale=alt.Scale(zero=False)),
-              y=alt.Y('variety:N')
-            )
 
-            points = alt.Chart(source).mark_point(filled=True, color='black').encode(
-              x=alt.X('yield:Q', aggregate='mean'),
-              y=alt.Y('variety:N'),
-            )
+                import altair as alt
+                from altair.datasets import data
 
-            error_bars + points
+                source = data.barley()
+
+                error_bars = alt.Chart(source).mark_errorbar(extent='stdev').encode(
+                  x=alt.X('yield:Q', scale=alt.Scale(zero=False)),
+                  y=alt.Y('variety:N')
+                )
+
+                points = alt.Chart(source).mark_point(filled=True, color='black').encode(
+                  x=alt.X('yield:Q', aggregate='mean'),
+                  y=alt.Y('variety:N'),
+                )
+
+                error_bars + points
+
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>
