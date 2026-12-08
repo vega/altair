@@ -5303,17 +5303,19 @@ def _remove_duplicate_params(layer: list[ChartType]) -> list[ChartType]:
     return subcharts
 
 
-def _view_name_info(chart: ChartType) -> tuple[str, bool]:
+_ViewSpec: TypeAlias = SchemaBase | dict[str, Any]
+
+
+def _view_name_info(chart: _ViewSpec, name: str) -> tuple[str, bool]:
     """Return the original name and whether Altair generated it."""
-    info = chart._metadata.get("view_name")
-    return (
-        info[1:] if info is not None and info[0] == chart.name else (chart.name, False)
-    )
+    info = chart._metadata.get("view_name") if isinstance(chart, SchemaBase) else None
+    return info[1:] if info is not None and info[0] == name else (name, False)
 
 
-def _set_view_name(chart: ChartType, name: str, base: str, generated: bool) -> None:
-    chart.name = name
-    chart._metadata["view_name"] = (name, base, generated)
+def _set_view_name(chart: _ViewSpec, name: str, base: str, generated: bool) -> None:
+    chart["name"] = name
+    if isinstance(chart, SchemaBase):
+        chart._metadata["view_name"] = (name, base, generated)
 
 
 def _compiled_view_name_key(name: str) -> str:
@@ -5327,7 +5329,7 @@ def _compiled_view_name_key(name: str) -> str:
 
 def _rename_view_references(  # noqa: C901
     params: Optional[Sequence[_Parameter]],
-    targets: list[tuple[ChartType, str]],
+    targets: list[tuple[_ViewSpec, str]],
     *,
     existing: bool = False,
 ) -> None:
@@ -5336,7 +5338,7 @@ def _rename_view_references(  # noqa: C901
         return
     renames: dict[str, list[str]] = {}
     for chart, old in targets:
-        renames.setdefault(old, []).append(chart.name)
+        renames.setdefault(old, []).append(chart["name"])
     if existing:
         renames = {old: names[:1] for old, names in renames.items()}
 
@@ -5366,11 +5368,11 @@ def _allocate_view_names(  # noqa: C901
     params: Sequence[_Parameter], subcharts: list[ChartType]
 ) -> None:
     """Preserve explicit names and allocate collision-free names across a composition."""
-    entries: list[tuple[ChartType, int, str, str, bool]] = []
-    scopes: list[tuple[ChartType, list[tuple[ChartType, str]]]] = []
+    entries: list[tuple[_ViewSpec, int, str, str, bool]] = []
+    scopes: list[tuple[SchemaBase, list[tuple[_ViewSpec, str]]]] = []
 
-    def collect(chart: ChartType, position: int) -> list[tuple[ChartType, str]]:
-        targets: list[tuple[ChartType, str]] = []
+    def collect(chart: _ViewSpec, position: int) -> list[tuple[_ViewSpec, str]]:
+        targets: list[tuple[_ViewSpec, str]] = []
         if (
             isinstance(chart, Chart)
             and not utils.is_undefined(chart.params)
@@ -5378,18 +5380,30 @@ def _allocate_view_names(  # noqa: C901
         ):
             base = chart._get_view_hash_name()
             _set_view_name(chart, f"{base}_{position}", base, True)
-        if chart.name is not Undefined:
-            base, generated = _view_name_info(chart)
-            entries.append((chart, position, chart.name, base, generated))
-            targets.append((chart, chart.name))
+        get = chart.get if isinstance(chart, dict) else chart._get
+        if isinstance(name := get("name", Undefined), str):
+            base, generated = _view_name_info(chart, name)
+            entries.append((chart, position, name, base, generated))
+            targets.append((chart, name))
         if not isinstance(chart, Chart):
             for key in ("layer", "concat", "hconcat", "vconcat", "spec"):
-                children = chart._get(key)
-                if utils.is_undefined(children):
-                    continue
-                for child in children if isinstance(children, list) else [children]:
-                    targets.extend(collect(child, position))
-        scopes.append((chart, targets))
+                children = get(key, Undefined)
+                if isinstance(children, tuple):
+                    # The schema copier does not copy children inside tuples.
+                    children = tuple(
+                        child.copy()
+                        if isinstance(child, SchemaBase)
+                        else _deepcopy(child)
+                        for child in children
+                    )
+                    chart[key] = children
+                for child in (
+                    children if isinstance(children, (list, tuple)) else [children]
+                ):
+                    if isinstance(child, (SchemaBase, dict)):
+                        targets.extend(collect(child, position))
+        if isinstance(chart, SchemaBase):
+            scopes.append((chart, targets))
         return targets
 
     targets = [

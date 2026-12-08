@@ -131,6 +131,23 @@ def test_unique_names_are_preserved_after_vegalite_normalization(base):
         assert _names(alt.vconcat(*panels).to_dict()) == names
 
 
+@pytest.mark.parametrize("kind", ["layer", "tuple_layer", "facet"])
+def test_dictionary_subspec_names_are_allocated_without_mutating_sources(base, kind):
+    unit = {"mark": "point", "name": "report"}
+    if kind == "facet":
+        panel = alt.FacetSpec(facet={"field": "category", "type": "nominal"}, spec=unit)
+    else:
+        panel = alt.LayerSpec(layer=[unit] if kind == "layer" else (unit,))
+    original = panel.to_dict()
+
+    with pytest.warns(UserWarning, match="Chart name"):
+        spec = alt.hconcat(panel, base.properties(name="report")).to_dict()
+
+    assert _names(spec) == ["report_0", "report_1"]
+    assert panel.to_dict() == original
+    assert unit["name"] == "report"
+
+
 @pytest.mark.parametrize("kind", ["unit", "layer", "facet"])
 def test_collisions_without_parameters_are_disambiguated(base, kind):
     panel = _panel(base, kind, "report")
