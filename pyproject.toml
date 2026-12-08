@@ -347,29 +347,24 @@ ignore = [
 [tool.ty]
 src.include = ["altair", "examples", "tests", "tools"]
 src.exclude = [
-    "altair/datasets",  # to fix
-    "altair/utils",  # to fix
-    "altair/jupyter",  # match pyright
+    "altair/datasets/_read*.py",  # to fix
+    "altair/utils/core.py",  # to fix
+    "altair/jupyter/jupyter_chart.py",  # match pyright
     "tests/test_jupyter_chart.py",  # match pyright
 ]
 
 [[tool.ty.overrides]]
-# match mypy suppressions (no-overload-impl, empty-body, misc)
+# Match mypy suppressions (no-overload-impl, empty-body, misc)
 include = ["altair/vegalite/v6/schema/channels.py"]
 rules.incompatible-method-override = "ignore"
 rules.missing-overload-implementation = "ignore"
 rules.single-overload = "ignore"
 
+[[tool.ty.overrides]]
 # Override some rules due to known issues:
 # - https://github.com/astral-sh/ty/issues/2520
-# - https://github.com/vega/altair/issues/4212
-
-[[tool.ty.overrides]]
+# - https://github.com/vega/altair/issues/4254
 include = ["examples", "tests"]
+rules.invalid-argument-type = "ignore"  # ty-2520, altair-4254
 rules.missing-attribute = "ignore"  # ty-2520
-
-[[tool.ty.overrides]]
-include = ["examples", "tests/vegalite/v6"]
-rules.missing-union-attribute = "ignore"  # altair-4212
-rules.invalid-argument-type = "ignore"  # ty-2520
 rules.unsupported-operator = "ignore"  # ty-2520

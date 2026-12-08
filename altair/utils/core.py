@@ -541,7 +541,7 @@ def sanitize_narwhals_dataframe(
     return data.select(columns)
 
 
-def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame[Any]:
+def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame:
     """
     Wrap `data` in `narwhals.DataFrame`.
 
@@ -556,7 +556,7 @@ def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame[Any]:
         from altair.utils.data import arrow_table_from_dfi_dataframe
 
         pa_table = arrow_table_from_dfi_dataframe(data)  # type: ignore
-        data_nw = nw.from_native(pa_table, eager_only=True)
+        data_nw = cast("nw.DataFrame", nw.from_native(pa_table, eager_only=True))
     return data_nw
 
 
