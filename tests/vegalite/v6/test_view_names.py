@@ -97,6 +97,40 @@ def test_replacements_avoid_reserved_names(base, concat, kind, base_name):
     assert [panel.to_dict() for panel in panels] == originals
 
 
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("sales-panel", "sales_panel"),
+        ("1panel", "_1panel"),
+        ("sales📈panel", "sales__panel"),
+    ],
+)
+def test_replacements_avoid_collisions_after_vegalite_normalization(
+    base, first, second
+):
+    brush = alt.selection_point(fields=["x"])
+    reserved = f"{second}_0"
+    panels = [_panel(base, "facet", name, brush) for name in (first, second, reserved)]
+
+    with pytest.warns(UserWarning, match="Chart name") as caught:
+        spec = alt.vconcat(*panels).to_dict()
+
+    names = [f"{first}_1", f"{second}_2", reserved]
+    assert _names(spec) == names
+    assert spec["params"][0]["views"] == names
+    assert len(caught) == 2
+    vlc = pytest.importorskip("vl_convert")
+    vlc.vegalite_to_svg(spec)
+
+
+def test_unique_names_are_preserved_after_vegalite_normalization(base):
+    names = ["sales-panel", "inventory_panel"]
+    panels = [_panel(base, "facet", name) for name in names]
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        assert _names(alt.vconcat(*panels).to_dict()) == names
+
+
 @pytest.mark.parametrize("kind", ["unit", "layer", "facet"])
 def test_collisions_without_parameters_are_disambiguated(base, kind):
     panel = _panel(base, kind, "report")

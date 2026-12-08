@@ -6,6 +6,7 @@ import io
 import itertools
 import json
 import operator
+import re
 import sys
 import typing as t
 import uuid
@@ -5315,6 +5316,15 @@ def _set_view_name(chart: ChartType, name: str, base: str, generated: bool) -> N
     chart._metadata["view_name"] = (name, base, generated)
 
 
+def _compiled_view_name_key(name: str) -> str:
+    """Match Vega-Lite's varName when comparing names for collisions."""
+    # JavaScript's non-Unicode \W matches each UTF-16 code unit separately.
+    key = re.sub(
+        r"\W", lambda m: "__" if ord(m[0]) > 0xFFFF else "_", name, flags=re.ASCII
+    )
+    return f"_{key}" if key[:1].isdigit() else key
+
+
 def _rename_view_references(  # noqa: C901
     params: Optional[Sequence[_Parameter]],
     targets: list[tuple[ChartType, str]],
@@ -5385,23 +5395,24 @@ def _allocate_view_names(  # noqa: C901
     targets = [
         target for i, chart in enumerate(subcharts) for target in collect(chart, i)
     ]
-    counts = Counter(name for _, _, name, _, _ in entries)
-    explicit = Counter(name for _, _, name, _, generated in entries if not generated)
-    preserved = {
-        name
-        for _, _, name, _, generated in entries
-        if (counts[name] == 1 if generated else explicit[name] == 1)
-    }
+    keys = [_compiled_view_name_key(name) for _, _, name, _, _ in entries]
+    counts = Counter(keys)
+    explicit = Counter(
+        key
+        for (_, _, _, _, generated), key in zip(entries, keys, strict=True)
+        if not generated
+    )
+    preserved = {key for key, n in counts.items() if n == 1 or explicit[key] == 1}
     used = set(preserved)
     renamed: dict[str, list[str]] = {}
-    for chart, position, old, base, generated in entries:
-        if old in preserved and (not generated or counts[old] == 1):
+    for (chart, position, old, base, generated), key in zip(entries, keys, strict=True):
+        if key in preserved and (not generated or counts[key] == 1):
             continue
         name = f"{base}_{position}"
-        while name in used:
+        while (key := _compiled_view_name_key(name)) in used:
             position += 1
             name = f"{base}_{position}"
-        used.add(name)
+        used.add(key)
         _set_view_name(chart, name, base, generated)
         if not generated and name != old:
             renamed.setdefault(old, []).append(name)
@@ -5409,8 +5420,8 @@ def _allocate_view_names(  # noqa: C901
     for old, names in renamed.items():
         warnings.warn(
             f"Chart name {old!r} was automatically renamed to {names!r} to avoid "
-            "view name collisions in the composed chart. Give the views distinct "
-            "name= values to preserve their names.",
+            "view name collisions in the composed chart. Give the views names that "
+            "remain distinct after Vega-Lite normalization to preserve their names.",
             UserWarning,
             stacklevel=5,
         )
