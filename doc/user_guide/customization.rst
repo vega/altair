@@ -540,10 +540,12 @@ we can use the ``reverse`` parameter to reverse the color scheme:
     )
 
 Diverging schemes such as ``blueorange`` suit data with a meaningful midpoint,
-such as differences from a target where zero means the target was met. In the
-first chart below, the differences run from -4 to +12, and the neutral middle
-color lands halfway along that range, at +4, so +2 is drawn blue although it is
-above target. Setting ``domainMid=0`` makes zero the neutral color, with blue below
+such as correlation, temperature, or differences. The example here uses
+differences from a target where zero means the target was met. In the
+first chart below, the differences run from -4 to +12, and the neutral midpoint
+color white lands halfway along that range, at +4. Thus, although +2 is above the
+target, it is drawn using the "below midpoint" color blue. Setting ``domainMid=0``
+makes zero correspond to the neutral white color, with blue below
 target and orange above it:
 
 .. altair-plot::
