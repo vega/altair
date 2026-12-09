@@ -265,8 +265,12 @@ class ValueChannelMixin:
         if condition is not Undefined:
             if isinstance(condition, core.SchemaBase):
                 pass
-            elif "field" in condition and "type" not in condition:
-                kwds = parse_shorthand(condition["field"], context.get("data", None))
+            elif (
+                "field" in condition
+                and "type" not in condition
+                and isinstance(field := condition["field"], (str, dict))
+            ):
+                kwds = parse_shorthand(field, context.get("data", None))
                 copy = self.copy(deep=["condition"])  # type: ignore[attr-defined]
                 copy["condition"].update(kwds)
         return super(ValueChannelMixin, copy).to_dict(

@@ -675,6 +675,18 @@ To view the transforms and generated name hashes, you can inspect the spec:
     spec["transform"]
 
 
+Inline expressions also work in conditional field encodings. For example, use the
+calculated field for rows where ``a`` is greater than 1 and gray for the remaining rows:
+
+.. altair-plot::
+
+    chart.encode(
+        color=alt.when(alt.datum.a > 1)
+        .then(alt.Color(alt.datum.a * 2).title("Double a"))
+        .otherwise(alt.value("gray"))
+    )
+
+
 .. toctree::
    :hidden:
 

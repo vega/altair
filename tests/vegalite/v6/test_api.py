@@ -2238,6 +2238,58 @@ def test_inline_calc_type_inferred_from_expression():
     assert spec["encoding"]["x"]["type"] == "quantitative"
 
 
+@skip_requires_vl_convert
+@pytest.mark.parametrize("style", ["when", "when_without_default", "condition"])
+@pytest.mark.parametrize(
+    ("expr", "expected_type"),
+    [(alt.datum.a * 2, "quantitative"), (alt.datum.a + 1, None)],
+)
+def test_inline_calc_conditional_field(style, expr, expected_type):
+    predicate = alt.datum.a > 1
+    field = alt.Color(expr).title("Calculated color")
+    default = alt.value("gray")
+    if style == "condition":
+        color = alt.condition(predicate, field, default)
+    else:
+        then = alt.when(predicate).then(field)
+        color = then.otherwise(default) if style == "when" else then
+    chart = (
+        alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+        .encode(x="a:Q", color=color)
+        .mark_point()
+    )
+
+    spec = chart.to_dict()
+    condition = spec["encoding"]["color"]["condition"]
+    field_name = condition["field"]
+    assert condition["test"] == repr(predicate)
+    assert condition["title"] == "Calculated color"
+    assert condition.get("type") == expected_type
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field_name}]
+
+    vega = chart.to_dict(format="vega")
+    assert any(
+        transform == {"type": "formula", "expr": repr(expr), "as": field_name}
+        for dataset in vega["data"]
+        for transform in dataset.get("transform", [])
+    )
+    assert chart.encode(x=alt.X(expr)).to_dict()["transform"] == spec["transform"]
+
+
+def test_inline_calc_conditional_field_is_scoped_to_each_chart():
+    expr = alt.datum.a * 2
+    color = alt.when(alt.datum.a > 1).then(alt.Color(expr)).otherwise(alt.value("gray"))
+
+    def chart(value):
+        return alt.Chart({"values": [{"a": value}]}).mark_point().encode(color=color)
+
+    spec = alt.hconcat(chart(1), chart(10)).to_dict()
+    assert "transform" not in spec
+    for cell in spec["hconcat"]:
+        field = cell["encoding"]["color"]["condition"]["field"]
+        assert cell["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
 def test_inline_calc_deduplication():
     """Using the same expression in two encodings produces only one transform entry."""
     expr = alt.datum.x + alt.datum.y

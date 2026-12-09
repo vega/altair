@@ -654,6 +654,45 @@ def _predicate_to_condition(
     return condition
 
 
+class _ConditionalCalcField(SchemaBase):
+    """Keep the calculation attached to a conditional field until chart serialization."""
+
+    _schema = {"type": "string"}
+
+    def to_dict(
+        self,
+        validate: bool = True,
+        *,
+        ignore: list[str] | None = None,
+        context: dict[str, Any] | None = None,
+    ) -> Any:
+        field = self._get("field")
+        if (
+            context is not None
+            and (transforms := context.get("auto_calc_transforms")) is not None
+        ):
+            transforms.setdefault(
+                field, {"calculate": self._get("calculate"), "as": field}
+            )
+        return field
+
+
+def _serialize_condition_statement(statement: SchemaBase, /) -> dict[str, Any]:
+    transforms: dict[str, dict[str, str]] = {}
+    result = statement.to_dict(context={"auto_calc_transforms": transforms})
+    # The condition builders need a mapping now, but the calculation belongs
+    # to the chart that eventually uses this field.
+    if (
+        transforms
+        and isinstance(field := result.get("field"), str)
+        and field in transforms
+    ):
+        result["field"] = _ConditionalCalcField(
+            field=field, calculate=transforms[field]["calculate"]
+        )
+    return result
+
+
 def _condition_to_selection(
     condition: _Condition,
     if_true: _StatementType,
@@ -662,7 +701,7 @@ def _condition_to_selection(
 ) -> SchemaBase | _Conditional[_Condition]:
     selection: SchemaBase | _Conditional[_Condition]
     if isinstance(if_true, SchemaBase):
-        if_true = if_true.to_dict()
+        if_true = _serialize_condition_statement(if_true)
     elif isinstance(if_true, str):
         if isinstance(if_false, str):
             msg = (
@@ -899,7 +938,7 @@ def _parse_then(
     statement: _StatementType, kwds: dict[str, Any], /
 ) -> Mapping[str, Any]:
     if isinstance(statement, SchemaBase):
-        statement = statement.to_dict()
+        statement = _serialize_condition_statement(statement)
     elif not isinstance(statement, dict):
         statement = _parse_literal(statement)
     statement.update(kwds)
