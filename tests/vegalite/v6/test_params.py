@@ -219,6 +219,29 @@ def test_selection_interval_value_typing() -> None:
     assert b_c_d
 
 
+def test_selection_interval_categorical_list_value() -> None:
+    """
+    More than two categories may be selected (GH #3896).
+
+    For categorical data the initial ``value`` is the list of categories to
+    select, not a two-element range, as documented in
+    ``doc/user_guide/interactions/parameters.rst``.
+    """
+    brush = alt.selection_interval(encodings=["y"], value={"y": ["A", "B", "C"]})
+    assert brush.to_dict()
+
+    numbers = alt.selection_interval(encodings=["x"], value={"x": [4, 6, 8]})
+    assert numbers.to_dict()
+
+    chart = (
+        alt.Chart(pd.DataFrame({"x": [1, 2], "y": ["A", "B"]}))
+        .mark_rect()
+        .encode(x="x", y="y")
+        .add_params(brush)
+    )
+    assert chart.to_dict()["params"][0]["value"] == {"y": ["A", "B", "C"]}
+
+
 def test_creation_views_params_layered_repeat_chart():
     import altair as alt
     from altair.datasets import data
