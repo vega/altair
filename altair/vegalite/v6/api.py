@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import functools
 import hashlib
+import inspect
 import io
 import itertools
 import json
@@ -5327,6 +5328,19 @@ def _compiled_view_name_key(name: str) -> str:
     return f"_{key}" if key[:1].isdigit() else key
 
 
+def _warn_view_name_collision(message: str) -> None:
+    """Point to the first caller outside Altair, regardless of composition API."""
+    frame = inspect.currentframe()
+    stacklevel = 1
+    while frame is not None:
+        module = frame.f_globals.get("__name__", "")
+        if module != "altair" and not module.startswith("altair."):
+            break
+        frame = frame.f_back
+        stacklevel += 1
+    warnings.warn(message, UserWarning, stacklevel=stacklevel)
+
+
 def _rename_view_references(  # noqa: C901
     params: Optional[Sequence[_Parameter]],
     targets: list[tuple[_ViewSpec, str]],
@@ -5432,12 +5446,10 @@ def _allocate_view_names(  # noqa: C901
             renamed.setdefault(old, []).append(name)
 
     for old, names in renamed.items():
-        warnings.warn(
+        _warn_view_name_collision(
             f"Chart name {old!r} was automatically renamed to {names!r} to avoid "
             "view name collisions in the composed chart. To avoid automatic renaming, "
-            "use names that remain distinct after Vega-Lite normalizes them.",
-            UserWarning,
-            stacklevel=5,
+            "use names that remain distinct after Vega-Lite normalizes them."
         )
 
     for scope, scope_targets in scopes:

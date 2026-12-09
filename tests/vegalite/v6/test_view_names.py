@@ -158,6 +158,27 @@ def test_collisions_without_parameters_are_disambiguated(base, kind):
     assert "params" not in spec
 
 
+@pytest.mark.parametrize(
+    "compose",
+    [
+        pytest.param(lambda unit, row: alt.hconcat(unit, unit), id="hconcat"),
+        pytest.param(lambda unit, row: alt.vconcat(row, row), id="vconcat"),
+        pytest.param(lambda unit, row: unit | unit, id="horizontal-operator"),
+        pytest.param(lambda unit, row: unit & unit, id="vertical-operator"),
+        pytest.param(lambda unit, row: unit + unit, id="layer-operator"),
+        pytest.param(lambda unit, row: row | row, id="append-operator"),
+    ],
+)
+def test_name_collision_warning_points_to_caller(base, compose):
+    unit = base.properties(name="report")
+    row = alt.hconcat(unit)
+    with pytest.warns(UserWarning, match="Chart name") as caught:
+        compose(unit, row)
+    assert {(warning.filename, warning.lineno) for warning in caught} == {
+        (__file__, compose.__code__.co_firstlineno)
+    }
+
+
 @pytest.mark.parametrize("kind", ["unit", "layer", "facet"])
 def test_nested_names_keep_independent_selection_scopes(base, kind):
     first = alt.selection_point(name="first", fields=["x"])
