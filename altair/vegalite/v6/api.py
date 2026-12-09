@@ -33,7 +33,7 @@ from altair.utils._vegafusion_data import (
     compile_with_vegafusion as _compile_with_vegafusion,
 )
 from altair.utils._vegafusion_data import using_vegafusion as _using_vegafusion
-from altair.utils.core import _register_inline_calc
+from altair.utils.core import _InlineCalcFieldNames, _register_inline_calc
 from altair.utils.data import DataType
 from altair.utils.data import is_data_type as _is_data_type
 from altair.utils.schemapi import ConditionLike, _infer_expr_type, _TypeMap
@@ -2229,7 +2229,10 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # be passed by reference
         context = context.copy() if context else {}
         context.setdefault("datasets", {})
-        context.setdefault("auto_calc_field_names", {})
+        if "auto_calc_field_names" not in context:
+            context["auto_calc_field_names"] = _InlineCalcFieldNames(
+                _top_schema_base(self)
+            )
         is_top_level = context.get("top_level", True)
 
         copy = _top_schema_base(self).copy(deep=False)

@@ -2403,6 +2403,65 @@ def test_inline_calc_hash_collision_between_shared_and_child_encodings():
     assert right["transform"] == [{"calculate": repr(first), "as": first_field}]
 
 
+@pytest.mark.parametrize(
+    "make_data",
+    [lambda values: alt.InlineData(values=values), pd.DataFrame],
+    ids=["inline", "dataframe"],
+)
+def test_inline_calc_does_not_overwrite_source_fields(make_data):
+    rows = [{"a": 1}, {"a": 2, "_calc_2ba5ecd6": 100, "_calc_2ba5ecd6_1": 200}]
+    chart = alt.Chart(make_data(rows)).mark_point().encode(x=alt.datum.a * 2)
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert field not in rows[1]
+    assert spec["transform"] == [{"calculate": "(datum.a * 2)", "as": field}]
+
+
+def test_inline_calc_does_not_overwrite_explicit_transform_output():
+    existing = "_calc_2ba5ecd6"
+    chart = (
+        alt.Chart({"values": [{"a": 1}]})
+        .mark_point()
+        .transform_calculate(**{existing: "datum.a + 100"})
+        .encode(x=alt.datum.a * 2)
+    )
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert field != existing
+    assert spec["transform"] == [
+        {"calculate": "datum.a + 100", "as": existing},
+        {"calculate": "(datum.a * 2)", "as": field},
+    ]
+
+
+def test_inline_calc_avoids_fields_referenced_in_url_data():
+    existing = "_calc_2ba5ecd6"
+    chart = (
+        alt.Chart("data.json")
+        .mark_point()
+        .encode(x=alt.datum.a * 2, y=f"mean({existing}):Q")
+    )
+
+    encoding = chart.to_dict()["encoding"]
+    assert encoding["x"]["field"] != existing
+    assert encoding["y"]["field"] == existing
+
+
+def test_shared_inline_calc_does_not_overwrite_a_child_layer_field():
+    left = alt.Chart({"values": [{"a": 1}]}).mark_point()
+    right = alt.Chart({"values": [{"a": 2, "_calc_2ba5ecd6": 200}]}).mark_square()
+    chart = alt.LayerChart(layer=[left, right]).encode(x=alt.datum.a * 2)
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert field != "_calc_2ba5ecd6"
+    assert spec["layer"][1]["transform"] == [
+        {"calculate": "(datum.a * 2)", "as": field}
+    ]
+
+
 def test_inline_calc_transform_uses_child_data_scope():
     def child(value):
         return (

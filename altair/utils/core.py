@@ -11,6 +11,7 @@ import traceback
 import warnings
 from collections.abc import Callable, Iterator, Mapping, MutableMapping
 from copy import deepcopy
+from functools import cached_property
 from itertools import groupby
 from operator import itemgetter
 from typing import (
@@ -903,6 +904,75 @@ def display_traceback(in_ipython: bool = True):
         traceback.print_exception(*exc_info)
 
 
+_INLINE_CALC_NAME = re.compile(r"\b_calc_[0-9a-f]{8}(?:_[0-9]+)?\b")
+
+
+def _inline_calc_mapping_items(value: Mapping[Any, Any], /) -> Iterator[Any]:
+    for key, item in value.items():
+        yield key
+        if key == "data":
+            frame = nw.from_native(
+                item, eager_or_interchange_only=True, pass_through=True
+            )
+            if isinstance(frame, nw.DataFrame):
+                yield from frame.columns
+                continue
+        yield item
+
+
+def _reserved_inline_calc_names(spec: SchemaBase | None, /) -> set[str]:
+    """Find names already used by the chart, including those in shorthand strings."""
+    names: set[str] = set()
+    seen: set[int] = set()
+
+    def visit(value: Any) -> None:
+        if isinstance(value, str):
+            names.update(_INLINE_CALC_NAME.findall(value))
+        elif id(value) not in seen:
+            if isinstance(value, SchemaBase):
+                seen.add(id(value))
+                visit(value._args)
+                visit(value._kwds)
+            elif isinstance(value, Mapping):
+                seen.add(id(value))
+                for item in _inline_calc_mapping_items(value):
+                    visit(item)
+            elif isinstance(value, (list, tuple)):
+                seen.add(id(value))
+                for item in value:
+                    visit(item)
+
+    visit(spec)
+    return names
+
+
+class _InlineCalcFieldNames:
+    def __init__(self, spec: SchemaBase | None = None, /) -> None:
+        self._spec = spec
+        self._fields: dict[str, str] = {}
+
+    @cached_property
+    def _used(self) -> set[str]:
+        # Avoid scanning data for charts that have no inline calculations.
+        return _reserved_inline_calc_names(self._spec)
+
+    def allocate(self, expression: str, /) -> str:
+        if (field := self._fields.get(expression)) is not None:
+            return field
+
+        field_hash = hashlib.md5(
+            expression.encode(), usedforsecurity=False
+        ).hexdigest()[:8]
+        base = field = f"_calc_{field_hash}"
+        suffix = 0
+        while field in self._used:
+            suffix += 1
+            field = f"{base}_{suffix}"
+        self._used.add(field)
+        self._fields[expression] = field
+        return field
+
+
 def _register_inline_calc(expression: str, context: dict[str, Any], /) -> str:
     """Return a unique generated field and register its calculation in this scope."""
     transforms: dict[str, dict[str, str]] = context.setdefault(
@@ -911,18 +981,12 @@ def _register_inline_calc(expression: str, context: dict[str, Any], /) -> str:
     if (existing := transforms.get(expression)) is not None:
         return existing["as"]
 
-    field_hash = hashlib.md5(expression.encode(), usedforsecurity=False).hexdigest()[:8]
     # Field names are shared across the chart tree, but transforms are local
     # to the data pipeline that uses them.
-    field_names: dict[str, dict[str, str]] = context.setdefault(
-        "auto_calc_field_names", {}
-    )
-    bucket = field_names.setdefault(field_hash, {})
-    if (field := bucket.get(expression)) is None:
-        base = f"_calc_{field_hash}"
-        field = f"{base}_{len(bucket)}" if bucket else base
-        bucket[expression] = field
-
+    field_names = context.get("auto_calc_field_names")
+    if field_names is None:
+        field_names = context["auto_calc_field_names"] = _InlineCalcFieldNames()
+    field = field_names.allocate(expression)
     transforms[expression] = {"calculate": expression, "as": field}
     return field
 
