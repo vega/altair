@@ -1422,9 +1422,7 @@ def test_nonfinite_number_rejected_by_schema_validation(value):
     df = pd.DataFrame({"a": [1]})
     with pytest.raises(SchemaValidationError):
         alt.Chart(df).mark_point(opacity=value)
-    with pytest.raises(
-        (SchemaValidationError, jsonschema.exceptions.ValidationError)
-    ):
+    with pytest.raises((SchemaValidationError, jsonschema.exceptions.ValidationError)):
         alt.Chart(df).mark_point().properties(width=value).to_dict()
     with pytest.raises(SchemaValidationError):
         alt.Scale(domain=[0, value]).to_dict()
