@@ -5434,8 +5434,8 @@ def _allocate_view_names(  # noqa: C901
     for old, names in renamed.items():
         warnings.warn(
             f"Chart name {old!r} was automatically renamed to {names!r} to avoid "
-            "view name collisions in the composed chart. Give the views names that "
-            "remain distinct after Vega-Lite normalization to preserve their names.",
+            "view name collisions in the composed chart. To avoid automatic renaming, "
+            "use names that remain distinct after Vega-Lite normalizes them.",
             UserWarning,
             stacklevel=5,
         )
