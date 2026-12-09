@@ -604,6 +604,72 @@ def load_schema(fp: Path, /) -> dict[str, Any]:
     return root_schema
 
 
+def patch_schema_selection_init_interval(fp: Path, /) -> None:
+    """
+    Widen ``SelectionInitInterval`` to accept lists of any length.
+
+    Upstream Vega-Lite restricts the initial value of an interval selection
+    to 2-element vectors, but the Vega-Lite runtime accepts longer lists for
+    categorical fields and Altair documents them (see
+    ``doc/user_guide/interactions/parameters.rst``). Without this patch
+    Altair's own validation rejects such values (GH #3896).
+
+    The patch is applied to the downloaded schema file itself, as that file
+    is what runtime validation reads, and re-applied on every regeneration.
+    It is a text patch (no ``json`` round-trip) so the rest of the vendored
+    file stays byte-identical, and it is idempotent.
+    """
+    old_tail = """        {
+          "$ref": "#/definitions/Vector2<DateTime>"
+        }
+      ]
+    },"""
+    new_tail = """        {
+          "$ref": "#/definitions/Vector2<DateTime>"
+        },
+        {
+          "items": {
+            "type": "boolean"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "$ref": "#/definitions/DateTime"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },"""
+    block_start = '"SelectionInitInterval": {'
+    text = fp.read_text(encoding="utf8")
+    block = text.split(block_start, 1)[1].split('"SelectionInitIntervalMapping"', 1)[0]
+    if '"minItems": 1' in block:
+        return
+    block_idx = text.index(block_start)
+    tail_idx = text.index(old_tail, block_idx)
+    fp.write_text(
+        text[:tail_idx] + new_tail + text[tail_idx + len(old_tail) :],
+        encoding="utf8",
+    )
+
+
 def load_schema_with_shorthand_properties(fp: Path, /) -> dict[str, Any]:
     schema = load_schema(fp)
     encoding_def = "FacetedEncoding"
@@ -1186,6 +1252,7 @@ def vegalite_main(skip_download: bool = False) -> None:
         schemapath=schemapath,
         skip_download=skip_download,
     )
+    patch_schema_selection_init_interval(schemafile)
 
     fp_themes = schemapath / THEMES_FILE
     print(f"Updating themes\n {schemafile!s}\n  ->{fp_themes!s}")
