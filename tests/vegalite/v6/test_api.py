@@ -39,6 +39,7 @@ if TYPE_CHECKING:
 
     import duckdb  # pyright: ignore[reportMissingImports]
 
+    from altair.typing import ChannelTooltip, ChannelX, EncodeKwds
     from altair.vegalite.v6.api import _Conditional, _Conditions
     from altair.vegalite.v6.schema._typing import Map
 
@@ -2563,6 +2564,18 @@ def test_inline_calc_exprref_string_syntax():
     assert spec["encoding"]["x"]["field"] == field_name
     assert spec["encoding"]["x"]["type"] == "quantitative"
     assert spec["encoding"]["x"]["title"] is None
+
+
+def test_inline_calc_encoding_typing() -> None:
+    chart = alt.Chart()
+    expression = alt.expr.random()
+    expr_ref = alt.expr("random()")
+    x: ChannelX = expression
+    tooltip: ChannelTooltip = [expression, expr_ref]
+    kwds: EncodeKwds = {"x": x, "y": expr_ref, "tooltip": tooltip}
+
+    direct = chart.encode(x=expression, y=expr_ref, tooltip=[expression, expr_ref])
+    assert chart.encode(**kwds).mark_point().to_dict() == direct.mark_point().to_dict()
 
 
 def test_inline_calc_default_title_is_none():

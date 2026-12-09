@@ -1375,19 +1375,24 @@ def generate_encoding_artifacts(
         names = list(info.all_names)
         it_rst_names: Iterator[str] = (rst_syntax_for_class(c) for c in info.all_names)
 
-        docstring_types: list[str] = ["str", next(it_rst_names), "Dict"]
+        docstring_types: list[str] = [
+            "str",
+            next(it_rst_names),
+            "Dict",
+            "Expression",
+            rst_syntax_for_class("ExprRef"),
+        ]
         if len(names) > 1:
             # NOTE: Another level of internal aliases are generated, for channels w/ 2-3 types.
             # These are represent only types defined in `channels.py` and not the full range accepted.
-            any_name = f"{PREFIX_INTERNAL}{channel_name}"
+            channel_type = f"{PREFIX_INTERNAL}{channel_name}"
             internal_aliases.append(
-                f"{any_name}: TypeAlias = Union[{', '.join(names)}]"
+                f"{channel_type}: TypeAlias = Union[{', '.join(names)}]"
             )
-            tp_inner: str = ", ".join(("str", any_name, f"{INTO_CONDITION!r}", "Map"))
         else:
-            tp_inner = ", ".join(("str", names[0], f"{INTO_CONDITION!r}", "Map"))
+            channel_type = names[0]
 
-        tp_inner = f"Union[{tp_inner}]"
+        tp_inner = f"Union[str, {channel_type}, _Expression, core.ExprRef, {INTO_CONDITION!r}, Map]"
 
         if info.supports_arrays:
             docstring_types.append("List")

@@ -21982,105 +21982,261 @@ AnyYError: TypeAlias = YError | YErrorValue
 AnyYError2: TypeAlias = YError2 | YError2Value
 AnyYOffset: TypeAlias = YOffset | YOffsetDatum | YOffsetValue
 
-ChannelAngle: TypeAlias = Union[str, AnyAngle, "IntoCondition", Map]
-ChannelColor: TypeAlias = Union[str, AnyColor, "IntoCondition", Map]
-ChannelColumn: TypeAlias = Union[str, Column, "IntoCondition", Map]
-ChannelDescription: TypeAlias = Union[str, AnyDescription, "IntoCondition", Map]
-ChannelDetail: TypeAlias = OneOrSeq[Union[str, Detail, "IntoCondition", Map]]
-ChannelFacet: TypeAlias = Union[str, Facet, "IntoCondition", Map]
-ChannelFill: TypeAlias = Union[str, AnyFill, "IntoCondition", Map]
-ChannelFillOpacity: TypeAlias = Union[str, AnyFillOpacity, "IntoCondition", Map]
-ChannelHref: TypeAlias = Union[str, AnyHref, "IntoCondition", Map]
-ChannelKey: TypeAlias = Union[str, Key, "IntoCondition", Map]
-ChannelLatitude: TypeAlias = Union[str, AnyLatitude, "IntoCondition", Map]
-ChannelLatitude2: TypeAlias = Union[str, AnyLatitude2, "IntoCondition", Map]
-ChannelLongitude: TypeAlias = Union[str, AnyLongitude, "IntoCondition", Map]
-ChannelLongitude2: TypeAlias = Union[str, AnyLongitude2, "IntoCondition", Map]
-ChannelOpacity: TypeAlias = Union[str, AnyOpacity, "IntoCondition", Map]
-ChannelOrder: TypeAlias = OneOrSeq[Union[str, AnyOrder, "IntoCondition", Map]]
-ChannelRadius: TypeAlias = Union[str, AnyRadius, "IntoCondition", Map]
-ChannelRadius2: TypeAlias = Union[str, AnyRadius2, "IntoCondition", Map]
-ChannelRow: TypeAlias = Union[str, Row, "IntoCondition", Map]
-ChannelShape: TypeAlias = Union[str, AnyShape, "IntoCondition", Map]
-ChannelSize: TypeAlias = Union[str, AnySize, "IntoCondition", Map]
-ChannelStroke: TypeAlias = Union[str, AnyStroke, "IntoCondition", Map]
-ChannelStrokeDash: TypeAlias = Union[str, AnyStrokeDash, "IntoCondition", Map]
-ChannelStrokeOpacity: TypeAlias = Union[str, AnyStrokeOpacity, "IntoCondition", Map]
-ChannelStrokeWidth: TypeAlias = Union[str, AnyStrokeWidth, "IntoCondition", Map]
-ChannelText: TypeAlias = Union[str, AnyText, "IntoCondition", Map]
-ChannelTheta: TypeAlias = Union[str, AnyTheta, "IntoCondition", Map]
-ChannelTheta2: TypeAlias = Union[str, AnyTheta2, "IntoCondition", Map]
-ChannelTime: TypeAlias = Union[str, Time, "IntoCondition", Map]
-ChannelTooltip: TypeAlias = OneOrSeq[Union[str, AnyTooltip, "IntoCondition", Map]]
-ChannelUrl: TypeAlias = Union[str, AnyUrl, "IntoCondition", Map]
-ChannelX: TypeAlias = Union[str, AnyX, "IntoCondition", Map]
-ChannelX2: TypeAlias = Union[str, AnyX2, "IntoCondition", Map]
-ChannelXError: TypeAlias = Union[str, AnyXError, "IntoCondition", Map]
-ChannelXError2: TypeAlias = Union[str, AnyXError2, "IntoCondition", Map]
-ChannelXOffset: TypeAlias = Union[str, AnyXOffset, "IntoCondition", Map]
-ChannelY: TypeAlias = Union[str, AnyY, "IntoCondition", Map]
-ChannelY2: TypeAlias = Union[str, AnyY2, "IntoCondition", Map]
-ChannelYError: TypeAlias = Union[str, AnyYError, "IntoCondition", Map]
-ChannelYError2: TypeAlias = Union[str, AnyYError2, "IntoCondition", Map]
-ChannelYOffset: TypeAlias = Union[str, AnyYOffset, "IntoCondition", Map]
+ChannelAngle: TypeAlias = Union[
+    str, AnyAngle, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelColor: TypeAlias = Union[
+    str, AnyColor, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelColumn: TypeAlias = Union[
+    str, Column, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelDescription: TypeAlias = Union[
+    str, AnyDescription, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelDetail: TypeAlias = OneOrSeq[
+    Union[str, Detail, _Expression, core.ExprRef, "IntoCondition", Map]
+]
+ChannelFacet: TypeAlias = Union[
+    str, Facet, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelFill: TypeAlias = Union[
+    str, AnyFill, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelFillOpacity: TypeAlias = Union[
+    str, AnyFillOpacity, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelHref: TypeAlias = Union[
+    str, AnyHref, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelKey: TypeAlias = Union[str, Key, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelLatitude: TypeAlias = Union[
+    str, AnyLatitude, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelLatitude2: TypeAlias = Union[
+    str, AnyLatitude2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelLongitude: TypeAlias = Union[
+    str, AnyLongitude, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelLongitude2: TypeAlias = Union[
+    str, AnyLongitude2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelOpacity: TypeAlias = Union[
+    str, AnyOpacity, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelOrder: TypeAlias = OneOrSeq[
+    Union[str, AnyOrder, _Expression, core.ExprRef, "IntoCondition", Map]
+]
+ChannelRadius: TypeAlias = Union[
+    str, AnyRadius, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelRadius2: TypeAlias = Union[
+    str, AnyRadius2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelRow: TypeAlias = Union[str, Row, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelShape: TypeAlias = Union[
+    str, AnyShape, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelSize: TypeAlias = Union[
+    str, AnySize, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelStroke: TypeAlias = Union[
+    str, AnyStroke, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelStrokeDash: TypeAlias = Union[
+    str, AnyStrokeDash, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelStrokeOpacity: TypeAlias = Union[
+    str, AnyStrokeOpacity, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelStrokeWidth: TypeAlias = Union[
+    str, AnyStrokeWidth, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelText: TypeAlias = Union[
+    str, AnyText, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelTheta: TypeAlias = Union[
+    str, AnyTheta, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelTheta2: TypeAlias = Union[
+    str, AnyTheta2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelTime: TypeAlias = Union[
+    str, Time, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelTooltip: TypeAlias = OneOrSeq[
+    Union[str, AnyTooltip, _Expression, core.ExprRef, "IntoCondition", Map]
+]
+ChannelUrl: TypeAlias = Union[
+    str, AnyUrl, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelX: TypeAlias = Union[str, AnyX, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelX2: TypeAlias = Union[
+    str, AnyX2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelXError: TypeAlias = Union[
+    str, AnyXError, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelXError2: TypeAlias = Union[
+    str, AnyXError2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelXOffset: TypeAlias = Union[
+    str, AnyXOffset, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelY: TypeAlias = Union[str, AnyY, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelY2: TypeAlias = Union[
+    str, AnyY2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelYError: TypeAlias = Union[
+    str, AnyYError, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelYError2: TypeAlias = Union[
+    str, AnyYError2, _Expression, core.ExprRef, "IntoCondition", Map
+]
+ChannelYOffset: TypeAlias = Union[
+    str, AnyYOffset, _Expression, core.ExprRef, "IntoCondition", Map
+]
 
 
 class _EncodingMixin:
     def encode(
         self,
         *args: Any,
-        angle: Optional[str | AnyAngle | IntoCondition | Map] = Undefined,
-        color: Optional[str | AnyColor | IntoCondition | Map] = Undefined,
-        column: Optional[str | Column | IntoCondition | Map] = Undefined,
-        description: Optional[str | AnyDescription | IntoCondition | Map] = Undefined,
-        detail: Optional[OneOrSeq[str | Detail | IntoCondition | Map]] = Undefined,
-        facet: Optional[str | Facet | IntoCondition | Map] = Undefined,
-        fill: Optional[str | AnyFill | IntoCondition | Map] = Undefined,
-        fillOpacity: Optional[str | AnyFillOpacity | IntoCondition | Map] = Undefined,
-        href: Optional[str | AnyHref | IntoCondition | Map] = Undefined,
-        key: Optional[str | Key | IntoCondition | Map] = Undefined,
-        latitude: Optional[str | AnyLatitude | IntoCondition | Map] = Undefined,
-        latitude2: Optional[str | AnyLatitude2 | IntoCondition | Map] = Undefined,
-        longitude: Optional[str | AnyLongitude | IntoCondition | Map] = Undefined,
-        longitude2: Optional[str | AnyLongitude2 | IntoCondition | Map] = Undefined,
-        opacity: Optional[str | AnyOpacity | IntoCondition | Map] = Undefined,
-        order: Optional[OneOrSeq[str | AnyOrder | IntoCondition | Map]] = Undefined,
-        radius: Optional[str | AnyRadius | IntoCondition | Map] = Undefined,
-        radius2: Optional[str | AnyRadius2 | IntoCondition | Map] = Undefined,
-        row: Optional[str | Row | IntoCondition | Map] = Undefined,
-        shape: Optional[str | AnyShape | IntoCondition | Map] = Undefined,
-        size: Optional[str | AnySize | IntoCondition | Map] = Undefined,
-        stroke: Optional[str | AnyStroke | IntoCondition | Map] = Undefined,
-        strokeDash: Optional[str | AnyStrokeDash | IntoCondition | Map] = Undefined,
-        strokeOpacity: Optional[
-            str | AnyStrokeOpacity | IntoCondition | Map
+        angle: Optional[
+            str | AnyAngle | _Expression | core.ExprRef | IntoCondition | Map
         ] = Undefined,
-        strokeWidth: Optional[str | AnyStrokeWidth | IntoCondition | Map] = Undefined,
-        text: Optional[str | AnyText | IntoCondition | Map] = Undefined,
-        theta: Optional[str | AnyTheta | IntoCondition | Map] = Undefined,
-        theta2: Optional[str | AnyTheta2 | IntoCondition | Map] = Undefined,
-        time: Optional[str | Time | IntoCondition | Map] = Undefined,
-        tooltip: Optional[OneOrSeq[str | AnyTooltip | IntoCondition | Map]] = Undefined,
-        url: Optional[str | AnyUrl | IntoCondition | Map] = Undefined,
-        x: Optional[str | AnyX | IntoCondition | Map] = Undefined,
-        x2: Optional[str | AnyX2 | IntoCondition | Map] = Undefined,
-        xError: Optional[str | AnyXError | IntoCondition | Map] = Undefined,
-        xError2: Optional[str | AnyXError2 | IntoCondition | Map] = Undefined,
-        xOffset: Optional[str | AnyXOffset | IntoCondition | Map] = Undefined,
-        y: Optional[str | AnyY | IntoCondition | Map] = Undefined,
-        y2: Optional[str | AnyY2 | IntoCondition | Map] = Undefined,
-        yError: Optional[str | AnyYError | IntoCondition | Map] = Undefined,
-        yError2: Optional[str | AnyYError2 | IntoCondition | Map] = Undefined,
-        yOffset: Optional[str | AnyYOffset | IntoCondition | Map] = Undefined,
+        color: Optional[
+            str | AnyColor | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        column: Optional[
+            str | Column | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        description: Optional[
+            str | AnyDescription | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        detail: Optional[
+            OneOrSeq[str | Detail | _Expression | core.ExprRef | IntoCondition | Map]
+        ] = Undefined,
+        facet: Optional[
+            str | Facet | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        fill: Optional[
+            str | AnyFill | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        fillOpacity: Optional[
+            str | AnyFillOpacity | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        href: Optional[
+            str | AnyHref | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        key: Optional[
+            str | Key | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        latitude: Optional[
+            str | AnyLatitude | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        latitude2: Optional[
+            str | AnyLatitude2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        longitude: Optional[
+            str | AnyLongitude | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        longitude2: Optional[
+            str | AnyLongitude2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        opacity: Optional[
+            str | AnyOpacity | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        order: Optional[
+            OneOrSeq[str | AnyOrder | _Expression | core.ExprRef | IntoCondition | Map]
+        ] = Undefined,
+        radius: Optional[
+            str | AnyRadius | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        radius2: Optional[
+            str | AnyRadius2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        row: Optional[
+            str | Row | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        shape: Optional[
+            str | AnyShape | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        size: Optional[
+            str | AnySize | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        stroke: Optional[
+            str | AnyStroke | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        strokeDash: Optional[
+            str | AnyStrokeDash | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        strokeOpacity: Optional[
+            str | AnyStrokeOpacity | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        strokeWidth: Optional[
+            str | AnyStrokeWidth | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        text: Optional[
+            str | AnyText | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        theta: Optional[
+            str | AnyTheta | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        theta2: Optional[
+            str | AnyTheta2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        time: Optional[
+            str | Time | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        tooltip: Optional[
+            OneOrSeq[
+                str | AnyTooltip | _Expression | core.ExprRef | IntoCondition | Map
+            ]
+        ] = Undefined,
+        url: Optional[
+            str | AnyUrl | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        x: Optional[
+            str | AnyX | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        x2: Optional[
+            str | AnyX2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        xError: Optional[
+            str | AnyXError | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        xError2: Optional[
+            str | AnyXError2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        xOffset: Optional[
+            str | AnyXOffset | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        y: Optional[
+            str | AnyY | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        y2: Optional[
+            str | AnyY2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        yError: Optional[
+            str | AnyYError | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        yError2: Optional[
+            str | AnyYError2 | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
+        yOffset: Optional[
+            str | AnyYOffset | _Expression | core.ExprRef | IntoCondition | Map
+        ] = Undefined,
     ) -> Self:
         """
         Map properties of the data to visual properties of the chart (see :class:`FacetedEncoding`).
 
         Parameters
         ----------
-        angle : str, :class:`Angle`, Dict, :class:`AngleDatum`, :class:`AngleValue`
+        angle : str, :class:`Angle`, Dict, Expression, :class:`ExprRef`, :class:`AngleDatum`, :class:`AngleValue`
             Rotation angle of point and text marks.
-        color : str, :class:`Color`, Dict, :class:`ColorDatum`, :class:`ColorValue`
+        color : str, :class:`Color`, Dict, Expression, :class:`ExprRef`, :class:`ColorDatum`, :class:`ColorValue`
             Color of the marks - either fill or stroke color based on  the ``filled``
             property of mark definition. By default, ``color`` represents fill color for
             ``"area"``, ``"bar"``, ``"tick"``, ``"text"``, ``"trail"``, ``"circle"``,
@@ -22096,21 +22252,21 @@ class _EncodingMixin:
             override the ``color`` encoding if conflicting encodings are specified. 2)
             See the scale documentation for more information about customizing `color
             scheme <https://vega.github.io/vega-lite/docs/scale.html#scheme>`__.
-        column : str, :class:`Column`, Dict
+        column : str, :class:`Column`, Dict, Expression, :class:`ExprRef`
             A field definition for the horizontal facet of trellis plots.
-        description : str, :class:`Description`, Dict, :class:`DescriptionValue`
+        description : str, :class:`Description`, Dict, Expression, :class:`ExprRef`, :class:`DescriptionValue`
             A text description of this mark for ARIA accessibility (SVG output only).
             For SVG output the ``"aria-label"`` attribute will be set to this
             description.
-        detail : str, :class:`Detail`, Dict, List
+        detail : str, :class:`Detail`, Dict, Expression, :class:`ExprRef`, List
             Additional levels of detail for grouping data in aggregate views and in
             line, trail, and area marks without mapping data to a specific visual
             channel.
-        facet : str, :class:`Facet`, Dict
+        facet : str, :class:`Facet`, Dict, Expression, :class:`ExprRef`
             A field definition for the (flexible) facet of trellis plots.
 
             If either ``row`` or ``column`` is specified, this channel will be ignored.
-        fill : str, :class:`Fill`, Dict, :class:`FillDatum`, :class:`FillValue`
+        fill : str, :class:`Fill`, Dict, Expression, :class:`ExprRef`, :class:`FillDatum`, :class:`FillValue`
             Fill color of the marks. **Default value:** If undefined, the default color
             depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
@@ -22118,36 +22274,36 @@ class _EncodingMixin:
 
             *Note:* The ``fill`` encoding has higher precedence than ``color``, thus may
             override the ``color`` encoding if conflicting encodings are specified.
-        fillOpacity : str, :class:`FillOpacity`, Dict, :class:`FillOpacityDatum`, :class:`FillOpacityValue`
+        fillOpacity : str, :class:`FillOpacity`, Dict, Expression, :class:`ExprRef`, :class:`FillOpacityDatum`, :class:`FillOpacityValue`
             Fill opacity of the marks.
 
             **Default value:** If undefined, the default opacity depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``fillOpacity`` property.
-        href : str, :class:`Href`, Dict, :class:`HrefValue`
+        href : str, :class:`Href`, Dict, Expression, :class:`ExprRef`, :class:`HrefValue`
             A URL to load upon mouse click.
-        key : str, :class:`Key`, Dict
+        key : str, :class:`Key`, Dict, Expression, :class:`ExprRef`
             A data field to use as a unique key for data binding. When a visualization's
             data is updated, the key value will be used to match data elements to
             existing mark instances. Use a key channel to enable object constancy for
             transitions over dynamic data.
-        latitude : str, :class:`Latitude`, Dict, :class:`LatitudeDatum`
+        latitude : str, :class:`Latitude`, Dict, Expression, :class:`ExprRef`, :class:`LatitudeDatum`
             Latitude position of geographically projected marks.
-        latitude2 : str, :class:`Latitude2`, Dict, :class:`Latitude2Datum`, :class:`Latitude2Value`
+        latitude2 : str, :class:`Latitude2`, Dict, Expression, :class:`ExprRef`, :class:`Latitude2Datum`, :class:`Latitude2Value`
             Latitude-2 position for geographically projected ranged ``"area"``,
             ``"bar"``, ``"rect"``, and  ``"rule"``.
-        longitude : str, :class:`Longitude`, Dict, :class:`LongitudeDatum`
+        longitude : str, :class:`Longitude`, Dict, Expression, :class:`ExprRef`, :class:`LongitudeDatum`
             Longitude position of geographically projected marks.
-        longitude2 : str, :class:`Longitude2`, Dict, :class:`Longitude2Datum`, :class:`Longitude2Value`
+        longitude2 : str, :class:`Longitude2`, Dict, Expression, :class:`ExprRef`, :class:`Longitude2Datum`, :class:`Longitude2Value`
             Longitude-2 position for geographically projected ranged ``"area"``,
             ``"bar"``, ``"rect"``, and  ``"rule"``.
-        opacity : str, :class:`Opacity`, Dict, :class:`OpacityDatum`, :class:`OpacityValue`
+        opacity : str, :class:`Opacity`, Dict, Expression, :class:`ExprRef`, :class:`OpacityDatum`, :class:`OpacityValue`
             Opacity of the marks.
 
             **Default value:** If undefined, the default opacity depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``opacity`` property.
-        order : str, :class:`Order`, Dict, List, :class:`OrderValue`
+        order : str, :class:`Order`, Dict, Expression, :class:`ExprRef`, List, :class:`OrderValue`
             Order of the marks.
 
             * For stacked marks, this ``order`` channel encodes `stack order
@@ -22162,13 +22318,13 @@ class _EncodingMixin:
 
             **Note**: In aggregate plots, ``order`` field should be aggregated to avoid
             creating additional aggregation grouping.
-        radius : str, :class:`Radius`, Dict, :class:`RadiusDatum`, :class:`RadiusValue`
+        radius : str, :class:`Radius`, Dict, Expression, :class:`ExprRef`, :class:`RadiusDatum`, :class:`RadiusValue`
             The outer radius in pixels of arc marks.
-        radius2 : str, :class:`Radius2`, Dict, :class:`Radius2Datum`, :class:`Radius2Value`
+        radius2 : str, :class:`Radius2`, Dict, Expression, :class:`ExprRef`, :class:`Radius2Datum`, :class:`Radius2Value`
             The inner radius in pixels of arc marks.
-        row : str, :class:`Row`, Dict
+        row : str, :class:`Row`, Dict, Expression, :class:`ExprRef`
             A field definition for the vertical facet of trellis plots.
-        shape : str, :class:`Shape`, Dict, :class:`ShapeDatum`, :class:`ShapeValue`
+        shape : str, :class:`Shape`, Dict, Expression, :class:`ExprRef`, :class:`ShapeDatum`, :class:`ShapeValue`
             Shape of the mark.
 
             1. For ``point`` marks the supported values include:   - plotting shapes:
@@ -22187,7 +22343,7 @@ class _EncodingMixin:
             **Default value:** If undefined, the default shape depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#point-config>`__'s
             ``shape`` property. (``"circle"`` if unset.)
-        size : str, :class:`Size`, Dict, :class:`SizeDatum`, :class:`SizeValue`
+        size : str, :class:`Size`, Dict, Expression, :class:`ExprRef`, :class:`SizeDatum`, :class:`SizeValue`
             Size of the mark.
 
             * For ``"point"``, ``"square"`` and ``"circle"``, - the symbol size, or
@@ -22196,7 +22352,7 @@ class _EncodingMixin:
             * For ``"text"`` - the text's font size.
             * Size is unsupported for ``"line"``, ``"area"``, and ``"rect"``. (Use
               ``"trail"`` instead of line with varying size)
-        stroke : str, :class:`Stroke`, Dict, :class:`StrokeDatum`, :class:`StrokeValue`
+        stroke : str, :class:`Stroke`, Dict, Expression, :class:`ExprRef`, :class:`StrokeDatum`, :class:`StrokeValue`
             Stroke color of the marks. **Default value:** If undefined, the default
             color depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
@@ -22204,83 +22360,83 @@ class _EncodingMixin:
 
             *Note:* The ``stroke`` encoding has higher precedence than ``color``, thus
             may override the ``color`` encoding if conflicting encodings are specified.
-        strokeDash : str, :class:`StrokeDash`, Dict, :class:`StrokeDashDatum`, :class:`StrokeDashValue`
+        strokeDash : str, :class:`StrokeDash`, Dict, Expression, :class:`ExprRef`, :class:`StrokeDashDatum`, :class:`StrokeDashValue`
             Stroke dash of the marks.
 
             **Default value:** ``[1,0]`` (No dash).
-        strokeOpacity : str, :class:`StrokeOpacity`, Dict, :class:`StrokeOpacityDatum`, :class:`StrokeOpacityValue`
+        strokeOpacity : str, :class:`StrokeOpacity`, Dict, Expression, :class:`ExprRef`, :class:`StrokeOpacityDatum`, :class:`StrokeOpacityValue`
             Stroke opacity of the marks.
 
             **Default value:** If undefined, the default opacity depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``strokeOpacity`` property.
-        strokeWidth : str, :class:`StrokeWidth`, Dict, :class:`StrokeWidthDatum`, :class:`StrokeWidthValue`
+        strokeWidth : str, :class:`StrokeWidth`, Dict, Expression, :class:`ExprRef`, :class:`StrokeWidthDatum`, :class:`StrokeWidthValue`
             Stroke width of the marks.
 
             **Default value:** If undefined, the default stroke width depends on `mark
             config <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``strokeWidth`` property.
-        text : str, :class:`Text`, Dict, :class:`TextDatum`, :class:`TextValue`
+        text : str, :class:`Text`, Dict, Expression, :class:`ExprRef`, :class:`TextDatum`, :class:`TextValue`
             Text of the ``text`` mark.
-        theta : str, :class:`Theta`, Dict, :class:`ThetaDatum`, :class:`ThetaValue`
+        theta : str, :class:`Theta`, Dict, Expression, :class:`ExprRef`, :class:`ThetaDatum`, :class:`ThetaValue`
             * For arc marks, the arc length in radians if theta2 is not specified,
               otherwise the start arc angle. (A value of 0 indicates up or “north”,
               increasing values proceed clockwise.)
 
             * For text marks, polar coordinate angle in radians.
-        theta2 : str, :class:`Theta2`, Dict, :class:`Theta2Datum`, :class:`Theta2Value`
+        theta2 : str, :class:`Theta2`, Dict, Expression, :class:`ExprRef`, :class:`Theta2Datum`, :class:`Theta2Value`
             The end angle of arc marks in radians. A value of 0 indicates up or “north”,
             increasing values proceed clockwise.
-        time : str, :class:`Time`, Dict
+        time : str, :class:`Time`, Dict, Expression, :class:`ExprRef`
 
-        tooltip : str, :class:`Tooltip`, Dict, List, :class:`TooltipValue`
+        tooltip : str, :class:`Tooltip`, Dict, Expression, :class:`ExprRef`, List, :class:`TooltipValue`
             The tooltip text to show upon mouse hover. Specifying ``tooltip`` encoding
             overrides `the tooltip property in the mark definition
             <https://vega.github.io/vega-lite/docs/mark.html#mark-def>`__.
 
             See the `tooltip <https://vega.github.io/vega-lite/docs/tooltip.html>`__
             documentation for a detailed discussion about tooltip in Vega-Lite.
-        url : str, :class:`Url`, Dict, :class:`UrlValue`
+        url : str, :class:`Url`, Dict, Expression, :class:`ExprRef`, :class:`UrlValue`
             The URL of an image mark.
-        x : str, :class:`X`, Dict, :class:`XDatum`, :class:`XValue`
+        x : str, :class:`X`, Dict, Expression, :class:`ExprRef`, :class:`XDatum`, :class:`XValue`
             X coordinates of the marks, or width of horizontal ``"bar"`` and ``"area"``
             without specified ``x2`` or ``width``.
 
             The ``value`` of this channel can be a number or a string ``"width"`` for
             the width of the plot.
-        x2 : str, :class:`X2`, Dict, :class:`X2Datum`, :class:`X2Value`
+        x2 : str, :class:`X2`, Dict, Expression, :class:`ExprRef`, :class:`X2Datum`, :class:`X2Value`
             X2 coordinates for ranged ``"area"``, ``"bar"``, ``"rect"``, and
             ``"rule"``.
 
             The ``value`` of this channel can be a number or a string ``"width"`` for
             the width of the plot.
-        xError : str, :class:`XError`, Dict, :class:`XErrorValue`
+        xError : str, :class:`XError`, Dict, Expression, :class:`ExprRef`, :class:`XErrorValue`
             Error value of x coordinates for error specified ``"errorbar"`` and
             ``"errorband"``.
-        xError2 : str, :class:`XError2`, Dict, :class:`XError2Value`
+        xError2 : str, :class:`XError2`, Dict, Expression, :class:`ExprRef`, :class:`XError2Value`
             Secondary error value of x coordinates for error specified ``"errorbar"``
             and ``"errorband"``.
-        xOffset : str, :class:`XOffset`, Dict, :class:`XOffsetDatum`, :class:`XOffsetValue`
+        xOffset : str, :class:`XOffset`, Dict, Expression, :class:`ExprRef`, :class:`XOffsetDatum`, :class:`XOffsetValue`
             Offset of x-position of the marks
-        y : str, :class:`Y`, Dict, :class:`YDatum`, :class:`YValue`
+        y : str, :class:`Y`, Dict, Expression, :class:`ExprRef`, :class:`YDatum`, :class:`YValue`
             Y coordinates of the marks, or height of vertical ``"bar"`` and ``"area"``
             without specified ``y2`` or ``height``.
 
             The ``value`` of this channel can be a number or a string ``"height"`` for
             the height of the plot.
-        y2 : str, :class:`Y2`, Dict, :class:`Y2Datum`, :class:`Y2Value`
+        y2 : str, :class:`Y2`, Dict, Expression, :class:`ExprRef`, :class:`Y2Datum`, :class:`Y2Value`
             Y2 coordinates for ranged ``"area"``, ``"bar"``, ``"rect"``, and
             ``"rule"``.
 
             The ``value`` of this channel can be a number or a string ``"height"`` for
             the height of the plot.
-        yError : str, :class:`YError`, Dict, :class:`YErrorValue`
+        yError : str, :class:`YError`, Dict, Expression, :class:`ExprRef`, :class:`YErrorValue`
             Error value of y coordinates for error specified ``"errorbar"`` and
             ``"errorband"``.
-        yError2 : str, :class:`YError2`, Dict, :class:`YError2Value`
+        yError2 : str, :class:`YError2`, Dict, Expression, :class:`ExprRef`, :class:`YError2Value`
             Secondary error value of y coordinates for error specified ``"errorbar"``
             and ``"errorband"``.
-        yOffset : str, :class:`YOffset`, Dict, :class:`YOffsetDatum`, :class:`YOffsetValue`
+        yOffset : str, :class:`YOffset`, Dict, Expression, :class:`ExprRef`, :class:`YOffsetDatum`, :class:`YOffsetValue`
             Offset of y-position of the marks
         """
         kwargs = {
@@ -22545,44 +22701,48 @@ class EncodeKwds(TypedDict, total=False):
         Offset of y-position of the marks
     """
 
-    angle: str | AnyAngle | IntoCondition | Map
-    color: str | AnyColor | IntoCondition | Map
-    column: str | Column | IntoCondition | Map
-    description: str | AnyDescription | IntoCondition | Map
-    detail: OneOrSeq[str | Detail | IntoCondition | Map]
-    facet: str | Facet | IntoCondition | Map
-    fill: str | AnyFill | IntoCondition | Map
-    fillOpacity: str | AnyFillOpacity | IntoCondition | Map
-    href: str | AnyHref | IntoCondition | Map
-    key: str | Key | IntoCondition | Map
-    latitude: str | AnyLatitude | IntoCondition | Map
-    latitude2: str | AnyLatitude2 | IntoCondition | Map
-    longitude: str | AnyLongitude | IntoCondition | Map
-    longitude2: str | AnyLongitude2 | IntoCondition | Map
-    opacity: str | AnyOpacity | IntoCondition | Map
-    order: OneOrSeq[str | AnyOrder | IntoCondition | Map]
-    radius: str | AnyRadius | IntoCondition | Map
-    radius2: str | AnyRadius2 | IntoCondition | Map
-    row: str | Row | IntoCondition | Map
-    shape: str | AnyShape | IntoCondition | Map
-    size: str | AnySize | IntoCondition | Map
-    stroke: str | AnyStroke | IntoCondition | Map
-    strokeDash: str | AnyStrokeDash | IntoCondition | Map
-    strokeOpacity: str | AnyStrokeOpacity | IntoCondition | Map
-    strokeWidth: str | AnyStrokeWidth | IntoCondition | Map
-    text: str | AnyText | IntoCondition | Map
-    theta: str | AnyTheta | IntoCondition | Map
-    theta2: str | AnyTheta2 | IntoCondition | Map
-    time: str | Time | IntoCondition | Map
-    tooltip: OneOrSeq[str | AnyTooltip | IntoCondition | Map]
-    url: str | AnyUrl | IntoCondition | Map
-    x: str | AnyX | IntoCondition | Map
-    x2: str | AnyX2 | IntoCondition | Map
-    xError: str | AnyXError | IntoCondition | Map
-    xError2: str | AnyXError2 | IntoCondition | Map
-    xOffset: str | AnyXOffset | IntoCondition | Map
-    y: str | AnyY | IntoCondition | Map
-    y2: str | AnyY2 | IntoCondition | Map
-    yError: str | AnyYError | IntoCondition | Map
-    yError2: str | AnyYError2 | IntoCondition | Map
-    yOffset: str | AnyYOffset | IntoCondition | Map
+    angle: str | AnyAngle | _Expression | core.ExprRef | IntoCondition | Map
+    color: str | AnyColor | _Expression | core.ExprRef | IntoCondition | Map
+    column: str | Column | _Expression | core.ExprRef | IntoCondition | Map
+    description: str | AnyDescription | _Expression | core.ExprRef | IntoCondition | Map
+    detail: OneOrSeq[str | Detail | _Expression | core.ExprRef | IntoCondition | Map]
+    facet: str | Facet | _Expression | core.ExprRef | IntoCondition | Map
+    fill: str | AnyFill | _Expression | core.ExprRef | IntoCondition | Map
+    fillOpacity: str | AnyFillOpacity | _Expression | core.ExprRef | IntoCondition | Map
+    href: str | AnyHref | _Expression | core.ExprRef | IntoCondition | Map
+    key: str | Key | _Expression | core.ExprRef | IntoCondition | Map
+    latitude: str | AnyLatitude | _Expression | core.ExprRef | IntoCondition | Map
+    latitude2: str | AnyLatitude2 | _Expression | core.ExprRef | IntoCondition | Map
+    longitude: str | AnyLongitude | _Expression | core.ExprRef | IntoCondition | Map
+    longitude2: str | AnyLongitude2 | _Expression | core.ExprRef | IntoCondition | Map
+    opacity: str | AnyOpacity | _Expression | core.ExprRef | IntoCondition | Map
+    order: OneOrSeq[str | AnyOrder | _Expression | core.ExprRef | IntoCondition | Map]
+    radius: str | AnyRadius | _Expression | core.ExprRef | IntoCondition | Map
+    radius2: str | AnyRadius2 | _Expression | core.ExprRef | IntoCondition | Map
+    row: str | Row | _Expression | core.ExprRef | IntoCondition | Map
+    shape: str | AnyShape | _Expression | core.ExprRef | IntoCondition | Map
+    size: str | AnySize | _Expression | core.ExprRef | IntoCondition | Map
+    stroke: str | AnyStroke | _Expression | core.ExprRef | IntoCondition | Map
+    strokeDash: str | AnyStrokeDash | _Expression | core.ExprRef | IntoCondition | Map
+    strokeOpacity: (
+        str | AnyStrokeOpacity | _Expression | core.ExprRef | IntoCondition | Map
+    )
+    strokeWidth: str | AnyStrokeWidth | _Expression | core.ExprRef | IntoCondition | Map
+    text: str | AnyText | _Expression | core.ExprRef | IntoCondition | Map
+    theta: str | AnyTheta | _Expression | core.ExprRef | IntoCondition | Map
+    theta2: str | AnyTheta2 | _Expression | core.ExprRef | IntoCondition | Map
+    time: str | Time | _Expression | core.ExprRef | IntoCondition | Map
+    tooltip: OneOrSeq[
+        str | AnyTooltip | _Expression | core.ExprRef | IntoCondition | Map
+    ]
+    url: str | AnyUrl | _Expression | core.ExprRef | IntoCondition | Map
+    x: str | AnyX | _Expression | core.ExprRef | IntoCondition | Map
+    x2: str | AnyX2 | _Expression | core.ExprRef | IntoCondition | Map
+    xError: str | AnyXError | _Expression | core.ExprRef | IntoCondition | Map
+    xError2: str | AnyXError2 | _Expression | core.ExprRef | IntoCondition | Map
+    xOffset: str | AnyXOffset | _Expression | core.ExprRef | IntoCondition | Map
+    y: str | AnyY | _Expression | core.ExprRef | IntoCondition | Map
+    y2: str | AnyY2 | _Expression | core.ExprRef | IntoCondition | Map
+    yError: str | AnyYError | _Expression | core.ExprRef | IntoCondition | Map
+    yError2: str | AnyYError2 | _Expression | core.ExprRef | IntoCondition | Map
+    yOffset: str | AnyYOffset | _Expression | core.ExprRef | IntoCondition | Map
