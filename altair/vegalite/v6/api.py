@@ -25,7 +25,7 @@ from altair.utils._vegafusion_data import (
 from altair.utils._vegafusion_data import using_vegafusion as _using_vegafusion
 from altair.utils.data import DataType
 from altair.utils.data import is_data_type as _is_data_type
-from altair.utils.schemapi import ConditionLike, _TypeMap
+from altair.utils.schemapi import ConditionLike, _infer_expr_type, _TypeMap
 
 from .compiler import vegalite_compilers
 from .data import data_transformers
@@ -2074,18 +2074,54 @@ def _top_schema_base(  # noqa: ANN202
 
 
 _CalcTransforms: TypeAlias = dict[str, dict[str, str]]
+_CalcTypeCandidates: TypeAlias = list[
+    tuple[dict[str, Any], _expr_core.Expression | core.ExprRef]
+]
 
 
-def _encoded_fields(definition: Any, /) -> Iterator[str]:
-    """Find field references in a serialized channel, including lists and conditions."""
+def _encoding_field_defs(definition: Any, /) -> Iterator[dict[str, Any]]:
+    """Find field definitions in a serialized channel, including lists and conditions."""
     if isinstance(definition, list):
         for item in definition:
-            yield from _encoded_fields(item)
+            yield from _encoding_field_defs(item)
     elif isinstance(definition, dict):
-        if isinstance(field := definition.get("field"), str):
-            yield field
+        if "field" in definition:
+            yield definition
         if "condition" in definition:
-            yield from _encoded_fields(definition["condition"])
+            yield from _encoding_field_defs(definition["condition"])
+
+
+def _infer_numeric_addition_types(
+    spec: dict[str, Any], candidates: _CalcTypeCandidates, datasets: Map, /
+) -> None:
+    data = spec.get("data", {})
+    if (
+        not isinstance(data, dict)
+        or "url" in data
+        or "format" in data
+        or spec.get("transform")
+    ):
+        return
+    rows = data.get("values")
+    if rows is None and isinstance(name := data.get("name"), str):
+        rows = datasets.get(name)
+    if not isinstance(rows, (list, tuple)) or not rows:
+        return
+    # Vega-Lite can parse input fields as dates before the calculate runs.
+    if any(
+        field.get("type") == "temporal" or "timeUnit" in field
+        for definition in spec.get("encoding", {}).values()
+        for field in _encoding_field_defs(definition)
+    ):
+        return
+
+    for channel, expr in candidates:
+        if (
+            isinstance(expr, _expr_core.BinaryExpression)
+            and expr.op == "+"
+            and _infer_expr_type(expr, rows) == "quantitative"
+        ):
+            channel["type"] = "quantitative"
 
 
 def _apply_layer_calc_transforms(
@@ -2108,8 +2144,8 @@ def _apply_layer_calc_transforms(
             for channel, definition in encoding.items():
                 if transforms := {
                     field: local[field]
-                    for field in _encoded_fields(definition)
-                    if field in local
+                    for field_def in _encoding_field_defs(definition)
+                    if isinstance(field := field_def["field"], str) and field in local
                 }:
                     active[channel] = transforms
         for child in spec["layer"]:
@@ -2205,6 +2241,11 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # remaining to_dict calls are not at top level
         context["top_level"] = False
         auto_calc_transforms: _CalcTransforms = {}
+        # Source values are suitable evidence only for a standalone unit chart,
+        # not for shared encodings or children with inherited data pipelines.
+        calc_type_candidates: _CalcTypeCandidates | None = (
+            [] if is_top_level and isinstance(self, Chart) else None
+        )
 
         # A shared layer encoding applies in its descendant units' data scopes.
         # Collect calculations by serialized spec identity and place them once
@@ -2223,9 +2264,14 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
                 context,
                 pre_transform=False,
                 auto_calc_transforms=auto_calc_transforms,
+                auto_calc_type_candidates=calc_type_candidates,
             ),
         )
 
+        if calc_type_candidates:
+            _infer_numeric_addition_types(
+                vegalite_spec, calc_type_candidates, context["datasets"]
+            )
         if layer_calcs is not None:
             if auto_calc_transforms:
                 layer_calcs[id(vegalite_spec)] = auto_calc_transforms

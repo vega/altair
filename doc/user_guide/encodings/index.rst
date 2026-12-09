@@ -690,9 +690,15 @@ calculated field for rows where ``a`` is greater than 1 and gray for the remaini
 In a layered chart, a shared inline encoding is calculated in each layer that
 uses it, after that layer's explicit transforms.
 
-When the result type depends on the data, as with ``alt.expr.peek()``, Altair
-leaves the type unspecified. Use ``.type()`` to choose a type rather than
+When Altair cannot determine the result type, as with ``alt.expr.peek()``,
+it leaves the type unspecified. Use ``.type()`` to choose a type rather than
 relying on Vega-Lite's default.
+
+For a standalone chart with inline data, Altair can infer a quantitative type
+for an addition such as ``x=alt.datum.a + alt.datum.b`` when both fields contain
+only numbers and are not subject to parsing or transforms. If Altair cannot
+establish that ``+`` is numeric, use ``alt.X(alt.datum.a + alt.datum.b).type("quantitative")``
+when you want a continuous axis.
 
 
 .. toctree::

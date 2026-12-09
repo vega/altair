@@ -197,12 +197,14 @@ class FieldChannelMixin:
 
             parsed: dict[str, Any] = {"field": calc_field_name}
             explicit_type = self._get("type")  # type: ignore[attr-defined]
+            deferred_types = None
             if explicit_type is not Undefined:
                 parsed["type"] = explicit_type
-            elif "type" in self._kwds and (  # type: ignore[attr-defined]
-                inferred := _infer_expr_type(shorthand_or_kwds)
-            ):
-                parsed["type"] = inferred
+            elif "type" in self._kwds:  # type: ignore[attr-defined]
+                if inferred := _infer_expr_type(shorthand_or_kwds):
+                    parsed["type"] = inferred
+                else:
+                    deferred_types = context.get("auto_calc_type_candidates")
 
             explicit_title = self._get("title")  # type: ignore[attr-defined]
             if explicit_title is Undefined:
@@ -210,7 +212,10 @@ class FieldChannelMixin:
                 parsed["title"] = None
 
             context["parsed_shorthand"] = parsed
-            return super().to_dict(validate=validate, ignore=ignore, context=context)
+            result = super().to_dict(validate=validate, ignore=ignore, context=context)
+            if deferred_types is not None:
+                deferred_types.append((result, shorthand_or_kwds))
+            return result
 
         if shorthand is Undefined:
             parsed = {}

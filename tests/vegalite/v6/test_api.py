@@ -2458,6 +2458,49 @@ def test_inline_calc_no_type_when_uninferrable():
     assert "type" not in spec["encoding"]["x"]
 
 
+@skip_requires_vl_convert
+@pytest.mark.parametrize("consolidate_datasets", [True, False])
+@pytest.mark.parametrize(
+    "make_data",
+    [lambda values: alt.InlineData(values=values), pd.DataFrame],
+    ids=["inline", "dataframe"],
+)
+def test_inline_calc_addition_of_numeric_fields_uses_linear_scale(
+    make_data, consolidate_datasets
+):
+    rows = [{"a": 1, "b": 1}, {"a": 2, "b": 2}, {"a": 10, "b": 10}]
+    chart = alt.Chart(make_data(rows)).mark_point().encode(x=alt.datum.a + alt.datum.b)
+    with alt.data_transformers.enable(
+        "default", consolidate_datasets=consolidate_datasets
+    ):
+        assert chart.to_dict()["encoding"]["x"]["type"] == "quantitative"
+        assert chart.to_dict(format="vega")["scales"][0]["type"] == "linear"
+
+
+def test_inline_calc_addition_with_non_numeric_or_unknown_data_omits_type():
+    expr = alt.datum.a + alt.datum.b
+    for data in (
+        {"values": [{"a": "2", "b": "4"}]},
+        {"values": [{"a": 1, "b": 2}, {"a": "2", "b": 4}]},
+        "data.json",
+    ):
+        chart = alt.Chart(data).mark_point().encode(x=expr)
+        assert "type" not in chart.to_dict()["encoding"]["x"]
+
+
+def test_inline_calc_addition_does_not_infer_from_fields_that_might_be_reparsed():
+    rows = [{"a": 1, "b": 2}]
+    expr = alt.datum.a + alt.datum.b
+    chart = alt.Chart(alt.InlineData(values=rows)).mark_point().encode(x=expr)
+    parsed = alt.InlineData(values=rows, format=alt.DataFormat(parse={"a": "string"}))
+    for changed in (
+        chart.transform_calculate(a="toString(datum.a)"),
+        chart.encode(y="a:T"),
+        chart.properties(data=parsed),
+    ):
+        assert "type" not in changed.to_dict()["encoding"]["x"]
+
+
 @pytest.mark.parametrize(
     ("expression", "expected_type"),
     [

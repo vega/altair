@@ -546,7 +546,7 @@ def _standalone_expr_call_name(expr: str) -> str | None:
     return None
 
 
-def _infer_expr_type(expr: Any) -> str | None:  # noqa: C901
+def _infer_expr_type(expr: Any, rows: Sequence[Any] = ()) -> str | None:  # noqa: C901
     """
     Infer the Vega-Lite encoding type for a Python expression object.
 
@@ -567,13 +567,27 @@ def _infer_expr_type(expr: Any) -> str | None:  # noqa: C901
         ConstExpression,
         FunctionExpression,
         GetAttrExpression,
+        GetItemExpression,
         UnaryExpression,
     )
 
     if isinstance(expr, ConstExpression):
         return "quantitative"
 
-    if isinstance(expr, GetAttrExpression):
+    if isinstance(expr, (GetAttrExpression, GetItemExpression)):
+        field = expr.name
+        if (
+            rows
+            and isinstance(expr.group, str)
+            and expr.group == "datum"
+            and isinstance(field, str)
+            and (isinstance(expr, GetItemExpression) or field.isidentifier())
+            and all(
+                isinstance(row, dict) and type(row.get(field)) in (int, float)
+                for row in rows
+            )
+        ):
+            return "quantitative"
         return None
 
     if isinstance(expr, UnaryExpression):
@@ -585,8 +599,8 @@ def _infer_expr_type(expr: Any) -> str | None:  # noqa: C901
             return "quantitative"
         elif op in ("===", "!==", "<", ">", "<=", ">="):
             return "nominal"
-        left_type = _infer_expr_type(expr.lhs)
-        right_type = _infer_expr_type(expr.rhs)
+        left_type = _infer_expr_type(expr.lhs, rows)
+        right_type = _infer_expr_type(expr.rhs, rows)
         if op == "+" and left_type == right_type == "quantitative":
             return "quantitative"
         elif op in ("&&", "||") and left_type == right_type:
