@@ -33,9 +33,10 @@ from altair.utils._vegafusion_data import (
     compile_with_vegafusion as _compile_with_vegafusion,
 )
 from altair.utils._vegafusion_data import using_vegafusion as _using_vegafusion
+from altair.utils.core import _InlineCalcFieldNames, _register_inline_calc
 from altair.utils.data import DataType
 from altair.utils.data import is_data_type as _is_data_type
-from altair.utils.schemapi import ConditionLike, _TypeMap
+from altair.utils.schemapi import ConditionLike, _infer_expr_type, _TypeMap
 
 from .compiler import vegalite_compilers
 from .data import data_transformers
@@ -670,6 +671,43 @@ def _predicate_to_condition(
     return condition
 
 
+class _ConditionalCalcField(SchemaBase):
+    """Keep the calculation attached to a conditional field until chart serialization."""
+
+    _schema = {"type": "string"}
+    _class_is_valid_at_instantiation = False
+
+    def to_dict(
+        self,
+        validate: bool = True,
+        *,
+        ignore: list[str] | None = None,
+        context: dict[str, Any] | None = None,
+    ) -> Any:
+        return _register_inline_calc(self._get("calculate"), context or {})
+
+
+def _serialize_with_inline_calcs(
+    definition: SchemaBase, /, *, validate: bool = True
+) -> tuple[dict[str, Any], _CalcTransforms]:
+    transforms: _CalcTransforms = {}
+    return definition.to_dict(
+        validate=validate, context={"auto_calc_transforms": transforms}
+    ), transforms
+
+
+def _serialize_condition_statement(statement: SchemaBase, /) -> dict[str, Any]:
+    result, transforms = _serialize_with_inline_calcs(statement)
+    # The condition builders need a mapping now, but the calculation belongs
+    # to the chart that eventually uses this field.
+    if transforms and isinstance(field := result.get("field"), str):
+        for expression, transform in transforms.items():
+            if transform["as"] == field:
+                result["field"] = _ConditionalCalcField(calculate=expression)
+                break
+    return result
+
+
 def _condition_to_selection(
     condition: _Condition,
     if_true: _StatementType,
@@ -678,7 +716,7 @@ def _condition_to_selection(
 ) -> SchemaBase | _Conditional[_Condition]:
     selection: SchemaBase | _Conditional[_Condition]
     if isinstance(if_true, SchemaBase):
-        if_true = if_true.to_dict()
+        if_true = _serialize_condition_statement(if_true)
     elif isinstance(if_true, str):
         if isinstance(if_false, str):
             msg = (
@@ -796,7 +834,11 @@ def _reveal_parsed_shorthand(obj: Map, /) -> dict[str, Any]:
 def _is_extra(*objs: Any, kwds: Map) -> Iterator[bool]:
     for el in objs:
         if isinstance(el, (SchemaBase, Mapping)):
-            item = el.to_dict(validate=False) if isinstance(el, SchemaBase) else el
+            item = (
+                _serialize_with_inline_calcs(el, validate=False)[0]
+                if isinstance(el, SchemaBase)
+                else el
+            )
             yield not (item.keys() - kwds.keys()).isdisjoint(utils.SHORTHAND_KEYS)
         else:
             continue
@@ -915,7 +957,7 @@ def _parse_then(
     statement: _StatementType, kwds: dict[str, Any], /
 ) -> Mapping[str, Any]:
     if isinstance(statement, SchemaBase):
-        statement = statement.to_dict()
+        statement = _serialize_condition_statement(statement)
     elif not isinstance(statement, dict):
         statement = _parse_literal(statement)
     statement.update(kwds)
@@ -2040,6 +2082,102 @@ def _top_schema_base(  # noqa: ANN202
         raise TypeError(msg)
 
 
+_CalcTransforms: TypeAlias = dict[str, dict[str, str]]
+"""Calculate transforms keyed by expression text."""
+
+_CalcTypeCandidates: TypeAlias = list[
+    tuple[dict[str, Any], _expr_core.Expression | core.ExprRef]
+]
+
+
+def _encoding_field_defs(definition: Any, /) -> Iterator[dict[str, Any]]:
+    """Find field definitions in a serialized channel, including lists and conditions."""
+    if isinstance(definition, list):
+        for item in definition:
+            yield from _encoding_field_defs(item)
+    elif isinstance(definition, dict):
+        if "field" in definition:
+            yield definition
+        if "condition" in definition:
+            yield from _encoding_field_defs(definition["condition"])
+
+
+def _infer_numeric_addition_types(
+    spec: dict[str, Any], candidates: _CalcTypeCandidates, datasets: Map, /
+) -> None:
+    data = spec.get("data", {})
+    if (
+        not isinstance(data, dict)
+        or "url" in data
+        or "format" in data
+        or spec.get("transform")
+    ):
+        return
+    rows = data.get("values")
+    if rows is None and isinstance(name := data.get("name"), str):
+        rows = datasets.get(name)
+    if not isinstance(rows, (list, tuple)) or not rows:
+        return
+    # Vega-Lite can parse input fields as dates before the calculate runs.
+    if any(
+        field.get("type") == "temporal" or "timeUnit" in field
+        for definition in spec.get("encoding", {}).values()
+        for field in _encoding_field_defs(definition)
+    ):
+        return
+
+    for channel, expr in candidates:
+        if (
+            isinstance(expr, _expr_core.BinaryExpression)
+            and expr.op == "+"
+            and _infer_expr_type(expr, rows) == "quantitative"
+        ):
+            channel["type"] = "quantitative"
+
+
+def _apply_layer_calc_transforms(
+    spec: dict[str, Any],
+    pending: dict[int, _CalcTransforms],
+    inherited: dict[str, _CalcTransforms] | None = None,
+) -> None:
+    encoding = spec.get("encoding", {})
+    # A channel defined here overrides its inherited definition, even when the
+    # new definition does not need a calculation.
+    active = {
+        channel: transforms
+        for channel, transforms in (inherited or {}).items()
+        if channel not in encoding
+    }
+    local = pending.get(id(spec), {})
+
+    if "layer" in spec:
+        if local:
+            by_field = {transform["as"]: transform for transform in local.values()}
+            for channel, definition in encoding.items():
+                if transforms := {
+                    transform["calculate"]: transform
+                    for field_def in _encoding_field_defs(definition)
+                    if isinstance(field := field_def["field"], str)
+                    and (transform := by_field.get(field)) is not None
+                }:
+                    active[channel] = transforms
+        for child in spec["layer"]:
+            _apply_layer_calc_transforms(child, pending, active)
+    else:
+        transforms = {
+            expression: transform
+            for channel_transforms in active.values()
+            for expression, transform in channel_transforms.items()
+        }
+        transforms.update(local)
+        if transforms:
+            # Run after the unit's explicit transforms. Copy each transform so
+            # editing one serialized layer won't change its siblings.
+            spec.setdefault("transform", []).extend(
+                transform.copy() for transform in transforms.values()
+            )
+
+
 class TopLevelMixin(mixins.ConfigMethodMixin):
     """Mixin for top-level chart objects such as Chart, LayeredChart, etc."""
 
@@ -2100,6 +2238,10 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # be passed by reference
         context = context.copy() if context else {}
         context.setdefault("datasets", {})
+        if "auto_calc_field_names" not in context:
+            context["auto_calc_field_names"] = _InlineCalcFieldNames(
+                _top_schema_base(self)
+            )
         is_top_level = context.get("top_level", True)
 
         copy = _top_schema_base(self).copy(deep=False)
@@ -2115,10 +2257,46 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
         # remaining to_dict calls are not at top level
         context["top_level"] = False
+        auto_calc_transforms: _CalcTransforms = {}
+        # Source values are suitable evidence only for a standalone unit chart,
+        # not for shared encodings or children with inherited data pipelines.
+        calc_type_candidates: _CalcTypeCandidates | None = (
+            [] if is_top_level and isinstance(self, Chart) else None
+        )
+
+        # A shared layer encoding applies in its descendant units' data scopes.
+        # Collect calculations by serialized spec identity and place them once
+        # the outermost layer's encoding and all child overrides are available.
+        layer_calcs: dict[int, _CalcTransforms] | None = context.get(
+            "layer_calc_transforms"
+        )
+        finalize_layer_calcs = layer_calcs is None and isinstance(self, LayerChart)
+        if finalize_layer_calcs:
+            layer_calcs = context["layer_calc_transforms"] = {}
 
         vegalite_spec: Any = _top_schema_base(super(TopLevelMixin, copy)).to_dict(
-            validate=validate, ignore=ignore, context=dict(context, pre_transform=False)
+            validate=validate,
+            ignore=ignore,
+            context=dict(
+                context,
+                pre_transform=False,
+                auto_calc_transforms=auto_calc_transforms,
+                auto_calc_type_candidates=calc_type_candidates,
+            ),
         )
+
+        if calc_type_candidates:
+            _infer_numeric_addition_types(
+                vegalite_spec, calc_type_candidates, context["datasets"]
+            )
+        if layer_calcs is not None:
+            if auto_calc_transforms:
+                layer_calcs[id(vegalite_spec)] = auto_calc_transforms
+            if finalize_layer_calcs and layer_calcs:
+                _apply_layer_calc_transforms(vegalite_spec, layer_calcs)
+        elif auto_calc_transforms:
+            vegalite_spec.setdefault("transform", [])
+            vegalite_spec["transform"].extend(auto_calc_transforms.values())
 
         # TODO: following entries are added after validation. Should they be validated?
         if is_top_level:
@@ -4997,9 +5175,18 @@ def _hoist_facet_encodings(
     if all(not d for d in per_chart):
         return list(subcharts), {}
 
-    # Use to_dict() for robust equality comparison of SchemaBase objects.
+    # Compare calculations as well as definitions: two fields with the same
+    # generated name do not necessarily represent the same expression.
     def _serialize(d: dict[str, Any]) -> dict[str, Any]:
-        return {k: v.to_dict() if hasattr(v, "to_dict") else v for k, v in d.items()}
+        result: dict[str, Any] = {}
+        for channel, definition in d.items():
+            if isinstance(definition, SchemaBase):
+                result[channel] = _serialize_with_inline_calcs(definition)
+            elif hasattr(definition, "to_dict"):
+                result[channel] = definition.to_dict(), {}
+            else:
+                result[channel] = definition, {}
+        return result
 
     first_cmp = _serialize(per_chart[0])
     if not all(_serialize(d) == first_cmp for d in per_chart[1:]):

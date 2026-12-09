@@ -39,6 +39,7 @@ if TYPE_CHECKING:
 
     import duckdb  # pyright: ignore[reportMissingImports]
 
+    from altair.typing import ChannelTooltip, ChannelX, EncodeKwds
     from altair.vegalite.v6.api import _Conditional, _Conditions
     from altair.vegalite.v6.schema._typing import Map
 
@@ -1902,6 +1903,37 @@ def test_layer_hoist_facet_mismatched_raises():
         alt.layer(chart_row_a, chart_row_b)
 
 
+@pytest.mark.parametrize(
+    "column",
+    [
+        alt.Column(alt.datum.a * 138421, type="nominal"),
+        alt.Column("_calc_ee2665b6:N", title=None),
+    ],
+)
+def test_layer_does_not_hoist_distinct_facets_with_same_field_name(column):
+    base = alt.Chart({"values": [{"a": 1, "_calc_ee2665b6": "original"}]})
+    left = base.mark_point().encode(
+        column=alt.Column(alt.datum.a * 112971, type="nominal")
+    )
+    right = base.mark_square().encode(column=column)
+
+    with pytest.raises(TypeError, match=r"Faceted.+cannot be layered"):
+        alt.layer(left, right)
+
+
+def test_layer_hoists_matching_inline_facets():
+    expr = alt.datum.a * 112971
+    base = alt.Chart({"values": [{"a": 1}]})
+    left = base.mark_point().encode(column=alt.Column(expr, type="nominal"))
+    right = base.mark_square().encode(
+        column=alt.Column(alt.expr(repr(expr)), type="nominal")
+    )
+
+    spec = alt.layer(left, right).to_dict()
+    field = spec["facet"]["column"]["field"]
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
 def test_layer_hoist_facet_partial_raises():
     """A chart with a facet encoding layered with one without raises TypeError."""
     chart_with_facet = alt.Chart("data.csv").mark_point().encode(row="a:N")
@@ -2232,3 +2264,673 @@ def test_concat_faceted_two_shared_params_both_views_issue_3954():
     view1 = _view_name_of_concat_cell(vconcat[1])
     for p in params:
         assert set(p["views"]) == {view0, view1}
+
+
+# ---------------------------------------------------------------------------
+# Inline calc-transform tests
+# ---------------------------------------------------------------------------
+
+
+def test_inline_calc_expression_as_shorthand():
+    """An Expression used as shorthand auto-generates a transform_calculate."""
+    expr = alt.datum.x + alt.datum.y
+    chart = (
+        alt.Chart({"values": [{"x": 1, "y": 2}]})
+        .mark_point()
+        .encode(x=alt.X(expr, type="quantitative"))
+    )
+    spec = chart.to_dict()
+    transforms = spec.get("transform", [])
+    assert len(transforms) == 1
+    calc = transforms[0]
+    assert calc["calculate"] == repr(expr)
+    field_name = calc["as"]
+    assert field_name.startswith("_calc_")
+    assert spec["encoding"]["x"]["field"] == field_name
+    assert spec["encoding"]["x"]["type"] == "quantitative"
+
+
+def test_inline_calc_type_inferred_from_expression():
+    """When no explicit type is given, the type is inferred from the expression."""
+    expr = alt.datum.price * 2
+    chart = alt.Chart({"values": [{"price": 10}]}).mark_bar().encode(x=expr)
+    spec = chart.to_dict()
+    transforms = spec.get("transform", [])
+    assert len(transforms) == 1
+    # multiplication → quantitative
+    assert spec["encoding"]["x"]["type"] == "quantitative"
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize("style", ["when", "when_without_default", "condition"])
+@pytest.mark.parametrize(
+    ("expr", "expected_type"),
+    [(alt.datum.a * 2, "quantitative"), (alt.datum.a + 1, None)],
+)
+def test_inline_calc_conditional_field(style, expr, expected_type):
+    predicate = alt.datum.a > 1
+    field = alt.Color(expr).title("Calculated color")
+    default = alt.value("gray")
+    if style == "condition":
+        color = alt.condition(predicate, field, default)
+    else:
+        then = alt.when(predicate).then(field)
+        color = then.otherwise(default) if style == "when" else then
+    chart = (
+        alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+        .encode(x="a:Q", color=color)
+        .mark_point()
+    )
+
+    spec = chart.to_dict()
+    condition = spec["encoding"]["color"]["condition"]
+    field_name = condition["field"]
+    assert condition["test"] == repr(predicate)
+    assert condition["title"] == "Calculated color"
+    assert condition.get("type") == expected_type
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field_name}]
+
+    vega = chart.to_dict(format="vega")
+    assert any(
+        transform == {"type": "formula", "expr": repr(expr), "as": field_name}
+        for dataset in vega["data"]
+        for transform in dataset.get("transform", [])
+    )
+    assert chart.encode(x=alt.X(expr)).to_dict()["transform"] == spec["transform"]
+
+
+def test_inline_calc_conditional_field_is_scoped_to_each_chart():
+    expr = alt.datum.a * 2
+    color = alt.when(alt.datum.a > 1).then(alt.Color(expr)).otherwise(alt.value("gray"))
+
+    def chart(value):
+        return alt.Chart({"values": [{"a": value}]}).mark_point().encode(color=color)
+
+    spec = alt.hconcat(chart(1), chart(10)).to_dict()
+    assert "transform" not in spec
+    for cell in spec["hconcat"]:
+        field = cell["encoding"]["color"]["condition"]["field"]
+        assert cell["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
+@pytest.mark.parametrize("expression", [alt.expr.random(), alt.expr("random()")])
+@pytest.mark.parametrize("validate", [True, False])
+def test_inline_calc_channel_requires_chart_context(expression, validate):
+    channel = alt.X(expression)
+    with pytest.raises(ValueError, match=r"Inline calculation.*encode\(\)"):
+        channel.to_dict(validate=validate)
+
+    spec = alt.Chart().mark_point().encode(x=channel).to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert spec["transform"] == [{"calculate": "random()", "as": field}]
+
+
+def test_inline_calc_conditional_channel_requires_chart_context():
+    expr = alt.datum.a * 2
+    color = (
+        alt.when(alt.datum.a > 0)
+        .then(alt.Color(expr))
+        .otherwise(alt.ColorValue("gray"))
+    )
+    with pytest.raises(ValueError, match=r"Inline calculation.*encode\(\)"):
+        color.to_dict()
+
+    chart = alt.Chart({"values": [{"a": 1}]}).mark_point()
+    spec = chart.encode(color=color).to_dict()
+    field = spec["encoding"]["color"]["condition"]["field"]
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
+def test_inline_calc_in_otherwise_survives_condition_inspection():
+    expr = alt.datum.a * 2
+    color = alt.when(alt.datum.a > 0).then(alt.value("gray")).otherwise(alt.Color(expr))
+    spec = alt.Chart({"values": [{"a": 1}]}).mark_point().encode(color=color).to_dict()
+    field = spec["encoding"]["color"]["field"]
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
+def test_inline_calc_deduplication():
+    """Using the same expression in two encodings produces only one transform entry."""
+    expr = alt.datum.x + alt.datum.y
+    chart = (
+        alt.Chart({"values": [{"x": 1, "y": 2}]})
+        .mark_point()
+        .encode(
+            x=alt.X(expr, type="quantitative"),
+            y=alt.Y(expr, type="quantitative"),
+        )
+    )
+    spec = chart.to_dict()
+    transforms = spec.get("transform", [])
+    # Both encodings share the same expression → only one transform
+    assert len(transforms) == 1
+    field_name = transforms[0]["as"]
+    assert spec["encoding"]["x"]["field"] == field_name
+    assert spec["encoding"]["y"]["field"] == field_name
+
+
+@pytest.mark.parametrize("conditional", [False, True])
+def test_inline_calc_distinct_expressions_with_same_hash(conditional):
+    # These expressions have the same first eight MD5 digits.
+    first = alt.datum.a * 112971
+    second = alt.datum.a * 138421
+    chart = (
+        alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+        .mark_point()
+        .encode(
+            x=alt.X(first),
+            tooltip=alt.Tooltip(alt.expr(repr(first)), type="quantitative"),
+        )
+    )
+    if conditional:
+        color = (
+            alt.when(alt.datum.a > 0)
+            .then(alt.Color(second))
+            .otherwise(alt.value("gray"))
+        )
+        chart = chart.encode(color=color)
+    else:
+        chart = chart.encode(y=alt.Y(second))
+
+    spec = chart.to_dict()
+    encoding = spec["encoding"]
+    first_field = encoding["x"]["field"]
+    second_field = (
+        encoding["color"]["condition"]["field"]
+        if conditional
+        else encoding["y"]["field"]
+    )
+    assert first_field != second_field
+    assert encoding["tooltip"]["field"] == first_field
+    assert len(spec["transform"]) == 2
+    assert {calc["as"]: calc["calculate"] for calc in spec["transform"]} == {
+        first_field: repr(first),
+        second_field: repr(second),
+    }
+    assert chart.to_dict() == spec
+
+
+def test_inline_calc_hash_collision_between_shared_and_child_encodings():
+    first = alt.datum.a * 112971
+    second = alt.datum.a * 138421
+    base = alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+    chart = alt.LayerChart(
+        layer=[base.mark_point().encode(y=alt.Y(second)), base.mark_square()]
+    ).encode(x=alt.X(first))
+
+    spec = chart.to_dict()
+    first_field = spec["encoding"]["x"]["field"]
+    left, right = spec["layer"]
+    second_field = left["encoding"]["y"]["field"]
+    assert first_field != second_field
+    assert left["transform"] == [
+        {"calculate": repr(first), "as": first_field},
+        {"calculate": repr(second), "as": second_field},
+    ]
+    assert right["transform"] == [{"calculate": repr(first), "as": first_field}]
+
+
+@pytest.mark.parametrize(
+    "make_data",
+    [lambda values: alt.InlineData(values=values), pd.DataFrame],
+    ids=["inline", "dataframe"],
+)
+def test_inline_calc_does_not_overwrite_source_fields(make_data):
+    rows = [{"a": 1}, {"a": 2, "_calc_2ba5ecd6": 100, "_calc_2ba5ecd6_1": 200}]
+    chart = alt.Chart(make_data(rows)).mark_point().encode(x=alt.datum.a * 2)
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert field not in rows[1]
+    assert spec["transform"] == [{"calculate": "(datum.a * 2)", "as": field}]
+
+
+def test_inline_calc_does_not_overwrite_explicit_transform_output():
+    existing = "_calc_2ba5ecd6"
+    chart = (
+        alt.Chart({"values": [{"a": 1}]})
+        .mark_point()
+        .transform_calculate(**{existing: "datum.a + 100"})
+        .encode(x=alt.datum.a * 2)
+    )
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert field != existing
+    assert spec["transform"] == [
+        {"calculate": "datum.a + 100", "as": existing},
+        {"calculate": "(datum.a * 2)", "as": field},
+    ]
+
+
+def test_inline_calc_avoids_fields_referenced_in_url_data():
+    existing = "_calc_2ba5ecd6"
+    chart = (
+        alt.Chart("data.json")
+        .mark_point()
+        .encode(x=alt.datum.a * 2, y=f"mean({existing}):Q")
+    )
+
+    encoding = chart.to_dict()["encoding"]
+    assert encoding["x"]["field"] != existing
+    assert encoding["y"]["field"] == existing
+
+
+def test_shared_inline_calc_does_not_overwrite_a_child_layer_field():
+    left = alt.Chart({"values": [{"a": 1}]}).mark_point()
+    right = alt.Chart({"values": [{"a": 2, "_calc_2ba5ecd6": 200}]}).mark_square()
+    chart = alt.LayerChart(layer=[left, right]).encode(x=alt.datum.a * 2)
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert field != "_calc_2ba5ecd6"
+    assert spec["layer"][1]["transform"] == [
+        {"calculate": "(datum.a * 2)", "as": field}
+    ]
+
+
+def test_inline_calc_transform_uses_child_data_scope():
+    def child(value):
+        return (
+            alt.Chart({"values": [{"x": value}]}).mark_point().encode(x=alt.datum.x + 1)
+        )
+
+    chart = child(1) | child(10)
+    spec = chart.to_dict()
+
+    assert "transform" not in spec
+    assert [cell["transform"] for cell in spec["hconcat"]] == [
+        [{"calculate": "(datum.x + 1)", "as": "_calc_205e1813"}],
+        [{"calculate": "(datum.x + 1)", "as": "_calc_205e1813"}],
+    ]
+
+    compiled = chart.to_dict(format="vega")
+    formulas = [
+        transform
+        for data in compiled["data"]
+        for transform in data.get("transform", [])
+        if transform.get("type") == "formula"
+        and transform.get("as") == "_calc_205e1813"
+    ]
+    assert len(formulas) == 2
+
+
+@skip_requires_vl_convert
+def test_inline_calc_shared_encoding_uses_child_data():
+    left = alt.Chart({"values": [{"a": 1}, {"a": 2}]}).mark_point()
+    right = alt.Chart({"values": [{"a": 10}]}).mark_square()
+    x = alt.X(alt.datum.a * 2)
+
+    layered = alt.layer(left, right)
+    assert isinstance(layered, alt.LayerChart)
+    chart = layered.encode(x=x)
+    expected = alt.layer(left.encode(x=x), right.encode(x=x))
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert "transform" not in spec
+    for layer in spec["layer"]:
+        assert layer["transform"] == [{"calculate": "(datum.a * 2)", "as": field}]
+
+    assert chart.to_dict(format="vega") == expected.to_dict(format="vega")
+
+
+@skip_requires_vl_convert
+def test_inline_calc_shared_encoding_runs_after_layer_transforms():
+    base = alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+    left = base.mark_point().transform_calculate(local="datum.shared + 1")
+    right = base.mark_square().transform_calculate(local="datum.shared + 10")
+    x = alt.X(alt.datum.local * 2)
+    chart = (
+        alt.LayerChart(layer=[left, right])
+        .transform_calculate(shared="datum.a")
+        .encode(x=x)
+    )
+    expected = alt.layer(left.encode(x=x), right.encode(x=x)).transform_calculate(
+        shared="datum.a"
+    )
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert spec["transform"] == [{"calculate": "datum.a", "as": "shared"}]
+    for layer, explicit in zip(spec["layer"], [left, right], strict=True):
+        assert layer["transform"] == [
+            explicit.transform[0].to_dict(),
+            {"calculate": "(datum.local * 2)", "as": field},
+        ]
+
+    assert chart.to_dict(format="vega") == expected.to_dict(format="vega")
+
+
+def test_inline_calc_shared_encoding_respects_nested_overrides_and_deduplicates():
+    base = alt.Chart({"values": [{"a": 1}]}).mark_point()
+    outer_expr = alt.datum.a * 2
+    inner_expr = alt.datum.a * 3
+    inner_override = alt.LayerChart(layer=[base, base]).encode(x=alt.X(inner_expr))
+    partial_override = alt.LayerChart(
+        layer=[base.encode(x="a:Q"), base.encode(size=alt.Size(outer_expr))]
+    )
+    chart = alt.LayerChart(layer=[inner_override, partial_override]).encode(
+        x=alt.X(outer_expr)
+    )
+
+    spec = chart.to_dict()
+    inner, partial = spec["layer"]
+    assert all("transform" not in parent for parent in (spec, inner, partial))
+    inner_field = inner["encoding"]["x"]["field"]
+    assert [layer["transform"] for layer in inner["layer"]] == [
+        [{"calculate": repr(inner_expr), "as": inner_field}],
+        [{"calculate": repr(inner_expr), "as": inner_field}],
+    ]
+    overridden, inheriting = partial["layer"]
+    assert "transform" not in overridden
+    outer_field = spec["encoding"]["x"]["field"]
+    assert inheriting["encoding"]["size"]["field"] == outer_field
+    assert inheriting["transform"] == [
+        {"calculate": repr(outer_expr), "as": outer_field}
+    ]
+
+
+def test_inline_calc_shared_conditional_and_list_encodings():
+    base = alt.Chart({"values": [{"a": 1, "b": "label"}]}).mark_point()
+    calculated_color = alt.datum.a * 2
+    calculated_tooltip = alt.datum.a * 3
+    color = (
+        alt.when(alt.datum.a > 0)
+        .then(alt.Color(calculated_color))
+        .otherwise(alt.value("gray"))
+    )
+    chart = alt.LayerChart(layer=[base, base.encode(color=alt.value("red"))]).encode(
+        color=color, tooltip=[alt.Tooltip(calculated_tooltip), "b:N"]
+    )
+
+    spec = chart.to_dict()
+    assert "transform" not in spec
+    color_field = spec["encoding"]["color"]["condition"]["field"]
+    tooltip_field = spec["encoding"]["tooltip"][0]["field"]
+    tooltip_calc = {"calculate": repr(calculated_tooltip), "as": tooltip_field}
+    assert spec["layer"][0]["transform"] == [
+        {"calculate": repr(calculated_color), "as": color_field},
+        tooltip_calc,
+    ]
+    assert spec["layer"][1]["transform"] == [tooltip_calc]
+
+
+def test_inline_calc_explicit_type_overrides_inferred():
+    """An explicit type on the channel overrides type inference."""
+    expr = alt.datum.x + alt.datum.y  # would infer "quantitative"
+    chart = (
+        alt.Chart({"values": [{"x": 1, "y": 2}]})
+        .mark_point()
+        .encode(x=alt.X(expr, type="nominal"))
+    )
+    spec = chart.to_dict()
+    assert spec["encoding"]["x"]["type"] == "nominal"
+
+
+def test_inline_calc_no_type_when_uninferrable():
+    """When the type cannot be inferred and none is specified, no type key is emitted."""
+    # datum.foo is a GetAttrExpression → _infer_expr_type returns None
+    expr = alt.datum.foo
+    chart = alt.Chart({"values": [{"foo": 1}]}).mark_point().encode(x=alt.X(expr))
+    spec = chart.to_dict()
+    assert "type" not in spec["encoding"]["x"]
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize("consolidate_datasets", [True, False])
+@pytest.mark.parametrize(
+    "make_data",
+    [lambda values: alt.InlineData(values=values), pd.DataFrame],
+    ids=["inline", "dataframe"],
+)
+def test_inline_calc_addition_of_numeric_fields_uses_linear_scale(
+    make_data, consolidate_datasets
+):
+    rows = [{"a": 1, "b": 1}, {"a": 2, "b": 2}, {"a": 10, "b": 10}]
+    chart = alt.Chart(make_data(rows)).mark_point().encode(x=alt.datum.a + alt.datum.b)
+    with alt.data_transformers.enable(
+        "default", consolidate_datasets=consolidate_datasets
+    ):
+        assert chart.to_dict()["encoding"]["x"]["type"] == "quantitative"
+        assert chart.to_dict(format="vega")["scales"][0]["type"] == "linear"
+
+
+def test_inline_calc_addition_with_non_numeric_or_unknown_data_omits_type():
+    expr = alt.datum.a + alt.datum.b
+    for data in (
+        {"values": [{"a": "2", "b": "4"}]},
+        {"values": [{"a": 1, "b": 2}, {"a": "2", "b": 4}]},
+        "data.json",
+    ):
+        chart = alt.Chart(data).mark_point().encode(x=expr)
+        assert "type" not in chart.to_dict()["encoding"]["x"]
+
+
+def test_inline_calc_addition_does_not_infer_from_fields_that_might_be_reparsed():
+    rows = [{"a": 1, "b": 2}]
+    expr = alt.datum.a + alt.datum.b
+    chart = alt.Chart(alt.InlineData(values=rows)).mark_point().encode(x=expr)
+    parsed = alt.InlineData(values=rows, format=alt.DataFormat(parse={"a": "string"}))
+    for changed in (
+        chart.transform_calculate(a="toString(datum.a)"),
+        chart.encode(y="a:T"),
+        chart.properties(data=parsed),
+    ):
+        assert "type" not in changed.to_dict()["encoding"]["x"]
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected_type"),
+    [
+        (alt.expr.PI, "quantitative"),
+        (alt.expr.PI + 1, "quantitative"),
+        (~(alt.datum.x > 1), "nominal"),
+        (alt.expr.lower(alt.datum.s) + "!", None),
+        (alt.expr.year(alt.datum.date), "quantitative"),
+        (alt.expr("year(datum.date) + 1"), None),
+        (alt.expr("random()"), "quantitative"),
+        (alt.expr("length(')')"), "quantitative"),
+        (alt.expr(r"""abs(length("a\"("))"""), "quantitative"),
+        (alt.expr("length(replace(datum.s, /a/, ''))"), None),
+    ],
+)
+def test_inline_calc_type_inference_is_conservative(expression, expected_type):
+    encoding = alt.Chart().mark_point().encode(x=expression).to_dict()["encoding"]["x"]
+
+    assert encoding.get("type") == expected_type
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize(
+    "expression",
+    [
+        alt.expr.peek(alt.datum.items),
+        alt.expr("peek(datum.items)"),
+        alt.expr("length('(') + toString(')')"),
+    ],
+)
+def test_inline_calc_does_not_drop_string_results(expression):
+    import vl_convert as vlc
+
+    chart = (
+        alt.Chart(alt.InlineData(values=[{"items": ["A", "B"]}, {"items": ["C", "D"]}]))
+        .mark_point()
+        .encode(x=expression)
+    )
+    assert "type" not in chart.to_dict()["encoding"]["x"]
+
+    vega = chart.to_dict(format="vega")
+    assert vega["scales"][0]["type"] == "point"
+    scene = vlc.vega_to_scenegraph(vega)["scenegraph"]
+    marks = next(
+        mark for mark in scene["items"][0]["items"] if mark.get("role") == "mark"
+    )
+    assert len(marks["items"]) == 2
+
+
+def test_inline_calc_exprref_string_syntax():
+    """alt.expr("...") should work equivalently to Expression-based inline calc."""
+    chart = (
+        alt.Chart({"values": [{"x": 1}]}).mark_point().encode(x=alt.expr("random()"))
+    )
+    spec = chart.to_dict()
+    transforms = spec.get("transform", [])
+    assert len(transforms) == 1
+    assert transforms[0]["calculate"] == "random()"
+    field_name = transforms[0]["as"]
+    assert spec["encoding"]["x"]["field"] == field_name
+    assert spec["encoding"]["x"]["type"] == "quantitative"
+    assert spec["encoding"]["x"]["title"] is None
+
+
+def test_inline_calc_encoding_typing() -> None:
+    chart = alt.Chart()
+    expression = alt.expr.random()
+    expr_ref = alt.expr("random()")
+    x: ChannelX = expression
+    tooltip: ChannelTooltip = [expression, expr_ref]
+    kwds: EncodeKwds = {"x": x, "y": expr_ref, "tooltip": tooltip}
+
+    direct = chart.encode(x=expression, y=expr_ref, tooltip=[expression, expr_ref])
+    assert chart.encode(**kwds).mark_point().to_dict() == direct.mark_point().to_dict()
+
+
+def test_inline_calc_default_title_is_none():
+    """Inline-calc channels default to title=None to hide hash field names."""
+    expr = alt.datum.x + alt.datum.y
+    chart = (
+        alt.Chart(pd.DataFrame({"x": [1], "y": [2]}))
+        .mark_point()
+        .encode(x=alt.X(expr, type="quantitative"))
+    )
+    spec = chart.to_dict()
+    assert spec["encoding"]["x"]["title"] is None
+
+
+def test_inline_calc_explicit_title_override_respected():
+    """An explicit title should override inline-calc default title=None."""
+    expr = alt.datum.x + alt.datum.y
+    chart = (
+        alt.Chart(pd.DataFrame({"x": [1], "y": [2]}))
+        .mark_point()
+        .encode(x=alt.X(expr, type="quantitative").title("X plus Y"))
+    )
+    spec = chart.to_dict()
+    assert spec["encoding"]["x"]["title"] == "X plus Y"
+
+
+def test_inline_calc_preserves_channel_options():
+    chart = (
+        alt.Chart({"values": [{"x": 1}]})
+        .mark_point()
+        .encode(
+            x=alt.X(
+                alt.datum.x + 1,
+                axis=alt.Axis(title="Custom"),
+                scale=alt.Scale(zero=False),
+                sort="descending",
+                type="quantitative",
+            )
+        )
+    )
+
+    assert chart.to_dict()["encoding"]["x"] == {
+        "axis": {"title": "Custom"},
+        "field": "_calc_205e1813",
+        "scale": {"zero": False},
+        "sort": "descending",
+        "title": None,
+        "type": "quantitative",
+    }
+
+
+@pytest.mark.parametrize(
+    "channel",
+    [
+        "latitude2",
+        "longitude2",
+        "radius2",
+        "theta2",
+        "x2",
+        "xError",
+        "xError2",
+        "y2",
+        "yError",
+        "yError2",
+    ],
+)
+def test_inline_calc_secondary_channels_omit_type(channel):
+    chart = (
+        alt.Chart({"values": [{"x": 1}]})
+        .mark_point()
+        .encode(**{channel: alt.datum.x + 1})
+    )
+
+    encoding = chart.to_dict()["encoding"][channel]
+    assert encoding["field"] == "_calc_205e1813"
+    assert "type" not in encoding
+
+
+def test_inline_calc_datum_expr_with_explicit_type_serializes_standard_type():
+    """Explicit StandardType values should serialize to schema-valid strings."""
+    chart = (
+        alt.Chart()
+        .mark_rule()
+        .encode(
+            x=alt.datum(alt.expr.domain("x")[0], type="quantitative"),
+            y=alt.datum(alt.expr.domain("x")[0], type="quantitative"),
+        )
+    )
+    spec = chart.to_dict()
+    assert spec["encoding"]["x"]["type"] == "quantitative"
+    assert spec["encoding"]["y"]["type"] == "quantitative"
+
+
+def test_inline_calc_does_not_rewrite_datum_expression_channels():
+    """datum=ExprRef channels should stay datum-based (not auto-calc field rewrites)."""
+    chart = (
+        alt.Chart()
+        .mark_rule()
+        .encode(
+            x=alt.datum(alt.expr.domain("x")[0], type="quantitative"),
+            y=alt.datum(alt.expr.domain("x")[0], type="quantitative"),
+            x2=alt.datum(alt.expr.domain("x")[1]),
+            y2=alt.datum(alt.expr.domain("x")[1]),
+        )
+    )
+    spec = chart.to_dict()
+
+    assert spec["encoding"]["x"] == {
+        "datum": {"expr": "domain('x',null)[0]"},
+        "type": "quantitative",
+    }
+    assert spec["encoding"]["y"] == {
+        "datum": {"expr": "domain('x',null)[0]"},
+        "type": "quantitative",
+    }
+    assert spec["encoding"]["x2"] == {"datum": {"expr": "domain('x',null)[1]"}}
+    assert spec["encoding"]["y2"] == {"datum": {"expr": "domain('x',null)[1]"}}
+
+
+@pytest.mark.parametrize(
+    ("datum", "expected"),
+    [
+        (lambda param: param, "threshold"),
+        (lambda param: param + 1, "(threshold + 1)"),
+    ],
+)
+def test_datum_parameter_expressions_compile(datum, expected):
+    param = alt.param(name="threshold", value=3)
+    chart = (
+        alt.Chart()
+        .mark_rule()
+        .encode(y=alt.datum(datum(param), type="quantitative"))
+        .add_params(param)
+    )
+
+    assert chart.to_dict()["encoding"]["y"] == {
+        "datum": {"expr": expected},
+        "type": "quantitative",
+    }
+    chart.to_dict(format="vega")
