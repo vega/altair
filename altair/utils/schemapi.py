@@ -153,7 +153,7 @@ def validate_jsonschema(
         return None
 
 
-def _is_finite_number(checker: Any, instance: Any) -> bool:  # noqa: ARG001
+def _is_finite_number(checker: Any, instance: Any) -> bool:
     # NaN and the infinities are not valid JSON numbers, but jsonschema
     # accepts them as "number" and its minimum/maximum comparisons are
     # always False for NaN, so e.g. opacity=nan would pass validation
