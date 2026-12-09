@@ -687,6 +687,10 @@ calculated field for rows where ``a`` is greater than 1 and gray for the remaini
     )
 
 
+In a layered chart, a shared inline encoding is calculated in each layer that
+uses it, after that layer's explicit transforms.
+
+
 .. toctree::
    :hidden:
 

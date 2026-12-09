@@ -2073,6 +2073,62 @@ def _top_schema_base(  # noqa: ANN202
         raise TypeError(msg)
 
 
+_CalcTransforms: TypeAlias = dict[str, dict[str, str]]
+
+
+def _encoded_fields(definition: Any, /) -> Iterator[str]:
+    """Find field references in a serialized channel, including lists and conditions."""
+    if isinstance(definition, list):
+        for item in definition:
+            yield from _encoded_fields(item)
+    elif isinstance(definition, dict):
+        if isinstance(field := definition.get("field"), str):
+            yield field
+        if "condition" in definition:
+            yield from _encoded_fields(definition["condition"])
+
+
+def _apply_layer_calc_transforms(
+    spec: dict[str, Any],
+    pending: dict[int, _CalcTransforms],
+    inherited: dict[str, _CalcTransforms] | None = None,
+) -> None:
+    encoding = spec.get("encoding", {})
+    # A channel defined here overrides its inherited definition, even when the
+    # new definition does not need a calculation.
+    active = {
+        channel: transforms
+        for channel, transforms in (inherited or {}).items()
+        if channel not in encoding
+    }
+    local = pending.get(id(spec), {})
+
+    if "layer" in spec:
+        if local:
+            for channel, definition in encoding.items():
+                if transforms := {
+                    field: local[field]
+                    for field in _encoded_fields(definition)
+                    if field in local
+                }:
+                    active[channel] = transforms
+        for child in spec["layer"]:
+            _apply_layer_calc_transforms(child, pending, active)
+    else:
+        transforms = {
+            field: transform
+            for channel_transforms in active.values()
+            for field, transform in channel_transforms.items()
+        }
+        transforms.update(local)
+        if transforms:
+            # Run after the unit's explicit transforms. Copy each transform so
+            # editing one serialized layer won't change its siblings.
+            spec.setdefault("transform", []).extend(
+                transform.copy() for transform in transforms.values()
+            )
+
+
 class TopLevelMixin(mixins.ConfigMethodMixin):
     """Mixin for top-level chart objects such as Chart, LayeredChart, etc."""
 
@@ -2148,7 +2204,17 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
         # remaining to_dict calls are not at top level
         context["top_level"] = False
-        auto_calc_transforms: dict[str, dict] = {}
+        auto_calc_transforms: _CalcTransforms = {}
+
+        # A shared layer encoding applies in its descendant units' data scopes.
+        # Collect calculations by serialized spec identity and place them once
+        # the outermost layer's encoding and all child overrides are available.
+        layer_calcs: dict[int, _CalcTransforms] | None = context.get(
+            "layer_calc_transforms"
+        )
+        finalize_layer_calcs = layer_calcs is None and isinstance(self, LayerChart)
+        if finalize_layer_calcs:
+            layer_calcs = context["layer_calc_transforms"] = {}
 
         vegalite_spec: Any = _top_schema_base(super(TopLevelMixin, copy)).to_dict(
             validate=validate,
@@ -2160,7 +2226,12 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             ),
         )
 
-        if auto_calc_transforms:
+        if layer_calcs is not None:
+            if auto_calc_transforms:
+                layer_calcs[id(vegalite_spec)] = auto_calc_transforms
+            if finalize_layer_calcs and layer_calcs:
+                _apply_layer_calc_transforms(vegalite_spec, layer_calcs)
+        elif auto_calc_transforms:
             vegalite_spec.setdefault("transform", [])
             vegalite_spec["transform"].extend(auto_calc_transforms.values())
 

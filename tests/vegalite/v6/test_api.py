@@ -2336,6 +2336,107 @@ def test_inline_calc_transform_uses_child_data_scope():
     assert len(formulas) == 2
 
 
+@skip_requires_vl_convert
+def test_inline_calc_shared_encoding_uses_child_data():
+    left = alt.Chart({"values": [{"a": 1}, {"a": 2}]}).mark_point()
+    right = alt.Chart({"values": [{"a": 10}]}).mark_square()
+    x = alt.X(alt.datum.a * 2)
+
+    layered = alt.layer(left, right)
+    assert isinstance(layered, alt.LayerChart)
+    chart = layered.encode(x=x)
+    expected = alt.layer(left.encode(x=x), right.encode(x=x))
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert "transform" not in spec
+    for layer in spec["layer"]:
+        assert layer["transform"] == [{"calculate": "(datum.a * 2)", "as": field}]
+
+    assert chart.to_dict(format="vega") == expected.to_dict(format="vega")
+
+
+@skip_requires_vl_convert
+def test_inline_calc_shared_encoding_runs_after_layer_transforms():
+    base = alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+    left = base.mark_point().transform_calculate(local="datum.shared + 1")
+    right = base.mark_square().transform_calculate(local="datum.shared + 10")
+    x = alt.X(alt.datum.local * 2)
+    chart = (
+        alt.LayerChart(layer=[left, right])
+        .transform_calculate(shared="datum.a")
+        .encode(x=x)
+    )
+    expected = alt.layer(left.encode(x=x), right.encode(x=x)).transform_calculate(
+        shared="datum.a"
+    )
+
+    spec = chart.to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert spec["transform"] == [{"calculate": "datum.a", "as": "shared"}]
+    for layer, explicit in zip(spec["layer"], [left, right], strict=True):
+        assert layer["transform"] == [
+            explicit.transform[0].to_dict(),
+            {"calculate": "(datum.local * 2)", "as": field},
+        ]
+
+    assert chart.to_dict(format="vega") == expected.to_dict(format="vega")
+
+
+def test_inline_calc_shared_encoding_respects_nested_overrides_and_deduplicates():
+    base = alt.Chart({"values": [{"a": 1}]}).mark_point()
+    outer_expr = alt.datum.a * 2
+    inner_expr = alt.datum.a * 3
+    inner_override = alt.LayerChart(layer=[base, base]).encode(x=alt.X(inner_expr))
+    partial_override = alt.LayerChart(
+        layer=[base.encode(x="a:Q"), base.encode(size=alt.Size(outer_expr))]
+    )
+    chart = alt.LayerChart(layer=[inner_override, partial_override]).encode(
+        x=alt.X(outer_expr)
+    )
+
+    spec = chart.to_dict()
+    inner, partial = spec["layer"]
+    assert all("transform" not in parent for parent in (spec, inner, partial))
+    inner_field = inner["encoding"]["x"]["field"]
+    assert [layer["transform"] for layer in inner["layer"]] == [
+        [{"calculate": repr(inner_expr), "as": inner_field}],
+        [{"calculate": repr(inner_expr), "as": inner_field}],
+    ]
+    overridden, inheriting = partial["layer"]
+    assert "transform" not in overridden
+    outer_field = spec["encoding"]["x"]["field"]
+    assert inheriting["encoding"]["size"]["field"] == outer_field
+    assert inheriting["transform"] == [
+        {"calculate": repr(outer_expr), "as": outer_field}
+    ]
+
+
+def test_inline_calc_shared_conditional_and_list_encodings():
+    base = alt.Chart({"values": [{"a": 1, "b": "label"}]}).mark_point()
+    calculated_color = alt.datum.a * 2
+    calculated_tooltip = alt.datum.a * 3
+    color = (
+        alt.when(alt.datum.a > 0)
+        .then(alt.Color(calculated_color))
+        .otherwise(alt.value("gray"))
+    )
+    chart = alt.LayerChart(layer=[base, base.encode(color=alt.value("red"))]).encode(
+        color=color, tooltip=[alt.Tooltip(calculated_tooltip), "b:N"]
+    )
+
+    spec = chart.to_dict()
+    assert "transform" not in spec
+    color_field = spec["encoding"]["color"]["condition"]["field"]
+    tooltip_field = spec["encoding"]["tooltip"][0]["field"]
+    tooltip_calc = {"calculate": repr(calculated_tooltip), "as": tooltip_field}
+    assert spec["layer"][0]["transform"] == [
+        {"calculate": repr(calculated_color), "as": color_field},
+        tooltip_calc,
+    ]
+    assert spec["layer"][1]["transform"] == [tooltip_calc]
+
+
 def test_inline_calc_explicit_type_overrides_inferred():
     """An explicit type on the channel overrides type inference."""
     expr = alt.datum.x + alt.datum.y  # would infer "quantitative"
