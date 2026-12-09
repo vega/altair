@@ -2468,12 +2468,43 @@ def test_inline_calc_no_type_when_uninferrable():
         (alt.expr.year(alt.datum.date), "quantitative"),
         (alt.expr("year(datum.date) + 1"), None),
         (alt.expr("random()"), "quantitative"),
+        (alt.expr("length(')')"), "quantitative"),
+        (alt.expr(r"""abs(length("a\"("))"""), "quantitative"),
+        (alt.expr("length(replace(datum.s, /a/, ''))"), None),
     ],
 )
 def test_inline_calc_type_inference_is_conservative(expression, expected_type):
     encoding = alt.Chart().mark_point().encode(x=expression).to_dict()["encoding"]["x"]
 
     assert encoding.get("type") == expected_type
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize(
+    "expression",
+    [
+        alt.expr.peek(alt.datum.items),
+        alt.expr("peek(datum.items)"),
+        alt.expr("length('(') + toString(')')"),
+    ],
+)
+def test_inline_calc_does_not_drop_string_results(expression):
+    import vl_convert as vlc
+
+    chart = (
+        alt.Chart(alt.InlineData(values=[{"items": ["A", "B"]}, {"items": ["C", "D"]}]))
+        .mark_point()
+        .encode(x=expression)
+    )
+    assert "type" not in chart.to_dict()["encoding"]["x"]
+
+    vega = chart.to_dict(format="vega")
+    assert vega["scales"][0]["type"] == "point"
+    scene = vlc.vega_to_scenegraph(vega)["scenegraph"]
+    marks = next(
+        mark for mark in scene["items"][0]["items"] if mark.get("role") == "mark"
+    )
+    assert len(marks["items"]) == 2
 
 
 def test_inline_calc_exprref_string_syntax():

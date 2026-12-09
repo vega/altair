@@ -690,6 +690,10 @@ calculated field for rows where ``a`` is greater than 1 and gray for the remaini
 In a layered chart, a shared inline encoding is calculated in each layer that
 uses it, after that layer's explicit transforms.
 
+When the result type depends on the data, as with ``alt.expr.peek()``, Altair
+leaves the type unspecified. Use ``.type()`` to choose a type rather than
+relying on Vega-Lite's default.
+
 
 .. toctree::
    :hidden:

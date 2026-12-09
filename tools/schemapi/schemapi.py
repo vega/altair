@@ -6,6 +6,7 @@ import datetime as dt
 import inspect
 import json
 import operator
+import re
 import sys
 import textwrap
 import zoneinfo
@@ -518,6 +519,33 @@ def _from_date_datetime(obj: dt.date | dt.datetime, /) -> dict[str, Any]:
     return result
 
 
+def _standalone_expr_call_name(expr: str) -> str | None:
+    """Recognize a single function call without parsing arbitrary Vega expressions."""
+    name, opening, rest = expr.strip().partition("(")
+    name = name.rstrip()
+    if not opening or not name.isidentifier():
+        return None
+
+    # Match quoted strings as whole tokens so their parentheses do not count.
+    # A slash may start a regular expression or comment; don't guess in that case.
+    tokens = re.finditer(
+        r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|[()'"/`]""", rest, re.DOTALL
+    )
+    depth = 1
+    for token in tokens:
+        text = token[0]
+        if text == "(":
+            depth += 1
+        elif text == ")":
+            depth -= 1
+            if depth == 0:
+                return name if token.end() == len(rest) else None
+        elif len(text) == 1:
+            # Unsupported syntax (slash/backtick) or an unterminated string.
+            return None
+    return None
+
+
 def _infer_expr_type(expr: Any) -> str | None:  # noqa: C901
     """
     Infer the Vega-Lite encoding type for a Python expression object.
@@ -607,7 +635,6 @@ def _infer_expr_type(expr: Any) -> str | None:  # noqa: C901
             "lastindexof",
             "random",
             "timezoneoffset",
-            "peek",
             "year",
             "month",
             "day",
@@ -689,23 +716,11 @@ def _infer_expr_type(expr: Any) -> str | None:  # noqa: C901
     # `alt.expr("...")` returns an ExprRef rather than an Expression.
     # We support lightweight type inference for the common function-call form.
     expr_string = getattr(expr, "expr", None)
-    if isinstance(expr_string, str):
-        stripped = expr_string.strip()
-        open_paren = stripped.find("(")
-        if open_paren > 0:
-            fn_name = stripped[:open_paren].strip()
-            depth = 0
-            closes_at_end = False
-            for index, char in enumerate(stripped[open_paren:], start=open_paren):
-                if char == "(":
-                    depth += 1
-                elif char == ")":
-                    depth -= 1
-                    if depth == 0:
-                        closes_at_end = index == len(stripped) - 1
-                        break
-            if fn_name.isidentifier() and closes_at_end:
-                return _infer_function_name_type(fn_name)
+    if (
+        isinstance(expr_string, str)
+        and (name := _standalone_expr_call_name(expr_string)) is not None
+    ):
+        return _infer_function_name_type(name)
 
     return None
 
