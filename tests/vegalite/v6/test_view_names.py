@@ -179,6 +179,25 @@ def test_name_collision_warning_points_to_caller(base, compose):
     }
 
 
+def test_recomposed_name_collision_warns_once_with_original_name(base):
+    brush = alt.selection_point(name="brush", fields=["x"])
+    unit = base.properties(name="dup")
+    with pytest.warns(UserWarning, match="Chart name 'dup'"):
+        row = alt.hconcat(unit.add_params(brush), unit)
+
+    with pytest.warns(
+        UserWarning, match="name collisions in the combined chart"
+    ) as caught:
+        spec = alt.vconcat(row, row).to_dict()
+
+    assert len(caught) == 1
+    assert str(caught[0].message).startswith(
+        "Some subcharts originally named 'dup' were assigned new names ['dup_2', 'dup_3']"
+    )
+    assert _names(spec) == ["dup_0", "dup_1", "dup_2", "dup_3"]
+    assert spec["params"][0]["views"] == ["dup_0", "dup_2"]
+
+
 @pytest.mark.parametrize("kind", ["unit", "layer", "facet"])
 def test_nested_names_keep_independent_selection_scopes(base, kind):
     first = alt.selection_point(name="first", fields=["x"])

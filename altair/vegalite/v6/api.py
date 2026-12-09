@@ -5432,7 +5432,7 @@ def _allocate_view_names(  # noqa: C901
     )
     preserved = {key for key, n in counts.items() if n == 1 or explicit[key] == 1}
     used = set(preserved)
-    renamed: dict[str, list[str]] = {}
+    renamed: dict[str, list[tuple[str, str]]] = {}
     for (chart, position, old, base, generated), key in zip(entries, keys, strict=True):
         if key in preserved and (not generated or counts[key] == 1):
             continue
@@ -5443,12 +5443,20 @@ def _allocate_view_names(  # noqa: C901
         used.add(key)
         _set_view_name(chart, name, base, generated)
         if not generated and name != old:
-            renamed.setdefault(old, []).append(name)
+            renamed.setdefault(base, []).append((old, name))
 
-    for old, names in renamed.items():
+    for original, changes in renamed.items():
+        names = [name for _, name in changes]
+        if any(old != original for old, _ in changes):
+            message = (
+                f"Some subcharts originally named {original!r} "
+                f"were assigned new names {names!r}"
+            )
+        else:
+            message = f"Chart name {original!r} was automatically renamed to {names!r}"
         _warn_view_name_collision(
-            f"Chart name {old!r} was automatically renamed to {names!r} to avoid "
-            "view name collisions in the composed chart. To avoid automatic renaming, "
+            f"{message} to avoid name collisions in the combined chart. "
+            "To avoid automatic renaming, "
             "use names that remain distinct after Vega-Lite normalizes them."
         )
 
