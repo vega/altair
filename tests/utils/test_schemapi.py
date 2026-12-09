@@ -286,12 +286,12 @@ def test_simple_type():
 
 
 def test_simple_array():
+    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore
     assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
-    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore[reportArgumentType]
 
 
 def test_definition_union():
-    obj = DefinitionUnion.from_dict("A")  # pyright: ignore[reportArgumentType]
+    obj = DefinitionUnion.from_dict("A")  # pyright: ignore
     assert isinstance(obj, Bar)
     assert obj.to_dict() == "A"
 
@@ -392,6 +392,30 @@ def test_copy_module(dct):
     assert myschema.to_dict() == dct
 
 
+@pytest.mark.parametrize("deep", [True, False, ["a"]])
+def test_copy_preserves_nonserialized_metadata(dct, deep):
+    myschema = MySchema.from_dict(dct)
+    myschema._metadata["origins"] = frozenset({"original"})
+
+    cloned = myschema.copy(deep=deep)
+    assert cloned._metadata == myschema._metadata
+    assert cloned.to_dict() == dct
+    assert cloned == myschema
+
+    cloned._metadata["origins"] |= {"another"}
+    assert myschema._metadata["origins"] == frozenset({"original"})
+
+
+def test_deep_copy_preserves_nested_metadata(dct):
+    myschema = MySchema.from_dict(dct)
+    myschema._metadata["nested"] = {"values": [1]}
+    cloned = myschema.copy()
+
+    cloned._metadata["nested"]["values"].append(2)
+    assert myschema._metadata["nested"]["values"] == [1]
+    assert cloned.to_dict() == dct
+
+
 def test_attribute_error():
     m = MySchema()
     invalid_attr = "invalid_attribute"
@@ -479,7 +503,7 @@ def chart_error_example__hconcat():
         alt.Chart(source)
         .mark_text()
         .encode(
-            alt.Text("Horsepower:N", title={"text": "Horsepower", "align": "right"})  # pyright: ignore[reportArgumentType]
+            alt.Text("Horsepower:N", title={"text": "Horsepower", "align": "right"})  # pyright: ignore
         )
     )
 
@@ -494,7 +518,7 @@ def chart_error_example__invalid_y_option_value_unknown_x_option():
         .mark_bar()
         .encode(
             x=alt.X("variety", unknown=2),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
         )
     )
 
@@ -506,7 +530,7 @@ def chart_error_example__invalid_y_option_value():
         .mark_bar()
         .encode(
             x=alt.X("variety"),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
         )
     )
 
@@ -520,7 +544,7 @@ def chart_error_example__invalid_y_option_value_with_condition():
         .mark_bar()
         .encode(
             x="variety",
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
             opacity=alt.condition("datum.yield > 0", alt.value(1), alt.value(0.2)),
         )
     )
@@ -528,7 +552,7 @@ def chart_error_example__invalid_y_option_value_with_condition():
 
 def chart_error_example__invalid_timeunit_value():
     # Error: Invalid value for Angle.timeUnit
-    return alt.Chart().encode(alt.Angle().timeUnit("invalid_value"))  # pyright: ignore[reportArgumentType]
+    return alt.Chart().encode(alt.Angle().timeUnit("invalid_value"))  # pyright: ignore
 
 
 def chart_error_example__invalid_sort_value():
@@ -541,13 +565,13 @@ def chart_error_example__invalid_bandposition_value():
     return (
         alt.Chart(data.cars())
         .mark_text(align="right")
-        .encode(alt.Text("Horsepower:N", bandPosition="4"))  # pyright: ignore[reportArgumentType]
+        .encode(alt.Text("Horsepower:N", bandPosition="4"))  # pyright: ignore
     )
 
 
 def chart_error_example__invalid_type():
     # Error: Invalid value for type
-    return alt.Chart().encode(alt.X(type="unknown"))  # pyright: ignore[reportArgumentType]
+    return alt.Chart().encode(alt.X(type="unknown"))  # pyright: ignore
 
 
 def chart_error_example__additional_datum_argument():
@@ -676,7 +700,7 @@ def chart_error_example__two_errors_with_one_in_nested_layered_chart():
 
     blue_bars = (
         alt.Chart(source)
-        .encode(alt.X("Day:O").scale(invalidOption=10), alt.Y("Value:Q"))  # pyright: ignore[reportCallIssue]
+        .encode(alt.X("Day:O").scale(invalidOption=10), alt.Y("Value:Q"))  # pyright: ignore  # ty: ignore
         .mark_bar()
     )
     red_bars = (
@@ -716,7 +740,7 @@ def chart_error_example__four_errors_hide_fourth():
         .mark_bar()
         .encode(
             x=alt.X("variety", unknown=2),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
             color=alt.Color("variety", another_unknown=2),
             opacity=alt.Opacity("variety", fourth_error=1),
         )
@@ -1234,13 +1258,13 @@ def test_to_dict_iterables(
 def test_to_dict_range(tp) -> None:
     expected = [0, 1, 2, 3, 4]
     x_dict = alt.X("x:O", sort=tp(0, 5)).to_dict()
-    actual = x_dict["sort"]  # type: ignore
+    actual = x_dict["sort"]  # type: ignore[call-overload]
     assert actual == expected
 
 
 @pytest.fixture
 def stocks() -> alt.Chart:
-    source = "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/sp500.csv"
+    source = "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/sp500.csv"
     return alt.Chart(source).mark_area().encode(x="date:T", y="price:Q")
 
 

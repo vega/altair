@@ -84,11 +84,16 @@ dev = [
     "mistune",
     "mypy",
     "pandas-stubs>=3.0.3.260530",
+    "scipy",
+    "scipy-stubs",
     "ty",
     "types-jsonschema",
     "types-setuptools",
     "geopandas>=0.14.3",
+    "types-geopandas",
+    "types-pyyaml",
     "polars>=0.20.3",
+    "polars-st>=0.1.0a27",
     "taskipy>=1.14.1",
 ]
 doc = [
@@ -96,27 +101,20 @@ doc = [
     "docutils",
     "sphinxext_altair",
     "jinja2",
+    "lzstring>=1.0.4",
     "numpydoc",
     "pillow",
     "pydata-sphinx-theme>=0.14.1",
     "myst-parser",
     "sphinx_copybutton",
     "sphinx-design",
-    "scipy",
-    "scipy-stubs",
     "sphinx-autobuild",
-]
-
-[dependency-groups]
-geospatial = [
-    "geopandas>=0.14.3",
-    "polars-st>=0.1.0a27",
 ]
 
 [tool.altair.vega]
 # Minimum/exact versions, for projects under the `vega` organization
-vega-datasets = "v3.2.1" # https://github.com/vega/vega-datasets
-vega-embed    = "v7.0.2"     # https://github.com/vega/vega-embed
+vega-datasets = "v3.3.1" # https://github.com/vega/vega-datasets
+vega-embed    = "v7.0.2" # https://github.com/vega/vega-embed
 vega-lite     = "v6.4.1" # https://github.com/vega/vega-lite
 
 [tool.hatch]
@@ -146,14 +144,7 @@ features = ["all", "dev", "doc"]
 matrix   = [{ python = ["3.11", "3.12", "3.13", "3.14"] }]
 
 [tool.ruff]
-extend-exclude = [
-    ".git",
-    "__pycache__",
-    "build",
-    "tests/examples_arguments_syntax",
-    "tests/examples_methods_syntax",
-    "README.md",
-]
+extend-exclude = ["examples", "README.md"]
 indent-width = 4
 line-length = 88
 target-version = "py311"
@@ -285,7 +276,7 @@ lint       = "ruff check"
 format     = "ruff format --diff --check"
 ruff-check = "task lint && task format"
 ruff-fix   = "task lint && ruff format"
-type-check = "mypy altair tests tools && ty check"
+type-check = "mypy altair examples tests tools && ty check"
 
 pytest-serial = "pytest -m \"no_xdist\" --numprocesses=1"
 pytest        = "pytest && task pytest-serial"
@@ -311,13 +302,8 @@ build   = "task clean && uv build"
 publish = "task build && uv publish"
 
 [tool.pytest.ini_options]
-# Pytest does not need to search these folders for test functions.
-# They contain examples which are being executed by the
-# test_examples tests.
-norecursedirs = [
-    "tests/examples_arguments_syntax",
-    "tests/examples_methods_syntax"
-]
+# Pytest does not need to search the "examples" folder for test functions.
+# It contains scripts that are executed by "tests/test_examples.py".
 testpaths = ["tests","altair","tools"]
 addopts = [
     "--numprocesses=logical",
@@ -340,27 +326,7 @@ warn_unused_ignores = true
 pretty = true
 
 [[tool.mypy.overrides]]
-module = [
-    "pyarrow.*",
-    "yaml.*",
-    "pandas.lib.*",
-    "geopandas.*",
-    "nbformat.*",
-    "ipykernel.*",
-    "ibis.*",
-    "vegafusion.*",
-    "scipy.*",
-    "polars_st.*",
-    "duckdb.*",
-]
-ignore_missing_imports = true
-disable_error_code = ["import-untyped"]
-
-[[tool.mypy.overrides]]
-module = [
-    "tests/examples_arguments_syntax.*",
-    "tests/examples_methods_syntax.*",
-]
+module = ["examples.*"]
 disable_error_code = ["annotation-unchecked"]
 
 [tool.pyright]
@@ -371,24 +337,34 @@ reportTypedDictNotRequiredAccess = "none"
 reportIncompatibleMethodOverride = "none"
 reportUnusedExpression = "none"
 reportUnsupportedDunderAll = "none"
-include = ["altair", "doc", "tests", "tools", "sphinxext"]
+include = ["altair", "doc", "examples", "tests", "tools", "sphinxext"]
 ignore = [
-    "./altair/vegalite/v6/schema/channels.py",  # 716 warns
+    "./altair/vegalite/v6/schema/channels.py",  # 734 warns
     "./altair/jupyter/",                        # Mostly untyped
     "./tests/test_jupyter_chart.py",            # Based on untyped module
 ]
 
 [tool.ty]
-src.include = [
-    "altair",
-    "tools",
-]
+src.include = ["altair", "examples", "tests", "tools"]
 src.exclude = [
-    "altair/datasets",
-    "altair/jupyter",
-    "altair/utils",
+    "altair/datasets/_read*.py",  # to fix
+    "altair/utils/core.py",  # to fix
+    "altair/jupyter/jupyter_chart.py",  # match pyright
+    "tests/test_jupyter_chart.py",  # match pyright
 ]
 
-[tool.ty.rules]
-invalid-method-override = "ignore"  # 46 errors, mostly in channels.py
-invalid-overload = "ignore"  # 727 errors, all in channels.py
+[[tool.ty.overrides]]
+# Match mypy suppressions (no-overload-impl, empty-body, misc)
+include = ["altair/vegalite/v6/schema/channels.py"]
+rules.incompatible-method-override = "ignore"
+rules.missing-overload-implementation = "ignore"
+rules.single-overload = "ignore"
+
+[[tool.ty.overrides]]
+# Override some rules due to known issues:
+# - https://github.com/astral-sh/ty/issues/2520
+# - https://github.com/vega/altair/issues/4254
+include = ["examples", "tests"]
+rules.invalid-argument-type = "ignore"  # ty-2520, altair-4254
+rules.missing-attribute = "ignore"  # ty-2520
+rules.unsupported-operator = "ignore"  # ty-2520
