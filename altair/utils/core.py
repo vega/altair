@@ -471,12 +471,21 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
                 "UInt64",
                 "Float32",
                 "Float64",
+                "halffloat[pyarrow]",
+                "float[pyarrow]",
+                "double[pyarrow]",
             }
         ):  # nullable integer datatypes (since 24.0) and nullable float datatypes (since 1.2.0)
             # https://pandas.pydata.org/pandas-docs/version/0.25/whatsnew/v0.24.0.html#optional-integer-na-support
             col = df[col_name].astype(object)
             bad_values = col.isnull()
-            if dtype_name in {"Float32", "Float64"}:
+            if dtype_name in {
+                "Float32",
+                "Float64",
+                "halffloat[pyarrow]",
+                "float[pyarrow]",
+                "double[pyarrow]",
+            }:
                 # Also convert inf values to null, as in the numpy float branch below
                 bad_values |= ~np.isfinite(
                     df[col_name].to_numpy(dtype="float64", na_value=np.nan)
@@ -493,9 +502,24 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             df[col_name] = col.astype(object).where(~bad_values, None)
         elif dtype == object:  # noqa: E721
             # Convert numpy arrays saved as objects to lists
-            # Arrays are not JSON serializable
-            col = df[col_name].astype(object).apply(to_list_if_array)
-            df[col_name] = col.where(col.notnull(), None)
+            # Arrays are not JSON serializable. Also convert missing and
+            # non-finite float values to None, as NaN/inf are not valid JSON.
+            # Build the column explicitly as object dtype: ``Series.apply``
+            # may infer a string dtype for mixed columns, which would turn
+            # the None values back into NaN.
+            def clean_object_value(val: Any) -> Any:
+                val = to_list_if_array(val)
+                if val is None or val is pd.NA or val is pd.NaT:
+                    return None
+                if isinstance(val, (float, np.floating)) and not np.isfinite(val):
+                    return None
+                return val
+
+            df[col_name] = pd.Series(
+                [clean_object_value(val) for val in df[col_name]],
+                index=df.index,
+                dtype=object,
+            )
     return df
 
 
