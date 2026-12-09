@@ -8,10 +8,20 @@ import json
 import operator
 import sys
 import typing as t
+import uuid
 import warnings
 from collections.abc import Mapping, Sequence
 from copy import deepcopy as _deepcopy
-from typing import TYPE_CHECKING, Any, Literal, TypeAlias, TypeVar, Union, overload
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    ClassVar,
+    Literal,
+    TypeAlias,
+    TypeVar,
+    Union,
+    overload,
+)
 
 import jsonschema
 import narwhals.stable.v1 as nw
@@ -46,11 +56,7 @@ else:
 if sys.version_info >= (3, 12):
     from typing import Protocol, TypeAliasType, runtime_checkable
 else:
-    from typing_extensions import (  # noqa: F401
-        Protocol,
-        TypeAliasType,
-        runtime_checkable,
-    )
+    from typing_extensions import Protocol, TypeAliasType, runtime_checkable  # noqa: F401
 from typing import LiteralString
 
 if TYPE_CHECKING:
@@ -329,7 +335,7 @@ class FacetMapping(core.FacetMapping):
         A field definition for the vertical facet of trellis plots.
     """
 
-    _class_is_valid_at_instantiation = False
+    _class_is_valid_at_instantiation: ClassVar[bool] = False
 
     def __init__(
         self,
@@ -367,6 +373,7 @@ class Parameter(_expr_core.OperatorMixin):
     """A Parameter object."""
 
     _schema: t.ClassVar[_TypeMap[Literal["object"]]] = {"type": "object"}
+    param: VariableParameter | TopLevelSelectionParameter | SelectionParameter
 
     def _compute_hash(self) -> str:
         """
@@ -420,7 +427,13 @@ class Parameter(_expr_core.OperatorMixin):
     ) -> None:
         # Set attributes first
         self.empty = empty
-        self.param = param
+        if utils.is_undefined(param):
+            if param_type == "selection":
+                msg = "'param' must be provided when 'param_type' is 'selection'."
+                raise ValueError(msg)
+            self.param = core.VariableParameter(name=name or "")
+        else:
+            self.param = param
         self.param_type = param_type
 
         # Generate name after attributes are set
@@ -433,8 +446,11 @@ class Parameter(_expr_core.OperatorMixin):
         self.name = name
 
         # Update the underlying param object's name to match
-        if self.param is not None and not utils.is_undefined(self.param):
-            self.param.name = self.name
+        self.param.name = self.name
+        if param_type == "selection":
+            self.param._metadata.setdefault(
+                "selection_origins", frozenset({uuid.uuid4()})
+            )
 
     @utils.deprecated(
         version="5.0.0",
@@ -555,7 +571,7 @@ class SelectionExpression(_expr_core.OperatorMixin):
 
 def check_fields_and_encodings(parameter: Parameter, field_name: str) -> bool:
     param = parameter.param
-    if utils.is_undefined(param) or isinstance(param, core.VariableParameter):
+    if isinstance(param, core.VariableParameter):
         return False
     for prop in ["fields", "encodings"]:
         try:
@@ -718,7 +734,7 @@ def _condition_to_selection(
         if isinstance(if_false, str):
             if_false = utils.parse_shorthand(if_false)
             if_false.update(kwargs)
-        selection = _Conditional(condition=cond_mutable, **if_false)  # type: ignore
+        selection = _Conditional(condition=cond_mutable, **if_false)  # type: ignore[typeddict-item]
     else:
         raise TypeError(if_false)
     return selection
@@ -945,13 +961,13 @@ def _parse_otherwise(
     selection: SchemaBase | _Conditional[Any]
     if isinstance(statement, SchemaBase):
         selection = statement.copy()
-        conditions.update(**kwds)  # type: ignore
+        conditions.update(**kwds)  # type: ignore[call-arg]
         selection.condition = conditions["condition"]
     else:
         if not isinstance(statement, Mapping):
             statement = _parse_literal(statement)
         selection = conditions
-        selection.update(**statement, **kwds)  # type: ignore
+        selection.update(**statement, **kwds)  # type: ignore[call-arg]
     return selection
 
 
@@ -1525,23 +1541,13 @@ def param(
     # Set the final name on both Parameter and underlying param object
     if name is not None:
         parameter.name = str(name)
-        if parameter.param is not Undefined:
-            param_obj = t.cast(
-                "VariableParameter | TopLevelSelectionParameter | SelectionParameter",
-                parameter.param,
-            )
-            param_obj.name = str(name)
+        parameter.param.name = str(name)
     else:
         # Compute hash-based name
         hash_name = parameter._get_param_hash_name()
         parameter.name = hash_name
         parameter._name_is_hashed = True
-        if parameter.param is not Undefined:
-            param_obj = t.cast(
-                "VariableParameter | TopLevelSelectionParameter | SelectionParameter",
-                parameter.param,
-            )
-            param_obj.name = hash_name
+        parameter.param.name = hash_name
 
     return parameter
 
@@ -2166,7 +2172,7 @@ def _apply_layer_calc_transforms(
 class TopLevelMixin(mixins.ConfigMethodMixin):
     """Mixin for top-level chart objects such as Chart, LayeredChart, etc."""
 
-    _class_is_valid_at_instantiation: bool = False
+    _class_is_valid_at_instantiation: ClassVar[bool] = False
     data: Any
 
     def to_dict(  # noqa: C901
@@ -3409,7 +3415,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             structure, ideally with the same length.
             If the lengths of parallel arrays do not match,
             the longest array will be used with ``null`` values added for missing entries.
-        as : List(string)
+        as_ : List(string)
             The output field names for extracted array values.
             **Default value:** The field name of the corresponding array field
 
@@ -3438,7 +3444,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         ----------
         fold : List(string)
             An array of data fields indicating the properties to fold.
-        as : [string, string]
+        as_ : [string, string]
             The output field names for the key and value properties produced by the fold
             transform. Default: ``["key", "value"]``
 
@@ -3613,7 +3619,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         ----------
         quantile : str
             The data field for which to perform quantile estimation.
-        as : [str, str]
+        as_ : [str, str]
             The output field names for the probability and quantile values.
         groupby : List(str)
             The data fields to group by. If not specified, a single group containing all data
@@ -3961,7 +3967,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     # Display-related methods
 
-    def _repr_mimebundle_(self, *args: Any, **kwds: Any) -> MimeBundleType | None:  # type:ignore
+    def _repr_mimebundle_(self, *args: Any, **kwds: Any) -> MimeBundleType | None:  # type:ignore[return]
         """Return a MIME bundle for display in Jupyter frontends."""
         # Catch errors explicitly to get around issues in Jupyter frontend
         # see https://github.com/ipython/ipython/issues/11038
@@ -4276,9 +4282,7 @@ class Chart(
         return self._compute_hash()
 
     @classmethod
-    def from_dict(
-        cls: type[_TSchemaBase], dct: dict[str, Any], validate: bool = True
-    ) -> _TSchemaBase:
+    def from_dict(cls: type[Self], dct: dict[str, Any], validate: bool = True) -> Self:
         """
         Construct a ``Chart`` from a dictionary representation.
 
@@ -4295,14 +4299,14 @@ class Chart(
             If ``validate`` and ``dct`` does not conform to the schema
         """
         for tp in TopLevelMixin.__subclasses__():
-            _tp: Any = super() if tp is Chart else tp  # ty: ignore[invalid-super-argument]
+            _tp: Any = super() if tp is Chart else tp
             try:
                 return _tp.from_dict(dct, validate=validate)
             except jsonschema.ValidationError:
                 pass
 
         # As a last resort, try using the Root vegalite object
-        return t.cast("_TSchemaBase", core.Root.from_dict(dct, validate))
+        return t.cast("Self", core.Root.from_dict(dct, validate))
 
     def to_dict(
         self,
@@ -4387,18 +4391,34 @@ class Chart(
             copy.params = []
 
         # Track existing parameter names
-        existing_names = {param.name for param in copy.params}
+        existing_names = {param.name: i for i, param in enumerate(copy.params)}
+        known_groups = _selection_origin_groups(
+            [*copy.params, *(param.param for param in params)]
+        )
 
         for param in params:
             if param.name in existing_names:
                 if param._name_is_hashed:
+                    if isinstance(
+                        param.param,
+                        (core.SelectionParameter, core.TopLevelSelectionParameter),
+                    ):
+                        index = existing_names[param.name]
+                        existing = copy.params[index].copy()
+                        _merge_selection_origins(
+                            existing,
+                            param.param,
+                            known_groups=known_groups,
+                            stacklevel=3,
+                        )
+                        copy.params[index] = existing
                     continue  # deduplicate hash-based
                 else:
                     # If we see a duplicate explicit name, raise
                     msg = f"Duplicate explicit parameter name: {param.name}"
                     raise ValueError(msg)
             copy.params.append(param.param)
-            existing_names.add(param.name)
+            existing_names[param.name] = len(copy.params) - 1
         return copy
 
     @utils.deprecated(version="5.0.0", alternative="add_params")
@@ -4462,6 +4482,26 @@ def _check_if_valid_subspec(
             raise TypeError(msg)
 
 
+def _check_if_unit_chart_has_resolve(
+    spec: Any, action: Literal["layer", "facet"]
+) -> None:
+    """
+    Raise a `TypeError` if `spec` is a unit `Chart` with a `resolve` property.
+
+    `resolve` is valid on single charts at the top level, or inside concat and repeat.
+    Vega-Lite does not allow it on a unit spec nested inside layer or facet.
+    """
+    if isinstance(spec, Chart) and spec._get("resolve") is not Undefined:
+        verb = {"layer": "layered", "facet": "faceted"}[action]
+        target = {"layer": "charts", "facet": "chart"}[action]
+        msg = (
+            f"Charts with a 'resolve' property cannot be {verb}. "
+            f"Instead, {action} the {target} before calling `resolve_scale`, "
+            f"`resolve_axis` or `resolve_legend` on the {verb} chart."
+        )
+        raise TypeError(msg)
+
+
 def _check_if_can_be_layered(spec: LayerType) -> None:
     """Raise a `TypeError` if `spec` cannot be layered."""
 
@@ -4476,6 +4516,7 @@ def _check_if_can_be_layered(spec: LayerType) -> None:
             if encoding._get(channel) is not Undefined:
                 msg = f"Faceted {base_msg} faceting."
                 raise TypeError(msg)
+    _check_if_unit_chart_has_resolve(spec, "layer")
     if isinstance(spec, (Chart, LayerChart)):
         return
     elif is_chart_type(spec) or _get_any(
@@ -5178,6 +5219,7 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
             msg = f"{type(self).__name__!r} requires a `spec`, but got: {spec!r}"
             raise TypeError(msg)
         _check_if_valid_subspec(spec, "FacetChart")
+        _check_if_unit_chart_has_resolve(spec, "facet")
         _spec_as_list = [spec]
         params, _spec_as_list = _combine_subchart_params(params, _spec_as_list)
         spec = _spec_as_list[0]
@@ -5323,6 +5365,51 @@ _Parameter: TypeAlias = (
 )
 
 
+def _selection_origin_groups(
+    params: Iterable[Optional[_Parameter]],
+) -> list[frozenset[uuid.UUID]]:
+    """Snapshot the combinations already present before a collection starts merging."""
+    return [
+        origins
+        for param in params
+        if not utils.is_undefined(param)
+        and (origins := param._metadata.get("selection_origins")) is not None
+    ]
+
+
+def _merge_selection_origins(
+    param: _Parameter,
+    other: _Parameter,
+    *,
+    known_groups: Sequence[frozenset[uuid.UUID]],
+    stacklevel: int,
+) -> None:
+    """Warn for new combinations of independent selections, retaining all origins."""
+    origins = param._metadata.get("selection_origins")
+    other_origins = other._metadata.get("selection_origins")
+    if origins is None or other_origins is None:
+        # Serialized specifications cannot tell us whether sharing was intentional.
+        param._metadata.pop("selection_origins", None)
+        warn = True
+    else:
+        merged = origins | other_origins
+        # Reusing `ab` with `a` or `b` is intentional in either order. Consider all
+        # original input groups so even `a, b, ab` does not repeat the warning.
+        warn = not any(
+            merged <= group for group in (origins, other_origins, *known_groups)
+        )
+        param._metadata["selection_origins"] = merged
+
+    if warn:
+        warnings.warn(
+            "Automatically deduplicated selection parameter with identical configuration. "
+            "If you want independent parameters, explicitly name them differently (e.g., "
+            "name='param1', name='param2'). See https://github.com/vega/altair/issues/3891",
+            category=UserWarning,
+            stacklevel=stacklevel,
+        )
+
+
 def _viewless_dict(param: _Parameter) -> dict[str, Any]:
     d = param.to_dict()
     d.pop("views", None)
@@ -5346,7 +5433,9 @@ def _prepare_to_lift(param: _Parameter) -> _Parameter:
         return param
 
     if isinstance(param, core.SelectionParameter):
-        return core.TopLevelSelectionParameter(**param.to_dict(), views=[])
+        lifted = core.TopLevelSelectionParameter(**param.to_dict(), views=[])
+        lifted._metadata.update(param._metadata)
+        return lifted
 
     if param.views is Undefined:
         param.views = []
@@ -5356,7 +5445,10 @@ def _prepare_to_lift(param: _Parameter) -> _Parameter:
 
 def _remove_duplicate_params(layer: list[ChartType]) -> list[ChartType]:
     subcharts = [subchart.copy() for subchart in layer]
-    found_params = []
+    known_groups = _selection_origin_groups(
+        param for subchart in subcharts for param in subchart._get("params", [])
+    )
+    found_params: list[tuple[_Parameter, dict[str, Any]]] = []
 
     for subchart in subcharts:
         if (not hasattr(subchart, "params")) or (utils.is_undefined(subchart.params)):
@@ -5373,9 +5465,15 @@ def _remove_duplicate_params(layer: list[ChartType]) -> list[ChartType]:
             p = param.copy()
             pd = _viewless_dict(p)
 
-            if pd not in found_params:
+            for existing, existing_dict in found_params:
+                if pd == existing_dict:
+                    _merge_selection_origins(
+                        existing, p, known_groups=known_groups, stacklevel=5
+                    )
+                    break
+            else:
                 params.append(p)
-                found_params.append(pd)
+                found_params.append((p, pd))
 
         if len(params) == 0:
             subchart.params = Undefined
@@ -5418,6 +5516,11 @@ def _combine_subchart_params(  # noqa: C901
 ) -> tuple[Optional[Sequence[_Parameter]], list[ChartType]]:
     if utils.is_undefined(params):
         params = []
+    known_groups = _selection_origin_groups(
+        itertools.chain(
+            params, *(subchart._get("params", []) for subchart in subcharts)
+        )
+    )
     # List of triples related to params, (param, dictionary minus views, views)
     param_info: list[tuple[_Parameter, dict[str, Any], list[str]]] = []
 
@@ -5493,17 +5596,12 @@ def _combine_subchart_params(  # noqa: C901
 
             if found:
                 merge_idx = dlist.index(pd)
-                _, _, old_views = param_info[merge_idx]
+                existing, _, old_views = param_info[merge_idx]
                 new_views = [v for v in views_after if v not in old_views]
                 old_views += new_views
 
-                # Warn when parameters get deduplicated
-                warnings.warn(
-                    "Automatically deduplicated selection parameter with identical configuration. "
-                    "If you want independent parameters, explicitly name them differently (e.g., "
-                    "name='param1', name='param2'). See https://github.com/vega/altair/issues/3891",
-                    category=UserWarning,
-                    stacklevel=5,
+                _merge_selection_origins(
+                    existing, p, known_groups=known_groups, stacklevel=6
                 )
             else:
                 param_info.append((p, pd, views_after))

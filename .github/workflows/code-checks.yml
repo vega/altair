@@ -14,7 +14,7 @@ jobs:
     - name: "Set up Python"
       uses: actions/setup-python@v7
       with:
-        python-version: "3.12"
+        python-version: "3.14"
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
@@ -36,7 +36,8 @@ jobs:
         fi
     # Installing all dependencies and not just the linters as mypy needs them for type checking
     - name: Install dependencies
-      run: uv sync --all-extras
+      run: |
+        uv sync --all-extras
     - name: ruff check (lint)
       run: |
         uv run ruff check
@@ -45,7 +46,7 @@ jobs:
         uv run ruff format --check --diff
     - name: mypy (type check)
       run: |
-        uv run mypy altair tests
+        uv run mypy altair examples tests tools
     - name: ty (type check)
       run: |
         uv run ty check

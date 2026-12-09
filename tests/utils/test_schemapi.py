@@ -12,6 +12,7 @@ import types
 import warnings
 from collections import deque
 from functools import partial
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import jsonschema
@@ -43,6 +44,9 @@ if TYPE_CHECKING:
 _JSON_SCHEMA_DRAFT_URL = load_schema()["$schema"]
 # Make tests inherit from _TestSchema, so that when we test from_dict it won't
 # try to use SchemaBase objects defined elsewhere as wrappers.
+
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_actual_json_schema_draft_is_same_as_hardcoded_default():
@@ -174,6 +178,37 @@ class Draft6Schema(_TestSchema):
     }
 
 
+@pytest.mark.parametrize(
+    "path",
+    [
+        _REPO_ROOT / "tools" / "schemapi" / "schemapi.py",
+        _REPO_ROOT / "altair" / "utils" / "schemapi.py",
+    ],
+)
+def test_schemapi_does_not_use_deprecated_refresolver(path: Path) -> None:
+    # jsonschema.RefResolver is deprecated as of 4.18.0. Type checkers and pytest
+    # (see filterwarnings in pyproject.toml) should not see that name in schemapi.
+    source = path.read_text(encoding="utf-8")
+    assert "RefResolver" not in source
+
+
+def test_resolve_references_follows_nested_refs() -> None:
+    class Nested(_TestSchema):
+        _schema = {"$ref": "#/definitions/Outer"}
+        _rootschema = {
+            "$schema": _JSON_SCHEMA_DRAFT_URL,
+            "definitions": {
+                "Inner": {"type": "string", "enum": ["A"]},
+                "Outer": {"$ref": "#/definitions/Inner"},
+            },
+        }
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        assert Nested.resolve_references() == {"type": "string", "enum": ["A"]}
+        assert Nested("A").to_dict() == "A"
+
+
 def test_construct_multifaceted_schema():
     dct = {
         "a": {"foo": "bar"},
@@ -251,12 +286,12 @@ def test_simple_type():
 
 
 def test_simple_array():
+    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore
     assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
-    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore[reportArgumentType]
 
 
 def test_definition_union():
-    obj = DefinitionUnion.from_dict("A")  # pyright: ignore[reportArgumentType]
+    obj = DefinitionUnion.from_dict("A")  # pyright: ignore
     assert isinstance(obj, Bar)
     assert obj.to_dict() == "A"
 
@@ -357,6 +392,30 @@ def test_copy_module(dct):
     assert myschema.to_dict() == dct
 
 
+@pytest.mark.parametrize("deep", [True, False, ["a"]])
+def test_copy_preserves_nonserialized_metadata(dct, deep):
+    myschema = MySchema.from_dict(dct)
+    myschema._metadata["origins"] = frozenset({"original"})
+
+    cloned = myschema.copy(deep=deep)
+    assert cloned._metadata == myschema._metadata
+    assert cloned.to_dict() == dct
+    assert cloned == myschema
+
+    cloned._metadata["origins"] |= {"another"}
+    assert myschema._metadata["origins"] == frozenset({"original"})
+
+
+def test_deep_copy_preserves_nested_metadata(dct):
+    myschema = MySchema.from_dict(dct)
+    myschema._metadata["nested"] = {"values": [1]}
+    cloned = myschema.copy()
+
+    cloned._metadata["nested"]["values"].append(2)
+    assert myschema._metadata["nested"]["values"] == [1]
+    assert cloned.to_dict() == dct
+
+
 def test_attribute_error():
     m = MySchema()
     invalid_attr = "invalid_attribute"
@@ -444,7 +503,7 @@ def chart_error_example__hconcat():
         alt.Chart(source)
         .mark_text()
         .encode(
-            alt.Text("Horsepower:N", title={"text": "Horsepower", "align": "right"})  # pyright: ignore[reportArgumentType]
+            alt.Text("Horsepower:N", title={"text": "Horsepower", "align": "right"})  # pyright: ignore
         )
     )
 
@@ -459,7 +518,7 @@ def chart_error_example__invalid_y_option_value_unknown_x_option():
         .mark_bar()
         .encode(
             x=alt.X("variety", unknown=2),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
         )
     )
 
@@ -471,7 +530,7 @@ def chart_error_example__invalid_y_option_value():
         .mark_bar()
         .encode(
             x=alt.X("variety"),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
         )
     )
 
@@ -485,7 +544,7 @@ def chart_error_example__invalid_y_option_value_with_condition():
         .mark_bar()
         .encode(
             x="variety",
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
             opacity=alt.condition("datum.yield > 0", alt.value(1), alt.value(0.2)),
         )
     )
@@ -493,7 +552,7 @@ def chart_error_example__invalid_y_option_value_with_condition():
 
 def chart_error_example__invalid_timeunit_value():
     # Error: Invalid value for Angle.timeUnit
-    return alt.Chart().encode(alt.Angle().timeUnit("invalid_value"))  # pyright: ignore[reportArgumentType]
+    return alt.Chart().encode(alt.Angle().timeUnit("invalid_value"))  # pyright: ignore
 
 
 def chart_error_example__invalid_sort_value():
@@ -506,13 +565,13 @@ def chart_error_example__invalid_bandposition_value():
     return (
         alt.Chart(data.cars())
         .mark_text(align="right")
-        .encode(alt.Text("Horsepower:N", bandPosition="4"))  # pyright: ignore[reportArgumentType]
+        .encode(alt.Text("Horsepower:N", bandPosition="4"))  # pyright: ignore
     )
 
 
 def chart_error_example__invalid_type():
     # Error: Invalid value for type
-    return alt.Chart().encode(alt.X(type="unknown"))  # pyright: ignore[reportArgumentType]
+    return alt.Chart().encode(alt.X(type="unknown"))  # pyright: ignore
 
 
 def chart_error_example__additional_datum_argument():
@@ -523,6 +582,48 @@ def chart_error_example__additional_datum_argument():
 def chart_error_example__additional_value_argument():
     # Error: `ColorValue` has no parameter named 'predicate'
     return alt.Chart().mark_point().encode(color=alt.value("red", predicate=True))
+
+
+def chart_error_example__multiple_additional_value_arguments():
+    # Error: bin and aggregate are not valid arguments to value
+    return alt.Chart().mark_point().encode(y=alt.value(1, bin=True, aggregate="sum"))
+
+
+def chart_error_example__channel_of_another_type():
+    # Error: a Color channel passed to y, where legend is not a valid argument
+    return alt.Chart().mark_point().encode(y=alt.Color("test:N").legend())
+
+
+def chart_error_example__channel_of_another_type_with_valid_argument():
+    # Error: legend is not a valid argument to y, axis is, though Color rejects it
+    return alt.Chart().mark_point().encode(y=alt.Color("test:N", axis=None).legend())
+
+
+def chart_error_example__config_argument_of_another_class():
+    # Error: format is not a valid argument to a legend config, only to a Legend
+    return alt.Chart(
+        mark="point",
+        config={"legend": {"direction": "horizontal", "format": ".2f"}},
+    )
+
+
+def chart_error_example__additional_config_argument():
+    # Error: bogus is not a valid argument to a legend config given as a dict
+    return alt.Chart(
+        mark="point",
+        config={"legend": {"gradientDirection": "horizontal", "bogus": 1}},
+    )
+
+
+def chart_error_example__additional_datum_argument_in_layer():
+    # Error: bin is not a valid argument to datum
+    bars = alt.Chart("data.csv").mark_bar().encode(x="Day:O", y="Value:Q")
+    return bars + alt.Chart().mark_rule().encode(y=alt.Y(datum=300, bin=True))
+
+
+def chart_error_example__value_on_latitude():
+    # Error: Latitude accepts no value argument
+    return alt.Chart().mark_point().encode(latitude=alt.value(1))
 
 
 def chart_error_example__invalid_value_type():
@@ -599,7 +700,7 @@ def chart_error_example__two_errors_with_one_in_nested_layered_chart():
 
     blue_bars = (
         alt.Chart(source)
-        .encode(alt.X("Day:O").scale(invalidOption=10), alt.Y("Value:Q"))  # pyright: ignore[reportCallIssue]
+        .encode(alt.X("Day:O").scale(invalidOption=10), alt.Y("Value:Q"))  # pyright: ignore  # ty: ignore
         .mark_bar()
     )
     red_bars = (
@@ -639,7 +740,7 @@ def chart_error_example__four_errors_hide_fourth():
         .mark_bar()
         .encode(
             x=alt.X("variety", unknown=2),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
             color=alt.Color("variety", another_unknown=2),
             opacity=alt.Opacity("variety", fourth_error=1),
         )
@@ -833,6 +934,61 @@ chart_funcs_error_message: list[tuple[Callable[..., Any], str]] = [
                 See the help for `ColorValue` to read the full description of these parameters$""",
     ),
     (
+        chart_error_example__multiple_additional_value_arguments,
+        r"""`YValue` has no parameters named 'aggregate', 'bin'
+
+                Existing parameter names are:
+                value   
+
+                See the help for `YValue` to read the full description of these parameters$""",
+    ),
+    (
+        chart_error_example__channel_of_another_type,
+        r"""`Y` has no parameter named 'legend'
+
+                Existing parameter names are:
+                shorthand      bin      scale   timeUnit   
+                aggregate      field    sort    title      
+                axis           impute   stack   type       
+                bandPosition                               
+
+                See the help for `Y` to read the full description of these parameters$""",
+    ),
+    (
+        chart_error_example__channel_of_another_type_with_valid_argument,
+        r"""`Y` has no parameter named 'legend'""",
+    ),
+    (
+        chart_error_example__config_argument_of_another_class,
+        r"""`LegendConfig` has no parameter named 'format'""",
+    ),
+    (
+        chart_error_example__additional_config_argument,
+        r"""`LegendConfig` has no parameter named 'bogus'""",
+    ),
+    (
+        chart_error_example__additional_datum_argument_in_layer,
+        r"""`YDatum` has no parameter named 'bin'
+
+                Existing parameter names are:
+                datum          impute   title   
+                axis           scale    type    
+                bandPosition   stack            
+
+                See the help for `YDatum` to read the full description of these parameters$""",
+    ),
+    (
+        chart_error_example__value_on_latitude,
+        r"""`Latitude` has no parameter named 'value'
+
+                Existing parameter names are:
+                shorthand      bin        title   
+                aggregate      field      type    
+                bandPosition   timeUnit           
+
+                See the help for `Latitude` to read the full description of these parameters$""",
+    ),
+    (
         chart_error_example__invalid_value_type,
         rf"""'1' is an invalid value for `value`. Valid values are of type {re.escape("`str | Mapping[str, Any] | None`")}.$""",
     ),
@@ -887,6 +1043,74 @@ def test_chart_validation_errors(chart_func, expected_error_message):
     expected_error_message = inspect.cleandoc(expected_error_message)
     with pytest.raises(SchemaValidationError, match=expected_error_message):
         chart.to_dict()
+
+
+@pytest.mark.parametrize(
+    ("construct", "expected_error_message"),
+    [
+        pytest.param(
+            lambda: alt.Data({"values": [], "graticule": True}),
+            r"""`Data` does not accept 'graticule' and 'values' together
+
+                'graticule' belongs to `GraticuleGenerator`
+                'values' belongs to `InlineData`
+
+                See the help for `Data` to read the full description of these parameters$""",
+            id="combination_of_two_forms",
+        ),
+        pytest.param(
+            lambda: alt.Data(
+                {"values": [], "graticule": True, "format": {"type": "csv"}}
+            ),
+            r"""`Data` does not accept 'format', 'graticule' and 'values' together
+
+                'format' belongs to `UrlData`, `InlineData` or `NamedData`
+                'graticule' belongs to `GraticuleGenerator`
+                'values' belongs to `InlineData`
+
+                See the help for `Data` to read the full description of these parameters$""",
+            id="combination_with_a_partly_shared_name",
+        ),
+        pytest.param(
+            lambda: alt.Data({"values": [], "graticule": True, "name": "n"}),
+            r"""`Data` does not accept 'graticule' and 'values' together
+
+                'graticule' belongs to `GraticuleGenerator`
+                'values' belongs to `InlineData`
+
+                See the help for `Data` to read the full description of these parameters$""",
+            id="combination_leaves_out_a_shared_name",
+        ),
+        pytest.param(
+            lambda: alt.Data({"graticule": True, "format": {"type": "csv"}}),
+            r"""`GraticuleGenerator` has no parameter named 'format'
+
+                Existing parameter names are:
+                graticule   name   
+
+                See the help for `GraticuleGenerator` to read the full description of these parameters$""",
+            id="name_the_picked_form",
+        ),
+        pytest.param(
+            lambda: alt.Data({"values": [], "bogus": 1}),
+            r"""`InlineData` has no parameter named 'bogus'
+
+                Existing parameter names are:
+                values   name   
+                format          
+
+                See the help for `InlineData` to read the full description of these parameters$""",
+            id="name_no_form_accepts",
+        ),
+    ],
+)
+def test_union_class_validation_errors(construct, expected_error_message):
+    # These classes validate on instantiation, so the error is raised before
+    # `to_dict` is reached.
+    with pytest.raises(
+        SchemaValidationError, match=inspect.cleandoc(expected_error_message)
+    ):
+        construct()
 
 
 def test_multiple_field_strings_in_condition():
@@ -1034,13 +1258,13 @@ def test_to_dict_iterables(
 def test_to_dict_range(tp) -> None:
     expected = [0, 1, 2, 3, 4]
     x_dict = alt.X("x:O", sort=tp(0, 5)).to_dict()
-    actual = x_dict["sort"]  # type: ignore
+    actual = x_dict["sort"]  # type: ignore[call-overload]
     assert actual == expected
 
 
 @pytest.fixture
 def stocks() -> alt.Chart:
-    source = "https://cdn.jsdelivr.net/npm/vega-datasets@v3.2.1/data/sp500.csv"
+    source = "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/sp500.csv"
     return alt.Chart(source).mark_area().encode(x="date:T", y="price:Q")
 
 

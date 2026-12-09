@@ -214,10 +214,15 @@ def test_parse_shorthand_all_aggregates():
 
 def test_parse_shorthand_all_timeunits():
     timeUnits = []
-    for loc in ["Local", "Utc"]:
-        for typ in ["Single", "Multi"]:
-            defn = loc + typ + "TimeUnit"
-            timeUnits.extend(alt.Root._schema["definitions"][defn]["enum"])
+    for defn in [
+        "LocalSingleTimeUnit",
+        "LocalMultiTimeUnit",
+        "UtcSingleTimeUnit",
+        "UtcMultiTimeUnit",
+        "BinnedTimeUnit",
+    ]:
+        timeUnits.extend(alt.Root._schema["definitions"][defn]["enum"])
+    assert set(core.TIMEUNITS) == set(timeUnits)
     for timeUnit in timeUnits:
         shorthand = f"{timeUnit}(field):Q"
         assert parse_shorthand(shorthand) == {
@@ -323,6 +328,15 @@ def test_infer_encoding_types(
         channels.X("xval"), channels.YValue("yval"), strokeWidth=alt.value(4)
     )
     assert infer_encoding_types(args, kwds) == expected
+
+
+def test_infer_encoding_types_wraps_datum_in_its_own_channel_class():
+    """A `datum=` kwarg is wrapped in its `*Datum` class, like `value=` in `*Value`."""
+    from altair.vegalite.v6.schema.channels import XDatum
+
+    wrapped = infer_encoding_types((), {"x": alt.datum(1)})["x"]
+    assert isinstance(wrapped, XDatum)
+    assert wrapped.to_dict() == {"datum": 1}
 
 
 def test_infer_encoding_types_with_condition():

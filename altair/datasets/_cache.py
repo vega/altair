@@ -87,7 +87,7 @@ _FIELD_TO_DTYPE: Mapping[FlFieldStr, type[DType]] = {
 }
 
 
-def _iter_metadata(df: nw.DataFrame[Any], /) -> Iterator[Metadata]:
+def _iter_metadata(df: nw.DataFrame, /) -> Iterator[Metadata]:
     """
     Yield rows from ``df``, where each represents a dataset.
 
@@ -273,7 +273,7 @@ class SchemaCache(CompressedCache["_Dataset", "_FlSchema"]):
                         return {"convert_dates": cols}
                     elif suffix in {".csv", ".tsv"}:
                         return {"parse_dates": cols}
-            else:
+            elif suffix in {".csv", ".tsv", ".parquet"}:
                 schema = self.schema(name).to_arrow()
                 if suffix in {".csv", ".tsv"}:
                     from pyarrow.csv import ConvertOptions

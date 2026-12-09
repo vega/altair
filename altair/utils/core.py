@@ -156,7 +156,6 @@ TIMEUNITS = [
     "monthdatehoursminutes",
     "monthdatehoursminutesseconds",
     "weekday",
-    "weeksdayhours",
     "weekdayhours",
     "weekdayhoursminutes",
     "weekdayhoursminutesseconds",
@@ -207,6 +206,34 @@ TIMEUNITS = [
     "utchoursminutesseconds",
     "utcminutesseconds",
     "utcsecondsmilliseconds",
+    "binnedyear",
+    "binnedyearquarter",
+    "binnedyearquartermonth",
+    "binnedyearmonth",
+    "binnedyearmonthdate",
+    "binnedyearmonthdatehours",
+    "binnedyearmonthdatehoursminutes",
+    "binnedyearmonthdatehoursminutesseconds",
+    "binnedyearweek",
+    "binnedyearweekday",
+    "binnedyearweekdayhours",
+    "binnedyearweekdayhoursminutes",
+    "binnedyearweekdayhoursminutesseconds",
+    "binnedyeardayofyear",
+    "binnedutcyear",
+    "binnedutcyearquarter",
+    "binnedutcyearquartermonth",
+    "binnedutcyearmonth",
+    "binnedutcyearmonthdate",
+    "binnedutcyearmonthdatehours",
+    "binnedutcyearmonthdatehoursminutes",
+    "binnedutcyearmonthdatehoursminutesseconds",
+    "binnedutcyearweek",
+    "binnedutcyearweekday",
+    "binnedutcyearweekdayhours",
+    "binnedutcyearweekdayhoursminutes",
+    "binnedutcyearweekdayhoursminutesseconds",
+    "binnedutcyeardayofyear",
 ]
 
 VALID_TYPECODES = list(itertools.chain(iter(TYPECODE_MAP), iter(INV_TYPECODE_MAP)))
@@ -330,7 +357,7 @@ def numpy_is_subtype(dtype: Any, subtype: Any) -> bool:
     import numpy as np
 
     try:
-        return cast("bool", np.issubdtype(dtype, subtype))
+        return np.issubdtype(dtype, subtype)
     except (NotImplementedError, TypeError):
         return False
 
@@ -358,7 +385,7 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
     import numpy as np
     import pandas as pd
 
-    df = cast("_PandasDataFrameT", df.copy())
+    df = df.copy()
 
     if isinstance(df.columns, pd.RangeIndex):
         df.columns = df.columns.astype(str)
@@ -449,7 +476,13 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
         ):  # nullable integer datatypes (since 24.0) and nullable float datatypes (since 1.2.0)
             # https://pandas.pydata.org/pandas-docs/version/0.25/whatsnew/v0.24.0.html#optional-integer-na-support
             col = df[col_name].astype(object)
-            df[col_name] = col.where(col.notnull(), None)
+            bad_values = col.isnull()
+            if dtype_name in {"Float32", "Float64"}:
+                # Also convert inf values to null, as in the numpy float branch below
+                bad_values |= ~np.isfinite(
+                    df[col_name].to_numpy(dtype="float64", na_value=np.nan)
+                )
+            df[col_name] = col.where(~bad_values, None)
         elif numpy_is_subtype(dtype, np.integer):
             # convert integers to objects; np.int is not JSON serializable
             df[col_name] = df[col_name].astype(object)
@@ -500,12 +533,16 @@ def sanitize_narwhals_dataframe(
                 ""
             )
             raise ValueError(msg)
+        elif dtype.is_float():
+            columns.append(
+                nw.when(nw.col(name).is_finite()).then(nw.col(name)).otherwise(None)
+            )
         else:
             columns.append(name)
     return data.select(columns)
 
 
-def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame[Any]:
+def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame:
     """
     Wrap `data` in `narwhals.DataFrame`.
 
@@ -519,8 +556,8 @@ def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame[Any]:
         # use the interchange protocol to convert to a PyArrow Table.
         from altair.utils.data import arrow_table_from_dfi_dataframe
 
-        pa_table = arrow_table_from_dfi_dataframe(data)  # type: ignore[arg-type]
-        data_nw = nw.from_native(pa_table, eager_only=True)
+        pa_table = arrow_table_from_dfi_dataframe(data)  # type: ignore
+        data_nw = cast("nw.DataFrame", nw.from_native(pa_table, eager_only=True))
     return data_nw
 
 
@@ -657,7 +694,7 @@ def parse_shorthand(  # noqa: C901
         attrs = shorthand
     else:
         attrs = next(
-            exp.match(shorthand).groupdict()  # type: ignore[union-attr]
+            exp.match(shorthand).groupdict()  # type: ignore
             for exp in regexps
             if exp.match(shorthand) is not None
         )
@@ -743,7 +780,7 @@ def _wrap_and_copy_doc(tp: Callable[..., Any], cb: Callable[..., Any]) -> None:
     - Reference to ``tp`` is stored in ``cb.__wrapped__``.
     - The doc for ``cb`` will have a ``.rst`` link added, referring  to ``tp``.
     """
-    cb.__wrapped__ = getattr(tp, "__init__", tp)  # type: ignore[attr-defined]
+    cb.__wrapped__ = getattr(tp, "__init__", tp)  # type: ignore
 
     if doc_in := tp.__doc__:
         line_1 = f"{cb.__doc__ or f'Refer to :class:`{tp.__name__}`'}\n"
@@ -941,7 +978,10 @@ class _ChannelCache:
         elif isinstance(obj, SchemaLike):
             obj = obj.to_dict()
         if channel := self.name_to_channel.get(encoding):
-            tp = channel["value" if "value" in obj else "field"]
+            channel_type: _ChannelType = (
+                "value" if "value" in obj else "datum" if "datum" in obj else "field"
+            )
+            tp = channel.get(channel_type, channel["field"])
             try:
                 # Don't force validation here; some objects won't be valid until
                 # they're created in the context of a chart.
@@ -981,7 +1021,10 @@ def _init_channel_to_name():
     return {
         c: c._encoding_name
         for c in ch.__dict__.values()
-        if isinstance(c, type) and issubclass(c, mixins) and issubclass(c, SchemaBase)
+        if isinstance(c, type)
+        and issubclass(c, mixins)
+        and issubclass(c, SchemaBase)
+        and c not in mixins
     }
 
 
@@ -991,16 +1034,12 @@ def _invert_group_channels(
     """Grouped inverted index for `_ChannelCache.channel_to_name`."""
 
     def _reduce(it: Iterator[tuple[type[Any], str]]) -> Any:
-        """
-        Returns a 1-2 item dict, per channel.
-
-        Never includes `datum`, as it is never utilized in `wrap_in_channel`.
-        """
+        """Returns a 1-3 item dict, per channel."""
         item: dict[Any, type[SchemaBase]] = {}
         for tp, _ in it:
             name = tp.__name__
             if name.endswith("Datum"):
-                continue
+                sub_key = "datum"
             elif name.endswith("Value"):
                 sub_key = "value"
             else:

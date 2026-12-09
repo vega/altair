@@ -90,7 +90,13 @@ class DataPackage:
     @cached_property
     def core(self) -> pl.LazyFrame:
         """A minimal, tabular view of ``datapackage.json``."""
-        return pl.LazyFrame(self._resources).select(self._exprs).sort(self.sort_by)
+        return (
+            pl.LazyFrame(self._resources)
+            # Accept both bare filenames and data/-prefixed resource paths.
+            .with_columns(col("path").str.strip_prefix("data/"))
+            .select(self._exprs)
+            .sort(self.sort_by)
+        )
 
     def schemas(self) -> Mapping[Dataset, Mapping[str, FlFieldStr]]:
         """Reduce all datasets with schemas to a minimal mapping."""
@@ -195,20 +201,6 @@ class DataPackage:
             guards.append(guard_literal(alias_name, guard_name, members))
             yield utils.spell_literal_alias(alias_name, members)
         yield from guards
-
-
-def path_stem(column: str | pl.Expr, /) -> pl.Expr:
-    """
-    The final path component, minus its last suffix.
-
-    Needed since `Resource.name`_ must be lowercase.
-
-    .. _Resource.name:
-        https://specs.frictionlessdata.io/data-resource/#name
-    """
-    path = col(column) if isinstance(column, str) else column
-    rfind = (path.str.len_bytes() - 1) - path.str.reverse().str.find(r"\.")
-    return path.str.head(rfind)
 
 
 def path_suffix(column: str | pl.Expr, /) -> pl.Expr:

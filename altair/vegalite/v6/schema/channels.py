@@ -10,7 +10,7 @@ from __future__ import annotations
 #   sense if there are multiple ones
 # However, we need these overloads due to how the propertysetter works
 # mypy: disable-error-code="no-overload-impl, empty-body, misc"
-from typing import TYPE_CHECKING, Any, Literal, TypedDict, Union, overload
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, Union, cast, overload
 
 import narwhals.stable.v1 as nw
 
@@ -162,8 +162,8 @@ class FieldChannelMixin:
     ) -> dict | list[dict]:
         context = context or {}
         ignore = ignore or []
-        shorthand = self._get("shorthand")  # type: ignore[attr-defined]
-        field = self._get("field")  # type: ignore[attr-defined]
+        shorthand = self._get("shorthand")  # type: ignore
+        field = self._get("field")  # type: ignore
 
         if shorthand is not Undefined and field is not Undefined:
             msg = f"{self.__class__.__name__} specifies both shorthand={shorthand} and field={field}. "
@@ -171,11 +171,14 @@ class FieldChannelMixin:
 
         if isinstance(shorthand, (tuple, list)):
             # If given a list of shorthands, then transform it to a list of classes
-            kwds = self._kwds.copy()  # type: ignore[attr-defined]
+            kwds = self._kwds.copy()  # type: ignore
             kwds.pop("shorthand")
             return [
-                self.__class__(sh, **kwds).to_dict(  # type: ignore[call-arg]
-                    validate=validate, ignore=ignore, context=context
+                cast(
+                    "dict",
+                    self.__class__(sh, **kwds).to_dict(  # type: ignore
+                        validate=validate, ignore=ignore, context=context
+                    ),
                 )
                 for sh in shorthand
             ]
@@ -191,23 +194,25 @@ class FieldChannelMixin:
             calc_field_name = _register_inline_calc(vega_expr, context)
 
             parsed: dict[str, Any] = {"field": calc_field_name}
-            explicit_type = self._get("type")  # type: ignore[attr-defined]
+            explicit_type = self._get("type")  # type: ignore
             deferred_types = None
             if explicit_type is not Undefined:
                 parsed["type"] = explicit_type
-            elif "type" in self._kwds:  # type: ignore[attr-defined]
+            elif "type" in self._kwds:  # type: ignore
                 if inferred := _infer_expr_type(shorthand_or_kwds):
                     parsed["type"] = inferred
                 else:
                     deferred_types = context.get("auto_calc_type_candidates")
 
-            explicit_title = self._get("title")  # type: ignore[attr-defined]
+            explicit_title = self._get("title")  # type: ignore
             if explicit_title is Undefined:
                 # Hide hash-based auto-calc field names by default.
                 parsed["title"] = None
 
             context["parsed_shorthand"] = parsed
-            result = super().to_dict(validate=validate, ignore=ignore, context=context)
+            result = super().to_dict(  # ty: ignore
+                validate=validate, ignore=ignore, context=context
+            )
             if deferred_types is not None:
                 deferred_types.append((result, shorthand_or_kwds))
             return result
@@ -217,9 +222,9 @@ class FieldChannelMixin:
         elif isinstance(shorthand, str):
             data: nw.DataFrame | Any = context.get("data", None)
             parsed = parse_shorthand(shorthand, data=data)
-            type_required = "type" in self._kwds  # type: ignore[attr-defined]
+            type_required = "type" in self._kwds  # type: ignore
             type_in_shorthand = "type" in parsed
-            type_defined_explicitly = self._get("type") is not Undefined  # type: ignore[attr-defined]
+            type_defined_explicitly = self._get("type") is not Undefined  # type: ignore
             if not type_required:
                 # Secondary field names don't require a type argument in VegaLite 3+.
                 # We still parse it out of the shorthand, but drop it here.
@@ -246,10 +251,12 @@ class FieldChannelMixin:
             parsed = {"field": shorthand}
         context["parsed_shorthand"] = parsed
 
-        return super().to_dict(validate=validate, ignore=ignore, context=context)
+        return super().to_dict(  # ty: ignore
+            validate=validate, ignore=ignore, context=context
+        )
 
 
-class ValueChannelMixin:
+class ValueChannelMixin(core.SchemaBase):
     _encoding_name: str
 
     def to_dict(
@@ -260,7 +267,7 @@ class ValueChannelMixin:
     ) -> dict:
         context = context or {}
         ignore = ignore or []
-        condition = self._get("condition", Undefined)  # type: ignore[attr-defined]
+        condition = self._get("condition", Undefined)
         copy = self  # don't copy unless we need to
         if condition is not Undefined:
             if isinstance(condition, core.SchemaBase):
@@ -271,14 +278,14 @@ class ValueChannelMixin:
                 and isinstance(field := condition["field"], (str, dict))
             ):
                 kwds = parse_shorthand(field, context.get("data", None))
-                copy = self.copy(deep=["condition"])  # type: ignore[attr-defined]
+                copy = self.copy(deep=["condition"])
                 copy["condition"].update(kwds)
         return super(ValueChannelMixin, copy).to_dict(
             validate=validate, ignore=ignore, context=context
         )
 
 
-class DatumChannelMixin:
+class DatumChannelMixin(core.SchemaBase):
     _encoding_name: str
 
     def to_dict(
@@ -289,7 +296,7 @@ class DatumChannelMixin:
     ) -> dict:
         context = context or {}
         ignore = ignore or []
-        datum = self._get("datum", Undefined)  # type: ignore[attr-defined] # noqa
+        datum = self._get("datum", Undefined)  # noqa
         copy = self  # don't copy unless we need to
 
         return super(DatumChannelMixin, copy).to_dict(
@@ -22094,7 +22101,7 @@ ChannelYOffset: TypeAlias = Union[
 ]
 
 
-class _EncodingMixin:
+class _EncodingMixin(core.SchemaBase):
     def encode(
         self,
         *args: Any,
@@ -22483,8 +22490,7 @@ class _EncodingMixin:
         # Convert args to kwargs based on their types.
         kwargs = _infer_encoding_types(args, kwargs)
         # get a copy of the dict representation of the previous encoding
-        # ignore type as copy method comes from SchemaBase
-        copy = self.copy(deep=["encoding"])  # type: ignore[attr-defined]
+        copy = self.copy(deep=["encoding"])
         encoding = copy._get("encoding", {})
         if isinstance(encoding, core.VegaLiteSchema):
             encoding = {k: v for k, v in encoding._kwds.items() if v is not Undefined}
