@@ -688,9 +688,17 @@ class _ConditionalCalcField(SchemaBase):
         return self._get("field")
 
 
+def _serialize_with_inline_calcs(
+    definition: SchemaBase, /, *, validate: bool = True
+) -> tuple[dict[str, Any], _CalcTransforms]:
+    transforms: _CalcTransforms = {}
+    return definition.to_dict(
+        validate=validate, context={"auto_calc_transforms": transforms}
+    ), transforms
+
+
 def _serialize_condition_statement(statement: SchemaBase, /) -> dict[str, Any]:
-    transforms: dict[str, dict[str, str]] = {}
-    result = statement.to_dict(context={"auto_calc_transforms": transforms})
+    result, transforms = _serialize_with_inline_calcs(statement)
     # The condition builders need a mapping now, but the calculation belongs
     # to the chart that eventually uses this field.
     if transforms and isinstance(field := result.get("field"), str):
@@ -5166,9 +5174,18 @@ def _hoist_facet_encodings(
     if all(not d for d in per_chart):
         return list(subcharts), {}
 
-    # Use to_dict() for robust equality comparison of SchemaBase objects.
+    # Compare calculations as well as definitions: two fields with the same
+    # generated name do not necessarily represent the same expression.
     def _serialize(d: dict[str, Any]) -> dict[str, Any]:
-        return {k: v.to_dict() if hasattr(v, "to_dict") else v for k, v in d.items()}
+        result: dict[str, Any] = {}
+        for channel, definition in d.items():
+            if isinstance(definition, SchemaBase):
+                result[channel] = _serialize_with_inline_calcs(definition)
+            elif hasattr(definition, "to_dict"):
+                result[channel] = definition.to_dict(), {}
+            else:
+                result[channel] = definition, {}
+        return result
 
     first_cmp = _serialize(per_chart[0])
     if not all(_serialize(d) == first_cmp for d in per_chart[1:]):

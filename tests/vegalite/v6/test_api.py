@@ -1903,6 +1903,37 @@ def test_layer_hoist_facet_mismatched_raises():
         alt.layer(chart_row_a, chart_row_b)
 
 
+@pytest.mark.parametrize(
+    "column",
+    [
+        alt.Column(alt.datum.a * 138421, type="nominal"),
+        alt.Column("_calc_ee2665b6:N", title=None),
+    ],
+)
+def test_layer_does_not_hoist_distinct_facets_with_same_field_name(column):
+    base = alt.Chart({"values": [{"a": 1, "_calc_ee2665b6": "original"}]})
+    left = base.mark_point().encode(
+        column=alt.Column(alt.datum.a * 112971, type="nominal")
+    )
+    right = base.mark_square().encode(column=column)
+
+    with pytest.raises(TypeError, match=r"Faceted.+cannot be layered"):
+        alt.layer(left, right)
+
+
+def test_layer_hoists_matching_inline_facets():
+    expr = alt.datum.a * 112971
+    base = alt.Chart({"values": [{"a": 1}]})
+    left = base.mark_point().encode(column=alt.Column(expr, type="nominal"))
+    right = base.mark_square().encode(
+        column=alt.Column(alt.expr(repr(expr)), type="nominal")
+    )
+
+    spec = alt.layer(left, right).to_dict()
+    field = spec["facet"]["column"]["field"]
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
 def test_layer_hoist_facet_partial_raises():
     """A chart with a facet encoding layered with one without raises TypeError."""
     chart_with_facet = alt.Chart("data.csv").mark_point().encode(row="a:N")
