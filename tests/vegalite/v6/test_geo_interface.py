@@ -210,3 +210,15 @@ def test_geo_interface_feature_collection_gdf() -> None:
     with alt.data_transformers.enable(consolidate_datasets=False):
         spec = alt.Chart(feat).mark_geoshape().to_dict()
     assert spec["data"]["values"][0]["id"] == "BWA"
+
+
+# the "csv" data transformer cannot serialize geo data yet (see #3441);
+# its error should name the type of the data that was passed
+def test_geo_interface_to_csv_error_names_data_type() -> None:
+    feat = geom_obj({"type": "Point", "coordinates": [0, 0]})
+
+    with (
+        alt.data_transformers.enable("csv"),
+        pytest.raises(NotImplementedError, match="'Geom'"),
+    ):
+        alt.Chart(feat).mark_geoshape().to_dict()
