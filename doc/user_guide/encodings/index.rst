@@ -639,6 +639,9 @@ to a generated field name such as ``_calc_<hash>``.
 Generated names avoid known data fields, explicit transform outputs, and fields
 referenced by the chart. Columns not mentioned in the spec cannot be checked
 when the data is loaded from a URL.
+Pass the channel object to ``chart.encode()`` before serializing it: an inline
+calculation cannot be exported with a standalone channel's ``to_dict()`` method
+because the calculation belongs to the chart, not the encoding.
 This is equivalent to manually writing the calculate transform,
 but provides a more convenient syntax for common scenarios
 (for more complex scenarios, the explicit calculate transform

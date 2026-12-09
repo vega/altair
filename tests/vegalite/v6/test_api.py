@@ -2353,6 +2353,42 @@ def test_inline_calc_conditional_field_is_scoped_to_each_chart():
         assert cell["transform"] == [{"calculate": repr(expr), "as": field}]
 
 
+@pytest.mark.parametrize("expression", [alt.expr.random(), alt.expr("random()")])
+@pytest.mark.parametrize("validate", [True, False])
+def test_inline_calc_channel_requires_chart_context(expression, validate):
+    channel = alt.X(expression)
+    with pytest.raises(ValueError, match=r"Inline calculation.*encode\(\)"):
+        channel.to_dict(validate=validate)
+
+    spec = alt.Chart().mark_point().encode(x=channel).to_dict()
+    field = spec["encoding"]["x"]["field"]
+    assert spec["transform"] == [{"calculate": "random()", "as": field}]
+
+
+def test_inline_calc_conditional_channel_requires_chart_context():
+    expr = alt.datum.a * 2
+    color = (
+        alt.when(alt.datum.a > 0)
+        .then(alt.Color(expr))
+        .otherwise(alt.ColorValue("gray"))
+    )
+    with pytest.raises(ValueError, match=r"Inline calculation.*encode\(\)"):
+        color.to_dict()
+
+    chart = alt.Chart({"values": [{"a": 1}]}).mark_point()
+    spec = chart.encode(color=color).to_dict()
+    field = spec["encoding"]["color"]["condition"]["field"]
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
+def test_inline_calc_in_otherwise_survives_condition_inspection():
+    expr = alt.datum.a * 2
+    color = alt.when(alt.datum.a > 0).then(alt.value("gray")).otherwise(alt.Color(expr))
+    spec = alt.Chart({"values": [{"a": 1}]}).mark_point().encode(color=color).to_dict()
+    field = spec["encoding"]["color"]["field"]
+    assert spec["transform"] == [{"calculate": repr(expr), "as": field}]
+
+
 def test_inline_calc_deduplication():
     """Using the same expression in two encodings produces only one transform entry."""
     expr = alt.datum.x + alt.datum.y

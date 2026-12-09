@@ -675,6 +675,7 @@ class _ConditionalCalcField(SchemaBase):
     """Keep the calculation attached to a conditional field until chart serialization."""
 
     _schema = {"type": "string"}
+    _class_is_valid_at_instantiation = False
 
     def to_dict(
         self,
@@ -683,9 +684,7 @@ class _ConditionalCalcField(SchemaBase):
         ignore: list[str] | None = None,
         context: dict[str, Any] | None = None,
     ) -> Any:
-        if context is not None and "auto_calc_transforms" in context:
-            return _register_inline_calc(self._get("calculate"), context)
-        return self._get("field")
+        return _register_inline_calc(self._get("calculate"), context or {})
 
 
 def _serialize_with_inline_calcs(
@@ -704,9 +703,7 @@ def _serialize_condition_statement(statement: SchemaBase, /) -> dict[str, Any]:
     if transforms and isinstance(field := result.get("field"), str):
         for expression, transform in transforms.items():
             if transform["as"] == field:
-                result["field"] = _ConditionalCalcField(
-                    field=field, calculate=expression
-                )
+                result["field"] = _ConditionalCalcField(calculate=expression)
                 break
     return result
 
@@ -837,7 +834,11 @@ def _reveal_parsed_shorthand(obj: Map, /) -> dict[str, Any]:
 def _is_extra(*objs: Any, kwds: Map) -> Iterator[bool]:
     for el in objs:
         if isinstance(el, (SchemaBase, Mapping)):
-            item = el.to_dict(validate=False) if isinstance(el, SchemaBase) else el
+            item = (
+                _serialize_with_inline_calcs(el, validate=False)[0]
+                if isinstance(el, SchemaBase)
+                else el
+            )
             yield not (item.keys() - kwds.keys()).isdisjoint(utils.SHORTHAND_KEYS)
         else:
             continue

@@ -975,9 +975,15 @@ class _InlineCalcFieldNames:
 
 def _register_inline_calc(expression: str, context: dict[str, Any], /) -> str:
     """Return a unique generated field and register its calculation in this scope."""
-    transforms: dict[str, dict[str, str]] = context.setdefault(
-        "auto_calc_transforms", {}
-    )
+    transforms: dict[str, dict[str, str]] | None = context.get("auto_calc_transforms")
+    if transforms is None:
+        msg = (
+            "Inline calculations cannot be serialized without a chart. "
+            "Pass the channel object to chart.encode() before calling to_dict(), "
+            "or use transform_calculate() with an explicit field name."
+        )
+        raise ValueError(msg)
+
     if (existing := transforms.get(expression)) is not None:
         return existing["as"]
 
