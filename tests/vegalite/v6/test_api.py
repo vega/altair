@@ -2311,6 +2311,67 @@ def test_inline_calc_deduplication():
     assert spec["encoding"]["y"]["field"] == field_name
 
 
+@pytest.mark.parametrize("conditional", [False, True])
+def test_inline_calc_distinct_expressions_with_same_hash(conditional):
+    # These expressions have the same first eight MD5 digits.
+    first = alt.datum.a * 112971
+    second = alt.datum.a * 138421
+    chart = (
+        alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+        .mark_point()
+        .encode(
+            x=alt.X(first),
+            tooltip=alt.Tooltip(alt.expr(repr(first)), type="quantitative"),
+        )
+    )
+    if conditional:
+        color = (
+            alt.when(alt.datum.a > 0)
+            .then(alt.Color(second))
+            .otherwise(alt.value("gray"))
+        )
+        chart = chart.encode(color=color)
+    else:
+        chart = chart.encode(y=alt.Y(second))
+
+    spec = chart.to_dict()
+    encoding = spec["encoding"]
+    first_field = encoding["x"]["field"]
+    second_field = (
+        encoding["color"]["condition"]["field"]
+        if conditional
+        else encoding["y"]["field"]
+    )
+    assert first_field != second_field
+    assert encoding["tooltip"]["field"] == first_field
+    assert len(spec["transform"]) == 2
+    assert {calc["as"]: calc["calculate"] for calc in spec["transform"]} == {
+        first_field: repr(first),
+        second_field: repr(second),
+    }
+    assert chart.to_dict() == spec
+
+
+def test_inline_calc_hash_collision_between_shared_and_child_encodings():
+    first = alt.datum.a * 112971
+    second = alt.datum.a * 138421
+    base = alt.Chart({"values": [{"a": 1}, {"a": 2}]})
+    chart = alt.LayerChart(
+        layer=[base.mark_point().encode(y=alt.Y(second)), base.mark_square()]
+    ).encode(x=alt.X(first))
+
+    spec = chart.to_dict()
+    first_field = spec["encoding"]["x"]["field"]
+    left, right = spec["layer"]
+    second_field = left["encoding"]["y"]["field"]
+    assert first_field != second_field
+    assert left["transform"] == [
+        {"calculate": repr(first), "as": first_field},
+        {"calculate": repr(second), "as": second_field},
+    ]
+    assert right["transform"] == [{"calculate": repr(first), "as": first_field}]
+
+
 def test_inline_calc_transform_uses_child_data_scope():
     def child(value):
         return (

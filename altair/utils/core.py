@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import re
@@ -863,6 +864,30 @@ def display_traceback(in_ipython: bool = True):
         ip.showtraceback(exc_info)
     else:
         traceback.print_exception(*exc_info)
+
+
+def _register_inline_calc(expression: str, context: dict[str, Any], /) -> str:
+    """Return a unique generated field and register its calculation in this scope."""
+    transforms: dict[str, dict[str, str]] = context.setdefault(
+        "auto_calc_transforms", {}
+    )
+    if (existing := transforms.get(expression)) is not None:
+        return existing["as"]
+
+    field_hash = hashlib.md5(expression.encode(), usedforsecurity=False).hexdigest()[:8]
+    # Field names are shared across the chart tree, but transforms are local
+    # to the data pipeline that uses them.
+    field_names: dict[str, dict[str, str]] = context.setdefault(
+        "auto_calc_field_names", {}
+    )
+    bucket = field_names.setdefault(field_hash, {})
+    if (field := bucket.get(expression)) is None:
+        base = f"_calc_{field_hash}"
+        field = f"{base}_{len(bucket)}" if bucket else base
+        bucket[expression] = field
+
+    transforms[expression] = {"calculate": expression, "as": field}
+    return field
 
 
 _ChannelType = Literal["field", "datum", "value"]

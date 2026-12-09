@@ -635,7 +635,7 @@ Inline Expressions
 Expressions can be passed directly as encoding field inputs.
 In this case, Altair automatically inserts an internal
 ``transform_calculate`` step and points the channel ``field``
-to a generated ``_calc_<hash>`` field name.
+to a generated field name such as ``_calc_<hash>``.
 This is equivalent to manually writing the calculate transform,
 but provides a more convenient syntax for common scenarios
 (for more complex scenarios, the explicit calculate transform

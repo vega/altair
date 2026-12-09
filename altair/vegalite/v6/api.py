@@ -23,6 +23,7 @@ from altair.utils._vegafusion_data import (
     compile_with_vegafusion as _compile_with_vegafusion,
 )
 from altair.utils._vegafusion_data import using_vegafusion as _using_vegafusion
+from altair.utils.core import _register_inline_calc
 from altair.utils.data import DataType
 from altair.utils.data import is_data_type as _is_data_type
 from altair.utils.schemapi import ConditionLike, _infer_expr_type, _TypeMap
@@ -666,15 +667,9 @@ class _ConditionalCalcField(SchemaBase):
         ignore: list[str] | None = None,
         context: dict[str, Any] | None = None,
     ) -> Any:
-        field = self._get("field")
-        if (
-            context is not None
-            and (transforms := context.get("auto_calc_transforms")) is not None
-        ):
-            transforms.setdefault(
-                field, {"calculate": self._get("calculate"), "as": field}
-            )
-        return field
+        if context is not None and "auto_calc_transforms" in context:
+            return _register_inline_calc(self._get("calculate"), context)
+        return self._get("field")
 
 
 def _serialize_condition_statement(statement: SchemaBase, /) -> dict[str, Any]:
@@ -682,14 +677,13 @@ def _serialize_condition_statement(statement: SchemaBase, /) -> dict[str, Any]:
     result = statement.to_dict(context={"auto_calc_transforms": transforms})
     # The condition builders need a mapping now, but the calculation belongs
     # to the chart that eventually uses this field.
-    if (
-        transforms
-        and isinstance(field := result.get("field"), str)
-        and field in transforms
-    ):
-        result["field"] = _ConditionalCalcField(
-            field=field, calculate=transforms[field]["calculate"]
-        )
+    if transforms and isinstance(field := result.get("field"), str):
+        for expression, transform in transforms.items():
+            if transform["as"] == field:
+                result["field"] = _ConditionalCalcField(
+                    field=field, calculate=expression
+                )
+                break
     return result
 
 
@@ -2074,6 +2068,8 @@ def _top_schema_base(  # noqa: ANN202
 
 
 _CalcTransforms: TypeAlias = dict[str, dict[str, str]]
+"""Calculate transforms keyed by expression text."""
+
 _CalcTypeCandidates: TypeAlias = list[
     tuple[dict[str, Any], _expr_core.Expression | core.ExprRef]
 ]
@@ -2141,20 +2137,22 @@ def _apply_layer_calc_transforms(
 
     if "layer" in spec:
         if local:
+            by_field = {transform["as"]: transform for transform in local.values()}
             for channel, definition in encoding.items():
                 if transforms := {
-                    field: local[field]
+                    transform["calculate"]: transform
                     for field_def in _encoding_field_defs(definition)
-                    if isinstance(field := field_def["field"], str) and field in local
+                    if isinstance(field := field_def["field"], str)
+                    and (transform := by_field.get(field)) is not None
                 }:
                     active[channel] = transforms
         for child in spec["layer"]:
             _apply_layer_calc_transforms(child, pending, active)
     else:
         transforms = {
-            field: transform
+            expression: transform
             for channel_transforms in active.values()
-            for field, transform in channel_transforms.items()
+            for expression, transform in channel_transforms.items()
         }
         transforms.update(local)
         if transforms:
@@ -2225,6 +2223,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # be passed by reference
         context = context.copy() if context else {}
         context.setdefault("datasets", {})
+        context.setdefault("auto_calc_field_names", {})
         is_top_level = context.get("top_level", True)
 
         copy = _top_schema_base(self).copy(deep=False)

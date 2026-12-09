@@ -10,7 +10,6 @@ from __future__ import annotations
 #   sense if there are multiple ones
 # However, we need these overloads due to how the propertysetter works
 # mypy: disable-error-code="no-overload-impl, empty-body, misc"
-import hashlib
 from typing import TYPE_CHECKING, Any, Literal, TypedDict, Union, overload
 
 import narwhals.stable.v1 as nw
@@ -18,6 +17,7 @@ import narwhals.stable.v1 as nw
 from altair.expr.core import Expression as _Expression
 from altair.utils import infer_encoding_types as _infer_encoding_types
 from altair.utils import parse_shorthand
+from altair.utils.core import _register_inline_calc
 from altair.utils.schemapi import Undefined, _infer_expr_type, with_property_setters
 
 from . import core
@@ -188,12 +188,7 @@ class FieldChannelMixin:
                 if isinstance(shorthand_or_kwds, _Expression)
                 else shorthand_or_kwds.expr
             )
-            field_hash = hashlib.md5(vega_expr.encode()).hexdigest()[:8]
-            calc_field_name = f"_calc_{field_hash}"
-            transforms: dict[str, dict] = context.setdefault("auto_calc_transforms", {})
-            transforms.setdefault(
-                calc_field_name, {"calculate": vega_expr, "as": calc_field_name}
-            )
+            calc_field_name = _register_inline_calc(vega_expr, context)
 
             parsed: dict[str, Any] = {"field": calc_field_name}
             explicit_type = self._get("type")  # type: ignore[attr-defined]
