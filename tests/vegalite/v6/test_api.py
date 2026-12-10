@@ -2283,7 +2283,7 @@ def test_interactive_legend_freezes_implicit_domain(color_data, color):
 
     params = {param["name"]: param for param in spec["params"]}
     domain = spec["encoding"]["color"]["scale"]["domain"]["param"]
-    assert "categories" in params[domain]["expr"]
+    assert "[0].color : null" in params[domain]["expr"]
     assert any(param.get("expr") == "domain('color')" for param in params.values())
     legend_param = params[spec["transform"][0]["filter"]["param"]]
     assert legend_param["select"]["clear"] == "dblclick"
@@ -2433,8 +2433,9 @@ def test_interactive_skips_shape_for_marks_without_a_shape_encoding(color_data):
     assert legend_param["select"]["encodings"] == ["stroke"]
 
 
+@skip_requires_vl_convert
 @pytest.mark.parametrize("channel", ["shape", "size"])
-def test_interactive_prefers_color_and_honors_an_explicit_channel(color_data, channel):
+def test_interactive_binds_a_merged_legend_only_once(color_data, channel):
     chart = (
         alt.Chart(color_data)
         .mark_point()
@@ -2444,6 +2445,90 @@ def test_interactive_prefers_color_and_honors_an_explicit_channel(color_data, ch
     (explicit,) = _legend_params(chart.interactive(legend=channel).to_dict())
     assert auto["select"]["encodings"] == ["color"]
     assert explicit["select"]["encodings"] == [channel]
+    for candidate in (chart.interactive(), chart.interactive(legend=channel)):
+        vl = candidate.to_dict()
+        assert all(
+            "param" in vl["encoding"][ch]["scale"]["domain"]
+            for ch in ("color", channel)
+        )
+        (merged,) = candidate.to_dict(format="vega")["legends"]
+        assert merged[channel] == channel
+
+
+@pytest.mark.parametrize("explicit_color_domain", [False, True])
+def test_interactive_binds_all_eligible_legend_fields(
+    color_data, explicit_color_domain
+):
+    domain = list("CBA") if explicit_color_domain else Undefined
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(
+            x="x",
+            y="y",
+            color=alt.Color("color:N", scale=alt.Scale(domain=domain)),
+            size="x:O",
+        )
+    )
+    spec = chart.interactive().to_dict()
+    color, size = _legend_params(spec)
+    assert color["select"]["encodings"] == ["color"]
+    assert size["select"]["encodings"] == ["size"]
+    assert spec["transform"][-1]["filter"] == {
+        "and": [{"param": color["name"]}, {"param": size["name"]}]
+    }
+
+    # The first click on either legend can freeze each implicit domain.
+    toggle = color["select"]["toggle"]
+    assert toggle == size["select"]["toggle"]
+    assert toggle.count("setdata(") == 1
+    params = {param["name"]: param for param in spec["params"]}
+    frozen_channels = ("size",) if explicit_color_domain else ("color", "size")
+    for channel in frozen_channels:
+        domain = spec["encoding"][channel]["scale"]["domain"]["param"]
+        assert f"[0].{channel} : null" in params[domain]["expr"]
+        (current_domain,) = [
+            p["name"]
+            for p in params.values()
+            if p.get("expr") == f"domain('{channel}')"
+        ]
+        assert f"{channel}: {current_domain}" in toggle
+    if explicit_color_domain:
+        assert spec["encoding"]["color"]["scale"]["domain"] == list("CBA")
+
+
+def test_interactive_honors_an_explicit_channel_with_multiple_legends(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N", size="x:O")
+    )
+    spec = chart.interactive(legend="size").to_dict()
+    (size,) = _legend_params(spec)
+    assert size["select"]["encodings"] == ["size"]
+    assert spec["transform"][-1]["filter"] == {"param": size["name"]}
+    assert spec["encoding"]["color"] == chart.to_dict()["encoding"]["color"]
+
+
+@skip_requires_vl_convert
+def test_interactive_looks_up_the_scales_of_a_named_chart(color_data):
+    chart = (
+        alt.Chart(color_data, name="9 plotted 🪶")
+        .mark_circle()
+        .encode(x="x", y="y", color="color:N", size="x:O")
+        .interactive()
+    )
+    spec = chart.to_dict()
+    compiled = chart.to_dict(format="vega")
+    color, size = _legend_params(spec)
+    for selection, channel, prop in ((color, "color", "fill"), (size, "size", "size")):
+        (scale,) = [
+            item["name"]
+            for item in compiled["scales"]
+            if item["name"].endswith(f"_{channel}")
+        ]
+        assert any(p.get("expr") == f"domain('{scale}')" for p in spec["params"])
+        assert f"scales.{prop} === '{scale}'" in selection["bind"]["legend"]["filter"]
 
 
 def test_interactive_falls_back_to_size_after_continuous_color(color_data):

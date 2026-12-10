@@ -30,11 +30,18 @@ xfail_vegafusion_2: pytest.MarkDecorator = pytest.mark.xfail(
 
 
 @skip_requires_vegafusion
-@pytest.mark.parametrize("channel", ["color", "size"])
+@pytest.mark.parametrize(
+    "encoding",
+    [
+        {"color": "group:N"},
+        {"size": "group:N"},
+        {"color": "group:N", "size": "value:O"},
+    ],
+)
 @pytest.mark.parametrize("reconstruct", [False, True])
-def test_transformed_data_with_interactive_legend(channel, reconstruct):
+def test_transformed_data_with_interactive_legend(encoding, reconstruct):
     source = pd.DataFrame({"value": [1, 2, 3], "group": ["A", "B", "A"]})
-    chart = alt.Chart(source).mark_point().encode(x="value:Q", **{channel: "group:N"})
+    chart = alt.Chart(source).mark_point().encode(x="value:Q", **encoding)
     chart = chart.interactive()
     if reconstruct:
         chart = alt.Chart.from_dict(chart.to_dict())

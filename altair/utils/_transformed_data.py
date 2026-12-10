@@ -65,8 +65,8 @@ def _skip_legend_domains_for_data(vega_spec: dict[str, Any], /) -> None:
     for signal in vega_spec.get("signals", ()):
         name = signal["name"]
         if name.startswith(_INTERACTIVE_LEGEND_DOMAIN_PREFIX):
-            channel = name.removeprefix(_INTERACTIVE_LEGEND_DOMAIN_PREFIX)
-            if signal.get("update") == f"domain('{channel}')":
+            scale_name = name.removeprefix(_INTERACTIVE_LEGEND_DOMAIN_PREFIX)
+            if signal.get("update") == f"domain('{scale_name}')":
                 # The default selection is empty, so this display-only signal
                 # is not needed to evaluate the initial data.
                 signal["update"] = "[]"

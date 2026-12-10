@@ -4273,13 +4273,14 @@ class Chart(
         bind_y : boolean, default True
             Bind the interactive scales to the y-axis
         legend : boolean or string, default True
-            Make the first eligible nominal or ordinal legend clickable.
+            Make eligible nominal or ordinal legends on this chart clickable.
             If no legend is eligible or a legend is already bound to a
             selection, leave the legends unchanged. Pass ``False`` to skip
             automatic legend binding, or provide a channel name such as
             ``"color"`` to choose a specific legend. Click an entry to filter
-            the chart, Shift-click to toggle it, and double-click to clear
-            the filter.
+            the chart, Shift-click to toggle entries within a legend, and
+            double-click to clear all legend filters. When multiple legends
+            have selections, a row must match each of them.
 
         Returns
         -------
@@ -4300,7 +4301,7 @@ class Chart(
         return chart
 
 
-# Priority order for automatic legend binding.
+# Order for choosing a representative encoding when channels share a field.
 LegendChannel_T: TypeAlias = Literal[
     "color",
     "fill",
@@ -4346,7 +4347,7 @@ def _get_legend_property(spec: object, key: str, /) -> Any:
     return Undefined
 
 
-def _is_legend_field(field: Any, data: Any, /) -> bool:
+def _legend_field_name(field: Any, data: Any, /) -> str | None:
     scale = _get_legend_property(field, "scale")
     legend = _get_legend_property(field, "legend")
     if (
@@ -4356,7 +4357,7 @@ def _is_legend_field(field: Any, data: Any, /) -> bool:
         or _get_legend_property(scale, "type")
         not in (Undefined, "ordinal", "band", "point")
     ):
-        return False
+        return None
 
     if isinstance(field, SchemaBase):
         try:
@@ -4364,15 +4365,18 @@ def _is_legend_field(field: Any, data: Any, /) -> bool:
         except ValueError:
             # If a type cannot be inferred, let chart serialization report
             # the usual error rather than making interactive() fail early.
-            return False
-    return (
+            return None
+    if (
         isinstance(field, Mapping)
-        and isinstance(field.get("field"), str)
+        and isinstance(name := field.get("field"), str)
+        and name
         and field.get("type") in ("nominal", "ordinal")
         and field.get("aggregate") is None
         and field.get("timeUnit") is None
         and field.get("bin") in (None, False)
-    )
+    ):
+        return name
+    return None
 
 
 def _legend_color_is_overridden(chart: Chart, mark: Any, mark_type: str, /) -> bool:
@@ -4409,36 +4413,131 @@ def _legend_color_is_overridden(chart: Chart, mark: Any, mark_type: str, /) -> b
     return (fill if filled else stroke) is not Undefined
 
 
-def _infer_legend_encoding(
-    chart: Chart, legend: Literal[True] | LegendChannel_T, /
-) -> LegendChannel_T | None:
-    """Find a visible legend that can filter an unfaceted unit chart."""
+def _infer_legend_encodings(chart: Chart, /) -> dict[str, list[LegendChannel_T]]:
+    """Group visible legend channels by field on an unfaceted unit chart."""
     encoding = chart.encoding
     if any(
         _get_legend_property(encoding, channel) is not Undefined
         for channel in ("row", "column", "facet")
     ):
-        return None
+        return {}
 
     mark = chart.mark
     if isinstance(mark, core.Mark):
         mark = mark.to_dict()
     mark_type = mark if isinstance(mark, str) else _get_legend_property(mark, "type")
     if mark_type not in t.get_args(Mark_T):
-        return None
+        return {}
 
+    groups: dict[str, list[LegendChannel_T]] = {}
     channels: tuple[LegendChannel_T, ...] = t.get_args(LegendChannel_T)
-    candidates = channels if legend is True else (legend,)
-    for channel in candidates:
-        if channel not in channels:
-            continue
+    for channel in channels:
         if (marks := _LEGEND_CHANNEL_MARKS.get(channel)) and mark_type not in marks:
             continue
         if channel == "color" and _legend_color_is_overridden(chart, mark, mark_type):
             continue
-        if _is_legend_field(_get_legend_property(encoding, channel), chart.data):
-            return channel
-    return None
+        encoding_def = _get_legend_property(encoding, channel)
+        if (field := _legend_field_name(encoding_def, chart.data)) is not None:
+            groups.setdefault(field, []).append(channel)
+    return groups
+
+
+def _legend_scale_name(chart: Chart, channel: LegendChannel_T, /) -> str:
+    if not isinstance(chart.name, str) or not chart.name:
+        return channel
+    # Match Vega-Lite's varName() for a named unit chart. JavaScript
+    # replaces non-word characters one UTF-16 code unit at a time.
+    parts = []
+    for char in chart.name:
+        if char.isascii() and (char.isalnum() or char == "_"):
+            parts.append(char)
+        else:
+            parts.append("_" if ord(char) <= 0xFFFF else "__")
+    prefix = "_" if chart.name[0] in "0123456789" else ""
+    return f"{prefix}{''.join(parts)}_{channel}"
+
+
+def _legend_click_stream(
+    chart: Chart, channels: Sequence[LegendChannel_T], /
+) -> core.EventStream:
+    # Vega-Lite also listens on the view for legend events. Restrict its stream
+    # to this symbol legend so clicking another legend can't modify this
+    # selection. Match by scale, not by the field-derived mark name: multiple
+    # legends can use the same field (or the same sanitized name).
+    def matches(group: str) -> str:
+        scales = " || ".join(
+            f"{group}.datum.scales.{prop} === '{_legend_scale_name(chart, channel)}'"
+            for channel in channels
+            for prop in (("fill", "stroke") if channel == "color" else (channel,))
+        )
+        return (
+            f"{group}.mark.role === 'legend-entry' && "
+            f"{group}.datum.type === 'symbol' && ({scales})"
+        )
+
+    # Labels and symbols are nested one level deeper than their entry group.
+    parent = "event.item.mark.group"
+    return core.EventStream(
+        source="view",
+        type="click",
+        filter=(
+            "event.item && ("
+            f"(event.item.mark.role === 'scope' && {matches(parent)}) || "
+            "(indexof(['legend-symbol', 'legend-label'], event.item.mark.role) >= 0"
+            f" && {matches(f'{parent}.mark.group')}))"
+        ),
+    )
+
+
+def _freeze_legend_domains(
+    chart: Chart, channels: Sequence[LegendChannel_T], /
+) -> tuple[list[Parameter], Optional[str]]:
+    implicit = [
+        channel
+        for channel in channels
+        if _get_legend_property(
+            _get_legend_property(chart.encoding[channel], "scale"), "domain"
+        )
+        is Undefined
+    ]
+    if not implicit:
+        return [], Undefined
+
+    # Vega-Lite has no event-driven variable parameters. Use the store of
+    # an inert selection to snapshot *all* implicit domains before the first
+    # legend click filters the data.
+    snapshot = selection_point(
+        encodings=[implicit[0]], on="click[false]", clear=False, toggle=False
+    )
+    store = f"data('{snapshot.name}_store')"
+    params = [snapshot]
+    domains: list[str] = []
+    for channel in implicit:
+        # A parameter extent compiles to domainRaw, leaving Vega-Lite's
+        # sorted domain in use until the first click.
+        scale_name = _legend_scale_name(chart, channel)
+        current_domain = param(
+            name=f"{_INTERACTIVE_LEGEND_DOMAIN_PREFIX}{scale_name}",
+            expr=f"domain('{scale_name}')",
+        )
+        fixed_domain = param(expr=f"length({store}) ? {store}[0].{channel} : null")
+        domains.append(f"{channel}: {current_domain.name}")
+        params.extend((current_domain, fixed_domain))
+
+        domain = core.ParameterExtent(param=fixed_domain.name)
+        field = chart.encoding[channel]
+        scale = _get_legend_property(field, "scale")
+        if isinstance(scale, SchemaBase):
+            scale["domain"] = domain
+        else:
+            scale_kwds = scale if isinstance(scale, Mapping) else {}
+            field["scale"] = {**scale_kwds, "domain": domain}
+
+    toggle = (
+        f"(length({store}) || setdata('{snapshot.name}_store', "
+        f"[{{{', '.join(domains)}}}])) && event.shiftKey"
+    )
+    return params, toggle
 
 
 def _add_legend_filter(
@@ -4457,64 +4556,36 @@ def _add_legend_filter(
             ):
                 return chart
 
-    if (channel := _infer_legend_encoding(chart, legend)) is None:
+    groups = list(_infer_legend_encodings(chart).values())
+    if legend is not True:
+        groups = [channels for channels in groups if legend in channels]
+    if not groups:
         if legend is True:
             return chart
         msg = f"No clickable legend is available for the {legend!r} encoding."
         raise ValueError(msg)
-    field = chart.encoding[channel]
-    scale = _get_legend_property(field, "scale")
-
-    # Vega-Lite also listens on the view for legend events. Filter that stream
-    # to legend entries so a drag ending over the plot cannot clear a selection.
-    legend_click = core.EventStream(
-        source="view",
-        type="click",
-        filter=(
-            "event.item && indexof(['legend-symbol', 'legend-label', 'legend-entry'], "
-            "event.item.mark.role) >= 0"
-        ),
+    params, toggle = _freeze_legend_domains(
+        chart, list(itertools.chain.from_iterable(groups))
     )
-    params: list[Parameter] = []
-    toggle: Optional[str] = Undefined
-    if _get_legend_property(scale, "domain") is Undefined:
-        # A parameter extent compiles to domainRaw, leaving Vega-Lite's
-        # sorted domain in use until the first click.
-        current_domain = param(
-            name=f"{_INTERACTIVE_LEGEND_DOMAIN_PREFIX}{channel}",
-            expr=f"domain('{channel}')",
+    selections = [
+        selection_point(
+            bind=core.LegendStreamBinding(
+                legend=_legend_click_stream(
+                    chart, channels if legend is True else [legend]
+                )
+            ),
+            # Vega-Lite can merge legend channels for the same field. Bind the
+            # field once, even if it is encoded on multiple channels.
+            encodings=[channels[0] if legend is True else legend],
+            # Vega-Lite 6.4 requires `on` when a legend binding specifies `clear`.
+            # Do not let clicking a chart mark select it directly.
+            on="click[false]",
+            clear="dblclick",
+            toggle=toggle,
         )
-        # Vega-Lite has no event-driven variable parameters. Use the store
-        # of an inert selection to snapshot the domain on the first click,
-        # before the legend selection filters the data.
-        snapshot = selection_point(
-            encodings=[channel], on="click[false]", clear=False, toggle=False
-        )
-        store = f"data('{snapshot.name}_store')"
-        fixed_domain = param(expr=f"length({store}) ? {store}[0].categories : null")
-        toggle = (
-            f"(length({store}) || setdata('{snapshot.name}_store', "
-            f"[{{categories: {current_domain.name}}}])) && event.shiftKey"
-        )
-        params.extend((current_domain, snapshot, fixed_domain))
-        domain = core.ParameterExtent(param=fixed_domain.name)
-        if isinstance(scale, SchemaBase):
-            scale["domain"] = domain
-        else:
-            scale_kwds = scale if isinstance(scale, Mapping) else {}
-            field["scale"] = {**scale_kwds, "domain": domain}
-
-    legend_selection = selection_point(
-        bind=core.LegendStreamBinding(legend=legend_click),
-        encodings=[channel],
-        # Vega-Lite 6.4 requires `on` when a legend binding specifies `clear`.
-        # Do not let clicking a chart mark select it directly.
-        on="click[false]",
-        clear="dblclick",
-        toggle=toggle,
-    )
-    params.append(legend_selection)
-    return chart.add_params(*params).transform_filter(legend_selection)
+        for channels in groups
+    ]
+    return chart.add_params(*params, *selections).transform_filter(*selections)
 
 
 def _interactive_scales_only(
