@@ -4464,6 +4464,35 @@ def _add_legend_filter(
             "event.item.mark.role) >= 0"
         ),
     )
+    params: list[Parameter] = []
+    toggle: Optional[str] = Undefined
+    if _get_legend_property(scale, "domain") is Undefined:
+        # A parameter extent compiles to domainRaw, leaving Vega-Lite's
+        # sorted domain in use until the first click.
+        current_domain = param(
+            name=f"{_INTERACTIVE_LEGEND_DOMAIN_PREFIX}{channel}",
+            expr=f"domain('{channel}')",
+        )
+        # Vega-Lite has no event-driven variable parameters. Use the store
+        # of an inert selection to snapshot the domain on the first click,
+        # before the legend selection filters the data.
+        snapshot = selection_point(
+            encodings=[channel], on="click[false]", clear=False, toggle=False
+        )
+        store = f"data('{snapshot.name}_store')"
+        fixed_domain = param(expr=f"length({store}) ? {store}[0].categories : null")
+        toggle = (
+            f"(length({store}) || setdata('{snapshot.name}_store', "
+            f"[{{categories: {current_domain.name}}}])) && event.shiftKey"
+        )
+        params.extend((current_domain, snapshot, fixed_domain))
+        domain = core.ParameterExtent(param=fixed_domain.name)
+        if isinstance(scale, SchemaBase):
+            scale["domain"] = domain
+        else:
+            scale_kwds = scale if isinstance(scale, Mapping) else {}
+            field["scale"] = {**scale_kwds, "domain": domain}
+
     legend_selection = selection_point(
         bind=core.LegendStreamBinding(legend=legend_click),
         encodings=[channel],
@@ -4471,21 +4500,9 @@ def _add_legend_filter(
         # Do not let clicking a chart mark select it directly.
         on="click[false]",
         clear="dblclick",
+        toggle=toggle,
     )
-    params = [legend_selection]
-    if _get_legend_property(scale, "domain") is Undefined:
-        # Capture the initial domain before any legend filtering takes place.
-        initial_domain = param(
-            name=f"{_INTERACTIVE_LEGEND_DOMAIN_PREFIX}{channel}",
-            expr=f"domain('{channel}')",
-        )
-        fixed_domain = param(react=False, expr=initial_domain.name)
-        params.extend((initial_domain, fixed_domain))
-        if isinstance(scale, SchemaBase):
-            scale["domain"] = fixed_domain
-        else:
-            scale_kwds = scale if isinstance(scale, Mapping) else {}
-            field["scale"] = {**scale_kwds, "domain": fixed_domain}
+    params.append(legend_selection)
     return chart.add_params(*params).transform_filter(legend_selection)
 
 

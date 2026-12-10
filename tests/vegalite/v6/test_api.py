@@ -16,6 +16,7 @@ from datetime import date, datetime
 from importlib.metadata import version as importlib_version
 from importlib.util import find_spec
 from typing import TYPE_CHECKING, Any, Literal
+from xml.etree import ElementTree
 
 import jsonschema
 import narwhals.stable.v1 as nw
@@ -2274,16 +2275,16 @@ def test_interactive_legend_freezes_implicit_domain(color_data, color):
     spec = chart.interactive(legend="color").to_dict()
 
     params = {param["name"]: param for param in spec["params"]}
-    domain = spec["encoding"]["color"]["scale"]["domain"]["expr"]
-    assert params[domain]["react"] is False
-    assert params[params[domain]["expr"]]["expr"] == "domain('color')"
+    domain = spec["encoding"]["color"]["scale"]["domain"]["param"]
+    assert "categories" in params[domain]["expr"]
+    assert any(param.get("expr") == "domain('color')" for param in params.values())
     legend_param = params[spec["transform"][0]["filter"]["param"]]
     assert legend_param["select"]["clear"] == "dblclick"
     assert legend_param["bind"]["legend"]["type"] == "click"
     expected_scale = original["encoding"]["color"].get("scale", {})
     assert spec["encoding"]["color"]["scale"] == {
         **expected_scale,
-        "domain": {"expr": domain},
+        "domain": {"param": domain},
     }
     assert chart.to_dict() == original
 
@@ -2340,6 +2341,37 @@ def test_interactive_legend_compiles_with_pan_and_clear(color_data):
         filters = [filters]
     assert any("legend-entry" in event_filter for event_filter in filters)
     assert "role-legend" in vlc.vega_to_svg(spec)
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize(
+    ("sort", "expected"),
+    [
+        (Undefined, ["A", "B", "C"]),
+        ("descending", ["C", "B", "A"]),
+        (["B", "A", "C"], ["B", "A", "C"]),
+        (None, ["A", "C", "B"]),
+        (alt.EncodingSortField(field="x", op="max"), ["C", "B", "A"]),
+    ],
+)
+def test_interactive_legend_preserves_sort(color_data, sort, expected):
+    import vl_convert as vlc
+
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color=alt.Color("color:N", sort=sort))
+    )
+    for candidate in (chart, chart.interactive()):
+        spec = candidate.to_dict(format="vega")
+        svg = ElementTree.fromstring(vlc.vega_to_svg(spec))
+        labels = [
+            label
+            for group in svg.iter()
+            if "role-legend-label" in group.get("class", "").split()
+            for label in group.findall("{*}text")
+        ]
+        assert [label.text for label in labels] == expected
 
 
 @pytest.mark.parametrize(
