@@ -2827,6 +2827,20 @@ def test_inline_calc_encoding_typing() -> None:
     assert chart.encode(**kwds).mark_point().to_dict() == direct.mark_point().to_dict()
 
 
+def test_inline_calc_variable_parameter_encoding_typing() -> None:
+    chart = alt.Chart({"values": [{"a": 1, "b": "label"}]})
+    param = alt.param(name="column", value="a")
+    x: ChannelX = param
+    tooltip: ChannelTooltip = [param, "b:N"]
+    kwds: EncodeKwds = {"x": x, "tooltip": tooltip}
+
+    direct = chart.encode(x=param, tooltip=[param, "b:N"])
+    wrapped = chart.encode(alt.X(param), tooltip=tooltip)
+    spec = direct.mark_point().add_params(param).to_dict()
+    assert chart.encode(**kwds).mark_point().add_params(param).to_dict() == spec
+    assert wrapped.mark_point().add_params(param).to_dict() == spec
+
+
 def test_inline_calc_default_title_is_none():
     """Inline-calc channels default to title=None to hide hash field names."""
     expr = alt.datum.x + alt.datum.y

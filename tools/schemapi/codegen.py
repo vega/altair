@@ -336,6 +336,12 @@ class SchemaGenerator:
             initfunc = ("\n" + indent * " ").join(initfunc.splitlines())
         return initfunc
 
+    def init_arg_type(self, _name: str, info: SchemaInfo, /) -> str:
+        return info.to_type_repr(target="annotation", use_undefined=True)
+
+    def init_arg_value(self, name: str, /) -> str:
+        return name
+
     def init_args(self) -> tuple[list[str], list[str]]:
         info = self.info
         arg_info = self.arg_info
@@ -359,12 +365,13 @@ class SchemaGenerator:
             super_args.append("*args")
 
         it = (
-            f"{p}: {info.properties[p].to_type_repr(target='annotation', use_undefined=True)} = Undefined"
+            f"{p}: {self.init_arg_type(p, info.properties[p])} = Undefined"
             for p in chain(init_required, self.init_kwds)
         )
         args.extend(it)
         super_args.extend(
-            f"{p}={p}" for p in chain(_nodefault, init_required, self.init_kwds)
+            f"{p}={self.init_arg_value(p)}"
+            for p in chain(_nodefault, init_required, self.init_kwds)
         )
 
         if arg_info.additional:

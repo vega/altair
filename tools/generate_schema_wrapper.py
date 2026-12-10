@@ -140,7 +140,7 @@ class FieldChannelMixin:
         def _param_to_expr(val: Any) -> Any:
             # Convert a VariableParameter to a datum[param] expression.
             if isinstance(val, Parameter) and val.param_type == "variable":
-                return GetItemExpression("datum", val)
+                return _GetItemExpression("datum", val)
             return val
 
         shorthand_or_kwds = _param_to_expr(shorthand)
@@ -556,6 +556,21 @@ class FieldSchemaGenerator(SchemaGenerator):
     )
     haspropsetters = True
 
+    def init_arg_type(self, name: str, info: SchemaInfo, /) -> str:
+        if name != "shorthand":
+            return super().init_arg_type(name, info)
+        types = info.to_type_repr(as_str=False, target="annotation")
+        return finalize_type_reprs(
+            (*types, "Parameter"), target="annotation", use_undefined=True
+        )
+
+    def init_arg_value(self, name: str, /) -> str:
+        if name == "shorthand":
+            # The core wrapper stores this unchanged. Only FieldChannelMixin
+            # interprets a Parameter as field shorthand.
+            return "cast(Any, shorthand)"
+        return super().init_arg_value(name)
+
 
 class ValueSchemaGenerator(SchemaGenerator):
     schema_class_template = textwrap.dedent(
@@ -930,7 +945,7 @@ def generate_vegalite_channel_wrappers(fp: Path, /) -> ModuleDef[list[str]]:
         "from typing import Any, cast, overload, Literal, Union, TypedDict",
         "import narwhals.stable.v1 as nw",
         "from altair.expr.core import Expression as _Expression",
-        "from altair.expr.core import GetItemExpression",
+        "from altair.expr.core import GetItemExpression as _GetItemExpression",
         "from altair.utils import infer_encoding_types as _infer_encoding_types",
         "from altair.utils import parse_shorthand",
         "from altair.utils.core import _register_inline_calc",
@@ -1389,6 +1404,7 @@ def generate_encoding_artifacts(
             "Dict",
             "Expression",
             rst_syntax_for_class("ExprRef"),
+            rst_syntax_for_class("Parameter"),
         ]
         if len(names) > 1:
             # NOTE: Another level of internal aliases are generated, for channels w/ 2-3 types.
@@ -1400,7 +1416,7 @@ def generate_encoding_artifacts(
         else:
             channel_type = names[0]
 
-        tp_inner = f"Union[str, {channel_type}, _Expression, core.ExprRef, {INTO_CONDITION!r}, Map]"
+        tp_inner = f"Union[str, {channel_type}, _Expression, core.ExprRef, 'Parameter', {INTO_CONDITION!r}, Map]"
 
         if info.supports_arrays:
             docstring_types.append("List")
