@@ -2223,7 +2223,7 @@ def _legend_params(spec):
         ("strokeOpacity", False),
         ("strokeWidth", False),
         ("strokeDash", True),
-        ("size", False),
+        ("size", True),
         ("angle", False),
         ("shape", True),
         ("key", False),
@@ -2248,14 +2248,21 @@ def test_interactive_only_enables_supported_legend_channels(
         assert "transform" not in spec
 
 
-@pytest.mark.parametrize("encoding", ["color:N", "color:O"])
-def test_interactive_legend_is_default_for_categorical_fields(color_data, encoding):
-    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=encoding)
+@pytest.mark.parametrize("channel", ["color", "size"])
+@pytest.mark.parametrize("field_type", ["N", "O"])
+def test_interactive_legend_is_default_for_categorical_fields(
+    color_data, channel, field_type
+):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", **{channel: f"color:{field_type}"})
+    )
     spec = chart.interactive().to_dict()
 
     assert spec == chart.interactive(legend=True).to_dict()
     (legend_param,) = _legend_params(spec)
-    assert legend_param["select"]["encodings"] == ["color"]
+    assert legend_param["select"]["encodings"] == [channel]
 
     opt_out = chart.interactive(legend=False).to_dict()
     assert len(opt_out["params"]) == 1
@@ -2345,6 +2352,9 @@ def test_interactive_legend_compiles_with_pan_and_clear(color_data):
 
 @skip_requires_vl_convert
 @pytest.mark.parametrize(
+    ("channel", "encoding"), [("color", alt.Color), ("size", alt.Size)]
+)
+@pytest.mark.parametrize(
     ("sort", "expected"),
     [
         (Undefined, ["A", "B", "C"]),
@@ -2354,13 +2364,15 @@ def test_interactive_legend_compiles_with_pan_and_clear(color_data):
         (alt.EncodingSortField(field="x", op="max"), ["C", "B", "A"]),
     ],
 )
-def test_interactive_legend_preserves_sort(color_data, sort, expected):
+def test_interactive_legend_preserves_sort(
+    color_data, channel, encoding, sort, expected
+):
     import vl_convert as vlc
 
     chart = (
         alt.Chart(color_data)
         .mark_point()
-        .encode(x="x", y="y", color=alt.Color("color:N", sort=sort))
+        .encode(x="x", y="y", **{channel: encoding("color:N", sort=sort)})
     )
     for candidate in (chart, chart.interactive()):
         spec = candidate.to_dict(format="vega")
@@ -2421,16 +2433,43 @@ def test_interactive_skips_shape_for_marks_without_a_shape_encoding(color_data):
     assert legend_param["select"]["encodings"] == ["stroke"]
 
 
-def test_interactive_prefers_color_and_honors_an_explicit_channel(color_data):
+@pytest.mark.parametrize("channel", ["shape", "size"])
+def test_interactive_prefers_color_and_honors_an_explicit_channel(color_data, channel):
     chart = (
         alt.Chart(color_data)
         .mark_point()
-        .encode(x="x", y="y", color="color:N", shape="color:N")
+        .encode(x="x", y="y", color="color:N", **{channel: "color:N"})
     )
     (auto,) = _legend_params(chart.interactive().to_dict())
-    (explicit,) = _legend_params(chart.interactive(legend="shape").to_dict())
+    (explicit,) = _legend_params(chart.interactive(legend=channel).to_dict())
     assert auto["select"]["encodings"] == ["color"]
-    assert explicit["select"]["encodings"] == ["shape"]
+    assert explicit["select"]["encodings"] == [channel]
+
+
+def test_interactive_falls_back_to_size_after_continuous_color(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="x:Q", size="color:O")
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == ["size"]
+
+
+@pytest.mark.parametrize("mark", ["area", "rect"])
+def test_interactive_skips_size_on_unsupported_marks(color_data, mark):
+    chart = alt.Chart(color_data, mark=mark).encode(x="x", y="y", size="color:N")
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+
+
+@pytest.mark.parametrize(
+    "size", ["x:Q", alt.Size("color:N", legend=None), alt.Size("color:N", scale=None)]
+)
+def test_interactive_requires_a_discrete_visible_size_legend(color_data, size):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", size=size)
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+    with pytest.raises(ValueError, match=r"No clickable legend.*'size'"):
+        chart.interactive(legend="size")
 
 
 @pytest.mark.parametrize(

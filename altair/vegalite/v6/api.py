@@ -4300,14 +4300,14 @@ class Chart(
         return chart
 
 
-# Size, opacity and stroke width do not reliably render a legend with the
-# frozen domain, so limit the initial feature to these channels.
+# Priority order for automatic legend binding.
 LegendChannel_T: TypeAlias = Literal[
     "color",
     "fill",
     "shape",
     "stroke",
     "strokeDash",
+    "size",
 ]
 
 # These channels are only available on a subset of Vega-Lite's marks.
@@ -4322,6 +4322,17 @@ _LEGEND_CHANNEL_MARKS = {
         "square",
         "bar",
         "geoshape",
+    },
+    "size": {
+        "point",
+        "tick",
+        "rule",
+        "circle",
+        "square",
+        "bar",
+        "text",
+        "line",
+        "trail",
     },
 }
 _INTERACTIVE_LEGEND_DOMAIN_PREFIX = "_altair_legend_initial_domain_"
