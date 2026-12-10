@@ -218,3 +218,14 @@ def test_dict_to_csv():
 
     assert result1 == result2
     assert data == {"values": output}
+
+
+def test_geo_interface_to_csv_error_message() -> None:
+    class CustomGeom:
+        __geo_interface__ = {"type": "Point", "coordinates": [0, 0]}
+
+    with pytest.raises(
+        NotImplementedError,
+        match=r"to_csv does not yet work with data that is of type 'CustomGeom'\.",
+    ):
+        to_csv(CustomGeom())
