@@ -6064,7 +6064,9 @@ def _compound_legend_parameters(
     /,
 ) -> tuple[list[_Parameter], list[Parameter]]:
     def lift(parameter: Parameter, view: str) -> _Parameter:
-        lifted = _prepare_to_lift(t.cast("_Parameter", parameter.param))
+        param = parameter.param
+        assert not utils.is_undefined(param)
+        lifted = _prepare_to_lift(param)
         if isinstance(lifted, core.TopLevelSelectionParameter):
             lifted.views = [view]
         return lifted

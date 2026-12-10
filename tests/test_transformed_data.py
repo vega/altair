@@ -62,7 +62,9 @@ def test_transformed_data_with_compound_interactive_legends(reconstruct):
     histogram = base.mark_bar().encode(x="value:Q", y="count()")
     chart = (points | histogram).interactive()
     if reconstruct:
-        chart = alt.Chart.from_dict(chart.to_dict())
+        restored = alt.Chart.from_dict(chart.to_dict())
+        assert isinstance(restored, alt.HConcatChart)
+        chart = restored
 
     frames = chart.transformed_data()
     assert [len(frame) for frame in frames] == [3, 3]
