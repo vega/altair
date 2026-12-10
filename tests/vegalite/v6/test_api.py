@@ -2204,7 +2204,7 @@ def test_interactive_with_no_encoding(all_chart_types):
         ("theta", NotImplementedError),
         ("theta2", NotImplementedError),
         ("radius", None),
-        ("radius2", KeyError),
+        ("radius2", NotImplementedError),
         ("color", None),
         ("fill", None),
         ("stroke", None),
@@ -2264,6 +2264,85 @@ def test_interactive_legend_made_interactive_for_appropriate_encodings_types(
     #     chart.encode(color="color:Q").interactive(legend=True).to_dict()
     # )
     # assert len(chart_with_quantitative_legend_encoding["params"]) == 1
+
+
+@pytest.mark.parametrize(
+    "color",
+    ["color:N", alt.Color("color:N", scale=alt.Scale(scheme="tableau10"))],
+    ids=["implicit-scale", "explicit-scale"],
+)
+def test_interactive_legend_freezes_implicit_domain(color_data, color):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=color)
+    original = chart.to_dict()
+    spec = chart.interactive(legend="color").to_dict()
+
+    params = {param["name"]: param for param in spec["params"]}
+    domain = spec["encoding"]["color"]["scale"]["domain"]["expr"]
+    assert params[domain]["react"] is False
+    assert params[params[domain]["expr"]]["expr"] == "domain('color')"
+    legend_param = params[spec["transform"][0]["filter"]["param"]]
+    assert legend_param["select"]["clear"] == "dblclick"
+    assert legend_param["bind"]["legend"]["type"] == "click"
+    expected_scale = original["encoding"]["color"].get("scale", {})
+    assert spec["encoding"]["color"]["scale"] == {
+        **expected_scale,
+        "domain": {"expr": domain},
+    }
+    assert chart.to_dict() == original
+
+
+def test_interactive_legend_preserves_explicit_domain(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(
+            x="x",
+            y="y",
+            color=alt.Color("color:N", scale=alt.Scale(domain=list("CBA"))),
+        )
+    )
+    spec = chart.interactive(legend=True).to_dict()
+
+    assert spec["encoding"]["color"]["scale"] == {"domain": list("CBA")}
+    assert len(spec["params"]) == 2  # pan/zoom and legend selection only
+    assert "filter" in spec["transform"][0]
+
+
+@pytest.mark.parametrize(
+    "color",
+    [alt.Color("color:N", legend=None), alt.Color("color:N", scale=None)],
+    ids=["no-legend", "no-scale"],
+)
+def test_interactive_legend_respects_disabled_legend(color_data, color):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=color)
+    assert chart.interactive(legend=True).to_dict() == chart.interactive().to_dict()
+
+
+def test_interactive_legend_respects_disabled_legend_config(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N")
+        .configure_legend(disable=True)
+    )
+    assert chart.interactive(legend=True).to_dict() == chart.interactive().to_dict()
+
+
+@skip_requires_vl_convert
+def test_interactive_legend_compiles_with_pan_and_clear(color_data):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color="color:N")
+    spec = chart.interactive(legend=True).to_dict(format="vega")
+
+    import vl_convert as vlc
+
+    legend_signal = next(s for s in spec["signals"] if s["name"].endswith("_legend"))
+    view_click = legend_signal["on"][-1]["events"][0]
+    assert view_click["type"] == "click"
+    filters = view_click["filter"]
+    if isinstance(filters, str):
+        filters = [filters]
+    assert any("legend-entry" in event_filter for event_filter in filters)
+    assert "role-legend" in vlc.vega_to_svg(spec)
 
 
 def test_interactive_legend_encoding_correctly_picked_from_multiple_encodings():

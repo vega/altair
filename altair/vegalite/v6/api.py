@@ -129,6 +129,7 @@ if TYPE_CHECKING:
         InlineDataset,
         IntervalSelectionConfig,
         JoinAggregateFieldDef,
+        LegendBinding,
         LookupSelection,
         NamedData,
         ParameterName,
@@ -1738,7 +1739,7 @@ def selection_interval(
 def selection_point(
     name: str | None = None,
     value: Optional[_SelectionPointValue] = Undefined,
-    bind: Optional[Binding | str] = Undefined,
+    bind: Optional[Binding | LegendBinding | str] = Undefined,
     empty: Optional[bool] = Undefined,
     expr: Optional[str | Expr | Expression] = Undefined,
     encodings: Optional[Sequence[SingleDefUnitChannel_T]] = Undefined,
@@ -1761,9 +1762,10 @@ def selection_point(
     value : Any (optional)
         The default value of the parameter. If not specified, the parameter
         will be created without a default value.
-    bind : :class:`Binding`, str (optional)
+    bind : :class:`Binding`, :class:`LegendBinding`, str (optional)
         Binds the parameter to an external input element such as a slider,
-        selection list or radio button group.
+        selection list or radio button group. Use ``"legend"`` or a
+        :class:`LegendStreamBinding` to bind it to a legend.
     empty : bool (optional)
         For selection parameters, the predicate of empty selections returns
         True by default. Override this behavior, by setting this property
@@ -4265,9 +4267,11 @@ class Chart(
             Bind the interactive scales to the x-axis
         bind_y : boolean, default True
             Bind the interactive scales to the y-axis
-        legend : boolean or string, default True
-            A single encoding channel to be used to create a clickable legend.
-            The deafult is to guess from the spec based on the most commonly used legend encodings.
+        legend : boolean or string, default False
+            Make an existing nominal legend clickable. Pass ``True`` to infer
+            the channel or provide a channel name such as ``"color"``. Click
+            an entry to filter the chart, Shift-click to toggle it, and
+            double-click to clear the filter.
 
         Returns
         -------
@@ -4283,37 +4287,8 @@ class Chart(
         chart: Chart = self.copy().add_params(
             selection_interval(name=name, bind="scales", encodings=encodings)
         )
-        legend_encodings_missing = utils.is_undefined(chart.encoding)
-        if legend and not legend_encodings_missing:
-            facet_encoding: FacetedEncoding = chart.encoding
-            if not isinstance(legend, str):
-                legend = _infer_legend_encoding(facet_encoding)
-
-            facet_legend = facet_encoding[legend]
-            legend_type = facet_legend["type"]
-            if utils.is_undefined(legend_type):
-                legend_type = facet_legend.to_dict(context={"data": chart.data})["type"]
-
-            if legend_type == "nominal":
-                # TODO Ideally this would work for ordinal data too
-                legend_selection = selection_point(bind="legend", encodings=[legend])
-                initial_computed_domain = param(expr=f"domain('{legend}')")
-                nonreactive_domain = param(
-                    react=False, expr=initial_computed_domain.name
-                )
-                scale = facet_legend["scale"]
-                if utils.is_undefined(scale):
-                    scale = {"domain": nonreactive_domain}
-                else:
-                    scale["domain"] = nonreactive_domain
-                chart = chart.add_params(
-                    legend_selection,
-                    initial_computed_domain,
-                    nonreactive_domain,
-                ).transform_filter(legend_selection)
-            else:
-                msg = f"Expected only 'nominal' legend type but got {legend_type!r}"
-                raise NotImplementedError(msg)
+        if legend and not utils.is_undefined(chart.encoding):
+            chart = _add_legend_filter(chart, legend)
         return chart
 
 
@@ -4343,6 +4318,68 @@ def _infer_legend_encoding(encoding: FacetedEncoding, /) -> LegendChannel_T:
     else:
         msg = f"Unable to infer target channel for 'legend'.\n\n{encoding!r}"
         raise NotImplementedError(msg)
+
+
+def _get_legend_property(spec: object, key: str, /) -> Any:
+    if isinstance(spec, SchemaBase):
+        return spec._get(key)
+    if isinstance(spec, Mapping):
+        return spec.get(key, Undefined)
+    return Undefined
+
+
+def _add_legend_filter(
+    chart: Chart, legend: Literal[True] | LegendChannel_T, /
+) -> Chart:
+    encoding: FacetedEncoding = chart.encoding
+    channel = legend if isinstance(legend, str) else _infer_legend_encoding(encoding)
+    field = encoding[channel]
+    scale = _get_legend_property(field, "scale")
+    legend_config = _get_legend_property(chart.config, "legend")
+    if (
+        scale is None
+        or _get_legend_property(field, "legend") is None
+        or _get_legend_property(legend_config, "disable") is True
+    ):
+        return chart
+
+    field_type = _get_legend_property(field, "type")
+    if utils.is_undefined(field_type) and isinstance(field, SchemaBase):
+        field_type = field.to_dict(context={"data": chart.data}).get("type", Undefined)
+    if field_type != "nominal":
+        msg = f"Expected only 'nominal' legend type but got {field_type!r}"
+        raise NotImplementedError(msg)
+
+    # Vega-Lite also listens on the view for legend events. Filter that stream
+    # to legend entries so a drag ending over the plot cannot clear a selection.
+    legend_click = core.EventStream(
+        source="view",
+        type="click",
+        filter=(
+            "event.item && indexof(['legend-symbol', 'legend-label', 'legend-entry'], "
+            "event.item.mark.role) >= 0"
+        ),
+    )
+    legend_selection = selection_point(
+        bind=core.LegendStreamBinding(legend=legend_click),
+        encodings=[channel],
+        # Vega-Lite 6.4 requires `on` when a legend binding specifies `clear`.
+        # Do not let clicking a chart mark select it directly.
+        on="click[false]",
+        clear="dblclick",
+    )
+    params = [legend_selection]
+    if _get_legend_property(scale, "domain") is Undefined:
+        # Capture the initial domain before any legend filtering takes place.
+        initial_domain = param(expr=f"domain('{channel}')")
+        fixed_domain = param(react=False, expr=initial_domain.name)
+        params.extend((initial_domain, fixed_domain))
+        if isinstance(scale, SchemaBase):
+            scale["domain"] = fixed_domain
+        else:
+            scale_kwds = scale if isinstance(scale, Mapping) else {}
+            field["scale"] = {**scale_kwds, "domain": fixed_domain}
+    return chart.add_params(*params).transform_filter(legend_selection)
 
 
 def _check_if_valid_subspec(
