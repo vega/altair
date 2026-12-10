@@ -4,6 +4,7 @@ from importlib.metadata import version
 from importlib.util import find_spec
 
 import narwhals.stable.v1 as nw
+import pandas as pd
 import pytest
 from packaging.version import Version
 
@@ -26,6 +27,22 @@ xfail_vegafusion_2: pytest.MarkDecorator = pytest.mark.xfail(
     raises=ValueError,
     reason="https://github.com/vega/altair/issues/3701",
 )
+
+
+@skip_requires_vegafusion
+@pytest.mark.parametrize("reconstruct", [False, True])
+def test_transformed_data_with_interactive_legend(reconstruct):
+    source = pd.DataFrame({"value": [1, 2, 3], "group": ["A", "B", "A"]})
+    chart = alt.Chart(source).mark_point().encode(x="value:Q", color="group:N")
+    chart = chart.interactive(legend=True)
+    if reconstruct:
+        chart = alt.Chart.from_dict(chart.to_dict())
+    original = chart.to_dict()
+
+    frame = chart.transformed_data()
+    assert frame is not None
+    assert len(frame) == len(source)
+    assert chart.to_dict() == original
 
 
 # fmt: off

@@ -4309,6 +4309,9 @@ LegendChannel_T: TypeAlias = Literal[
 ]
 
 
+_INTERACTIVE_LEGEND_DOMAIN_PREFIX = "_altair_legend_initial_domain_"
+
+
 def _infer_legend_encoding(encoding: FacetedEncoding, /) -> LegendChannel_T:
     """Set the legend to commonly used encodings by default."""
     _channels = t.get_args(LegendChannel_T)
@@ -4371,7 +4374,10 @@ def _add_legend_filter(
     params = [legend_selection]
     if _get_legend_property(scale, "domain") is Undefined:
         # Capture the initial domain before any legend filtering takes place.
-        initial_domain = param(expr=f"domain('{channel}')")
+        initial_domain = param(
+            name=f"{_INTERACTIVE_LEGEND_DOMAIN_PREFIX}{channel}",
+            expr=f"domain('{channel}')",
+        )
         fixed_domain = param(react=False, expr=initial_domain.name)
         params.extend((initial_domain, fixed_domain))
         if isinstance(scale, SchemaBase):

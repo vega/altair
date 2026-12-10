@@ -28,6 +28,7 @@ from altair import (
 )
 from altair.utils._vegafusion_data import get_inline_tables, import_vegafusion
 from altair.utils.schemapi import Undefined
+from altair.vegalite.v6.api import _INTERACTIVE_LEGEND_DOMAIN_PREFIX
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -57,6 +58,21 @@ _chart_class_mapping = {
     VConcatChart: (VConcatChart, TopLevelVConcatSpec, VConcatSpecGenericSpec),
     FacetChart: (FacetChart, TopLevelFacetSpec, FacetSpec),
 }
+
+
+def _skip_legend_domains_for_data(vega_spec: dict[str, Any], /) -> None:
+    """Keep display-only legend domains out of VegaFusion's data evaluation."""
+    for signal in vega_spec.get("signals", ()):
+        name = signal["name"]
+        if name.startswith(_INTERACTIVE_LEGEND_DOMAIN_PREFIX):
+            channel = name.removeprefix(_INTERACTIVE_LEGEND_DOMAIN_PREFIX)
+            if signal.get("update") == f"domain('{channel}')":
+                # The default selection is empty, so this display-only signal
+                # is not needed to evaluate the initial data.
+                signal["update"] = "[]"
+    for mark in vega_spec.get("marks", ()):
+        if mark["type"] == "group":
+            _skip_legend_domains_for_data(mark)
 
 
 @overload
@@ -113,6 +129,7 @@ def transformed_data(chart, row_limit=None, exclude=None):
     # Compile to Vega and extract inline DataFrames
     with data_transformers.enable("vegafusion"):
         vega_spec = chart.to_dict(format="vega", context={"pre_transform": False})
+        _skip_legend_domains_for_data(vega_spec)
         inline_datasets = get_inline_tables(vega_spec)
 
     # Build mapping from mark names to vega datasets
