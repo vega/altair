@@ -23,6 +23,9 @@ class                   method form                           reference
 :class:`FacetChart`     ``chart.facet(facet, row, column)``   :ref:`facet-chart`
 ======================  ====================================  ======================
 
+To use legend clicks to filter multiple views, see
+:ref:`compound-legend-filtering`.
+
 .. _layer-chart:
 
 Layered Charts
