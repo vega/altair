@@ -31,7 +31,13 @@ from .compiler import vegalite_compilers
 from .data import data_transformers
 from .display import VEGA_VERSION, VEGAEMBED_VERSION, VEGALITE_VERSION, renderers
 from .schema import SCHEMA_URL, channels, core, mixins
-from .schema._typing import Map, PrimitiveValue_T, SingleDefUnitChannel_T, Temporal
+from .schema._typing import (
+    Map,
+    Mark_T,
+    PrimitiveValue_T,
+    SingleDefUnitChannel_T,
+    Temporal,
+)
 from .schema.core import (
     SelectionParameter,
     TopLevelSelectionParameter,
@@ -94,7 +100,6 @@ if TYPE_CHECKING:
         CompositeMark_T,
         ImputeMethod_T,
         LayoutAlign_T,
-        Mark_T,
         MultiTimeUnit_T,
         OneOrSeq,
         ProjectionType_T,
@@ -4266,8 +4271,11 @@ class Chart(
             Bind the interactive scales to the x-axis
         bind_y : boolean, default True
             Bind the interactive scales to the y-axis
-        tooltip : boolean, default True,
-            Add a tooltip containing the encodings used in the chart
+        tooltip : boolean, default True
+            Add a tooltip containing the chart's encodings if a supported mark
+            is already set and the chart does not specify a tooltip. Use
+            ``False`` to skip the automatic tooltip without removing any
+            existing tooltip.
         legend : boolean or string, default True
             A single encoding channel to be used to create a clickable legend.
             The deafult is to guess from the spec based on the most commonly used legend encodings.
@@ -4289,7 +4297,7 @@ class Chart(
         # We can't simply use configure_mark since configure methods
         # are not allowed in layered specs
         if tooltip:
-            chart = _add_tooltip(chart)
+            _add_tooltip(chart)
         legend_encodings_missing = utils.is_undefined(chart.encoding)
         if legend and not legend_encodings_missing:
             facet_encoding: FacetedEncoding = chart.encoding
@@ -4341,12 +4349,50 @@ LegendChannel_T: TypeAlias = Literal[
 ]
 
 
-def _add_tooltip(chart: Chart, /) -> Chart:
-    if isinstance(chart.mark, str):
-        chart.mark = {"type": chart.mark, "tooltip": True}
+def _get_spec_property(spec: object, key: str, /) -> Any:
+    if isinstance(spec, SchemaBase):
+        return spec._get(key)
+    if isinstance(spec, Mapping):
+        return spec.get(key, Undefined)
+    return Undefined
+
+
+def _add_tooltip(chart: Chart, /) -> None:
+    """Set a default tooltip on the copied chart if its mark supports one."""
+    mark = chart.mark
+    if isinstance(mark, core.Mark):
+        mark = mark.to_dict()
+    mark_type = mark if isinstance(mark, str) else _get_spec_property(mark, "type")
+    # Composite marks do not support the mark-level tooltip property.
+    if mark_type not in t.get_args(Mark_T):
+        return
+
+    config = chart.config
+    style_config = _get_spec_property(config, "style")
+    style_names = [mark_type]
+    style = _get_spec_property(mark, "style")
+    if isinstance(style, str):
+        style_names.append(style)
+    elif isinstance(style, Sequence):
+        style_names.extend(style)
+    sources = (
+        mark,
+        chart.encoding,
+        _get_spec_property(config, "mark"),
+        _get_spec_property(config, mark_type),
+        *(_get_spec_property(style_config, name) for name in style_names),
+    )
+    if any(
+        _get_spec_property(source, "tooltip") is not Undefined for source in sources
+    ):
+        return
+
+    if isinstance(mark, SchemaBase):
+        mark["tooltip"] = True
+    elif isinstance(mark, Mapping):
+        chart.mark = {**mark, "tooltip": True}
     else:
-        chart.mark.tooltip = True
-    return chart
+        chart.mark = {"type": mark_type, "tooltip": True}
 
 
 def _infer_legend_encoding(encoding: FacetedEncoding, /) -> LegendChannel_T:
