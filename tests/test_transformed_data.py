@@ -5,6 +5,7 @@ from importlib.util import find_spec
 from typing import cast
 
 import narwhals.stable.v1 as nw
+import pandas as pd
 import pytest
 from packaging.version import Version
 
@@ -23,6 +24,47 @@ xfail_vegafusion_2: pytest.MarkDecorator = pytest.mark.xfail(
     raises=ValueError,
     reason="https://github.com/vega/altair/issues/3701",
 )
+
+
+@skip_requires_vegafusion
+@pytest.mark.parametrize(
+    "encoding",
+    [
+        {"color": "group:N"},
+        {"size": "group:N"},
+        {"color": "group:N", "size": "value:O"},
+    ],
+)
+@pytest.mark.parametrize("reconstruct", [False, True])
+def test_transformed_data_with_interactive_legend(encoding, reconstruct):
+    source = pd.DataFrame({"value": [1, 2, 3], "group": ["A", "B", "A"]})
+    chart = alt.Chart(source).mark_point().encode(x="value:Q", **encoding)
+    chart = chart.interactive()
+    if reconstruct:
+        chart = alt.Chart.from_dict(chart.to_dict())
+    original = chart.to_dict()
+
+    frame = chart.transformed_data()
+    assert frame is not None
+    assert len(frame) == len(source)
+    assert chart.to_dict() == original
+
+
+@skip_requires_vegafusion
+@pytest.mark.parametrize("reconstruct", [False, True])
+def test_transformed_data_with_compound_interactive_legends(reconstruct):
+    source = pd.DataFrame({"value": [1, 2, 3], "group": ["A", "B", "A"]})
+    base = alt.Chart(source)
+    points = base.mark_point().encode(x="value:Q", color="group:N", size="value:O")
+    histogram = base.mark_bar().encode(x="value:Q", y="count()")
+    chart = (points | histogram).interactive()
+    if reconstruct:
+        restored = alt.Chart.from_dict(chart.to_dict())
+        assert isinstance(restored, alt.HConcatChart)
+        chart = restored
+
+    frames = chart.transformed_data()
+    assert [len(frame) for frame in frames] == [3, 3]
 
 
 # fmt: off

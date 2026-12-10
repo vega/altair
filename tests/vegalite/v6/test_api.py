@@ -15,7 +15,8 @@ from collections.abc import Mapping
 from datetime import date, datetime
 from importlib.metadata import version as importlib_version
 from importlib.util import find_spec
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Literal
+from xml.etree import ElementTree
 
 import jsonschema
 import narwhals.stable.v1 as nw
@@ -35,18 +36,21 @@ from tests import (
 )
 
 if TYPE_CHECKING:
-    from typing import Any
-
     import duckdb  # pyright: ignore[reportMissingImports]
 
+    from altair.typing import ChartType
     from altair.vegalite.v6.api import _Conditional, _Conditions
-    from altair.vegalite.v6.schema._typing import Map
+    from altair.vegalite.v6.schema._typing import Map, SingleDefUnitChannel_T
 
 
 PANDAS_VERSION = Version(importlib_version("pandas"))
 
+_MakeType = Literal[
+    "layer", "hconcat", "vconcat", "concat", "facet", "facet_encoding", "repeat"
+]
 
-def getargs(*args, **kwargs):
+
+def getargs(*args, **kwargs) -> tuple[tuple[Any, ...], dict[str, Any]]:
     return args, kwargs
 
 
@@ -57,7 +61,7 @@ OP_DICT = {
 }
 
 
-def _make_chart_type(chart_type):
+def _make_chart_type(chart_type: _MakeType) -> ChartType:
     data = pd.DataFrame(
         {
             "x": [28, 55, 43, 91, 81, 53, 19, 87],
@@ -91,6 +95,22 @@ def _make_chart_type(chart_type):
         raise ValueError(msg)
 
 
+@pytest.fixture(
+    params=(
+        "layer",
+        "hconcat",
+        "vconcat",
+        "concat",
+        "facet",
+        "facet_encoding",
+        "repeat",
+    )
+)
+def all_chart_types(request) -> ChartType:
+    """Use the parameter name ``all_chart_types`` to automatically parameterise."""
+    return _make_chart_type(request.param)
+
+
 @pytest.fixture
 def basic_chart() -> alt.Chart:
     data = pd.DataFrame(
@@ -101,6 +121,18 @@ def basic_chart() -> alt.Chart:
     )
 
     return alt.Chart(data).mark_bar().encode(x="a", y="b")
+
+
+@pytest.fixture
+def color_data() -> pl.DataFrame:
+    """10 rows, 3 columns ``"x:Q"``, ``"y:Q"``, ``"color:(N|O)"``."""
+    return pl.DataFrame(
+        {
+            "x": [0.32, 0.86, 0.10, 0.30, 0.47, 0.0, 1.0, 0.91, 0.88, 0.12],
+            "y": [0.11, 0.33, 0.01, 0.04, 0.77, 0.1, 0.2, 0.23, 0.05, 0.29],
+            "color": list("ACABBCABBA"),
+        }
+    )
 
 
 @pytest.fixture
@@ -2165,6 +2197,485 @@ def test_binding() -> None:
     # NOTE: Both type checkers can detect the issue on the new signature
     with pytest.raises(TypeError, match=MISSING_INPUT):
         alt.binding(placeholder="Country", name="Search")  # type: ignore
+
+
+@pytest.mark.parametrize(
+    "chart_type",
+    ["layer", "hconcat", "vconcat", "concat", "facet", "repeat"],
+)
+def test_interactive_binds_shared_legends_on_compound_charts(chart_type: _MakeType):
+    chart = _make_chart_type(chart_type)
+    original = chart.to_dict()
+    spec = chart.interactive().to_dict()
+    (legend,) = _legend_params(spec)
+    assert legend["select"]["fields"] == ["color"]
+    assert len(legend["views"]) == 1
+    assert any(p.get("bind") == "scales" for p in spec["params"])
+    filtered = spec["spec"] if chart_type in ("facet", "repeat") else spec
+    assert filtered["transform"][-1]["filter"] == {"param": legend["name"]}
+    assert chart.to_dict() == original
+
+
+def test_interactive_compound_can_opt_out_of_legend_binding(all_chart_types):
+    spec = all_chart_types.interactive(legend=False).to_dict()
+    assert spec["params"]
+    assert all(param.get("bind") == "scales" for param in spec["params"])
+
+
+def _legend_params(spec):
+    return [
+        param
+        for param in spec["params"]
+        if isinstance(param.get("bind"), dict) and "legend" in param["bind"]
+    ]
+
+
+@skip_requires_vl_convert
+def test_interactive_cross_filters_a_histogram_with_the_scatterplots_legends(
+    color_data,
+):
+    points = (
+        alt.Chart(color_data, name="points")
+        .mark_point()
+        .encode(x="x", y="y", color="color:N", size="x:O")
+    )
+    histogram = (
+        alt.Chart(color_data, name="histogram")
+        .mark_bar()
+        .transform_bin("binned_x", field="x")
+        .transform_aggregate(n="count()", groupby=["binned_x"])
+        .encode(x="binned_x:Q", y="n:Q")
+    )
+    chart = (histogram | points).interactive()
+    spec = chart.to_dict()
+    legends = _legend_params(spec)
+    assert [p["select"]["fields"] for p in legends] == [["color"], ["x"]]
+    assert all(p["views"] == ["points"] for p in legends)
+    assert spec["transform"][-1]["filter"] == {
+        "and": [{"param": p["name"]} for p in legends]
+    }
+
+    compiled = chart.to_dict(format="vega")
+    (filtered,) = [
+        data
+        for data in compiled["data"]
+        if any(
+            all(p["name"] in t.get("expr", "") for p in legends)
+            for t in data.get("transform", ())
+        )
+    ]
+    (aggregated,) = [
+        data
+        for data in compiled["data"]
+        if any(t["type"] == "aggregate" for t in data.get("transform", ()))
+    ]
+    assert aggregated["source"] == filtered["name"]
+
+
+def test_interactive_can_bind_a_shared_encoding_on_the_layer(color_data):
+    chart = alt.layer(
+        alt.Chart(color_data).mark_point().encode(x="x", y="y"),
+        alt.Chart(color_data).mark_circle().encode(x="x", y="y"),
+    ).encode(color="color:N")
+    spec = chart.interactive(legend="color").to_dict()
+    (legend,) = _legend_params(spec)
+    assert legend["select"]["fields"] == ["color"]
+    assert "param" in spec["encoding"]["color"]["scale"]["domain"]
+    assert "scale" not in chart.to_dict()["encoding"]["color"]
+
+
+def test_interactive_skips_ambiguous_compound_legends(color_data):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color="color:N")
+    other_data = (
+        alt.Chart({"values": [{"x": 1, "y": 2}]}).mark_point().encode(x="x:Q", y="y:Q")
+    )
+    for compound in (
+        chart | other_data,
+        chart | chart.encode(color="y:O"),
+        (chart | chart).resolve_scale(color="independent"),
+        chart | chart.transform_calculate(color="'changed'"),
+    ):
+        assert not _legend_params(compound.interactive().to_dict())
+        with pytest.raises(ValueError, match=r"No shared clickable legend.*'color'"):
+            compound.interactive(legend="color")
+
+
+@pytest.mark.parametrize(
+    ("encoding", "eligible"),
+    [
+        ("xOffset", False),
+        ("yOffset", False),
+        ("x2", False),
+        ("y2", False),
+        ("longitude", False),
+        ("latitude", False),
+        ("longitude2", False),
+        ("latitude2", False),
+        ("theta", False),
+        ("theta2", False),
+        ("radius", False),
+        ("radius2", False),
+        ("color", True),
+        ("fill", True),
+        ("stroke", True),
+        ("opacity", False),
+        ("fillOpacity", False),
+        ("strokeOpacity", False),
+        ("strokeWidth", False),
+        ("strokeDash", True),
+        ("size", True),
+        ("angle", False),
+        ("shape", True),
+        ("key", False),
+        ("text", False),
+        ("href", False),
+        ("url", False),
+        ("description", False),
+    ],
+)
+def test_interactive_only_enables_supported_legend_channels(
+    color_data, encoding: SingleDefUnitChannel_T, eligible: bool
+) -> None:
+    field = "x:Q" if encoding in ("latitude", "longitude") else "color"
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", **{encoding: field})
+    spec = chart.interactive().to_dict()
+    params = _legend_params(spec)
+    if eligible:
+        assert len(params) == 1
+        assert params[0]["select"]["encodings"] == [encoding]
+    else:
+        assert not params
+        assert "transform" not in spec
+
+
+@pytest.mark.parametrize("channel", ["color", "size"])
+@pytest.mark.parametrize("field_type", ["N", "O"])
+def test_interactive_legend_is_default_for_categorical_fields(
+    color_data, channel, field_type
+):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", **{channel: f"color:{field_type}"})
+    )
+    spec = chart.interactive().to_dict()
+
+    assert spec == chart.interactive(legend=True).to_dict()
+    (legend_param,) = _legend_params(spec)
+    assert legend_param["select"]["encodings"] == [channel]
+
+    opt_out = chart.interactive(legend=False).to_dict()
+    assert len(opt_out["params"]) == 1
+    assert opt_out["params"][0]["bind"] == "scales"
+    assert opt_out["encoding"] == chart.to_dict()["encoding"]
+    assert "transform" not in opt_out
+
+
+@pytest.mark.parametrize(
+    "color",
+    ["color:N", alt.Color("color:N", scale=alt.Scale(scheme="tableau10"))],
+    ids=["implicit-scale", "explicit-scale"],
+)
+def test_interactive_legend_freezes_implicit_domain(color_data, color):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=color)
+    original = chart.to_dict()
+    spec = chart.interactive(legend="color").to_dict()
+
+    params = {param["name"]: param for param in spec["params"]}
+    domain = spec["encoding"]["color"]["scale"]["domain"]["param"]
+    assert "[0].color : null" in params[domain]["expr"]
+    assert any(param.get("expr") == "domain('color')" for param in params.values())
+    legend_param = params[spec["transform"][0]["filter"]["param"]]
+    assert legend_param["select"]["clear"] == "dblclick"
+    assert legend_param["bind"]["legend"]["type"] == "click"
+    expected_scale = original["encoding"]["color"].get("scale", {})
+    assert spec["encoding"]["color"]["scale"] == {
+        **expected_scale,
+        "domain": {"param": domain},
+    }
+    assert chart.to_dict() == original
+
+
+def test_interactive_legend_preserves_explicit_domain(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(
+            x="x",
+            y="y",
+            color=alt.Color("color:N", scale=alt.Scale(domain=list("CBA"))),
+        )
+    )
+    spec = chart.interactive(legend=True).to_dict()
+
+    assert spec["encoding"]["color"]["scale"] == {"domain": list("CBA")}
+    assert len(spec["params"]) == 2  # pan/zoom and legend selection only
+    assert "filter" in spec["transform"][0]
+
+
+@pytest.mark.parametrize(
+    "color",
+    [alt.Color("color:N", legend=None), alt.Color("color:N", scale=None)],
+    ids=["no-legend", "no-scale"],
+)
+def test_interactive_legend_respects_disabled_legend(color_data, color):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=color)
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+
+
+def test_interactive_legend_respects_disabled_legend_config(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N")
+        .configure_legend(disable=True)
+    )
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+
+
+@skip_requires_vl_convert
+def test_interactive_legend_compiles_with_pan_and_clear(color_data):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color="color:N")
+    spec = chart.interactive(legend=True).to_dict(format="vega")
+
+    import vl_convert as vlc
+
+    legend_signal = next(s for s in spec["signals"] if s["name"].endswith("_legend"))
+    view_click = legend_signal["on"][-1]["events"][0]
+    assert view_click["type"] == "click"
+    filters = view_click["filter"]
+    if isinstance(filters, str):
+        filters = [filters]
+    assert any("legend-entry" in event_filter for event_filter in filters)
+    assert "role-legend" in vlc.vega_to_svg(spec)
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize(
+    ("channel", "encoding"), [("color", alt.Color), ("size", alt.Size)]
+)
+@pytest.mark.parametrize(
+    ("sort", "expected"),
+    [
+        (Undefined, ["A", "B", "C"]),
+        ("descending", ["C", "B", "A"]),
+        (["B", "A", "C"], ["B", "A", "C"]),
+        (None, ["A", "C", "B"]),
+        (alt.EncodingSortField(field="x", op="max"), ["C", "B", "A"]),
+    ],
+)
+def test_interactive_legend_preserves_sort(
+    color_data, channel, encoding, sort, expected
+):
+    import vl_convert as vlc
+
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", **{channel: encoding("color:N", sort=sort)})
+    )
+    for candidate in (chart, chart.interactive()):
+        spec = candidate.to_dict(format="vega")
+        svg = ElementTree.fromstring(vlc.vega_to_svg(spec))
+        labels = [
+            label
+            for group in svg.iter()
+            if "role-legend-label" in group.get("class", "").split()
+            for label in group.findall("{*}text")
+        ]
+        assert [label.text for label in labels] == expected
+
+
+@pytest.mark.parametrize(
+    "color",
+    [
+        "x:Q",
+        "x:T",
+        "mean(x):O",
+        alt.Color("color:N", legend=None),
+        alt.Color("color:N", legend=alt.Legend(type="gradient")),
+        alt.Color("color:N", scale=None),
+        alt.Color("color:N", scale=alt.Scale(type="linear")),
+        alt.value("grey"),
+    ],
+)
+def test_interactive_finds_eligible_legend_after_unsuitable_color(color_data, color):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color=color, shape="color:N")
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == ["shape"]
+
+    with pytest.raises(ValueError, match=r"No clickable legend.*'color'"):
+        chart.interactive(legend="color")
+
+
+@pytest.mark.parametrize("channel", ["fill", "stroke"])
+def test_interactive_skips_color_when_overridden(color_data, channel):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point(filled=channel == "fill")
+        .encode(x="x", y="y", color="color:N", **{channel: "color:N"})
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == [channel]
+
+
+def test_interactive_skips_shape_for_marks_without_a_shape_encoding(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_circle()
+        .encode(x="x", y="y", shape="color:N", stroke="color:N")
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == ["stroke"]
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize("channel", ["shape", "size"])
+def test_interactive_binds_a_merged_legend_only_once(color_data, channel):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N", **{channel: "color:N"})
+    )
+    (auto,) = _legend_params(chart.interactive().to_dict())
+    (explicit,) = _legend_params(chart.interactive(legend=channel).to_dict())
+    assert auto["select"]["encodings"] == ["color"]
+    assert explicit["select"]["encodings"] == [channel]
+    for candidate in (chart.interactive(), chart.interactive(legend=channel)):
+        vl = candidate.to_dict()
+        assert all(
+            "param" in vl["encoding"][ch]["scale"]["domain"]
+            for ch in ("color", channel)
+        )
+        (merged,) = candidate.to_dict(format="vega")["legends"]
+        assert merged[channel] == channel
+
+
+@pytest.mark.parametrize("explicit_color_domain", [False, True])
+def test_interactive_binds_all_eligible_legend_fields(
+    color_data, explicit_color_domain
+):
+    domain = list("CBA") if explicit_color_domain else Undefined
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(
+            x="x",
+            y="y",
+            color=alt.Color("color:N", scale=alt.Scale(domain=domain)),
+            size="x:O",
+        )
+    )
+    spec = chart.interactive().to_dict()
+    color, size = _legend_params(spec)
+    assert color["select"]["encodings"] == ["color"]
+    assert size["select"]["encodings"] == ["size"]
+    assert spec["transform"][-1]["filter"] == {
+        "and": [{"param": color["name"]}, {"param": size["name"]}]
+    }
+
+    # The first click on either legend can freeze each implicit domain.
+    toggle = color["select"]["toggle"]
+    assert toggle == size["select"]["toggle"]
+    assert toggle.count("setdata(") == 1
+    params = {param["name"]: param for param in spec["params"]}
+    frozen_channels = ("size",) if explicit_color_domain else ("color", "size")
+    for channel in frozen_channels:
+        domain = spec["encoding"][channel]["scale"]["domain"]["param"]
+        assert f"[0].{channel} : null" in params[domain]["expr"]
+        (current_domain,) = [
+            p["name"]
+            for p in params.values()
+            if p.get("expr") == f"domain('{channel}')"
+        ]
+        assert f"{channel}: {current_domain}" in toggle
+    if explicit_color_domain:
+        assert spec["encoding"]["color"]["scale"]["domain"] == list("CBA")
+
+
+def test_interactive_honors_an_explicit_channel_with_multiple_legends(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N", size="x:O")
+    )
+    spec = chart.interactive(legend="size").to_dict()
+    (size,) = _legend_params(spec)
+    assert size["select"]["encodings"] == ["size"]
+    assert spec["transform"][-1]["filter"] == {"param": size["name"]}
+    assert spec["encoding"]["color"] == chart.to_dict()["encoding"]["color"]
+
+
+@skip_requires_vl_convert
+def test_interactive_looks_up_the_scales_of_a_named_chart(color_data):
+    chart = (
+        alt.Chart(color_data, name="9 plotted 🪶")
+        .mark_circle()
+        .encode(x="x", y="y", color="color:N", size="x:O")
+        .interactive()
+    )
+    spec = chart.to_dict()
+    compiled = chart.to_dict(format="vega")
+    color, size = _legend_params(spec)
+    for selection, channel, prop in ((color, "color", "fill"), (size, "size", "size")):
+        (scale,) = [
+            item["name"]
+            for item in compiled["scales"]
+            if item["name"].endswith(f"_{channel}")
+        ]
+        assert any(p.get("expr") == f"domain('{scale}')" for p in spec["params"])
+        assert f"scales.{prop} === '{scale}'" in selection["bind"]["legend"]["filter"]
+
+
+def test_interactive_falls_back_to_size_after_continuous_color(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="x:Q", size="color:O")
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == ["size"]
+
+
+@pytest.mark.parametrize("mark", ["area", "rect"])
+def test_interactive_skips_size_on_unsupported_marks(color_data, mark):
+    chart = alt.Chart(color_data, mark=mark).encode(x="x", y="y", size="color:N")
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+
+
+@pytest.mark.parametrize(
+    "size", ["x:Q", alt.Size("color:N", legend=None), alt.Size("color:N", scale=None)]
+)
+def test_interactive_requires_a_discrete_visible_size_legend(color_data, size):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", size=size)
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+    with pytest.raises(ValueError, match=r"No clickable legend.*'size'"):
+        chart.interactive(legend="size")
+
+
+@pytest.mark.parametrize(
+    "bind",
+    ["legend", alt.LegendBinding("legend"), alt.LegendStreamBinding(legend="click")],
+)
+def test_interactive_does_not_replace_manual_legend_bindings(color_data, bind):
+    selection = alt.selection_point(name="manual", encodings=["color"], bind=bind)
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N")
+        .add_params(selection)
+    )
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+
+
+def test_interactive_does_not_bind_same_legend_twice(color_data):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color="color:N")
+    interactive = chart.interactive()
+    assert interactive.interactive().to_dict() == interactive.to_dict()
 
 
 def _view_name_of_concat_cell(cell: dict) -> str:
