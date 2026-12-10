@@ -214,8 +214,7 @@ def save(
         Additional keyword arguments are passed to the output method
         associated with the specified format.
     scale_factor : float (optional)
-        Factor for scaling the dimensions of PNG output. Use the chart's
-        width and height properties to size SVG and PDF output.
+        Multiplier for the rendered PNG's pixel dimensions.
     engine: string {'vl-convert'}
         the conversion engine to use for 'png', 'svg', 'pdf', and 'vega' formats
     inline: bool (optional)

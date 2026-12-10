@@ -2361,8 +2361,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             the MaxRowsError disabled. If False, then do not change the data
             transformer.
         scale_factor : float (optional)
-            Factor for scaling the dimensions of PNG output. Use the chart's
-            width and height properties to size SVG and PDF output.
+            Multiplier for the rendered PNG's pixel dimensions.
         mode : string (optional)
             Must be 'vega-lite'. If not specified, then infer the mode from
             the '$schema' property of the spec, or the ``opt`` dictionary.
