@@ -4347,13 +4347,15 @@ def _get_legend_property(spec: object, key: str, /) -> Any:
     return Undefined
 
 
-def _legend_field_name(field: Any, data: Any, /) -> str | None:
+def _legend_field_name(field: Any, data: Any, /, *, visible: bool = True) -> str | None:
     scale = _get_legend_property(field, "scale")
     legend = _get_legend_property(field, "legend")
     if (
         scale is None
-        or legend is None
-        or _get_legend_property(legend, "type") == "gradient"
+        or (
+            visible
+            and (legend is None or _get_legend_property(legend, "type") == "gradient")
+        )
         or _get_legend_property(scale, "type")
         not in (Undefined, "ordinal", "band", "point")
     ):
@@ -4442,23 +4444,23 @@ def _infer_legend_encodings(chart: Chart, /) -> dict[str, list[LegendChannel_T]]
     return groups
 
 
-def _legend_scale_name(chart: Chart, channel: LegendChannel_T, /) -> str:
-    if not isinstance(chart.name, str) or not chart.name:
+def _legend_scale_name(name: object, channel: LegendChannel_T, /) -> str:
+    if not isinstance(name, str) or not name:
         return channel
     # Match Vega-Lite's varName() for a named unit chart. JavaScript
     # replaces non-word characters one UTF-16 code unit at a time.
     parts = []
-    for char in chart.name:
+    for char in name:
         if char.isascii() and (char.isalnum() or char == "_"):
             parts.append(char)
         else:
             parts.append("_" if ord(char) <= 0xFFFF else "__")
-    prefix = "_" if chart.name[0] in "0123456789" else ""
+    prefix = "_" if name[0] in "0123456789" else ""
     return f"{prefix}{''.join(parts)}_{channel}"
 
 
 def _legend_click_stream(
-    chart: Chart, channels: Sequence[LegendChannel_T], /
+    name: object, channels: Sequence[LegendChannel_T], /
 ) -> core.EventStream:
     # Vega-Lite also listens on the view for legend events. Restrict its stream
     # to this symbol legend so clicking another legend can't modify this
@@ -4466,7 +4468,7 @@ def _legend_click_stream(
     # legends can use the same field (or the same sanitized name).
     def matches(group: str) -> str:
         scales = " || ".join(
-            f"{group}.datum.scales.{prop} === '{_legend_scale_name(chart, channel)}'"
+            f"{group}.datum.scales.{prop} === '{_legend_scale_name(name, channel)}'"
             for channel in channels
             for prop in (("fill", "stroke") if channel == "color" else (channel,))
         )
@@ -4502,20 +4504,28 @@ def _freeze_legend_domains(
     ]
     if not implicit:
         return [], Undefined
+    fields = {channel: [chart.encoding[channel]] for channel in implicit}
+    snapshot = selection_point(
+        encodings=implicit[:1], on="click[false]", clear=False, toggle=False
+    )
+    return _snapshot_legend_scales(chart.name, fields, snapshot)
 
+
+def _snapshot_legend_scales(
+    name: object, fields: Mapping[LegendChannel_T, list[Any]], snapshot: Parameter, /
+) -> tuple[list[Parameter], Optional[str]]:
+    if not fields:
+        return [], Undefined
     # Vega-Lite has no event-driven variable parameters. Use the store of
     # an inert selection to snapshot *all* implicit domains before the first
     # legend click filters the data.
-    snapshot = selection_point(
-        encodings=[implicit[0]], on="click[false]", clear=False, toggle=False
-    )
     store = f"data('{snapshot.name}_store')"
     params = [snapshot]
     domains: list[str] = []
-    for channel in implicit:
+    for channel, members in fields.items():
         # A parameter extent compiles to domainRaw, leaving Vega-Lite's
         # sorted domain in use until the first click.
-        scale_name = _legend_scale_name(chart, channel)
+        scale_name = _legend_scale_name(name, channel)
         current_domain = param(
             name=f"{_INTERACTIVE_LEGEND_DOMAIN_PREFIX}{scale_name}",
             expr=f"domain('{scale_name}')",
@@ -4525,13 +4535,13 @@ def _freeze_legend_domains(
         params.extend((current_domain, fixed_domain))
 
         domain = core.ParameterExtent(param=fixed_domain.name)
-        field = chart.encoding[channel]
-        scale = _get_legend_property(field, "scale")
-        if isinstance(scale, SchemaBase):
-            scale["domain"] = domain
-        else:
-            scale_kwds = scale if isinstance(scale, Mapping) else {}
-            field["scale"] = {**scale_kwds, "domain": domain}
+        for field in members:
+            scale = _get_legend_property(field, "scale")
+            if isinstance(scale, SchemaBase):
+                scale["domain"] = domain
+            else:
+                scale_kwds = scale if isinstance(scale, Mapping) else {}
+                field["scale"] = {**scale_kwds, "domain": domain}
 
     toggle = (
         f"(length({store}) || setdata('{snapshot.name}_store', "
@@ -4540,21 +4550,28 @@ def _freeze_legend_domains(
     return params, toggle
 
 
-def _add_legend_filter(
-    chart: Chart, legend: Literal[True] | LegendChannel_T, /
-) -> Chart:
-    legend_config = _get_legend_property(chart.config, "legend")
-    if _get_legend_property(legend_config, "disable") is True:
-        return chart
-    if not utils.is_undefined(chart.params):
-        for parameter in chart.params:
+def _legends_already_bound(chart: ChartType, /) -> bool:
+    params = chart._get("params")
+    if not utils.is_undefined(params):
+        for parameter in params:
             bind = _get_legend_property(parameter, "bind")
             if (
                 bind == "legend"
                 or isinstance(bind, core.LegendBinding)
                 or _get_legend_property(bind, "legend") is not Undefined
             ):
-                return chart
+                return True
+    return False
+
+
+def _add_legend_filter(
+    chart: Chart, legend: Literal[True] | LegendChannel_T, /
+) -> Chart:
+    legend_config = _get_legend_property(chart.config, "legend")
+    if _get_legend_property(legend_config, "disable") is True or _legends_already_bound(
+        chart
+    ):
+        return chart
 
     groups = list(_infer_legend_encodings(chart).values())
     if legend is not True:
@@ -4571,7 +4588,7 @@ def _add_legend_filter(
         selection_point(
             bind=core.LegendStreamBinding(
                 legend=_legend_click_stream(
-                    chart, channels if legend is True else [legend]
+                    chart.name, channels if legend is True else [legend]
                 )
             ),
             # Vega-Lite can merge legend channels for the same field. Bind the
@@ -4592,9 +4609,7 @@ def _interactive_scales_only(
     chart: ChartType, name: str | None, bind_x: bool, bind_y: bool, /
 ) -> ChartType:
     """Keep compound charts' interaction scoped to their existing scale binding."""
-    if isinstance(chart, Chart):
-        return chart.interactive(name=name, bind_x=bind_x, bind_y=bind_y, legend=False)
-    return chart.interactive(name=name, bind_x=bind_x, bind_y=bind_y)
+    return chart.interactive(name=name, bind_x=bind_x, bind_y=bind_y, legend=False)
 
 
 def _check_if_valid_subspec(
@@ -4745,7 +4760,11 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
         raise NotImplementedError(msg)
 
     def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
+        self,
+        name: str | None = None,
+        bind_x: bool = True,
+        bind_y: bool = True,
+        legend: bool | LegendChannel_T = True,
     ) -> Self:
         """
         Make chart axes scales interactive.
@@ -4759,6 +4778,9 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
             If true, then bind the interactive scales to the x-axis
         bind_y : boolean, default True
             If true, then bind the interactive scales to the y-axis
+        legend : boolean or string, default True
+            Filter the repeated views with eligible shared categorical legends.
+            Pass ``False`` to skip legend binding or a channel name to choose a legend.
 
         Returns
         -------
@@ -4768,7 +4790,7 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
         """
         copy = self.copy(deep=False)
         copy.spec = _interactive_scales_only(copy.spec, name, bind_x, bind_y)
-        return copy
+        return _add_compound_legend_filter(copy, legend) if legend else copy
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
@@ -4866,7 +4888,11 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
         return transformed_data(self, row_limit=row_limit, exclude=exclude)
 
     def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
+        self,
+        name: str | None = None,
+        bind_x: bool = True,
+        bind_y: bool = True,
+        legend: bool | LegendChannel_T = True,
     ) -> Self:
         """
         Make chart axes scales interactive.
@@ -4880,6 +4906,9 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
             If true, then bind the interactive scales to the x-axis
         bind_y : boolean, default True
             If true, then bind the interactive scales to the y-axis
+        legend : boolean or string, default True
+            Filter views backed by shared data with eligible shared categorical legends.
+            Pass ``False`` to skip legend binding or a channel name to choose a legend.
 
         Returns
         -------
@@ -4892,7 +4921,8 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
             encodings.append("x")
         if bind_y:
             encodings.append("y")
-        return self.add_params(selection_interval(bind="scales", encodings=encodings))
+        chart = self.add_params(selection_interval(bind="scales", encodings=encodings))
+        return _add_compound_legend_filter(chart, legend) if legend else chart
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
@@ -4971,7 +5001,11 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
         return transformed_data(self, row_limit=row_limit, exclude=exclude)
 
     def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
+        self,
+        name: str | None = None,
+        bind_x: bool = True,
+        bind_y: bool = True,
+        legend: bool | LegendChannel_T = True,
     ) -> Self:
         """
         Make chart axes scales interactive.
@@ -4985,6 +5019,9 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
             If true, then bind the interactive scales to the x-axis
         bind_y : boolean, default True
             If true, then bind the interactive scales to the y-axis
+        legend : boolean or string, default True
+            Filter views backed by shared data with eligible shared categorical legends.
+            Pass ``False`` to skip legend binding or a channel name to choose a legend.
 
         Returns
         -------
@@ -4997,7 +5034,8 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
             encodings.append("x")
         if bind_y:
             encodings.append("y")
-        return self.add_params(selection_interval(bind="scales", encodings=encodings))
+        chart = self.add_params(selection_interval(bind="scales", encodings=encodings))
+        return _add_compound_legend_filter(chart, legend) if legend else chart
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
@@ -5078,7 +5116,11 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
         return transformed_data(self, row_limit=row_limit, exclude=exclude)
 
     def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
+        self,
+        name: str | None = None,
+        bind_x: bool = True,
+        bind_y: bool = True,
+        legend: bool | LegendChannel_T = True,
     ) -> Self:
         """
         Make chart axes scales interactive.
@@ -5092,6 +5134,9 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
             If true, then bind the interactive scales to the x-axis
         bind_y : boolean, default True
             If true, then bind the interactive scales to the y-axis
+        legend : boolean or string, default True
+            Filter views backed by shared data with eligible shared categorical legends.
+            Pass ``False`` to skip legend binding or a channel name to choose a legend.
 
         Returns
         -------
@@ -5104,7 +5149,8 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
             encodings.append("x")
         if bind_y:
             encodings.append("y")
-        return self.add_params(selection_interval(bind="scales", encodings=encodings))
+        chart = self.add_params(selection_interval(bind="scales", encodings=encodings))
+        return _add_compound_legend_filter(chart, legend) if legend else chart
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
@@ -5203,7 +5249,11 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
         return copy
 
     def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
+        self,
+        name: str | None = None,
+        bind_x: bool = True,
+        bind_y: bool = True,
+        legend: bool | LegendChannel_T = True,
     ) -> Self:
         """
         Make chart axes scales interactive.
@@ -5217,6 +5267,9 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
             If true, then bind the interactive scales to the x-axis
         bind_y : boolean, default True
             If true, then bind the interactive scales to the y-axis
+        legend : boolean or string, default True
+            Filter layers backed by shared data with eligible shared categorical legends.
+            Pass ``False`` to skip legend binding or a channel name to choose a legend.
 
         Returns
         -------
@@ -5229,7 +5282,7 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
             raise ValueError(msg)
         copy = self.copy(deep=["layer"])
         copy.layer[0] = _interactive_scales_only(copy.layer[0], name, bind_x, bind_y)
-        return copy
+        return _add_compound_legend_filter(copy, legend) if legend else copy
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
@@ -5369,7 +5422,11 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
         return transformed_data(self, row_limit=row_limit, exclude=exclude)
 
     def interactive(
-        self, name: str | None = None, bind_x: bool = True, bind_y: bool = True
+        self,
+        name: str | None = None,
+        bind_x: bool = True,
+        bind_y: bool = True,
+        legend: bool | LegendChannel_T = True,
     ) -> Self:
         """
         Make chart axes scales interactive.
@@ -5383,6 +5440,9 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
             If true, then bind the interactive scales to the x-axis
         bind_y : boolean, default True
             If true, then bind the interactive scales to the y-axis
+        legend : boolean or string, default True
+            Filter the facets with eligible shared categorical legends.
+            Pass ``False`` to skip legend binding or a channel name to choose a legend.
 
         Returns
         -------
@@ -5392,7 +5452,7 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
         """
         copy = self.copy(deep=False)
         copy.spec = _interactive_scales_only(copy.spec, name, bind_x, bind_y)
-        return copy
+        return _add_compound_legend_filter(copy, legend) if legend else copy
 
     def add_params(self, *params: Parameter) -> Self:
         """Add one or more parameters to the chart."""
@@ -5838,6 +5898,271 @@ ChartType: TypeAlias = (
     | FacetChart
     | LayerChart
 )
+_CompoundChartT = TypeVar(
+    "_CompoundChartT",
+    bound=RepeatChart
+    | ConcatChart
+    | HConcatChart
+    | VConcatChart
+    | FacetChart
+    | LayerChart,
+)
+
+
+def _compound_legend_children(chart: ChartType, /) -> Sequence[ChartType]:
+    if isinstance(chart, LayerChart):
+        return chart.layer
+    if isinstance(chart, ConcatChart):
+        return chart.concat
+    if isinstance(chart, HConcatChart):
+        return chart.hconcat
+    if isinstance(chart, VConcatChart):
+        return chart.vconcat
+    return [chart]
+
+
+def _compound_legend_encoding(
+    view: Chart, layer: LayerChart | None, /
+) -> dict[str, Any]:
+    encoding = {}
+    for channel in (*t.get_args(LegendChannel_T), "row", "column", "facet"):
+        field = _get_legend_property(view.encoding, channel)
+        if field is Undefined and layer is not None:
+            field = _get_legend_property(layer.encoding, channel)
+        if field is not Undefined:
+            encoding[channel] = field
+    return encoding
+
+
+def _uses_shared_legend_scale(chart: ChartType, channel: LegendChannel_T, /) -> bool:
+    resolve = chart._get("resolve")
+    return all(
+        _get_legend_property(_get_legend_property(resolve, prop), channel)
+        != "independent"
+        for prop in ("scale", "legend")
+    )
+
+
+def _compound_legend_groups(
+    chart: _CompoundChartT,
+    target: ChartType,
+    views: list[Chart],
+    data: ChartDataType,
+    /,
+) -> tuple[
+    dict[str, list[LegendChannel_T]],
+    dict[LegendChannel_T, list[Any]],
+    dict[LegendChannel_T, Chart],
+]:
+    """Find shared scales with one unambiguous legend field and source view."""
+    layer = target if isinstance(target, LayerChart) else None
+    encodings = [_compound_legend_encoding(view, layer) for view in views]
+    local_transforms = [
+        view is not target
+        and not utils.is_undefined(view.transform)
+        and any(
+            _get_legend_property(transform, "filter") is Undefined
+            for transform in view.transform
+        )
+        for view in views
+    ]
+    visible_channels: dict[LegendChannel_T, Chart] = {}
+    for view, encoding in zip(views, encodings, strict=True):
+        effective = view.copy(deep=False)
+        effective.data = data
+        effective.config = chart._get("config")
+        effective["encoding"] = encoding
+        for matches in _infer_legend_encodings(effective).values():
+            for channel in matches:
+                visible_channels.setdefault(channel, view)
+
+    groups: dict[str, list[LegendChannel_T]] = {}
+    implicit: dict[LegendChannel_T, list[Any]] = {}
+    for channel in visible_channels:
+        if not (
+            _uses_shared_legend_scale(chart, channel)
+            and _uses_shared_legend_scale(target, channel)
+        ):
+            continue
+        members = [
+            (field, has_transform)
+            for encoding, has_transform in zip(encodings, local_transforms, strict=True)
+            if (field := encoding.get(channel, Undefined)) is not Undefined
+            and _get_legend_property(field, "scale") is not None
+            and (
+                _get_legend_property(field, "value") is Undefined
+                or _get_legend_property(field, "condition") is not Undefined
+            )
+        ]
+        # A filter on the shared data cannot reference fields created or
+        # replaced later by a transform in an individual view.
+        if any(has_transform for _, has_transform in members):
+            continue
+        fields = {
+            _legend_field_name(field, data, visible=False) for field, _ in members
+        }
+        if len(fields) != 1 or None in fields:
+            continue
+        (field_name,) = fields
+        assert field_name is not None
+        groups.setdefault(field_name, []).append(channel)
+        if all(
+            _get_legend_property(_get_legend_property(field, "scale"), "domain")
+            is Undefined
+            for field, _ in members
+        ):
+            implicit[channel] = [field for field, _ in members]
+    return groups, implicit, visible_channels
+
+
+def _compound_legend_target(
+    chart: ChartType, /
+) -> tuple[ChartType, list[Chart], ChartDataType] | None:
+    target: ChartType = (
+        chart.spec if isinstance(chart, (FacetChart, RepeatChart)) else chart
+    )
+    repeat_spec = chart._get("repeat") if isinstance(chart, RepeatChart) else Undefined
+    if _get_legend_property(repeat_spec, "layer") is not Undefined:
+        # Layer repeats currently generate duplicate Vega pan/zoom signals.
+        return None
+    children = _compound_legend_children(target)
+    if not children or not all(isinstance(view, Chart) for view in children):
+        return None
+    views = t.cast("list[Chart]", list(children))
+    data = target.data if target.data is not Undefined else chart.data
+    if data is Undefined or any(
+        view.data is not Undefined and view.data is not data for view in views
+    ):
+        return None
+    return target, views, data
+
+
+def _compound_legend_view_name(
+    chart: ChartType, target: ChartType, view: Chart, /
+) -> str:
+    if view.name is Undefined:
+        index = next(
+            i
+            for i, child in enumerate(_compound_legend_children(target))
+            if child is view
+        )
+        view.name = f"{view._get_view_hash_name()}_{index}"
+    if isinstance(chart, RepeatChart) and isinstance(target, (Chart, LayerChart)):
+        repeats = _get_repeat_strings(chart._get("repeat"))
+        if repeats:
+            return _extend_view_name(view.name, repeats[0], target)
+    return view.name
+
+
+def _compound_legend_parameters(
+    chart: ChartType,
+    target: ChartType,
+    groups: Mapping[str, list[LegendChannel_T]],
+    implicit: Mapping[LegendChannel_T, list[Any]],
+    owners: Mapping[LegendChannel_T, Chart],
+    legend: Literal[True] | LegendChannel_T,
+    /,
+) -> tuple[list[_Parameter], list[Parameter]]:
+    def lift(parameter: Parameter, view: str) -> _Parameter:
+        lifted = _prepare_to_lift(t.cast("_Parameter", parameter.param))
+        if isinstance(lifted, core.TopLevelSelectionParameter):
+            lifted.views = [view]
+        return lifted
+
+    first_field, first_channels = next(iter(groups.items()))
+    first_view = _compound_legend_view_name(chart, target, owners[first_channels[0]])
+    snapshot = selection_point(
+        fields=[first_field], on="click[false]", clear=False, toggle=False
+    )
+    snapshots, toggle = _snapshot_legend_scales(chart.name, implicit, snapshot)
+    params = [lift(parameter, first_view) for parameter in snapshots]
+    selections = []
+    for field, matches in groups.items():
+        channel = matches[0] if legend is True else legend
+        # Leave direct events disabled. Vega-Lite's reactive legend tuple can
+        # then propagate from the shared legend into its owning subview.
+        selection = selection_point(
+            bind=core.LegendStreamBinding(
+                legend=_legend_click_stream(
+                    chart.name, matches if legend is True else [legend]
+                )
+            ),
+            fields=[field],
+            toggle="event.shiftKey" if toggle is Undefined else toggle,
+        )
+        selections.append(selection)
+        owner = _compound_legend_view_name(chart, target, owners[channel])
+        params.append(lift(selection, owner))
+
+    # With direct events disabled, clear the legend stores from a separate
+    # double-click stream. Returning false keeps this selection inert.
+    reset = " && ".join(
+        f"(!length(data('{selection.name}_store')) || setdata('{selection.name}_store', []))"
+        for selection in selections
+    )
+    clear = _selection(
+        type="point",
+        fields=[first_field],
+        on=core.EventStream(source="view", type="dblclick", filter=f"{reset} && false"),
+        clear=False,
+        toggle=False,
+    )
+    params.append(lift(clear, first_view))
+    return params, selections
+
+
+def _add_compound_legend_filter(
+    chart: _CompoundChartT, legend: Literal[True] | LegendChannel_T, /
+) -> _CompoundChartT:
+    if (
+        _legends_already_bound(chart)
+        or _get_legend_property(
+            _get_legend_property(chart._get("config"), "legend"), "disable"
+        )
+        is True
+    ):
+        return chart
+
+    def unavailable() -> _CompoundChartT:
+        if legend is True:
+            return chart
+        msg = f"No shared clickable legend is available for the {legend!r} encoding."
+        raise ValueError(msg)
+
+    copy = chart.copy()
+    if (shared := _compound_legend_target(copy)) is None:
+        return unavailable()
+    target, views, data = shared
+    if any(_legends_already_bound(view) for view in views) or _legends_already_bound(
+        target
+    ):
+        return chart
+
+    groups, implicit, owners = _compound_legend_groups(copy, target, views, data)
+    if legend is not True:
+        groups = {
+            field: matches for field, matches in groups.items() if legend in matches
+        }
+        implicit = {
+            channel: members
+            for channel, members in implicit.items()
+            if any(channel in matches for matches in groups.values())
+        }
+    if not groups:
+        return unavailable()
+
+    params, selections = _compound_legend_parameters(
+        copy, target, groups, implicit, owners, legend
+    )
+    existing = copy._get("params")
+    copy.params = params if utils.is_undefined(existing) else [*existing, *params]
+    if isinstance(copy, (FacetChart, RepeatChart)):
+        # Facets and repeats pass the template's transforms to every view.
+        copy.spec = target.transform_filter(*selections)
+        return t.cast("_CompoundChartT", copy)
+    return t.cast("_CompoundChartT", copy.transform_filter(*selections))
+
+
 ConcatType: TypeAlias = (
     ChartType
     | core.FacetSpec

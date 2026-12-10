@@ -2168,26 +2168,25 @@ def test_binding() -> None:
         alt.binding(placeholder="Country", name="Search")  # type: ignore[call-arg]
 
 
-# TODO These chart types don't all work yet
 @pytest.mark.parametrize(
     "chart_type",
-    [
-        "chart",
-        pytest.param(
-            "layer", marks=pytest.mark.xfail(reason="Not Implemented", raises=TypeError)
-        ),
-        pytest.param(
-            "facet", marks=pytest.mark.xfail(reason="Not Implemented", raises=TypeError)
-        ),
-    ],
+    ["layer", "hconcat", "vconcat", "concat", "facet", "repeat"],
 )
-def test_interactive_for_chart_types(chart_type: _MakeType):
+def test_interactive_binds_shared_legends_on_compound_charts(chart_type: _MakeType):
     chart = _make_chart_type(chart_type)
-    assert chart.interactive(legend=True).to_dict()  # type: ignore[call-arg]
+    original = chart.to_dict()
+    spec = chart.interactive().to_dict()
+    (legend,) = _legend_params(spec)
+    assert legend["select"]["fields"] == ["color"]
+    assert len(legend["views"]) == 1
+    assert any(p.get("bind") == "scales" for p in spec["params"])
+    filtered = spec["spec"] if chart_type in ("facet", "repeat") else spec
+    assert filtered["transform"][-1]["filter"] == {"param": legend["name"]}
+    assert chart.to_dict() == original
 
 
-def test_interactive_compound_only_binds_scales(all_chart_types):
-    spec = all_chart_types.interactive().to_dict()
+def test_interactive_compound_can_opt_out_of_legend_binding(all_chart_types):
+    spec = all_chart_types.interactive(legend=False).to_dict()
     assert spec["params"]
     assert all(param.get("bind") == "scales" for param in spec["params"])
 
@@ -2198,6 +2197,76 @@ def _legend_params(spec):
         for param in spec["params"]
         if isinstance(param.get("bind"), dict) and "legend" in param["bind"]
     ]
+
+
+@skip_requires_vl_convert
+def test_interactive_cross_filters_a_histogram_with_the_scatterplots_legends(
+    color_data,
+):
+    points = (
+        alt.Chart(color_data, name="points")
+        .mark_point()
+        .encode(x="x", y="y", color="color:N", size="x:O")
+    )
+    histogram = (
+        alt.Chart(color_data, name="histogram")
+        .mark_bar()
+        .transform_bin("binned_x", field="x")
+        .transform_aggregate(n="count()", groupby=["binned_x"])
+        .encode(x="binned_x:Q", y="n:Q")
+    )
+    chart = (histogram | points).interactive()
+    spec = chart.to_dict()
+    legends = _legend_params(spec)
+    assert [p["select"]["fields"] for p in legends] == [["color"], ["x"]]
+    assert all(p["views"] == ["points"] for p in legends)
+    assert spec["transform"][-1]["filter"] == {
+        "and": [{"param": p["name"]} for p in legends]
+    }
+
+    compiled = chart.to_dict(format="vega")
+    (filtered,) = [
+        data
+        for data in compiled["data"]
+        if any(
+            all(p["name"] in t.get("expr", "") for p in legends)
+            for t in data.get("transform", ())
+        )
+    ]
+    (aggregated,) = [
+        data
+        for data in compiled["data"]
+        if any(t["type"] == "aggregate" for t in data.get("transform", ()))
+    ]
+    assert aggregated["source"] == filtered["name"]
+
+
+def test_interactive_can_bind_a_shared_encoding_on_the_layer(color_data):
+    chart = alt.layer(
+        alt.Chart(color_data).mark_point().encode(x="x", y="y"),
+        alt.Chart(color_data).mark_circle().encode(x="x", y="y"),
+    ).encode(color="color:N")
+    spec = chart.interactive(legend="color").to_dict()
+    (legend,) = _legend_params(spec)
+    assert legend["select"]["fields"] == ["color"]
+    assert "param" in spec["encoding"]["color"]["scale"]["domain"]
+    assert "scale" not in chart.to_dict()["encoding"]["color"]
+
+
+def test_interactive_skips_ambiguous_compound_legends(color_data):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color="color:N")
+    other_data = (
+        alt.Chart({"values": [{"x": 1, "y": 2}]}).mark_point().encode(x="x:Q", y="y:Q")
+    )
+    for compound in (
+        chart | other_data,
+        chart | chart.encode(color="y:O"),
+        (chart | chart).resolve_scale(color="independent"),
+        chart | chart.transform_calculate(color="'changed'"),
+    ):
+        assert not _legend_params(compound.interactive().to_dict())
+        with pytest.raises(ValueError, match=r"No shared clickable legend.*'color'"):
+            compound.interactive(legend="color")
 
 
 @pytest.mark.parametrize(

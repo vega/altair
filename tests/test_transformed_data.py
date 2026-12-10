@@ -53,6 +53,21 @@ def test_transformed_data_with_interactive_legend(encoding, reconstruct):
     assert chart.to_dict() == original
 
 
+@skip_requires_vegafusion
+@pytest.mark.parametrize("reconstruct", [False, True])
+def test_transformed_data_with_compound_interactive_legends(reconstruct):
+    source = pd.DataFrame({"value": [1, 2, 3], "group": ["A", "B", "A"]})
+    base = alt.Chart(source)
+    points = base.mark_point().encode(x="value:Q", color="group:N", size="value:O")
+    histogram = base.mark_bar().encode(x="value:Q", y="count()")
+    chart = (points | histogram).interactive()
+    if reconstruct:
+        chart = alt.Chart.from_dict(chart.to_dict())
+
+    frames = chart.transformed_data()
+    assert [len(frame) for frame in frames] == [3, 3]
+
+
 # fmt: off
 @ignore_DataFrameGroupBy
 @skip_requires_vegafusion
