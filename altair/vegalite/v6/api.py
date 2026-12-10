@@ -2398,7 +2398,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
         from altair.utils.save import save
 
-        save(
+        kwds: dict[str, Any] = dict(
             chart=self,
             fp=fp,
             format=format,
@@ -2414,6 +2414,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             inline=inline,
             **kwargs,
         )
+        save(**kwds)
 
     # Fallback for when rendering fails; the full repr is too long to be
     # useful in nearly all cases.
