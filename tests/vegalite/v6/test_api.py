@@ -2185,85 +2185,82 @@ def test_interactive_for_chart_types(chart_type: _MakeType):
     assert chart.interactive(legend=True).to_dict()  # type: ignore[call-arg]
 
 
-def test_interactive_with_no_encoding(all_chart_types):
-    # Should not raise error when there is no encoding
-    assert all_chart_types.interactive().to_dict()
+def test_interactive_compound_only_binds_scales(all_chart_types):
+    spec = all_chart_types.interactive().to_dict()
+    assert spec["params"]
+    assert all(param.get("bind") == "scales" for param in spec["params"])
+
+
+def _legend_params(spec):
+    return [
+        param
+        for param in spec["params"]
+        if isinstance(param.get("bind"), dict) and "legend" in param["bind"]
+    ]
 
 
 @pytest.mark.parametrize(
-    ("encoding", "err"),
+    ("encoding", "eligible"),
     [
-        ("xOffset", NotImplementedError),
-        ("yOffset", NotImplementedError),
-        ("x2", NotImplementedError),
-        ("y2", NotImplementedError),
-        ("longitude", NotImplementedError),
-        ("latitude", NotImplementedError),
-        ("longitude2", NotImplementedError),
-        ("latitude2", NotImplementedError),
-        ("theta", NotImplementedError),
-        ("theta2", NotImplementedError),
-        ("radius", None),
-        ("radius2", NotImplementedError),
-        ("color", None),
-        ("fill", None),
-        ("stroke", None),
-        ("opacity", None),
-        ("fillOpacity", None),
-        ("strokeOpacity", None),
-        ("strokeWidth", None),
-        ("strokeDash", None),
-        ("size", NotImplementedError),
-        ("angle", None),
-        ("shape", None),
-        ("key", NotImplementedError),
-        ("text", NotImplementedError),
-        ("href", NotImplementedError),
-        ("url", NotImplementedError),
-        ("description", NotImplementedError),
+        ("xOffset", False),
+        ("yOffset", False),
+        ("x2", False),
+        ("y2", False),
+        ("longitude", False),
+        ("latitude", False),
+        ("longitude2", False),
+        ("latitude2", False),
+        ("theta", False),
+        ("theta2", False),
+        ("radius", False),
+        ("radius2", False),
+        ("color", True),
+        ("fill", True),
+        ("stroke", True),
+        ("opacity", False),
+        ("fillOpacity", False),
+        ("strokeOpacity", False),
+        ("strokeWidth", False),
+        ("strokeDash", True),
+        ("size", False),
+        ("angle", False),
+        ("shape", True),
+        ("key", False),
+        ("text", False),
+        ("href", False),
+        ("url", False),
+        ("description", False),
     ],
 )
-def test_interactive_legend_made_interactive_for_legend_encodings(
-    color_data, encoding: SingleDefUnitChannel_T, err: type[Exception] | None
+def test_interactive_only_enables_supported_legend_channels(
+    color_data, encoding: SingleDefUnitChannel_T, eligible: bool
 ) -> None:
-    """Check that legend interactivity is added only for the allowed legend encodings."""
-    chart = (
-        alt.Chart(color_data).mark_point().encode(x="x", y="y", **{encoding: "color"})
-    )
-    if err is None:
-        assert chart.interactive(legend=True).to_dict()
+    field = "x:Q" if encoding in ("latitude", "longitude") else "color"
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", **{encoding: field})
+    spec = chart.interactive().to_dict()
+    params = _legend_params(spec)
+    if eligible:
+        assert len(params) == 1
+        assert params[0]["select"]["encodings"] == [encoding]
     else:
-        with pytest.raises(err):
-            chart.interactive(legend=True).to_dict()
+        assert not params
+        assert "transform" not in spec
 
 
-def test_interactive_legend_made_interactive_for_appropriate_encodings_types(
-    color_data,
-) -> None:
-    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y")
+@pytest.mark.parametrize("encoding", ["color:N", "color:O"])
+def test_interactive_legend_is_default_for_categorical_fields(color_data, encoding):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=encoding)
+    spec = chart.interactive().to_dict()
 
-    # TODO Reverse legend=False/True once we revert the default arg to true
-    assert len(chart.encode(color="color:N").interactive().to_dict()["params"]) == 1
-    chart_with_nominal_legend_encoding = (
-        chart.encode(color="color:N").interactive(legend=True).to_dict()
-    )
-    assert len(chart_with_nominal_legend_encoding["params"]) == 4
-    for param in chart_with_nominal_legend_encoding["params"]:
-        if "expr" in param:
-            assert param["expr"] == "domain('color')" or "react" in param
+    assert spec == chart.interactive(legend=True).to_dict()
+    (legend_param,) = _legend_params(spec)
+    assert legend_param["select"]["encodings"] == ["color"]
 
-    # TODO These tests currently don't work because we are raising
-    # when the legend is not nominal. To be updated if we change that behavior
-    # TODO Could change this first test if we get interactivity working with nominal
-    # chart_with_ordinal_legend_encoding = (
-    #     chart.encode(color="color:O").interactive(legend=True).to_dict()
-    # )
-    # assert len(chart_with_ordinal_legend_encoding["params"]) == 1
-
-    # chart_with_quantitative_legend_encoding = (
-    #     chart.encode(color="color:Q").interactive(legend=True).to_dict()
-    # )
-    # assert len(chart_with_quantitative_legend_encoding["params"]) == 1
+    opt_out = chart.interactive(legend=False).to_dict()
+    assert len(opt_out["params"]) == 1
+    assert opt_out["params"][0]["bind"] == "scales"
+    assert opt_out["encoding"] == chart.to_dict()["encoding"]
+    assert "transform" not in opt_out
 
 
 @pytest.mark.parametrize(
@@ -2315,7 +2312,7 @@ def test_interactive_legend_preserves_explicit_domain(color_data):
 )
 def test_interactive_legend_respects_disabled_legend(color_data, color):
     chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color=color)
-    assert chart.interactive(legend=True).to_dict() == chart.interactive().to_dict()
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
 
 
 def test_interactive_legend_respects_disabled_legend_config(color_data):
@@ -2325,7 +2322,7 @@ def test_interactive_legend_respects_disabled_legend_config(color_data):
         .encode(x="x", y="y", color="color:N")
         .configure_legend(disable=True)
     )
-    assert chart.interactive(legend=True).to_dict() == chart.interactive().to_dict()
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
 
 
 @skip_requires_vl_convert
@@ -2345,10 +2342,84 @@ def test_interactive_legend_compiles_with_pan_and_clear(color_data):
     assert "role-legend" in vlc.vega_to_svg(spec)
 
 
-def test_interactive_legend_encoding_correctly_picked_from_multiple_encodings():
-    # TODO The legend should be chosen based on the priority order
-    # in the list of possible legend encodings
-    ...
+@pytest.mark.parametrize(
+    "color",
+    [
+        "x:Q",
+        "x:T",
+        "mean(x):O",
+        alt.Color("color:N", legend=None),
+        alt.Color("color:N", legend=alt.Legend(type="gradient")),
+        alt.Color("color:N", scale=None),
+        alt.Color("color:N", scale=alt.Scale(type="linear")),
+        alt.value("grey"),
+    ],
+)
+def test_interactive_finds_eligible_legend_after_unsuitable_color(color_data, color):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color=color, shape="color:N")
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == ["shape"]
+
+    with pytest.raises(ValueError, match=r"No clickable legend.*'color'"):
+        chart.interactive(legend="color")
+
+
+@pytest.mark.parametrize("channel", ["fill", "stroke"])
+def test_interactive_skips_color_when_overridden(color_data, channel):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point(filled=channel == "fill")
+        .encode(x="x", y="y", color="color:N", **{channel: "color:N"})
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == [channel]
+
+
+def test_interactive_skips_shape_for_marks_without_a_shape_encoding(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_circle()
+        .encode(x="x", y="y", shape="color:N", stroke="color:N")
+    )
+    (legend_param,) = _legend_params(chart.interactive().to_dict())
+    assert legend_param["select"]["encodings"] == ["stroke"]
+
+
+def test_interactive_prefers_color_and_honors_an_explicit_channel(color_data):
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N", shape="color:N")
+    )
+    (auto,) = _legend_params(chart.interactive().to_dict())
+    (explicit,) = _legend_params(chart.interactive(legend="shape").to_dict())
+    assert auto["select"]["encodings"] == ["color"]
+    assert explicit["select"]["encodings"] == ["shape"]
+
+
+@pytest.mark.parametrize(
+    "bind",
+    ["legend", alt.LegendBinding("legend"), alt.LegendStreamBinding(legend="click")],
+)
+def test_interactive_does_not_replace_manual_legend_bindings(color_data, bind):
+    selection = alt.selection_point(name="manual", encodings=["color"], bind=bind)
+    chart = (
+        alt.Chart(color_data)
+        .mark_point()
+        .encode(x="x", y="y", color="color:N")
+        .add_params(selection)
+    )
+    assert chart.interactive().to_dict() == chart.interactive(legend=False).to_dict()
+
+
+def test_interactive_does_not_bind_same_legend_twice(color_data):
+    chart = alt.Chart(color_data).mark_point().encode(x="x", y="y", color="color:N")
+    interactive = chart.interactive()
+    assert interactive.interactive().to_dict() == interactive.to_dict()
 
 
 def _view_name_of_concat_cell(cell: dict) -> str:

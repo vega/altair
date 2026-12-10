@@ -31,7 +31,13 @@ from .compiler import vegalite_compilers
 from .data import data_transformers
 from .display import VEGA_VERSION, VEGAEMBED_VERSION, VEGALITE_VERSION, renderers
 from .schema import SCHEMA_URL, channels, core, mixins
-from .schema._typing import Map, PrimitiveValue_T, SingleDefUnitChannel_T, Temporal
+from .schema._typing import (
+    Map,
+    Mark_T,
+    PrimitiveValue_T,
+    SingleDefUnitChannel_T,
+    Temporal,
+)
 from .schema.core import (
     SelectionParameter,
     TopLevelSelectionParameter,
@@ -94,7 +100,6 @@ if TYPE_CHECKING:
         CompositeMark_T,
         ImputeMethod_T,
         LayoutAlign_T,
-        Mark_T,
         MultiTimeUnit_T,
         OneOrSeq,
         ProjectionType_T,
@@ -4253,7 +4258,7 @@ class Chart(
         name: str | None = None,
         bind_x: bool = True,
         bind_y: bool = True,
-        legend: bool | LegendChannel_T = False,
+        legend: bool | LegendChannel_T = True,
     ) -> Chart:
         """
         Add common interactive elements to the chart.
@@ -4267,11 +4272,14 @@ class Chart(
             Bind the interactive scales to the x-axis
         bind_y : boolean, default True
             Bind the interactive scales to the y-axis
-        legend : boolean or string, default False
-            Make an existing nominal legend clickable. Pass ``True`` to infer
-            the channel or provide a channel name such as ``"color"``. Click
-            an entry to filter the chart, Shift-click to toggle it, and
-            double-click to clear the filter.
+        legend : boolean or string, default True
+            Make the first eligible nominal or ordinal legend clickable.
+            If no legend is eligible or a legend is already bound to a
+            selection, leave the legends unchanged. Pass ``False`` to skip
+            automatic legend binding, or provide a channel name such as
+            ``"color"`` to choose a specific legend. Click an entry to filter
+            the chart, Shift-click to toggle it, and double-click to clear
+            the filter.
 
         Returns
         -------
@@ -4287,40 +4295,36 @@ class Chart(
         chart: Chart = self.copy().add_params(
             selection_interval(name=name, bind="scales", encodings=encodings)
         )
-        if legend and not utils.is_undefined(chart.encoding):
+        if legend:
             chart = _add_legend_filter(chart, legend)
         return chart
 
 
+# Size, opacity and stroke width do not reliably render a legend with the
+# frozen domain, so limit the initial feature to these channels.
 LegendChannel_T: TypeAlias = Literal[
     "color",
     "fill",
     "shape",
     "stroke",
-    "opacity",
-    "fillOpacity",
-    "strokeOpacity",
-    "strokeWidth",
     "strokeDash",
-    "angle",  # TODO Untested
-    "radius",  # TODO Untested
-    "radius2",  # TODO Untested
-    # "size",  # TODO Currently size is not working, renders empty legend
 ]
 
-
+# These channels are only available on a subset of Vega-Lite's marks.
+_LEGEND_CHANNEL_MARKS = {
+    "shape": {"point", "geoshape"},
+    "strokeDash": {
+        "line",
+        "point",
+        "tick",
+        "rule",
+        "circle",
+        "square",
+        "bar",
+        "geoshape",
+    },
+}
 _INTERACTIVE_LEGEND_DOMAIN_PREFIX = "_altair_legend_initial_domain_"
-
-
-def _infer_legend_encoding(encoding: FacetedEncoding, /) -> LegendChannel_T:
-    """Set the legend to commonly used encodings by default."""
-    _channels = t.get_args(LegendChannel_T)
-    it = (ch for ch in _channels if not utils.is_undefined(encoding[ch]))
-    if legend := next(it, None):
-        return legend
-    else:
-        msg = f"Unable to infer target channel for 'legend'.\n\n{encoding!r}"
-        raise NotImplementedError(msg)
 
 
 def _get_legend_property(spec: object, key: str, /) -> Any:
@@ -4331,27 +4335,124 @@ def _get_legend_property(spec: object, key: str, /) -> Any:
     return Undefined
 
 
+def _is_legend_field(field: Any, data: Any, /) -> bool:
+    scale = _get_legend_property(field, "scale")
+    legend = _get_legend_property(field, "legend")
+    if (
+        scale is None
+        or legend is None
+        or _get_legend_property(legend, "type") == "gradient"
+        or _get_legend_property(scale, "type")
+        not in (Undefined, "ordinal", "band", "point")
+    ):
+        return False
+
+    if isinstance(field, SchemaBase):
+        try:
+            field = field.to_dict(validate=False, context={"data": data})
+        except ValueError:
+            # If a type cannot be inferred, let chart serialization report
+            # the usual error rather than making interactive() fail early.
+            return False
+    return (
+        isinstance(field, Mapping)
+        and isinstance(field.get("field"), str)
+        and field.get("type") in ("nominal", "ordinal")
+        and field.get("aggregate") is None
+        and field.get("timeUnit") is None
+        and field.get("bin") in (None, False)
+    )
+
+
+def _legend_color_is_overridden(chart: Chart, mark: Any, mark_type: str, /) -> bool:
+    fill = _get_legend_property(chart.encoding, "fill")
+    stroke = _get_legend_property(chart.encoding, "stroke")
+    if fill is Undefined and stroke is Undefined:
+        return False
+
+    styles = _get_legend_property(mark, "style")
+    style_names = [mark_type]
+    if isinstance(styles, str):
+        style_names.append(styles)
+    elif isinstance(styles, Sequence):
+        style_names.extend(styles)
+    config = chart.config
+    style_config = _get_legend_property(config, "style")
+    sources = (
+        mark,
+        *(_get_legend_property(style_config, style) for style in reversed(style_names)),
+        _get_legend_property(config, mark_type),
+        _get_legend_property(config, "mark"),
+    )
+    filled = next(
+        (
+            value
+            for source in sources
+            if isinstance(value := _get_legend_property(source, "filled"), bool)
+        ),
+        mark_type not in {"point", "line", "rule"}
+        and _get_legend_property(chart.data, "graticule") is Undefined,
+    )
+    # Vega-Lite's fill or stroke encoding takes precedence over color,
+    # depending on which paint property the mark uses for color.
+    return (fill if filled else stroke) is not Undefined
+
+
+def _infer_legend_encoding(
+    chart: Chart, legend: Literal[True] | LegendChannel_T, /
+) -> LegendChannel_T | None:
+    """Find a visible legend that can filter an unfaceted unit chart."""
+    encoding = chart.encoding
+    if any(
+        _get_legend_property(encoding, channel) is not Undefined
+        for channel in ("row", "column", "facet")
+    ):
+        return None
+
+    mark = chart.mark
+    if isinstance(mark, core.Mark):
+        mark = mark.to_dict()
+    mark_type = mark if isinstance(mark, str) else _get_legend_property(mark, "type")
+    if mark_type not in t.get_args(Mark_T):
+        return None
+
+    channels: tuple[LegendChannel_T, ...] = t.get_args(LegendChannel_T)
+    candidates = channels if legend is True else (legend,)
+    for channel in candidates:
+        if channel not in channels:
+            continue
+        if (marks := _LEGEND_CHANNEL_MARKS.get(channel)) and mark_type not in marks:
+            continue
+        if channel == "color" and _legend_color_is_overridden(chart, mark, mark_type):
+            continue
+        if _is_legend_field(_get_legend_property(encoding, channel), chart.data):
+            return channel
+    return None
+
+
 def _add_legend_filter(
     chart: Chart, legend: Literal[True] | LegendChannel_T, /
 ) -> Chart:
-    encoding: FacetedEncoding = chart.encoding
-    channel = legend if isinstance(legend, str) else _infer_legend_encoding(encoding)
-    field = encoding[channel]
-    scale = _get_legend_property(field, "scale")
     legend_config = _get_legend_property(chart.config, "legend")
-    if (
-        scale is None
-        or _get_legend_property(field, "legend") is None
-        or _get_legend_property(legend_config, "disable") is True
-    ):
+    if _get_legend_property(legend_config, "disable") is True:
         return chart
+    if not utils.is_undefined(chart.params):
+        for parameter in chart.params:
+            bind = _get_legend_property(parameter, "bind")
+            if (
+                bind == "legend"
+                or isinstance(bind, core.LegendBinding)
+                or _get_legend_property(bind, "legend") is not Undefined
+            ):
+                return chart
 
-    field_type = _get_legend_property(field, "type")
-    if utils.is_undefined(field_type) and isinstance(field, SchemaBase):
-        field_type = field.to_dict(context={"data": chart.data}).get("type", Undefined)
-    if field_type != "nominal":
-        msg = f"Expected only 'nominal' legend type but got {field_type!r}"
-        raise NotImplementedError(msg)
+    if (channel := _infer_legend_encoding(chart, legend)) is None:
+        if legend is True:
+            return chart
+        msg = f"No clickable legend is available for the {legend!r} encoding."
+        raise ValueError(msg)
+    field = chart.encoding[channel]
+    scale = _get_legend_property(field, "scale")
 
     # Vega-Lite also listens on the view for legend events. Filter that stream
     # to legend entries so a drag ending over the plot cannot clear a selection.
@@ -4386,6 +4487,15 @@ def _add_legend_filter(
             scale_kwds = scale if isinstance(scale, Mapping) else {}
             field["scale"] = {**scale_kwds, "domain": fixed_domain}
     return chart.add_params(*params).transform_filter(legend_selection)
+
+
+def _interactive_scales_only(
+    chart: ChartType, name: str | None, bind_x: bool, bind_y: bool, /
+) -> ChartType:
+    """Keep compound charts' interaction scoped to their existing scale binding."""
+    if isinstance(chart, Chart):
+        return chart.interactive(name=name, bind_x=bind_x, bind_y=bind_y, legend=False)
+    return chart.interactive(name=name, bind_x=bind_x, bind_y=bind_y)
 
 
 def _check_if_valid_subspec(
@@ -4558,7 +4668,7 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
 
         """
         copy = self.copy(deep=False)
-        copy.spec = copy.spec.interactive(name=name, bind_x=bind_x, bind_y=bind_y)
+        copy.spec = _interactive_scales_only(copy.spec, name, bind_x, bind_y)
         return copy
 
     def add_params(self, *params: Parameter) -> Self:
@@ -5019,9 +5129,7 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
             msg = "LayerChart: cannot call interactive() until a layer is defined"
             raise ValueError(msg)
         copy = self.copy(deep=["layer"])
-        copy.layer[0] = copy.layer[0].interactive(
-            name=name, bind_x=bind_x, bind_y=bind_y
-        )
+        copy.layer[0] = _interactive_scales_only(copy.layer[0], name, bind_x, bind_y)
         return copy
 
     def add_params(self, *params: Parameter) -> Self:
@@ -5184,7 +5292,7 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
 
         """
         copy = self.copy(deep=False)
-        copy.spec = copy.spec.interactive(name=name, bind_x=bind_x, bind_y=bind_y)
+        copy.spec = _interactive_scales_only(copy.spec, name, bind_x, bind_y)
         return copy
 
     def add_params(self, *params: Parameter) -> Self:

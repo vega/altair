@@ -34,7 +34,7 @@ xfail_vegafusion_2: pytest.MarkDecorator = pytest.mark.xfail(
 def test_transformed_data_with_interactive_legend(reconstruct):
     source = pd.DataFrame({"value": [1, 2, 3], "group": ["A", "B", "A"]})
     chart = alt.Chart(source).mark_point().encode(x="value:Q", color="group:N")
-    chart = chart.interactive(legend=True)
+    chart = chart.interactive()
     if reconstruct:
         chart = alt.Chart.from_dict(chart.to_dict())
     original = chart.to_dict()
