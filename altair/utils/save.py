@@ -181,6 +181,8 @@ def save(
     scale_factor: float = 1,
     engine: Literal["vl-convert"] | None = None,
     inline: bool = False,
+    *,
+    override_data_transformer: bool = True,
     **kwargs,
 ) -> None:
     """
@@ -223,6 +225,8 @@ def save(
         If True, the required JavaScript libraries are inlined into the resulting
         html file so that it will work without an internet connection.
         The vl-convert-python package is required if True.
+    override_data_transformer: bool (optional)
+        If False, use the active data transformer and its settings.
     **kwargs :
         additional kwargs passed to spec_to_mimebundle.
     """
@@ -268,7 +272,9 @@ def save(
             msg = f"Unsupported format: '{format}'"
             raise ValueError(msg)
 
-    if using_vegafusion():
+    if not override_data_transformer:
+        perform_save()
+    elif using_vegafusion():
         # When the vegafusion data transformer is enabled, transforms will be
         # evaluated during save and the resulting data will be included in the
         # vega specification that is saved.
