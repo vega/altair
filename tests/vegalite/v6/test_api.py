@@ -1007,6 +1007,28 @@ def test_facet_parse_data():
     }
 
 
+@pytest.mark.parametrize("tp", [pd.DataFrame, pl.DataFrame])
+@pytest.mark.parametrize("channel", ["row", "column"])
+def test_facet_mapping_non_existent_column_name(tp: Any, channel: str) -> None:
+    df = tp({"a": [1, 2], "b": [3, 4]})
+    chart = alt.Chart(df).mark_point().encode(x="a:Q")
+
+    with pytest.raises(
+        ValueError, match=r'Unable to determine data type for the field "c"'
+    ):
+        chart.facet(**{channel: "c"}).to_dict()
+
+    # A transform field with an explicit type is fine
+    typed = chart.transform_calculate(c="datum.a * 2").facet(**{channel: "c:N"})
+    assert typed.to_dict()["facet"] == {channel: {"field": "c", "type": "nominal"}}
+
+    # Non-DataFrame data is left as is
+    url_chart = alt.Chart("data.csv").mark_point().encode(x="a:Q")
+    assert url_chart.facet(**{channel: "c"}).to_dict()["facet"] == {
+        channel: {"field": "c"}
+    }
+
+
 def test_selection():
     # test instantiation of selections
     interval = alt.selection_interval(name="selec_1")
