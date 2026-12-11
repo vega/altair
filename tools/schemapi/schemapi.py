@@ -13,7 +13,7 @@ from collections import defaultdict
 from collections.abc import Generator, Iterable, Iterator, Mapping, Sequence
 from functools import partial
 from itertools import chain, zip_longest
-from math import ceil
+from math import ceil, isfinite
 from typing import TYPE_CHECKING, Any, Final, Generic, Literal, TypeVar, cast, overload
 
 import jsonschema
@@ -151,6 +151,35 @@ def validate_jsonschema(
         return None
 
 
+def _is_finite_number(checker: Any, instance: Any) -> bool:
+    # NaN and the infinities are not valid JSON numbers, but jsonschema
+    # accepts them as "number" and its minimum/maximum comparisons are
+    # always False for NaN, so e.g. opacity=nan would pass validation
+    # and then be emitted as a bare NaN token by to_json().
+    return (
+        isinstance(instance, (int, float))
+        and not isinstance(instance, bool)
+        and isfinite(instance)
+    )
+
+
+_VALIDATOR_CLS_CACHE: dict[str, Any] = {}
+
+
+def _validator_cls_for(json_schema_draft_url: str) -> Any:
+    validator_cls = _VALIDATOR_CLS_CACHE.get(json_schema_draft_url)
+    if validator_cls is None:
+        base_cls = jsonschema.validators.validator_for(
+            {"$schema": json_schema_draft_url}
+        )
+        type_checker = base_cls.TYPE_CHECKER.redefine("number", _is_finite_number)
+        validator_cls = jsonschema.validators.extend(
+            base_cls, type_checker=type_checker
+        )
+        _VALIDATOR_CLS_CACHE[json_schema_draft_url] = validator_cls
+    return validator_cls
+
+
 def _get_errors_from_spec(
     spec: dict[str, Any],
     schema: dict[str, Any],
@@ -172,9 +201,7 @@ def _get_errors_from_spec(
     # it is not a valid URI reference due to the characters such as '<'.
 
     json_schema_draft_url = _get_json_schema_draft_url(rootschema or schema)
-    validator_cls = jsonschema.validators.validator_for(
-        {"$schema": json_schema_draft_url}
-    )
+    validator_cls = _validator_cls_for(json_schema_draft_url)
     validator_kwargs: dict[str, Any] = {}
     if hasattr(validator_cls, "FORMAT_CHECKER"):
         validator_kwargs["format_checker"] = validator_cls.FORMAT_CHECKER

@@ -1413,3 +1413,22 @@ def test_to_dict_datetime_typing() -> None:
     # NOTE: `*args` is not annotated?
     # - All of these uses *args incorrectly
     assert alt.Vector2DateTime(datetime_seq[:2])
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_nonfinite_number_rejected_by_schema_validation(value):
+    # NaN/inf are not valid JSON numbers; they must not pass validation
+    # only to be emitted as bare NaN/Infinity tokens by to_json().
+    df = pd.DataFrame({"a": [1]})
+    with pytest.raises(SchemaValidationError):
+        alt.Chart(df).mark_point(opacity=value)
+    with pytest.raises((SchemaValidationError, jsonschema.exceptions.ValidationError)):
+        alt.Chart(df).mark_point().properties(width=value).to_dict()
+    with pytest.raises(SchemaValidationError):
+        alt.Scale(domain=[0, value]).to_dict()
+
+
+def test_finite_number_still_validates():
+    df = pd.DataFrame({"a": [1]})
+    chart = alt.Chart(df).mark_point(opacity=0.5).properties(width=200)
+    assert json.loads(chart.to_json())["width"] == 200
