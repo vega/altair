@@ -214,7 +214,7 @@ def save(
         Additional keyword arguments are passed to the output method
         associated with the specified format.
     scale_factor : float (optional)
-        scale_factor to use to change size/resolution of png or svg output
+        Multiplier for the rendered PNG's pixel dimensions.
     engine: string {'vl-convert'}
         the conversion engine to use for 'png', 'svg', 'pdf', and 'vega' formats
     inline: bool (optional)
