@@ -146,20 +146,16 @@ def limit_rows(
     check_data_type(data)
 
     if isinstance(data, SupportsGeoInterface):
-        if data.__geo_interface__["type"] == "FeatureCollection":
-            values = data.__geo_interface__["features"]
-        else:
-            values = data.__geo_interface__
+        geo = data.__geo_interface__
+        n = len(geo["features"]) if geo["type"] == "FeatureCollection" else 1
     elif isinstance(data, dict):
-        if "values" in data:
-            values = data["values"]
-        else:
+        if "values" not in data:
             return data
+        n = len(data["values"])
     else:
         data = to_eager_narwhals_dataframe(data)
-        values = data
+        n = len(data)
 
-    n = len(values)
     if max_rows is not None and n > max_rows:
         raise MaxRowsError.from_limit_rows(n, max_rows)
 
