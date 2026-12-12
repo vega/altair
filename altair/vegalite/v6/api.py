@@ -322,6 +322,19 @@ class LookupData(core.LookupData):
         return super(LookupData, copy).to_dict(*args, **kwargs)
 
 
+def _parse_facet_shorthand(shorthand: str, data: Any) -> dict[str, Any]:
+    parsed = utils.parse_shorthand(shorthand, data)
+    if "type" not in parsed and isinstance(data, nw.DataFrame):
+        msg = (
+            f'Unable to determine data type for the field "{shorthand}";'
+            " verify that the field name is not misspelled."
+            " If you are referencing a field from a transform,"
+            " also confirm that the data type is specified correctly."
+        )
+        raise ValueError(msg)
+    return parsed
+
+
 class FacetMapping(core.FacetMapping):
     """
     FacetMapping schema wrapper.
@@ -349,9 +362,11 @@ class FacetMapping(core.FacetMapping):
         context = kwargs.get("context", {})
         data = context.get("data", None)
         if isinstance(self.row, str):
-            copy.row = core.FacetFieldDef(**utils.parse_shorthand(self.row, data))
+            copy.row = core.FacetFieldDef(**_parse_facet_shorthand(self.row, data))
         if isinstance(self.column, str):
-            copy.column = core.FacetFieldDef(**utils.parse_shorthand(self.column, data))
+            copy.column = core.FacetFieldDef(
+                **_parse_facet_shorthand(self.column, data)
+            )
         return super(FacetMapping, copy).to_dict(*args, **kwargs)
 
 
