@@ -198,6 +198,13 @@ def test_dataframe_to_csv(tp: type[Any]) -> None:
     assert output.equals(data)
 
 
+def test_to_csv_preserves_newlines(tmp_path: Path) -> None:
+    data = pd.DataFrame({"label": ["a\r\nb", "c"]})
+    filename = tmp_path / "data.csv"
+    to_csv(data, filename=str(filename))
+    assert filename.read_bytes() == data.to_csv(index=False).encode("utf-8")
+
+
 def test_dict_to_csv():
     """
     Test to_csv with dict input.
