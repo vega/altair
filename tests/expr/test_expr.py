@@ -240,6 +240,24 @@ def test_expr_datetime(value: Any, expected: str) -> None:
 
 
 @pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (dt.date(2000, 1, 1), "time(datetime(2000,0,1))"),
+        (dt.datetime(2000, 1, 1, 9, 30), "time(datetime(2000,0,1,9,30,0,0))"),
+        (dt.datetime(2003, 5, 1, tzinfo=dt.UTC), "time(utc(2003,4,1,0,0,0,0))"),
+    ],
+    ids=["date", "datetime", "datetime (UTC)"],
+)
+def test_expr_datetime_equality(value: Any, expected: str) -> None:
+    # Vega's ``datetime()`` returns a new Date object, and ``===`` between two
+    # Date objects is always false, so equality must compare timestamps.
+    assert repr(datum.date == value) == f"(time(datum.date) === {expected})"
+    assert repr(datum.date != value) == f"(time(datum.date) !== {expected})"
+    assert repr(value == datum.date) == f"(time(datum.date) === {expected})"
+    assert repr(datum.date >= value) == f"(datum.date >= {expected[5:-1]})"
+
+
+@pytest.mark.parametrize(
     "tzinfo",
     [
         dt.timezone(dt.timedelta(hours=2), "UTC+2"),
@@ -254,7 +272,7 @@ def test_expr_datetime_unsupported_timezone(tzinfo: dt.timezone) -> None:
     datetime = dt.datetime(2003, 5, 1, 1, 30)
 
     result = datum.date == datetime
-    assert repr(result) == "(datum.date === datetime(2003,4,1,1,30,0,0))"
+    assert repr(result) == "(time(datum.date) === time(datetime(2003,4,1,1,30,0,0)))"
 
     with pytest.raises(TypeError, match=r"Unsupported timezone.+\n.+UTC.+local"):
         datum.date == datetime.replace(tzinfo=tzinfo)  # noqa: B015

@@ -675,6 +675,20 @@ def test_when_multiple_fields():
         )
 
 
+def test_filter_keyword_date_compares_timestamps() -> None:
+    expected = "(time(datum.d) === time(datetime(2020,0,2)))"
+    opacity = alt.when(d=date(2020, 1, 2)).then(alt.value(1)).otherwise(alt.value(0))
+    chart = (
+        alt.Chart()
+        .mark_point()
+        .encode(opacity=opacity)
+        .transform_filter(d=date(2020, 1, 2))
+    )
+    spec = chart.to_dict()
+    assert spec["transform"][0]["filter"] == expected
+    assert spec["encoding"]["opacity"]["condition"][0]["test"] == expected
+
+
 def test_when_typing(cars) -> None:
     chart = alt.Chart(cars).mark_rect()
     predicate = alt.datum.Weight_in_lbs >= 3500
