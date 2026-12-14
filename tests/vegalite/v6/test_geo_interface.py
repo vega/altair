@@ -104,6 +104,29 @@ def test_geo_interface_serializing_arrays_tuples() -> None:
     assert spec["data"]["values"]["geometry"]["coordinates"][0][0] == [6.9, 53.48]
 
 
+def test_geo_interface_nested_arrays() -> None:
+    import array
+
+    coords = array.array("d", [6.9, 53.48])
+    feature: dict[str, Any] = {
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": coords},
+        "properties": {"name": "Station"},
+    }
+    collection = geom_obj({"type": "FeatureCollection", "features": [feature]})
+
+    with alt.data_transformers.enable(consolidate_datasets=False):
+        spec = alt.Chart(collection).mark_geoshape().to_dict()
+    assert spec["data"]["values"] == [
+        {
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [6.9, 53.48]},
+            "name": "Station",
+        }
+    ]
+    assert feature["geometry"]["coordinates"] is coords
+
+
 # overwrite existing 'type' value in properties with `Feature`
 def test_geo_interface_reserved_members() -> None:
     geom = {
