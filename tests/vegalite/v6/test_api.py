@@ -2656,6 +2656,37 @@ def test_inline_calc_shared_conditional_and_list_encodings():
     assert spec["layer"][1]["transform"] == [tooltip_calc]
 
 
+def test_inline_calc_variable_parameter_as_shorthand():
+    """A VariableParameter used as encoding value expands to datum[param_name]."""
+    param = alt.param(name="xcol", value="x")
+    chart = (
+        alt.Chart({"values": [{"x": 1}]})
+        .mark_point()
+        .encode(x=alt.X(param, type="quantitative"))
+        .add_params(param)
+    )
+    spec = chart.to_dict()
+    transforms = spec.get("transform", [])
+    assert len(transforms) == 1
+    assert transforms[0]["calculate"] == "datum[xcol]"
+    field_name = transforms[0]["as"]
+    assert spec["encoding"]["x"]["field"] == field_name
+
+
+def test_inline_calc_variable_parameter_bare_channel_value():
+    """A VariableParameter used directly as x=param also expands to datum[param_name]."""
+    param = alt.param(name="xcol", value="x")
+    chart = (
+        alt.Chart({"values": [{"x": 1}]}).mark_point().encode(x=param).add_params(param)
+    )
+    spec = chart.to_dict()
+    transforms = spec.get("transform", [])
+    assert len(transforms) == 1
+    assert transforms[0]["calculate"] == "datum[xcol]"
+    field_name = transforms[0]["as"]
+    assert spec["encoding"]["x"]["field"] == field_name
+
+
 def test_inline_calc_explicit_type_overrides_inferred():
     """An explicit type on the channel overrides type inference."""
     expr = alt.datum.x + alt.datum.y  # would infer "quantitative"
@@ -2796,6 +2827,20 @@ def test_inline_calc_encoding_typing() -> None:
     assert chart.encode(**kwds).mark_point().to_dict() == direct.mark_point().to_dict()
 
 
+def test_inline_calc_variable_parameter_encoding_typing() -> None:
+    chart = alt.Chart({"values": [{"a": 1, "b": "label"}]})
+    param = alt.param(name="column", value="a")
+    x: ChannelX = param
+    tooltip: ChannelTooltip = [param, "b:N"]
+    kwds: EncodeKwds = {"x": x, "tooltip": tooltip}
+
+    direct = chart.encode(x=param, tooltip=[param, "b:N"])
+    wrapped = chart.encode(alt.X(param), tooltip=tooltip)
+    spec = direct.mark_point().add_params(param).to_dict()
+    assert chart.encode(**kwds).mark_point().add_params(param).to_dict() == spec
+    assert wrapped.mark_point().add_params(param).to_dict() == spec
+
+
 def test_inline_calc_default_title_is_none():
     """Inline-calc channels default to title=None to hide hash field names."""
     expr = alt.datum.x + alt.datum.y
@@ -2818,6 +2863,20 @@ def test_inline_calc_explicit_title_override_respected():
     )
     spec = chart.to_dict()
     assert spec["encoding"]["x"]["title"] == "X plus Y"
+
+
+def test_inline_calc_title_none_respected_for_variable_parameter():
+    """Explicit title(None) should be preserved for inline variable-parameter channels."""
+    xcol_param = alt.param(name="xcol", value="x")
+    chart = (
+        alt.Chart(pd.DataFrame({"x": [1, 2, 3]}))
+        .mark_point()
+        .encode(x=alt.X(xcol_param).type("quantitative").title(None))
+        .add_params(xcol_param)
+    )
+
+    spec = chart.to_dict()
+    assert spec["encoding"]["x"]["title"] is None
 
 
 def test_inline_calc_preserves_channel_options():
