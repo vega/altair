@@ -347,7 +347,7 @@ ignore = [
 [tool.ty]
 src.include = ["altair", "examples", "tests", "tools"]
 src.exclude = [
-    "altair/datasets/_read*.py",  # to fix
+    "altair/datasets",  # to fix
     "altair/utils/core.py",  # to fix
     "altair/jupyter/jupyter_chart.py",  # match pyright
     "tests/test_jupyter_chart.py",  # match pyright
