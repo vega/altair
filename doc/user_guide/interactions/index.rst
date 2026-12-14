@@ -8,8 +8,10 @@ Interactive Charts
 One of the unique features of Altair, inherited from Vega-Lite, is a
 declarative grammar of not just visualization, but also *interaction*.
 This is both convenient and powerful,
-as we will see in this section.
-There are three core concepts of this grammar:
+as we will see in this section. For a quick start, use :meth:`Chart.interactive`
+to add pan and zoom and :ref:`clickable legends <automatic-legend-filtering>`.
+
+There are three core concepts of Altair's interaction grammar:
 
 - Parameters are the basic building blocks in the grammar of interaction.
   They can either be simple variables or more complex selections
