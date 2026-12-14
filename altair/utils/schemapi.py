@@ -1236,9 +1236,9 @@ class SchemaBase:
         *,
         ignore: list[str] | None = None,
         context: dict[str, Any] | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """
-        Return a JSON-compatible representation of the object.
+        Return a dictionary representation of the object.
 
         Parameters
         ----------
@@ -1343,15 +1343,15 @@ class SchemaBase:
 
     @classmethod
     def from_dict(
-        cls: type[TSchemaBase], dct: Any, validate: bool = True
+        cls: type[TSchemaBase], dct: dict[str, Any], validate: bool = True
     ) -> TSchemaBase:
         """
-        Construct class from a JSON-compatible representation.
+        Construct class from a dictionary representation.
 
         Parameters
         ----------
-        dct : Any
-            The JSON-compatible value from which to construct the class
+        dct : dictionary
+            The dict from which to construct the class
         validate : boolean
             If True (default), then validate the input against the schema.
 
