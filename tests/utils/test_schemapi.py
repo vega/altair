@@ -286,16 +286,16 @@ def test_simple_type():
 
 
 def test_simple_array():
-    assert SimpleArray.from_json('["a", "b", "c"]').to_dict() == list("abc")
+    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")
     assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
 
 
 def test_definition_union():
-    obj = DefinitionUnion.from_json('"A"')
+    obj = DefinitionUnion.from_dict("A")
     assert isinstance(obj, Bar)
     assert obj.to_dict() == "A"
 
-    obj = DefinitionUnion.from_json('"B"')
+    obj = DefinitionUnion.from_dict("B")
     assert isinstance(obj, Bar)
     assert obj.to_dict() == "B"
 

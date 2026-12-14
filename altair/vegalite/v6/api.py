@@ -915,7 +915,7 @@ def _parse_then(
     statement: _StatementType, kwds: dict[str, Any], /
 ) -> Mapping[str, Any]:
     if isinstance(statement, SchemaBase):
-        statement = statement.to_dict()
+        statement = t.cast("dict[str, Any]", statement.to_dict())
     elif not isinstance(statement, dict):
         statement = _parse_literal(statement)
     statement.update(kwds)
