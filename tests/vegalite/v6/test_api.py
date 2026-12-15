@@ -622,7 +622,7 @@ def test_when_expressions_inside_parameters() -> None:
     text_conditioned = bar.mark_text(
         align="left",
         baseline="middle",
-        dx=alt.expr(actual),  # type: ignore[arg-type]
+        dx=alt.expr(str(actual)),
     ).encode(text="b")
 
     chart = bar + text_conditioned
