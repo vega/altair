@@ -287,14 +287,11 @@ def test_simple_type():
 
 
 def test_simple_array():
-    assert cast(
-        "list[str]", SimpleArray.from_json('["a", "b", "c"]').to_dict()
-    ) == list("abc")
-    assert cast("list[int | str]", SimpleArray([4, 5, "six"]).to_dict()) == [
-        4,
-        5,
-        "six",
-    ]
+    obj = SimpleArray.from_json('["a", "b", "c"]')
+    assert cast("list[str]", obj.to_dict()) == list("abc")
+
+    obj = SimpleArray([4, 5, "six"])
+    assert cast("list[int | str]", obj.to_dict()) == [4, 5, "six"]
 
 
 def test_definition_union():
