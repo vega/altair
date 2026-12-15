@@ -303,6 +303,10 @@ size at the default resolution of 72 ppi::
 
     chart.save('chart.png', scale_factor=2)
 
+For SVG and PDF exports, set the chart's width and height before saving::
+
+    chart.properties(width=600, height=400).save('chart.svg')
+
 .. _additional-dependencies:
 
 Additional Dependencies

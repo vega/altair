@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Customizing Visualizations &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
+    <title>Customizing Visualizations &#8212; Vega-Altair 6.4.0.post6+ga1141f67 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=b74e4dbd"></script>
+    <script src="../_static/documentation_options.js?v=7a070adb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/gallery-marimo.js?v=30441977"></script>
@@ -64,7 +64,7 @@
     <link rel="prev" title="Times &amp; Dates" href="times_and_dates.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
+  <meta name="docsearch:version" content="6.4.0.post6+ga1141f67" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -109,7 +109,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
   
   
 </a></div>
@@ -1452,7 +1452,55 @@ we can use the <code class="docutils literal notranslate"><span class="pre">reve
       vegaEmbed('#customization-rst-altair-plot-28', spec, opt).catch(console.err);
   });
 </script>
-</div></section>
+</div><p>Diverging schemes such as <code class="docutils literal notranslate"><span class="pre">blueorange</span></code> suit data with a meaningful midpoint,
+such as correlation, temperature, or differences. The example here uses
+differences from a target where zero means the target was met. In the
+first chart below, the differences run from -4 to +12, and the neutral midpoint
+color white lands halfway along that range, at +4. Thus, although +2 is above the
+target, it is drawn using the “below midpoint” color blue. Setting <code class="docutils literal notranslate"><span class="pre">domainMid=0</span></code>
+makes zero correspond to the neutral white color, with blue below
+target and orange above it:</p>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-29"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">source</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;difference&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">]})</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">288</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">34</span><span class="p">)</span><span class="o">.</span><span class="n">mark_rect</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">&quot;difference:O&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labelAngle</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">color</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">&quot;difference:Q&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+
+<span class="n">before</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;blueorange&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Midpoint at +4 (default)&quot;</span>
+<span class="p">)</span>
+<span class="n">after</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;blueorange&quot;</span><span class="p">,</span> <span class="n">domainMid</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Midpoint at 0 (domainMid=0)&quot;</span>
+<span class="p">)</span>
+
+<span class="n">alt</span><span class="o">.</span><span class="n">vconcat</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">)</span><span class="o">.</span><span class="n">resolve_scale</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;independent&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+
+<div id="customization-rst-altair-plot-29">
+<script>
+  // embed when document is loaded, to ensure vega library is available
+  // this works on all modern browsers, except IE8 and older
+  document.addEventListener("DOMContentLoaded", function(event) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "vconcat": [{"mark": {"type": "rect"}, "encoding": {"color": {"field": "difference", "legend": null, "scale": {"scheme": "blueorange"}, "type": "quantitative"}, "x": {"axis": {"title": null, "labelAngle": 0}, "field": "difference", "type": "ordinal"}}, "height": 34, "title": "Midpoint at +4 (default)", "width": 288}, {"mark": {"type": "rect"}, "encoding": {"color": {"field": "difference", "legend": null, "scale": {"scheme": "blueorange", "domainMid": 0}, "type": "quantitative"}, "x": {"axis": {"title": null, "labelAngle": 0}, "field": "difference", "type": "ordinal"}}, "height": 34, "title": "Midpoint at 0 (domainMid=0)", "width": 288}], "data": {"name": "data-44476ec83cdec85b84a96739e24bfa13"}, "resolve": {"scale": {"color": "independent"}}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-44476ec83cdec85b84a96739e24bfa13": [{"difference": -4}, {"difference": -2}, {"difference": 0}, {"difference": 2}, {"difference": 4}, {"difference": 12}]}};
+      var opt = {
+        "mode": "vega-lite",
+        "renderer": "canvas",
+        "actions": {"editor": true, "source": true, "export": true}
+      };
+      vegaEmbed('#customization-rst-altair-plot-29', spec, opt).catch(console.err);
+  });
+</script>
+</div><p>The ends of the domain do not move, so the blue half of the scheme covers 4 units
+and the orange half covers 12: -4 gets the darkest blue, just as +12 gets the
+darkest orange. If values equally far from zero should sit at mirrored points
+of the scheme, also make the domain symmetric, for example
+<code class="docutils literal notranslate"><span class="pre">domain=[-12,</span> <span class="pre">12]</span></code>.</p>
+</section>
 <section id="color-domain-and-range">
 <h3>Color Domain and Range<a class="headerlink" href="#color-domain-and-range" title="Link to this heading">#</a></h3>
 <p>To create a custom color scales,
@@ -1461,7 +1509,7 @@ of the <code class="docutils literal notranslate"><span class="pre">scale</span>
 the values and colors, respectively.
 This works both for continuous scales,
 where it can help highlight specific ranges of values:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-29"><div class="highlight"><pre><span></span><span class="n">domain</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-30"><div class="highlight"><pre><span></span><span class="n">domain</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
 <span class="n">range_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;#9cc8e2&#39;</span><span class="p">,</span> <span class="s1">&#39;#9cc8e2&#39;</span><span class="p">,</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="s1">&#39;#5ba3cf&#39;</span><span class="p">,</span> <span class="s1">&#39;#125ca4&#39;</span><span class="p">]</span>
 
 <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_point</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
@@ -1472,7 +1520,7 @@ where it can help highlight specific ranges of values:</p>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-29">
+<div id="customization-rst-altair-plot-30">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1483,11 +1531,11 @@ where it can help highlight specific ranges of values:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-29', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-30', spec, opt).catch(console.err);
   });
 </script>
 </div><p>And for discrete scales:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-30"><div class="highlight"><pre><span></span><span class="n">domain</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Europe&#39;</span><span class="p">,</span> <span class="s2">&quot;Japan&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-31"><div class="highlight"><pre><span></span><span class="n">domain</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Europe&#39;</span><span class="p">,</span> <span class="s2">&quot;Japan&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">]</span>
 <span class="n">range_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;seagreen&#39;</span><span class="p">,</span> <span class="s1">&#39;firebrick&#39;</span><span class="p">,</span> <span class="s1">&#39;rebeccapurple&#39;</span><span class="p">]</span>
 
 <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_point</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
@@ -1498,7 +1546,7 @@ where it can help highlight specific ranges of values:</p>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-30">
+<div id="customization-rst-altair-plot-31">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1509,7 +1557,7 @@ where it can help highlight specific ranges of values:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-30', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-31', spec, opt).catch(console.err);
   });
 </script>
 </div></section>
@@ -1518,7 +1566,7 @@ where it can help highlight specific ranges of values:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">scale</span></code> is what maps the raw input values into an appropriate color encoding
 for displaying the data. If your data entries consist of raw color names or codes,
 you can set <code class="docutils literal notranslate"><span class="pre">scale(None)</span></code> to use those colors directly:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-31"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-32"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 
 <span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
@@ -1536,7 +1584,7 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-31">
+<div id="customization-rst-altair-plot-32">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1547,7 +1595,7 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-31', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-32', spec, opt).catch(console.err);
   });
 </script>
 </div></section>
@@ -1555,7 +1603,7 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
 <section id="adjusting-the-width-of-bar-marks">
 <h2>Adjusting the Width of Bar Marks<a class="headerlink" href="#adjusting-the-width-of-bar-marks" title="Link to this heading">#</a></h2>
 <p>The width of the bars in a bar plot are controlled through the <code class="docutils literal notranslate"><span class="pre">size</span></code> property in the <code class="xref py py-meth docutils literal notranslate"><span class="pre">mark_bar()</span></code>:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-32"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-33"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">],</span> <span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">]})</span>
@@ -1567,7 +1615,7 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-32">
+<div id="customization-rst-altair-plot-33">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1578,18 +1626,18 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-32', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-33', spec, opt).catch(console.err);
   });
 </script>
 </div><p>But since <code class="docutils literal notranslate"><span class="pre">mark_bar(size=10)</span></code> only controls the width of the bars, it might become possible that the width of the chart is not adjusted accordingly:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-33"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-34"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="s1">&#39;name:O&#39;</span><span class="p">,</span>
     <span class="n">y</span><span class="o">=</span><span class="s1">&#39;value:Q&#39;</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-33">
+<div id="customization-rst-altair-plot-34">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1600,7 +1648,7 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-33', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-34', spec, opt).catch(console.err);
   });
 </script>
 </div><p>Therefore, it is often preferred to set the width of the entire chart relative to the number of distinct categories using <a class="reference internal" href="generated/core/altair.Step.html#altair.Step" title="altair.Step"><code class="xref py py-class docutils literal notranslate"><span class="pre">Step</span></code></a>, which you can can see an example of a few charts down.</p>
@@ -1609,7 +1657,7 @@ you can set <code class="docutils literal notranslate"><span class="pre">scale(N
 <span id="customization-chart-size"></span><h2>Adjusting Chart Size<a class="headerlink" href="#adjusting-chart-size" title="Link to this heading">#</a></h2>
 <p>The size of charts can be adjusted using the <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> properties.
 For example:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-34"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-35"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">altair.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
 
 <span class="n">cars</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">cars</span><span class="p">()</span>
@@ -1624,7 +1672,7 @@ For example:</p>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-34">
+<div id="customization-rst-altair-plot-35">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1635,12 +1683,12 @@ For example:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-34', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-35', spec, opt).catch(console.err);
   });
 </script>
 </div><p>Note that in the case of faceted or other compound charts, this width and height applies to
 the subchart rather than to the overall chart:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-35"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-36"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="s1">&#39;Origin&#39;</span><span class="p">,</span>
     <span class="n">y</span><span class="o">=</span><span class="s1">&#39;count()&#39;</span><span class="p">,</span>
     <span class="n">column</span><span class="o">=</span><span class="s1">&#39;Cylinders:Q&#39;</span>
@@ -1653,7 +1701,7 @@ the subchart rather than to the overall chart:</p>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-35">
+<div id="customization-rst-altair-plot-36">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1664,11 +1712,11 @@ the subchart rather than to the overall chart:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-35', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-36', spec, opt).catch(console.err);
   });
 </script>
 </div><p>To change the chart size relative to the number of distinct categories, you can use the <a class="reference internal" href="generated/core/altair.Step.html#altair.Step" title="altair.Step"><code class="xref py py-class docutils literal notranslate"><span class="pre">Step</span></code></a> class to specify the width/height for each category rather than for the entire chart:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-36"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-37"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="s1">&#39;Origin&#39;</span><span class="p">,</span>
     <span class="n">y</span><span class="o">=</span><span class="s1">&#39;count()&#39;</span><span class="p">,</span>
     <span class="n">column</span><span class="o">=</span><span class="s1">&#39;Cylinders:Q&#39;</span>
@@ -1681,7 +1729,7 @@ the subchart rather than to the overall chart:</p>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-36">
+<div id="customization-rst-altair-plot-37">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1692,12 +1740,12 @@ the subchart rather than to the overall chart:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-36', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-37', spec, opt).catch(console.err);
   });
 </script>
 </div><p>If you want your chart size to respond to the width of the HTML page or container in which
 it is rendered, you can set <code class="docutils literal notranslate"><span class="pre">width</span></code> or <code class="docutils literal notranslate"><span class="pre">height</span></code> to the string <code class="docutils literal notranslate"><span class="pre">&quot;container&quot;</span></code>:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-37"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-38"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">cars</span><span class="p">)</span><span class="o">.</span><span class="n">mark_bar</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="s1">&#39;Origin&#39;</span><span class="p">,</span>
     <span class="n">y</span><span class="o">=</span><span class="s1">&#39;count()&#39;</span><span class="p">,</span>
 <span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
@@ -1707,7 +1755,7 @@ it is rendered, you can set <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-37" class="full-width-plot">
+<div id="customization-rst-altair-plot-38" class="full-width-plot">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1718,7 +1766,7 @@ it is rendered, you can set <code class="docutils literal notranslate"><span cla
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-37', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-38', spec, opt).catch(console.err);
   });
 </script>
 </div><p>Note that this will only scale with the container if its parent element has a size determined
@@ -1745,7 +1793,7 @@ For example, the default theme configures the default size of a single chart:</p
 </div>
 <p>You can see that any chart you create will have this theme applied, and these configurations
 added to its specification:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-38"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-39"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">altair.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
 
 <span class="n">chart</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">cars</span><span class="o">.</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">mark_point</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
@@ -1760,11 +1808,11 @@ added to its specification:</p>
 </pre></div>
 </div>
 <p>The rendered chart will then reflect these configurations:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-39"><div class="highlight"><pre><span></span><span class="n">chart</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-40"><div class="highlight"><pre><span></span><span class="n">chart</span>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-39">
+<div id="customization-rst-altair-plot-40">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1775,7 +1823,7 @@ added to its specification:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-39', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-40', spec, opt).catch(console.err);
   });
 </script>
 </div><section id="changing-the-theme">
@@ -1784,18 +1832,18 @@ added to its specification:</p>
 you can call <a class="reference internal" href="generated/theme/altair.theme.enable.html#altair.theme.enable" title="altair.theme.enable"><code class="xref py py-func docutils literal notranslate"><span class="pre">altair.theme.enable()</span></code></a>.
 For example, Altair includes a theme in which the chart background is opaque
 rather than transparent:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-40"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;opaque&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-41"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;opaque&#39;</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 </pre></div>
 </div>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>    {&#39;config&#39;: {&#39;background&#39;: &#39;white&#39;, &#39;view&#39;: {&#39;continuousWidth&#39;: 300, &#39;continuousHeight&#39;: 300}}, &#39;data&#39;: {&#39;url&#39;: &#39;https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json&#39;}, &#39;mark&#39;: {&#39;type&#39;: &#39;point&#39;}, &#39;encoding&#39;: {&#39;x&#39;: {&#39;field&#39;: &#39;Horsepower&#39;, &#39;type&#39;: &#39;quantitative&#39;}, &#39;y&#39;: {&#39;field&#39;: &#39;Miles_per_Gallon&#39;, &#39;type&#39;: &#39;quantitative&#39;}}, &#39;$schema&#39;: &#39;https://vega.github.io/schema/vega-lite/v6.4.1.json&#39;}
 </pre></div>
 </div>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-41"><div class="highlight"><pre><span></span><span class="n">chart</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-42"><div class="highlight"><pre><span></span><span class="n">chart</span>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-41">
+<div id="customization-rst-altair-plot-42">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1806,24 +1854,24 @@ rather than transparent:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-41', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-42', spec, opt).catch(console.err);
   });
 </script>
 </div><p>Notice that the background color of the chart is now set to white.
 If you would like no theme applied to your chart, you can use the
 theme named <code class="docutils literal notranslate"><span class="pre">'none'</span></code>:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-42"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;none&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-43"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;none&#39;</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 </pre></div>
 </div>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>    {&#39;data&#39;: {&#39;url&#39;: &#39;https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json&#39;}, &#39;mark&#39;: {&#39;type&#39;: &#39;point&#39;}, &#39;encoding&#39;: {&#39;x&#39;: {&#39;field&#39;: &#39;Horsepower&#39;, &#39;type&#39;: &#39;quantitative&#39;}, &#39;y&#39;: {&#39;field&#39;: &#39;Miles_per_Gallon&#39;, &#39;type&#39;: &#39;quantitative&#39;}}, &#39;$schema&#39;: &#39;https://vega.github.io/schema/vega-lite/v6.4.1.json&#39;}
 </pre></div>
 </div>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-43"><div class="highlight"><pre><span></span><span class="n">chart</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-44"><div class="highlight"><pre><span></span><span class="n">chart</span>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-43">
+<div id="customization-rst-altair-plot-44">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -1834,14 +1882,14 @@ theme named <code class="docutils literal notranslate"><span class="pre">'none'<
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-43', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-44', spec, opt).catch(console.err);
   });
 </script>
 </div><p>Because the view configuration is not set, the chart is smaller
 than the default rendering.</p>
 <p>If you would like to use any theme just for a single chart, you can use the
 <code class="docutils literal notranslate"><span class="pre">with</span></code> statement to enable a temporary theme:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-44"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">alt</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">):</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-45"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">alt</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">):</span>
     <span class="n">spec</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">to_json</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -2026,7 +2074,7 @@ to be added to the chart specification at rendering time.</p>
 at the site of the function definition.</p>
 <p>For example, here we define a theme in which all marks are drawn with black
 fill unless otherwise specified:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-45"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-46"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">altair.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
 
 <span class="c1"># define, register and enable theme</span>
@@ -2050,7 +2098,7 @@ fill unless otherwise specified:</p>
 </pre></div>
 </div>
 
-<div id="customization-rst-altair-plot-45">
+<div id="customization-rst-altair-plot-46">
 <script>
   // embed when document is loaded, to ensure vega library is available
   // this works on all modern browsers, except IE8 and older
@@ -2061,11 +2109,11 @@ fill unless otherwise specified:</p>
         "renderer": "canvas",
         "actions": {"editor": true, "source": true, "export": true}
       };
-      vegaEmbed('#customization-rst-altair-plot-45', spec, opt).catch(console.err);
+      vegaEmbed('#customization-rst-altair-plot-46', spec, opt).catch(console.err);
   });
 </script>
 </div><p>If you want to restore the default theme, use:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-46"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-47"><div class="highlight"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When experimenting with your theme, you can use the code below to see how
@@ -2206,7 +2254,7 @@ the locale for your chart using the global <code class="docutils literal notrans
 <p>Here <code class="docutils literal notranslate"><span class="pre">format_locale</span></code> and <code class="docutils literal notranslate"><span class="pre">time_format_locale</span></code> may either be D3 format dictionaries,
 or strings with the names of pre-defined locales. For example, here we use the
 Italian locale (named <code class="docutils literal notranslate"><span class="pre">it-IT</span></code>) for both currencies and dates:</p>
-<div class="highlight-python notranslate" id="customization-rst-altair-source-47"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+<div class="highlight-python notranslate" id="customization-rst-altair-source-48"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">altair.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
 
 <span class="n">alt</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">set_embed_options</span><span class="p">(</span><span class="n">format_locale</span><span class="o">=</span><span class="s2">&quot;it-IT&quot;</span><span class="p">,</span> <span class="n">time_format_locale</span><span class="o">=</span><span class="s2">&quot;it-IT&quot;</span><span class="p">)</span>

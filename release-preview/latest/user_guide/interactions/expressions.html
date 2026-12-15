@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Expressions &#8212; Vega-Altair 6.3.0.post45+g6ca4172b documentation</title>
+    <title>Expressions &#8212; Vega-Altair 6.4.0.post6+ga1141f67 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../../_static/documentation_options.js?v=b74e4dbd"></script>
+    <script src="../../_static/documentation_options.js?v=7a070adb"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/gallery-marimo.js?v=30441977"></script>
@@ -64,7 +64,7 @@
     <link rel="prev" title="Bindings &amp; Widgets" href="bindings_widgets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0.post45+g6ca4172b" />
+  <meta name="docsearch:version" content="6.4.0.post6+ga1141f67" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -109,7 +109,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.0 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
+  <div class="bd-header-announcement__content"><strong style='font-size:1.2em;'>⚠️ Preview build for draft release v6.4.1 &mdash; not the <a href="https://altair-viz.github.io/" style="color:inherit;">official Altair documentation</a>. ⚠️</strong></div>
 </aside>
 
   
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
-    <img src="../../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.3.0.post45+g6ca4172b documentation - Home"/>
+    <img src="../../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
+    <img src="../../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
   
   
 </a></div>
@@ -571,7 +571,7 @@ As previously,
 we access the parameter values by referencing the parameters by name;
 in JavaScript that is done via <code class="docutils literal notranslate"><span class="pre">f&quot;{param_width.name}&quot;</span></code>
 whereas in Python it is sufficient to just type the variable name.
-Using these two expressions defined inside parameters, we can connect them to an encoding channel option, such as the title color of the axis. If the width is below <code class="docutils literal notranslate"><span class="pre">200</span></code>, then the color is <code class="docutils literal notranslate"><span class="pre">red</span></code>; otherwise, the color is <code class="docutils literal notranslate"><span class="pre">blue</span></code>.</p>
+Using these two expressions defined inside parameters, we can connect them to an encoding channel option, such as the title color of the axis. If the width is below <code class="docutils literal notranslate"><span class="pre">200</span></code>, then the color is <code class="docutils literal notranslate"><span class="pre">red</span></code>; otherwise, the color is <code class="docutils literal notranslate"><span class="pre">black</span></code>.</p>
 <div class="highlight-python notranslate" id="expressions-rst-altair-source-0"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -615,7 +615,7 @@ Using these two expressions defined inside parameters, we can connect them to an
       vegaEmbed('#expressions-rst-altair-plot-0', spec, opt).catch(console.err);
   });
 </script>
-</div><p>In the example above, we used a JavaScript-style ternary operator <code class="docutils literal notranslate"><span class="pre">f&quot;{param_width.name}</span> <span class="pre">&lt;</span> <span class="pre">200</span> <span class="pre">?</span> <span class="pre">'red'</span> <span class="pre">:</span> <span class="pre">'blue'&quot;</span></code> which is equivalent to the Python function <code class="docutils literal notranslate"><span class="pre">expr.if_(param_width</span> <span class="pre">&lt;</span> <span class="pre">200,</span> <span class="pre">'red',</span> <span class="pre">'blue')</span></code>.
+</div><p>In the example above, we used a JavaScript-style ternary operator <code class="docutils literal notranslate"><span class="pre">f&quot;{param_width.name}</span> <span class="pre">&lt;</span> <span class="pre">200</span> <span class="pre">?</span> <span class="pre">'red'</span> <span class="pre">:</span> <span class="pre">'black'&quot;</span></code> which is equivalent to the Python function <code class="docutils literal notranslate"><span class="pre">expr.if_(param_width</span> <span class="pre">&lt;</span> <span class="pre">200,</span> <span class="pre">'red',</span> <span class="pre">'black')</span></code>.
 The expressions defined as parameters also needed to be added to the chart within <code class="docutils literal notranslate"><span class="pre">.add_params()</span></code>.</p>
 </section>
 <section id="inline-expressions">
@@ -648,10 +648,25 @@ which is a convenient shorthand for writing out the full parameter code.</p>
 inline expressions can be passed to encoding channels as a value definition.
 Here, we make the exact same modification to the chart as in the previous example
 via this alternate approach:</p>
-<div class="highlight-python notranslate" id="expressions-rst-altair-source-2"><div class="highlight"><pre><span></span><span class="n">chart</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">param_width</span><span class="p">)</span>
+<div class="highlight-python notranslate" id="expressions-rst-altair-source-2"><div class="highlight"><pre><span></span><span class="n">chart</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">param_width</span><span class="p">))</span>
 </pre></div>
 </div>
-<p><a class="reference external" href="https://vega.github.io/vega-lite/docs/parameter.html#built-in-variable-parameters">Some parameter names have special meaning in Vega-Lite</a>, for example, naming a parameter <code class="docutils literal notranslate"><span class="pre">width</span></code> will automatically link it to the width of the chart.</p>
+
+<div id="expressions-rst-altair-plot-2">
+<script>
+  // embed when document is loaded, to ensure vega library is available
+  // this works on all modern browsers, except IE8 and older
+  document.addEventListener("DOMContentLoaded", function(event) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-9bcd23497acf218d98e56ccbddd728ce"}, "mark": {"type": "point"}, "encoding": {"size": {"value": {"expr": "param_5f426aec350d9ebc"}}, "x": {"axis": {"titleColor": {"expr": "param_aa1ea4e1fda1ddea"}}, "field": "xval", "type": "quantitative"}, "y": {"axis": {"titleColor": {"expr": "param_4160ec2163b940ba"}}, "field": "yval", "type": "quantitative"}}, "params": [{"name": "param_5f426aec350d9ebc", "bind": {"input": "range", "max": 300, "min": 100, "name": "Slider value:  "}}, {"name": "param_aa1ea4e1fda1ddea", "expr": "param_5f426aec350d9ebc < 200 ? 'red' : 'black'"}, {"name": "param_4160ec2163b940ba", "expr": "if((param_5f426aec350d9ebc < 200),'red','black')"}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-9bcd23497acf218d98e56ccbddd728ce": [{"xval": 0, "yval": 0.4967141530112327}, {"xval": 1, "yval": 0.358449851840048}, {"xval": 2, "yval": 1.0061383899407406}, {"xval": 3, "yval": 2.5291682463487657}, {"xval": 4, "yval": 2.2950148716254297}, {"xval": 5, "yval": 2.060877914676249}, {"xval": 6, "yval": 3.6400907301836405}, {"xval": 7, "yval": 4.407525459336549}, {"xval": 8, "yval": 3.938051073401597}, {"xval": 9, "yval": 4.4806111169875615}, {"xval": 10, "yval": 4.017193424175099}, {"xval": 11, "yval": 3.5514636706048424}, {"xval": 12, "yval": 3.7934259421708765}, {"xval": 13, "yval": 1.8801456975130786}, {"xval": 14, "yval": 0.15522786500004582}, {"xval": 15, "yval": -0.4070596642409269}, {"xval": 16, "yval": -1.4198907845753506}, {"xval": 17, "yval": -1.1056434519800766}, {"xval": 18, "yval": -2.0136675275012874}, {"xval": 19, "yval": -3.4259712288365787}, {"xval": 20, "yval": -1.9603224599150246}, {"xval": 21, "yval": -2.1860987604015603}, {"xval": 22, "yval": -2.1185705557136365}, {"xval": 23, "yval": -3.5433187419270933}, {"xval": 24, "yval": -4.087701466452276}, {"xval": 25, "yval": -3.9767788767424097}, {"xval": 26, "yval": -5.127772454164712}, {"xval": 27, "yval": -4.75207443581904}, {"xval": 28, "yval": -5.352713125737845}, {"xval": 29, "yval": -5.644406875531121}, {"xval": 30, "yval": -6.2461134877605184}, {"xval": 31, "yval": -4.3938353032515804}, {"xval": 32, "yval": -4.407332527989515}, {"xval": 33, "yval": -5.4650434569454145}, {"xval": 34, "yval": -4.642498544842225}, {"xval": 35, "yval": -5.863342194813248}, {"xval": 36, "yval": -5.654478599808492}, {"xval": 37, "yval": -7.614148723688268}, {"xval": 38, "yval": -8.942334772586698}, {"xval": 39, "yval": -8.745473536717574}, {"xval": 40, "yval": -8.007006956722163}, {"xval": 41, "yval": -7.835638675532193}, {"xval": 42, "yval": -7.951286957920433}, {"xval": 43, "yval": -8.252390653509723}, {"xval": 44, "yval": -9.73091264387715}, {"xval": 45, "yval": -10.450756852271859}, {"xval": 46, "yval": -10.911395623231646}, {"xval": 47, "yval": -9.854273397012731}, {"xval": 48, "yval": -9.51065510744427}, {"xval": 49, "yval": -11.273695262807005}, {"xval": 50, "yval": -10.94961129341221}, {"xval": 51, "yval": -11.334693573828526}, {"xval": 52, "yval": -12.011615574134485}, {"xval": 53, "yval": -11.399939285293616}, {"xval": 54, "yval": -10.368939762797666}, {"xval": 55, "yval": -9.437659643681467}, {"xval": 56, "yval": -10.276877166904105}, {"xval": 57, "yval": -10.58608954275532}, {"xval": 58, "yval": -10.254826111351756}, {"xval": 59, "yval": -9.279280984229397}, {"xval": 60, "yval": -9.758455222074687}, {"xval": 61, "yval": -9.944114198738504}, {"xval": 62, "yval": -11.050449172744532}, {"xval": 63, "yval": -12.246655796825202}, {"xval": 64, "yval": -11.434129974431004}, {"xval": 65, "yval": -10.07788994586018}, {"xval": 66, "yval": -10.149900067440514}, {"xval": 67, "yval": -9.14636716954849}, {"xval": 68, "yval": -8.784731144500856}, {"xval": 69, "yval": -9.42985089910598}, {"xval": 70, "yval": -9.068455293597568}, {"xval": 71, "yval": -7.5304187271315985}, {"xval": 72, "yval": -7.56624476624155}, {"xval": 73, "yval": -6.001601110427544}, {"xval": 74, "yval": -8.621346214517288}, {"xval": 75, "yval": -7.799443710142064}, {"xval": 76, "yval": -7.712396641903893}, {"xval": 77, "yval": -8.011403992369761}, {"xval": 78, "yval": -7.919643215834259}, {"xval": 79, "yval": -9.907212130435152}, {"xval": 80, "yval": -10.126884018272664}, {"xval": 81, "yval": -9.769771446760917}, {"xval": 82, "yval": -8.2918774020194}, {"xval": 83, "yval": -8.810147620293048}, {"xval": 84, "yval": -9.618641223186236}, {"xval": 85, "yval": -10.120398266770772}, {"xval": 86, "yval": -9.204996149068698}, {"xval": 87, "yval": -8.876245039409014}, {"xval": 88, "yval": -9.406005243176052}, {"xval": 89, "yval": -8.892737810062696}, {"xval": 90, "yval": -8.795660260714657}, {"xval": 91, "yval": -7.827015270181768}, {"xval": 92, "yval": -8.529068364059121}, {"xval": 93, "yval": -8.85673051065689}, {"xval": 94, "yval": -9.248838663789048}, {"xval": 95, "yval": -10.712353611921166}, {"xval": 96, "yval": -10.41623333485659}, {"xval": 97, "yval": -10.1551780626767}, {"xval": 98, "yval": -10.15006460603424}, {"xval": 99, "yval": -10.384651739409387}]}};
+      var opt = {
+        "mode": "vega-lite",
+        "renderer": "canvas",
+        "actions": {"editor": true, "source": true, "export": true}
+      };
+      vegaEmbed('#expressions-rst-altair-plot-2', spec, opt).catch(console.err);
+  });
+</script>
+</div><p><a class="reference external" href="https://vega.github.io/vega-lite/docs/parameter.html#built-in-variable-parameters">Some parameter names have special meaning in Vega-Lite</a>, for example, naming a parameter <code class="docutils literal notranslate"><span class="pre">width</span></code> will automatically link it to the width of the chart.</p>
 <div class="highlight-python notranslate" id="expressions-rst-altair-source-3"><div class="highlight"><pre><span></span><span class="n">bind_range</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">binding_range</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Chart width: &#39;</span><span class="p">)</span>
 <span class="n">param_width</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s1">&#39;width&#39;</span><span class="p">,</span> <span class="n">bind</span><span class="o">=</span><span class="n">bind_range</span><span class="p">)</span>
 
