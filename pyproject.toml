@@ -347,7 +347,6 @@ ignore = [
 [tool.ty]
 src.include = ["altair", "examples", "tests", "tools"]  # match mypy
 src.exclude = [
-    "altair/datasets",  # 10 to fix
     "altair/jupyter/jupyter_chart.py",  # match pyright
     "tests/test_jupyter_chart.py",  # match pyright
 ]
