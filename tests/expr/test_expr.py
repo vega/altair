@@ -250,10 +250,13 @@ def test_expr_datetime(value: Any, expected: str) -> None:
 )
 def test_expr_datetime_equality(value: Any, expected: str) -> None:
     # Vega's ``datetime()`` returns a new Date object, and ``===`` between two
-    # Date objects is always false, so equality must compare timestamps.
-    assert repr(datum.date == value) == f"(time(datum.date) === {expected})"
-    assert repr(datum.date != value) == f"(time(datum.date) !== {expected})"
-    assert repr(value == datum.date) == f"(time(datum.date) === {expected})"
+    # Date objects is always false, so equality must compare timestamps. The field
+    # is guarded with ``isValid()``, since ``time(null)`` is the Unix epoch.
+    eq = f"(isValid(datum.date) && (time(datum.date) === {expected}))"
+    ne = f"((!isValid(datum.date)) || (time(datum.date) !== {expected}))"
+    assert repr(datum.date == value) == eq
+    assert repr(datum.date != value) == ne
+    assert repr(value == datum.date) == eq
     assert repr(datum.date >= value) == f"(datum.date >= {expected[5:-1]})"
 
 
@@ -272,7 +275,10 @@ def test_expr_datetime_unsupported_timezone(tzinfo: dt.timezone) -> None:
     datetime = dt.datetime(2003, 5, 1, 1, 30)
 
     result = datum.date == datetime
-    assert repr(result) == "(time(datum.date) === time(datetime(2003,4,1,1,30,0,0)))"
+    assert repr(result) == (
+        "(isValid(datum.date) && "
+        "(time(datum.date) === time(datetime(2003,4,1,1,30,0,0))))"
+    )
 
     with pytest.raises(TypeError, match=r"Unsupported timezone.+\n.+UTC.+local"):
         datum.date == datetime.replace(tzinfo=tzinfo)  # noqa: B015

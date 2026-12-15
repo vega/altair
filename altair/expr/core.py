@@ -96,17 +96,32 @@ def _from_date_datetime(obj: dt.date | dt.datetime, /) -> str:
     return FunctionExpression(fn_name, args)._to_expr()
 
 
-def _as_time_if_date(lhs: Any, rhs: Any, /) -> tuple[Any, Any]:
+def _equality(op: str, lhs: Any, rhs: Any, /) -> BinaryExpression:
     """
-    Wrap both operands in ``time()`` when either is a ``datetime.(date|datetime)``.
+    Build an ``===`` or ``!==`` expression, comparing timestamps for a ``datetime.(date|datetime)``.
 
     ``datetime()`` and ``utc()`` return a new Date object, and ``===`` between two
     Date objects compares identity, so it is always ``false``. Comparing the
-    timestamps instead also works when the field holds an unparsed date string.
+    timestamps with ``time()`` instead also works when the field holds an unparsed
+    date string with a time part. A date-only string such as ``"2020-01-02"`` is
+    parsed as UTC midnight, so it only matches a UTC ``datetime``.
+
+    ``time(null)`` is ``0``, so the other operand is guarded with ``isValid()``.
+    Otherwise a missing value would equal the Unix epoch.
     """
-    if isinstance(lhs, dt.date) or isinstance(rhs, dt.date):
-        return FunctionExpression("time", (lhs,)), FunctionExpression("time", (rhs,))
-    return lhs, rhs
+    if not (isinstance(lhs, dt.date) or isinstance(rhs, dt.date)):
+        return BinaryExpression(op, lhs, rhs)
+    result = BinaryExpression(
+        op, FunctionExpression("time", (lhs,)), FunctionExpression("time", (rhs,))
+    )
+    for operand in (lhs, rhs):
+        if not isinstance(operand, dt.date):
+            is_valid = FunctionExpression("isValid", (operand,))
+            if op == "===":
+                result = BinaryExpression("&&", is_valid, result)
+            else:
+                result = BinaryExpression("||", UnaryExpression("!", is_valid), result)
+    return result
 
 
 def _is_numpy_generic(obj: Any) -> bool:
@@ -191,11 +206,11 @@ class OperatorMixin:
     # comparison operators
 
     def __eq__(self, other):
-        comp_value = BinaryExpression("===", *_as_time_if_date(self, other))
+        comp_value = _equality("===", self, other)
         return self._from_expr(comp_value)
 
     def __ne__(self, other):
-        comp_value = BinaryExpression("!==", *_as_time_if_date(self, other))
+        comp_value = _equality("!==", self, other)
         return self._from_expr(comp_value)
 
     def __gt__(self, other):
