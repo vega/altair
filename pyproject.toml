@@ -363,5 +363,5 @@ rules.single-overload = "ignore"
 # https://github.com/astral-sh/ty/issues/2520
 include = ["examples", "tests"]
 rules.invalid-argument-type = "ignore"  # 14 ty-2520, 25 to fix
-rules.missing-attribute = "ignore"  # 677 ty-2520, 2 to fix
+rules.missing-attribute = "ignore"  # all ty-2520
 rules.unsupported-operator = "ignore"  # all ty-2520

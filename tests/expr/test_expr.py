@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import operator
 from inspect import classify_class_attrs, getmembers, signature
+from types import MethodType
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 import numpy as np
@@ -49,7 +50,11 @@ def _iter_classmethod_specs(
         if m.kind == "class method" and m.defining_class is tp:
             name = m.name
             fn = cast("classmethod[T, ..., Expression]", m.object).__func__
-            yield (VEGA_REMAP.get(name, name), fn.__get__(tp), signature_n_params(fn))
+            yield (
+                VEGA_REMAP.get(name, name),
+                MethodType(fn, tp),
+                signature_n_params(fn),
+            )
 
 
 def test_unary_operations():
