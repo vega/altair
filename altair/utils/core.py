@@ -26,7 +26,6 @@ from typing import (
 import jsonschema
 import narwhals.stable.v1 as nw
 from narwhals.stable.v1.dependencies import is_pandas_dataframe, is_polars_dataframe
-from narwhals.stable.v1.typing import IntoDataFrame
 
 from altair.utils.schemapi import SchemaBase, SchemaLike, Undefined
 
@@ -37,14 +36,14 @@ else:
 
 if TYPE_CHECKING:
     import pandas as pd
-    from narwhals.stable.v1.typing import IntoExpr
+    from narwhals.stable.v1.typing import IntoDataFrame, IntoExpr
 
     from altair.utils._dfi_types import DataFrame as DfiDataFrame
     from altair.vegalite.v6.schema._typing import StandardType_T as InferredVegaLiteType
 
     _PandasDataFrameT = TypeVar("_PandasDataFrameT", bound="pd.DataFrame")
 
-TIntoDataFrame = TypeVar("TIntoDataFrame", bound=IntoDataFrame)
+DataFrameT = TypeVar("DataFrameT", bound=Any)
 T = TypeVar("T")
 P = ParamSpec("P")
 R = TypeVar("R")
@@ -500,8 +499,8 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
 
 
 def sanitize_narwhals_dataframe(
-    data: nw.DataFrame[TIntoDataFrame],
-) -> nw.DataFrame[TIntoDataFrame]:
+    data: DataFrameT,
+) -> DataFrameT:
     """Sanitize narwhals.DataFrame for JSON serialization."""
     schema = data.schema
     columns: list[IntoExpr] = []
