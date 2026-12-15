@@ -348,7 +348,6 @@ ignore = [
 src.include = ["altair", "examples", "tests", "tools"]
 src.exclude = [
     "altair/datasets",  # 10 to fix
-    "altair/utils/core.py",  # 3 to fix
     "altair/jupyter/jupyter_chart.py",  # match pyright
     "tests/test_jupyter_chart.py",  # match pyright
 ]
