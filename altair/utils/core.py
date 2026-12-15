@@ -327,15 +327,14 @@ def sanitize_geo_interface(geo: MutableMapping[Any, Any]) -> dict[str, Any]:
     * Convert tuples to lists (using json.loads/dumps)
     * Merge properties with geometry
     """
-    geo = deepcopy(geo)
 
-    # convert type _Array or array to list
-    for key in geo:
-        if str(type(geo[key]).__name__).startswith(("_Array", "array")):
-            geo[key] = geo[key].tolist()
+    def convert_array(obj: Any) -> Any:
+        if type(obj).__name__.startswith(("_Array", "array")):
+            return obj.tolist()
+        return json.JSONEncoder().default(obj)
 
-    # convert (nested) tuples to lists
-    geo_dct: dict = json.loads(json.dumps(geo))
+    # The JSON round trip copies the data and normalizes coordinates at any depth.
+    geo_dct: dict = json.loads(json.dumps(geo, default=convert_array))
 
     # sanitize features
     if geo_dct["type"] == "FeatureCollection":
