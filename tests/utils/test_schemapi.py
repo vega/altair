@@ -13,7 +13,7 @@ import warnings
 from collections import deque
 from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import jsonschema
 import jsonschema.exceptions
@@ -282,22 +282,26 @@ def test_from_dict():
 
 
 def test_simple_type():
-    assert SimpleUnion(4).to_dict() == 4
+    # Non-object schemas share the dictionary-oriented to_dict annotation.
+    assert cast("int", SimpleUnion(4).to_dict()) == 4
 
 
 def test_simple_array():
-    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore
-    assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
+    obj = SimpleArray.from_json('["a", "b", "c"]')
+    assert cast("list[str]", obj.to_dict()) == list("abc")
+
+    obj = SimpleArray([4, 5, "six"])
+    assert cast("list[int | str]", obj.to_dict()) == [4, 5, "six"]
 
 
 def test_definition_union():
-    obj = DefinitionUnion.from_dict("A")  # pyright: ignore
+    obj = DefinitionUnion.from_json('"A"')
     assert isinstance(obj, Bar)
-    assert obj.to_dict() == "A"
+    assert cast("str", obj.to_dict()) == "A"
 
-    obj = DefinitionUnion.from_dict("B")  # pyright: ignore[reportArgumentType]
+    obj = DefinitionUnion.from_json('"B"')
     assert isinstance(obj, Bar)
-    assert obj.to_dict() == "B"
+    assert cast("str", obj.to_dict()) == "B"
 
     obj = DefinitionUnion.from_dict({"d": "yo"})
     assert isinstance(obj, Foo)
