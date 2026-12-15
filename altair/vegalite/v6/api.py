@@ -3851,7 +3851,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
         if kwargs:
             options = renderers.options.copy()
-            options["embed_options"] = options.get("embed_options", {}).copy()
+            options["embed_options"] = (options.get("embed_options") or {}).copy()
             options["embed_options"].update(kwargs)
             with renderers.enable(**options):
                 display(self)
