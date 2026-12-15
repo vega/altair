@@ -345,7 +345,7 @@ ignore = [
 ]
 
 [tool.ty]
-src.include = ["altair", "examples", "tests", "tools"]
+src.include = ["altair", "examples", "tests", "tools"]  # match mypy
 src.exclude = [
     "altair/datasets",  # 10 to fix
     "altair/jupyter/jupyter_chart.py",  # match pyright
@@ -363,5 +363,5 @@ rules.single-overload = "ignore"
 # https://github.com/astral-sh/ty/issues/2520
 include = ["examples", "tests"]
 rules.invalid-argument-type = "ignore"  # 14 ty-2520, 19 intentional
-rules.missing-attribute = "ignore"  # all ty-2520
-rules.unsupported-operator = "ignore"  # all ty-2520
+rules.missing-attribute = "ignore"  # 600+ ty-2520
+rules.unsupported-operator = "ignore"  # 7 ty-2520
