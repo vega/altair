@@ -9,7 +9,7 @@ from importlib.util import find_spec
 from itertools import chain
 from operator import itemgetter
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Generic, Literal
+from typing import TYPE_CHECKING, Any, Generic, Literal, cast
 
 from narwhals.stable import v1 as nw
 from narwhals.stable.v1.dependencies import get_pandas, get_polars
@@ -170,12 +170,12 @@ class BaseImpl(Generic[R]):
         return f"{tp_name}({self})"
 
     def __str__(self) -> str:
+        fn = _unwrap_partial(self.fn)
         if isinstance(self.fn, partial):
-            fn = _unwrap_partial(self.fn)
             kwds = self.fn.keywords.items()
             fn_repr = f"{fn.__name__}(..., {', '.join(f'{k}={v!r}' for k, v in kwds)})"
         else:
-            fn_repr = f"{self.fn.__name__}(...)"
+            fn_repr = f"{fn.__name__}(...)"
         inc, exc = self.include, self.exclude
         return f"{fn_repr}, {f'include={inc!r}, exclude={exc!r}' if exc else repr(inc)}"
 
@@ -224,7 +224,10 @@ def into_scan(impl: Read[IntoDataFrameT], /) -> Scan[Any]:
     def scan_fn(fn: Callable[..., IntoDataFrameT], /) -> Callable[..., Any]:
         @wraps(_unwrap_partial(fn))
         def wrapper(*args: Any, **kwds: Any) -> nw.LazyFrame[Any]:
-            return nw.from_native(fn(*args, **kwds)).lazy()
+            frame = cast(
+                "nw.DataFrame | nw.LazyFrame", nw.from_native(fn(*args, **kwds))
+            )
+            return frame.lazy()
 
         return wrapper
 
@@ -397,9 +400,11 @@ def _pd_read_json_geopandas_impl() -> Read[pd.DataFrame]:
 
 def _pd_fix_dtypes_nw(
     df: pd.DataFrame, /, *, dtype_backend: Any = None, **kwds: Any
-) -> nw.DataFrame[pd.DataFrame]:
+) -> nw.DataFrame:
     kwds = {"dtype_backend": dtype_backend} if dtype_backend else {}
-    frame = nw.from_native(df.convert_dtypes(**kwds), eager_only=True)
+    frame = cast(
+        "nw.DataFrame", nw.from_native(df.convert_dtypes(**kwds), eager_only=True)
+    )
     # JSON arrays and objects also use pandas' object dtype; keep their values intact.
     scalar_object_columns = [
         name
