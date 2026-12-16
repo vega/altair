@@ -509,7 +509,7 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             # the None values back into NaN.
             def clean_object_value(val: Any) -> Any:
                 val = to_list_if_array(val)
-                if val is None or val is pd.NA or val is pd.NaT:
+                if pd.api.types.is_scalar(val) and pd.isna(val):
                     return None
                 if isinstance(val, (float, np.floating)) and not np.isfinite(val):
                     return None

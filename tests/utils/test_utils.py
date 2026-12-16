@@ -272,13 +272,24 @@ def test_sanitize_pyarrow_float_infs(dtype: str) -> None:
 def test_sanitize_object_column_non_finite() -> None:
     df = pd.DataFrame(
         {
-            "x": pd.Series([1.0, np.inf, -np.inf, np.nan, pd.NA], dtype=object),
-            "y": pd.Series(["a", None, "c", pd.NA, "e"], dtype=object),
+            "x": pd.Series(
+                [
+                    1.0,
+                    np.inf,
+                    -np.inf,
+                    np.nan,
+                    pd.NA,
+                    np.datetime64("NaT"),
+                    np.timedelta64("NaT"),
+                ],
+                dtype=object,
+            ),
+            "y": pd.Series(["a", None, "c", pd.NA, "e", "f", "g"], dtype=object),
         }
     )
     df_clean = sanitize_pandas_dataframe(df)
-    assert list(df_clean["x"]) == [1.0, None, None, None, None]
-    assert list(df_clean["y"]) == ["a", None, "c", None, "e"]
+    assert list(df_clean["x"]) == [1.0, None, None, None, None, None, None]
+    assert list(df_clean["y"]) == ["a", None, "c", None, "e", "f", "g"]
     json.dumps(df_clean.to_dict(orient="records"), allow_nan=False)
 
 
