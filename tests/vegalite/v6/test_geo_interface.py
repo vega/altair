@@ -21,6 +21,20 @@ def geom_obj(geom: dict[str, Any]) -> SupportsGeoInterface:
     return geom_obj
 
 
+def test_geo_interface_row_limit() -> None:
+    point = {"type": "Point", "coordinates": (1, 2)}
+    feature = {"type": "Feature", "geometry": point, "properties": {}}
+    for geom in (point, feature):
+        data = geom_obj(geom)
+        assert alt.limit_rows(data, max_rows=1) is data
+        with pytest.raises(alt.MaxRowsError, match=r"dataset \(1\)"):
+            alt.limit_rows(data, max_rows=0)
+
+    collection = geom_obj({"type": "FeatureCollection", "features": [feature] * 3})
+    with pytest.raises(alt.MaxRowsError, match=r"dataset \(3\)"):
+        alt.limit_rows(collection, max_rows=1)
+
+
 # correct translation of Polygon geometry to Feature type
 def test_geo_interface_polygon_feature() -> None:
     geom: dict[str, Any] = {
