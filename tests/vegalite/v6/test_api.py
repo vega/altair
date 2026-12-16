@@ -344,6 +344,18 @@ def test_multiple_encodings(args, kwargs):
     assert dct["encoding"]["tooltip"] == encoding_dct
 
 
+@pytest.mark.parametrize("other_columns", [{}, {"priceusd": ["one", "two"]}])
+def test_infer_type_for_field_with_literal_backslash(other_columns):
+    data = pd.DataFrame({r"price\usd": [1, 2], **other_columns})
+    field = r"price\\usd"
+    chart = alt.Chart(data).mark_point().encode(x=field)
+
+    assert chart.to_dict()["encoding"]["x"] == {
+        "field": field,
+        "type": "quantitative",
+    }
+
+
 def test_chart_operations():
     data = pd.DataFrame(
         {
