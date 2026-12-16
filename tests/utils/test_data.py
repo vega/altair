@@ -128,7 +128,12 @@ def test_to_values():
 
 def test_to_values_pandas_object_dates():
     """Python dates in an object column are written as ISO timestamps."""
-    when = [datetime.date(2020, 5, 1), datetime.datetime(2020, 5, 3, 12, 30), None]
+    when = [
+        datetime.date(2020, 5, 1),
+        datetime.datetime(2020, 5, 3, 12, 30),
+        None,
+        pd.NaT,
+    ]
     data = pd.DataFrame({"when": pd.Series(when, dtype=object)})
     assert data["when"].dtype == object
     result = _pipe(data, to_values)
@@ -136,6 +141,7 @@ def test_to_values_pandas_object_dates():
         "values": [
             {"when": "2020-05-01T00:00:00"},
             {"when": "2020-05-03T12:30:00"},
+            {"when": None},
             {"when": None},
         ]
     }

@@ -495,8 +495,12 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
         elif dtype == object:  # noqa: E721
             # Convert numpy arrays saved as objects to lists and Python dates
             # to ISO strings. Neither is JSON serializable
-            col = df[col_name].astype(object).apply(to_list_if_array).astype(object)
-            df[col_name] = col.where(col.notnull(), None)
+            # Take the null mask first: pd.NaT is a datetime subclass and
+            # would otherwise come out as the string "NaT".
+            col = df[col_name].astype(object)
+            notnull = col.notnull()
+            col = col.apply(to_list_if_array).astype(object)
+            df[col_name] = col.where(notnull, None)
     return df
 
 
