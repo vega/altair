@@ -710,10 +710,35 @@ def parse_shorthand(  # noqa: C901
     if "timeUnit" in attrs and "type" not in attrs:
         attrs["type"] = "temporal"
 
+    # Escape special characters in a field that exactly matches a column
+    # name, so that Vega-Lite does not interpret e.g. "a.b" as access to
+    # the nested field "b" of "a" instead of the column named "a.b".
+    # Fields without an exact column match (nested-field access) and
+    # already-escaped fields are left unchanged.
+    field = attrs.get("field")
+    matched_field = None
+    data_nw = None
+    if isinstance(field, str) and any(char in field for char in ".[]'"):
+        data_nw = nw.from_native(
+            data, eager_or_interchange_only=True, pass_through=True
+        )
+        if isinstance(data_nw, nw.DataFrame) and field in data_nw.schema:
+            matched_field = field
+            escaped_field = re.sub(r"(?<!\\)([.\[\]'])", r"\\\1", field)
+            if escaped_field != field:
+                attrs = {**attrs, "field": escaped_field}
+
     # if data is specified and type is not, infer type from data
     if "type" not in attrs and is_data_type(data):
-        unescaped_field = attrs["field"].replace("\\", "")
-        data_nw = nw.from_native(data, eager_or_interchange_only=True)
+        # Use the pre-escape column name when we escaped it ourselves, so a
+        # literal backslash in the column name is not stripped here.
+        unescaped_field = (
+            matched_field
+            if matched_field is not None
+            else attrs["field"].replace("\\", "")
+        )
+        if not isinstance(data_nw, nw.DataFrame):
+            data_nw = nw.from_native(data, eager_or_interchange_only=True)
         schema = data_nw.schema
         if unescaped_field in schema:
             column = data_nw[unescaped_field]

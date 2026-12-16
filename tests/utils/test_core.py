@@ -378,3 +378,52 @@ def test_invalid_data_type():
         ValueError, match=r'"\(fd " is not one of the valid encoding data types'
     ):
         parse_shorthand(r"blah:(fd ")
+
+
+def test_parse_shorthand_escapes_special_chars_in_column_name() -> None:
+    data = pd.DataFrame(
+        {
+            "a.b": [1, 2],
+            "c[0]": [3, 4],
+            "properties": [{"location": "left"}, {"location": "right"}],
+        }
+    )
+    # A field that exactly matches a column name is escaped so that
+    # Vega-Lite does not interpret it as a nested-field access.
+    assert parse_shorthand("a.b", data) == {"field": r"a\.b", "type": "quantitative"}
+    assert parse_shorthand("a.b:Q", data) == {
+        "field": r"a\.b",
+        "type": "quantitative",
+    }
+    assert parse_shorthand("c[0]:Q", data) == {
+        "field": r"c\[0\]",
+        "type": "quantitative",
+    }
+    # Already-escaped field names are left unchanged.
+    assert parse_shorthand(r"a\.b", data) == {
+        "field": r"a\.b",
+        "type": "quantitative",
+    }
+    # Nested-field access is preserved when there is no exact column match.
+    assert parse_shorthand("properties.location:O", data) == {
+        "field": "properties.location",
+        "type": "ordinal",
+    }
+    # Without data, the field is left as written.
+    assert parse_shorthand("a.b:Q") == {"field": "a.b", "type": "quantitative"}
+
+    # Single quotes are access-path delimiters in vega-util, so they are
+    # escaped as well.
+    data = pd.DataFrame({"women's": [1, 2]})
+    assert parse_shorthand("women's", data) == {
+        "field": r"women\'s",
+        "type": "quantitative",
+    }
+
+    # A literal backslash alongside a special character must not break
+    # type inference: the pre-escape column name is used for the lookup.
+    data = pd.DataFrame({r"a\b.c": [1, 2]})
+    assert parse_shorthand(r"a\b.c", data) == {
+        "field": r"a\b\.c",
+        "type": "quantitative",
+    }
