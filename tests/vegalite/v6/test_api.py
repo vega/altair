@@ -894,6 +894,17 @@ def test_save(format, engine, basic_chart):
             pathlib.Path(fp).unlink()
 
 
+@pytest.mark.parametrize("suffix", [".JSON", ".Html"])
+def test_save_infers_format_from_uppercase_suffix(
+    basic_chart, tmp_path: pathlib.Path, suffix: str
+) -> None:
+    fp = tmp_path / f"chart{suffix}"
+    basic_chart.save(fp)
+    expected = tmp_path / f"expected.{suffix.lstrip('.').lower()}"
+    basic_chart.save(expected)
+    assert fp.read_text(encoding="utf-8") == expected.read_text(encoding="utf-8")
+
+
 @pytest.mark.parametrize("inline", [False, pytest.param(True, marks=slow)])
 @skip_requires_vl_convert
 def test_save_html(basic_chart, inline):
