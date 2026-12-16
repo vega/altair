@@ -710,6 +710,21 @@ def parse_shorthand(  # noqa: C901
     if "timeUnit" in attrs and "type" not in attrs:
         attrs["type"] = "temporal"
 
+    # Escape special characters in a field that exactly matches a column
+    # name, so that Vega-Lite does not interpret e.g. "a.b" as access to
+    # the nested field "b" of "a" instead of the column named "a.b".
+    # Fields without an exact column match (nested-field access) and
+    # already-escaped fields are left unchanged.
+    field = attrs.get("field")
+    if isinstance(field, str) and any(char in field for char in ".[]"):
+        data_nw = nw.from_native(
+            data, eager_or_interchange_only=True, pass_through=True
+        )
+        if isinstance(data_nw, nw.DataFrame) and field in data_nw.schema:
+            escaped_field = re.sub(r"(?<!\\)([.\[\]])", r"\\\1", field)
+            if escaped_field != field:
+                attrs = {**attrs, "field": escaped_field}
+
     # if data is specified and type is not, infer type from data
     if "type" not in attrs and is_data_type(data):
         unescaped_field = attrs["field"].replace("\\", "")
