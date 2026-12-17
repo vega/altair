@@ -227,6 +227,8 @@ def save(
         The vl-convert-python package is required if True.
     override_data_transformer: bool (optional)
         If False, use the active data transformer and its settings.
+        For image exports, keep the default if the transformer writes
+        data to local files, which the renderer may not be able to load.
     **kwargs :
         additional kwargs passed to spec_to_mimebundle.
     """
