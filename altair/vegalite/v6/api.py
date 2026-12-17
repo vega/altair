@@ -5387,6 +5387,12 @@ def _combine_subchart_params(  # noqa: C901
         if (not hasattr(subchart, "params")) or (utils.is_undefined(subchart.params)):
             continue
 
+        # Unit specs that aren't ``Chart`` objects (e.g. from ``from_dict``) get no
+        # view name, so a lifted param would end up with ``views: []`` and Vega-Lite
+        # would attach it to the wrong view. Leave their params where they are.
+        if not isinstance(subchart, TopLevelMixin):
+            continue
+
         if _needs_name(subchart):
             # For concatenated charts, we need unique names even for identical charts
             # Use the hash as a base but append the position to ensure uniqueness
