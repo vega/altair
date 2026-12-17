@@ -894,6 +894,19 @@ def test_save(format, engine, basic_chart):
             pathlib.Path(fp).unlink()
 
 
+def test_save_respects_data_transformer_override(basic_chart: alt.Chart) -> None:
+    with alt.data_transformers.enable("default", max_rows=1):
+        with pytest.raises(alt.MaxRowsError):
+            basic_chart.save(
+                io.StringIO(), format="json", override_data_transformer=False
+            )
+
+        output = io.StringIO()
+        basic_chart.save(output, format="json")
+        assert json.loads(output.getvalue())["datasets"]
+        assert alt.data_transformers.options["max_rows"] == 1
+
+
 @pytest.mark.parametrize("inline", [False, pytest.param(True, marks=slow)])
 @skip_requires_vl_convert
 def test_save_html(basic_chart, inline):
