@@ -168,9 +168,25 @@ def test_json_reprs_numpy_bool_and_nonfinite(value: Any, expected: str) -> None:
         ([True, None, datum.yyy], "[true, null, datum.yyy]"),
         ([[0, float("nan")]], "[[0, NaN]]"),
         (["a", 1.5], "['a', 1.5]"),
+        (
+            [dt.date(2020, 1, 1), dt.date(2020, 2, 3)],
+            "[datetime(2020,0,1), datetime(2020,1,3)]",
+        ),
     ],
 )
 def test_json_reprs_list_elements(value: Any, expected: str) -> None:
+    assert repr(expr.inrange(datum.xxx, value)) == f"inrange(datum.xxx,{expected})"
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (np.array([0.5, np.nan]), "[0.5, NaN]"),
+        (np.array([[0, 1], [2, np.nan]]), "[[0.0, 1.0], [2.0, NaN]]"),
+        (np.array([True, False]), "[true, false]"),
+    ],
+)
+def test_json_reprs_numpy_array(value: Any, expected: str) -> None:
     assert repr(expr.inrange(datum.xxx, value)) == f"inrange(datum.xxx,{expected})"
 
 

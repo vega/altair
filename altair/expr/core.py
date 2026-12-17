@@ -35,7 +35,7 @@ class DatumType:
 datum = DatumType()
 
 
-def _js_repr(val) -> str:
+def _js_repr(val) -> str:  # noqa: C901
     """Return a javascript-safe string representation of val."""
     if val is True:
         return "true"
@@ -54,6 +54,9 @@ def _js_repr(val) -> str:
             return "NaN"
         # Vega expressions have no literal or constant for infinity
         return "(1/0)" if val > 0 else "(-1/0)"
+    # datetime64/timedelta64 .tolist() can give plain ints (e.g. ns unit)
+    elif _is_numpy_ndarray(val) and val.dtype.kind not in "mM":
+        return _js_repr(val.tolist())
     elif isinstance(val, (list, tuple)):
         return "[" + ", ".join(_js_repr(v) for v in val) + "]"
     else:
@@ -105,6 +108,15 @@ def _is_numpy_generic(obj: Any) -> bool:
     This function can be used without importing numpy when it is not available.
     """
     return (np := sys.modules.get("numpy")) is not None and isinstance(obj, np.generic)
+
+
+def _is_numpy_ndarray(obj: Any) -> bool:
+    """
+    Check if an object is a numpy array.
+
+    This function can be used without importing numpy when it is not available.
+    """
+    return (np := sys.modules.get("numpy")) is not None and isinstance(obj, np.ndarray)
 
 
 # Designed to work with Expression and VariableParameter
