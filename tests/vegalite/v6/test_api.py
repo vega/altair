@@ -2224,6 +2224,7 @@ def test_interchange_with_vegafusion(monkeypatch: pytest.MonkeyPatch):
         def __dataframe__(self, allow_copy: bool = True) -> object:
             return self._rel.to_arrow_table().__dataframe__()
 
+    assert rel is not None
     rel_df = DuckDBWithInterchangeSupport(rel)
     # "poison" `arrow_table_from_dfi_dataframe` to check that it does not get called
     # if we use the vegafusion transformer

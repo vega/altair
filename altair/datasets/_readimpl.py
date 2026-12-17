@@ -319,10 +319,11 @@ def pd_only() -> Sequence[Read[pd.DataFrame]]:
         )
     else:
         fn_json = (pd_read_json,)
+    read_csv: Callable[..., pd.DataFrame] = pd.read_csv
     return (
-        read(pd.read_csv, is_csv),
+        read(read_csv, is_csv),
         *fn_json,
-        read(pd.read_csv, is_tsv, sep="\t"),
+        read(read_csv, is_tsv, sep="\t"),
         *opt,
     )
 
