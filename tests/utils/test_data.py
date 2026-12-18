@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, SupportsIndex, TypeVar
 
@@ -198,7 +199,23 @@ def test_dataframe_to_csv(tp: type[Any]) -> None:
     assert output.equals(data)
 
 
-def test_to_csv_preserves_newlines(tmp_path: Path) -> None:
+def test_to_csv_preserves_newlines(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    write_text = Path.write_text
+
+    def windows_write_text(
+        path: Path,
+        data: str,
+        encoding: str | None = None,
+        errors: str | None = None,
+        newline: str | None = None,
+    ) -> int:
+        # Emulate Windows text-mode translation on every CI platform.
+        if newline is None:
+            data = data.replace("\n", "\r\n")
+        return write_text(path, data, encoding=encoding, errors=errors, newline="")
+
+    monkeypatch.setattr(Path, "write_text", windows_write_text)
+    monkeypatch.setattr(os, "linesep", "\r\n")
     data = pd.DataFrame({"label": ["a\r\nb", "c"]})
     filename = tmp_path / "data.csv"
     to_csv(data, filename=str(filename))
