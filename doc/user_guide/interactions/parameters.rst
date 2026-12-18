@@ -260,10 +260,17 @@ tied to ``"Acceleration"``
 
     chart | chart.encode(x='Acceleration:Q')
 
-Because both copies of the chart reference the same selection object, the
-renderer ties the selections together across panels, leading to a dynamic
-display that helps you gain insight into the relationships within the
-dataset.
+Both copies of the chart use the same ``brush`` object, so a selection in
+either panel controls the colors in both panels. You can also add the brush
+once to the combined chart. If you do, keep ``brush`` in the color
+condition, but remove ``.add_params(brush)`` from the individual chart::
+
+    (chart | chart.encode(x="Acceleration:Q")).add_params(brush)
+
+When you want each panel to have its own selection, create two selections
+with different names and use the matching selection in each panel's color
+condition. Two separately created, unnamed selections with identical
+settings may be combined by Altair and raise a deduplication warning.
 
 Each selection type has attributes through which its behavior can be
 customized; for example we might wish for our brush to be tied only
