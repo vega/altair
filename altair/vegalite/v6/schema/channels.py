@@ -270,7 +270,7 @@ class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDef
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -747,7 +747,7 @@ class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDef
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -1088,7 +1088,7 @@ class Color(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -1567,7 +1567,7 @@ class Color(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -1908,7 +1908,7 @@ class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -2247,7 +2247,7 @@ class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -2298,7 +2298,7 @@ class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -2592,7 +2592,7 @@ class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -3005,7 +3005,7 @@ class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -3395,7 +3395,7 @@ class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -3453,7 +3453,7 @@ class Fill(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -3932,7 +3932,7 @@ class Fill(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -4275,7 +4275,7 @@ class FillOpacity(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -4758,7 +4758,7 @@ class FillOpacity(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -5098,7 +5098,7 @@ class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -5386,7 +5386,7 @@ class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -5557,7 +5557,7 @@ class Key(FieldChannelMixin, core.FieldDefWithoutScale):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -5763,7 +5763,7 @@ class Key(FieldChannelMixin, core.FieldDefWithoutScale):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -5795,7 +5795,7 @@ class Latitude(FieldChannelMixin, core.LatLongFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -5990,7 +5990,7 @@ class Latitude(FieldChannelMixin, core.LatLongFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6149,7 +6149,7 @@ class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -6276,7 +6276,7 @@ class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6453,7 +6453,7 @@ class Longitude(FieldChannelMixin, core.LatLongFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -6648,7 +6648,7 @@ class Longitude(FieldChannelMixin, core.LatLongFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6807,7 +6807,7 @@ class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -6934,7 +6934,7 @@ class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -7113,7 +7113,7 @@ class Opacity(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -7596,7 +7596,7 @@ class Opacity(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -8228,7 +8228,7 @@ class Radius(FieldChannelMixin, core.PositionFieldDefBase):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -8599,7 +8599,7 @@ class Radius(FieldChannelMixin, core.PositionFieldDefBase):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -8901,7 +8901,7 @@ class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -9028,7 +9028,7 @@ class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -9205,7 +9205,7 @@ class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -9540,7 +9540,7 @@ class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -9594,7 +9594,7 @@ class Shape(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -10073,7 +10073,7 @@ class Shape(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -10414,7 +10414,7 @@ class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefn
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -10891,7 +10891,7 @@ class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefn
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -11232,7 +11232,7 @@ class Stroke(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -11715,7 +11715,7 @@ class Stroke(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -12058,7 +12058,7 @@ class StrokeDash(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -12541,7 +12541,7 @@ class StrokeDash(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -12883,7 +12883,7 @@ class StrokeOpacity(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -13366,7 +13366,7 @@ class StrokeOpacity(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -13708,7 +13708,7 @@ class StrokeWidth(
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -14191,7 +14191,7 @@ class StrokeWidth(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -14531,7 +14531,7 @@ class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefTex
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -14819,7 +14819,7 @@ class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefTex
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -15157,7 +15157,7 @@ class Theta(FieldChannelMixin, core.PositionFieldDefBase):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -15524,7 +15524,7 @@ class Theta(FieldChannelMixin, core.PositionFieldDefBase):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -15826,7 +15826,7 @@ class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -15953,7 +15953,7 @@ class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -16130,7 +16130,7 @@ class Time(FieldChannelMixin, core.TimeDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -16469,7 +16469,7 @@ class Time(FieldChannelMixin, core.TimeDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -16979,7 +16979,7 @@ class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -17267,7 +17267,7 @@ class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -17436,7 +17436,7 @@ class X(FieldChannelMixin, core.PositionFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -17950,7 +17950,7 @@ class X(FieldChannelMixin, core.PositionFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         axis: Optional[SchemaBase | Map | None] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -18407,7 +18407,7 @@ class X2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -18530,7 +18530,7 @@ class X2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -18710,7 +18710,7 @@ class XError(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -18837,7 +18837,7 @@ class XError(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -18893,7 +18893,7 @@ class XError2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -19020,7 +19020,7 @@ class XError2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -19073,7 +19073,7 @@ class XOffset(FieldChannelMixin, core.ScaleFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -19412,7 +19412,7 @@ class XOffset(FieldChannelMixin, core.ScaleFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -19675,7 +19675,7 @@ class Y(FieldChannelMixin, core.PositionFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -20189,7 +20189,7 @@ class Y(FieldChannelMixin, core.PositionFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         axis: Optional[SchemaBase | Map | None] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -20646,7 +20646,7 @@ class Y2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -20769,7 +20769,7 @@ class Y2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -20949,7 +20949,7 @@ class YError(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -21076,7 +21076,7 @@ class YError(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -21132,7 +21132,7 @@ class YError2(FieldChannelMixin, core.SecondaryFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -21259,7 +21259,7 @@ class YError2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -21312,7 +21312,7 @@ class YOffset(FieldChannelMixin, core.ScaleFieldDef):
 
     Parameters
     ----------
-    shorthand : str, dict, Sequence[str], :class:`RepeatRef`
+    shorthand : str, dict, :class:`RepeatRef`
         shorthand for field, aggregate, and type
     aggregate : dict, :class:`Aggregate`, :class:`ArgmaxDef`, :class:`ArgminDef`, :class:`NonArgAggregateOp`, Literal['average', 'count', 'distinct', 'max', 'mean', 'median', 'min', 'missing', 'product', 'q1', 'q3', 'ci0', 'ci1', 'stderr', 'stdev', 'stdevp', 'sum', 'valid', 'values', 'variance', 'variancep', 'exponential', 'exponentialb']
         Aggregation function for the field (e.g., ``"mean"``, ``"sum"``, ``"median"``,
@@ -21651,7 +21651,7 @@ class YOffset(FieldChannelMixin, core.ScaleFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[str | SchemaBase | Map] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,

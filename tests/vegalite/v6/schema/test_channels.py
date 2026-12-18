@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from altair import Chart, InlineData
 from altair.utils.schemapi import SchemaValidationError
 from altair.vegalite.v6.schema import channels as alt
 from altair.vegalite.v6.schema.core import DateTime
@@ -75,3 +76,22 @@ def test_channels_typing() -> None:
     ):
         angle.sort("x", "ascending")  # type: ignore
     assert angle.sort(encoding="x", order="ascending").to_dict()
+
+
+def test_channel_shorthand_sequences() -> None:
+    fields = ("a:Q", "b:Q")
+    chart = Chart(InlineData(values=[{"a": 1, "b": 2}])).mark_point()
+
+    spec = chart.encode(
+        tooltip=alt.Tooltip(fields), detail=alt.Detail(fields), order=alt.Order(fields)
+    ).to_dict()
+    expected = [{"field": field, "type": "quantitative"} for field in ("a", "b")]
+    assert spec["encoding"] == {
+        "tooltip": expected,
+        "detail": expected,
+        "order": expected,
+    }
+
+    color = alt.Color(fields)  # type: ignore[arg-type]
+    with pytest.raises(SchemaValidationError, match=r"invalid value for `color`"):
+        chart.encode(color=color).to_dict()

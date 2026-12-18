@@ -854,6 +854,17 @@ def generate_vegalite_channel_wrappers(fp: Path, /) -> ModuleDef[list[str]]:
                 "encodingname": prop,
             }
             if encoding_spec == "field":
+                if not channel_info.supports_arrays:
+                    # Field definitions can be shared by channels with different
+                    # shorthand types.
+                    field_schema = copy.deepcopy(resolve_references(defschema, schema))
+                    shorthand = field_schema["properties"]["shorthand"]
+                    shorthand["anyOf"] = [
+                        option
+                        for option in shorthand["anyOf"]
+                        if option.get("type") != "array"
+                    ]
+                    kwds["schema"] = field_schema
                 gen = FieldSchemaGenerator(classname, nodefault=[], **kwds)
             elif encoding_spec == "datum":
                 temp_name = f"{classname}Datum"
