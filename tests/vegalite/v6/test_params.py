@@ -75,6 +75,25 @@ def test_param_expr():
     assert "((3 * height) / 4)" in expr_set
 
 
+def test_param_expr_in_transform_calculate():
+    scale = alt.param(name="scale", value=2)
+    data = pd.DataFrame({"a": [1, 2, 3]})
+    base = alt.Chart(data).mark_point().encode(x="a:Q")
+
+    expected = [
+        {"calculate": "(scale * 2)", "as": "double"},
+        {"calculate": "((scale * 2) + datum.a)", "as": "shifted"},
+        {"calculate": "scale", "as": "plain"},
+    ]
+    chart = base.transform_calculate(
+        double=scale * 2, shifted=scale * 2 + alt.datum.a, plain=scale
+    )
+    assert chart.add_params(scale).to_dict()["transform"] == expected
+
+    positional = base.transform_calculate("double", scale * 2)
+    assert positional.to_dict()["transform"] == [expected[0]]
+
+
 def test_selection_deprecation():
     # We use the `warnings.catch_warnings` context so pytest will also report deprecation warnings
     with warnings.catch_warnings():

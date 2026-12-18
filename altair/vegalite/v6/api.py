@@ -568,6 +568,15 @@ class SelectionExpression(_expr_core.OperatorMixin):
         return SelectionExpression(expr=expr)
 
 
+def _parameter_to_expr_str(obj: Any) -> Any:
+    """Convert a parameter-based expression into a Vega expression string."""
+    if isinstance(obj, _expr_core.OperatorMixin) and not isinstance(
+        obj, _expr_core.Expression
+    ):
+        return obj._to_expr()
+    return obj
+
+
 def check_fields_and_encodings(parameter: Parameter, field_name: str) -> bool:
     param = parameter.param
     if isinstance(param, core.VariableParameter):
@@ -2893,10 +2902,13 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         else:
             calc_as = as_
         if calc_as is not Undefined or calculate is not Undefined:
-            dct: dict[str, Any] = {"as": calc_as, "calculate": calculate}
+            dct: dict[str, Any] = {
+                "as": calc_as,
+                "calculate": _parameter_to_expr_str(calculate),
+            }
             self = self._add_transform(core.CalculateTransform(**dct))
         for a, calculate in kwargs.items():
-            dct = {"as": a, "calculate": calculate}
+            dct = {"as": a, "calculate": _parameter_to_expr_str(calculate)}
             self = self._add_transform(core.CalculateTransform(**dct))
         return self
 
