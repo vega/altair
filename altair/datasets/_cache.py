@@ -25,7 +25,7 @@ if TYPE_CHECKING:
         MutableSequence,
         Sequence,
     )
-    from io import IOBase
+    from gzip import GzipFile
     from typing import Any, Final, TypeAlias
     from urllib.request import OpenerDirector
 
@@ -105,7 +105,7 @@ class CompressedCache(Protocol[_KT, _VT]):
     def read(self) -> Any: ...
     def __getitem__(self, key: _KT, /) -> _VT: ...
 
-    def __enter__(self) -> IOBase:
+    def __enter__(self) -> GzipFile:
         import gzip
 
         return gzip.open(self.fp, mode="rb").__enter__()

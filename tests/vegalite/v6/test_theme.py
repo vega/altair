@@ -17,6 +17,7 @@ from tests import slow
 
 if TYPE_CHECKING:
     import sys
+    from types import FunctionType
     from typing import LiteralString, TypeAlias
 
     if sys.version_info >= (3, 13):
@@ -1050,7 +1051,7 @@ def test_theme_config(theme_func: Callable[[], ThemeConfig], chart) -> None:
 
     See ``(test_vega_themes|test_register_theme_decorator)`` for comprehensive suite.
     """
-    name = cast("LiteralString", theme_func.__qualname__)
+    name = cast("LiteralString", cast("FunctionType", theme_func).__qualname__)
     theme.register(name, enable=True)(theme_func)
     assert chart.to_dict(validate=True)
     assert theme.get() == theme_func

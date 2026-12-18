@@ -1121,7 +1121,7 @@ def test_multiple_field_strings_in_condition():
     selection = alt.selection_point()
     expected_error_message = "A field cannot be used for both the `if_true` and `if_false` values of a condition. One of them has to specify a `value` or `datum` definition."
     with pytest.raises(ValueError, match=expected_error_message):
-        chart = (  # noqa: F841
+        (
             alt.Chart(data.cars())
             .mark_circle()
             .add_params(selection)
@@ -1262,7 +1262,8 @@ def test_to_dict_iterables(
 def test_to_dict_range(tp) -> None:
     expected = [0, 1, 2, 3, 4]
     x_dict = alt.X("x:O", sort=tp(0, 5)).to_dict()
-    actual = x_dict["sort"]  # type: ignore[call-overload]
+    assert isinstance(x_dict, dict)
+    actual = x_dict["sort"]
     assert actual == expected
 
 
