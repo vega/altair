@@ -288,10 +288,7 @@ def infer_vegalite_type_for_pandas(
         # Intervals are ordered, keep that order for their string labels.
         return (
             "ordinal",
-            pd.IntervalIndex(pd.Series(data).dropna().unique())
-            .sort_values()
-            .astype(str)
-            .tolist(),
+            [str(interval) for interval in sorted(set(pd.Series(data).dropna()))],
         )
     elif typ in {"string", "bytes", "categorical", "boolean", "mixed", "unicode"}:
         return "nominal"
