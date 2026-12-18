@@ -194,6 +194,42 @@ def test_sanitize_polars_datetime_timezone_preserved() -> None:
     ]
 
 
+def test_sanitize_dataframe_intervals() -> None:
+    # https://github.com/vega/altair/issues/4297
+    df = pd.DataFrame({"v": [1, 2, 3]})
+    df["cut"] = pd.cut(df["v"], [0, 2, 10])
+    df["iv"] = pd.Series(
+        [pd.Interval(0, 1), None, pd.Interval(1, 2)], dtype="interval[float64, right]"
+    )
+    df.loc[2, "cut"] = np.nan
+
+    sanitized = sanitize_pandas_dataframe(df)
+
+    assert sanitized.to_dict("records") == [
+        {"v": 1, "cut": "(0, 2]", "iv": "(0.0, 1.0]"},
+        {"v": 2, "cut": "(0, 2]", "iv": None},
+        {"v": 3, "cut": None, "iv": "(1.0, 2.0]"},
+    ]
+    json.dumps(sanitized.to_dict("records"))
+
+
+def test_infer_vegalite_type_intervals() -> None:
+    # https://github.com/vega/altair/issues/4297
+    cut = pd.cut(pd.Series([12, 1, 5]), [0, 2, 10, 20])
+    assert infer_vegalite_type_for_pandas(cut) == (
+        "ordinal",
+        ["(0, 2]", "(2, 10]", "(10, 20]"],
+    )
+    intervals = pd.Series(
+        [pd.Interval(10, 20), pd.Interval(2, 3), None],
+        dtype="interval[float64, right]",
+    )
+    assert infer_vegalite_type_for_pandas(intervals) == (
+        "ordinal",
+        ["(2.0, 3.0]", "(10.0, 20.0]"],
+    )
+
+
 def test_sanitize_dataframe_colnames():
     df = pd.DataFrame(np.arange(12).reshape(4, 3))
 
