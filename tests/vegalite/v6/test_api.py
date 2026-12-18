@@ -1029,6 +1029,50 @@ def test_facet_mapping_non_existent_column_name(tp: Any, channel: str) -> None:
     }
 
 
+@pytest.mark.parametrize("tp", [pd.DataFrame, pl.DataFrame])
+@pytest.mark.parametrize("channel", ["row", "column"])
+def test_facet_mapping_field_from_transform(tp: Any, channel: str) -> None:
+    df = tp({"a": [1, 2], "b": [3, 4]})
+    chart = alt.Chart(df).mark_point().encode(x="a:Q")
+    folded = chart.transform_fold(["a", "b"])
+    lookup = alt.LookupData(alt.UrlData("lookup.csv"), key="a", fields=["d"])
+
+    # A field made by a transform isn't a column, so it stays untyped as on main
+    cases = {
+        "key": folded.facet(**{channel: "key"}),
+        "c": chart.transform_calculate(c="datum.a * 2").facet(**{channel: "c"}),
+        "total": chart.transform_aggregate(total="sum(a)", groupby=["b"]).facet(
+            **{channel: "total"}
+        ),
+        "d": chart.transform_lookup(lookup="a", from_=lookup).facet(**{channel: "d"}),
+    }
+    for field, faceted in cases.items():
+        assert faceted.to_dict()["facet"] == {channel: {"field": field}}
+
+    # Transform added after facet
+    after = chart.facet(**{channel: "key"}).transform_fold(["a", "b"])
+    assert after.to_dict()["facet"] == {channel: {"field": "key"}}
+
+    # Transform on a layer of the faceted chart
+    kwargs: dict[str, Any] = {channel: "key"}
+    layered = alt.LayerChart(layer=[folded, chart]).facet(**kwargs)
+    assert layered.to_dict()["facet"] == {channel: {"field": "key"}}
+
+    # Facet chart inside a concat
+    concat = alt.vconcat(folded.facet(**{channel: "key"})).to_dict()
+    assert concat["vconcat"][0]["facet"] == {channel: {"field": "key"}}
+
+    # A real column is still typed
+    real = folded.facet(**{channel: "b"})
+    assert real.to_dict()["facet"] == {channel: {"field": "b", "type": "quantitative"}}
+
+    # No transform anywhere still raises
+    with pytest.raises(
+        ValueError, match=r'Unable to determine data type for the field "key"'
+    ):
+        alt.LayerChart(layer=[chart, chart]).facet(**kwargs).to_dict()
+
+
 def test_selection():
     # test instantiation of selections
     interval = alt.selection_interval(name="selec_1")
