@@ -11,6 +11,7 @@ import pytest
 
 import altair.vegalite.v6 as alt
 from altair.utils.deprecation import AltairDeprecationWarning
+from altair.utils.schemapi import SchemaValidationError
 
 
 def test_variable_param():
@@ -73,6 +74,37 @@ def test_param_expr():
     assert "height" in expr_set
     assert "(height / 2)" in expr_set
     assert "((3 * height) / 4)" in expr_set
+
+
+def test_param_expr_in_transform_calculate():
+    scale = alt.param(name="scale", value=2)
+    data = pd.DataFrame({"a": [1, 2, 3]})
+    base = alt.Chart(data).mark_point().encode(x="a:Q")
+
+    expected = [
+        {"calculate": "(scale * 2)", "as": "double"},
+        {"calculate": "((scale * 2) + datum.a)", "as": "shifted"},
+        {"calculate": "scale", "as": "plain"},
+    ]
+    chart = base.transform_calculate(
+        double=scale * 2, shifted=scale * 2 + alt.datum.a, plain=scale
+    )
+    assert chart.add_params(scale).to_dict()["transform"] == expected
+
+    positional = base.transform_calculate("double", scale * 2)
+    assert positional.to_dict()["transform"] == [expected[0]]
+
+
+def test_selection_param_in_transform_calculate():
+    sel = alt.selection_point(name="sel", fields=["a"], value=[{"a": 2}])
+    data = pd.DataFrame({"a": [1, 2, 3]})
+    base = alt.Chart(data).mark_point().encode(x="a:Q").add_params(sel)
+
+    chart = base.transform_calculate(field_value=sel.a)
+    assert chart.to_dict()["transform"] == [{"calculate": "sel.a", "as": "field_value"}]
+
+    with pytest.raises(SchemaValidationError):
+        base.transform_calculate(whole_selection=sel).to_dict()
 
 
 def test_selection_deprecation():
