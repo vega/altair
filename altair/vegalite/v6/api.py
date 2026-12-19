@@ -570,8 +570,8 @@ class SelectionExpression(_expr_core.OperatorMixin):
 
 def _parameter_to_expr_str(obj: Any) -> Any:
     """Convert a parameter-based expression into a Vega expression string."""
-    if isinstance(obj, _expr_core.OperatorMixin) and not isinstance(
-        obj, _expr_core.Expression
+    if isinstance(obj, (ParameterExpression, SelectionExpression)) or (
+        isinstance(obj, Parameter) and obj.param_type == "variable"
     ):
         return obj._to_expr()
     return obj

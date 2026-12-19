@@ -11,6 +11,7 @@ import pytest
 
 import altair.vegalite.v6 as alt
 from altair.utils.deprecation import AltairDeprecationWarning
+from altair.utils.schemapi import SchemaValidationError
 
 
 def test_variable_param():
@@ -92,6 +93,18 @@ def test_param_expr_in_transform_calculate():
 
     positional = base.transform_calculate("double", scale * 2)
     assert positional.to_dict()["transform"] == [expected[0]]
+
+
+def test_selection_param_in_transform_calculate():
+    sel = alt.selection_point(name="sel", fields=["a"], value=[{"a": 2}])
+    data = pd.DataFrame({"a": [1, 2, 3]})
+    base = alt.Chart(data).mark_point().encode(x="a:Q").add_params(sel)
+
+    chart = base.transform_calculate(field_value=sel.a)
+    assert chart.to_dict()["transform"] == [{"calculate": "sel.a", "as": "field_value"}]
+
+    with pytest.raises(SchemaValidationError):
+        base.transform_calculate(whole_selection=sel).to_dict()
 
 
 def test_selection_deprecation():
