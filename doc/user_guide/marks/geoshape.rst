@@ -237,6 +237,51 @@ An alternative to showing the population sizes as bubbles, is to create a "Choro
 
 When we create choropleth maps, we need to be careful, because although the color changes according to the value of the column we are interested in, the size is tied to the area of each country and we might miss interesting values in small countries just because we can't easily see them on the map (e.g. if we were to visualize population density).
 
+Aggregating by region
+"""""""""""""""""""""
+
+When each region has the same geometry across its rows, an aggregate encoding
+such as ``color="sum(count):Q"`` can produce a legend but no shapes: the
+aggregation drops the GeoJSON ``type`` and ``geometry`` fields. Use
+:meth:`~Chart.transform_aggregate` to group by a region identifier and keep
+``type`` and ``geometry`` so the aggregated rows still draw as GeoJSON features.
+
+The example below sums two observations per region into one colored shape.
+
+.. altair-plot::
+
+    import altair as alt
+
+    def observation(region, west, count):
+        east = west + 3
+        ring = [[west, -1], [west, 1], [east, 1], [east, -1], [west, -1]]
+        return {
+            "type": "Feature",
+            "geometry": {"type": "Polygon", "coordinates": [ring]},
+            "region": region,
+            "count": count,
+        }
+
+    observations = alt.Data(values=[
+        observation("West", -7, 2),
+        observation("West", -7, 5),
+        observation("East", 4, 3),
+        observation("East", 4, 9),
+    ])
+
+    (
+        alt.Chart(observations)
+        .mark_geoshape(stroke="white")
+        .transform_aggregate(
+            total="sum(count)", groupby=["region", "type", "geometry"]
+        )
+        .encode(
+            color=alt.Color("total:Q", title="Total count"),
+            tooltip=["region:N", "total:Q"],
+        )
+        .properties(width=240, height=120)
+    )
+
 Lookup datasets
 ^^^^^^^^^^^^^^^
 Sometimes your data is separated in two datasets. One ``DataFrame`` with the data and one ``GeoDataFrame`` with the geometries.
