@@ -30,7 +30,7 @@ unicode_arrow_with_text = alt.layer(
     alt.Chart().mark_text(size=60, align="left", baseline="bottom", fontWeight=100, angle=340).encode(
         x=alt.datum(2.8),
         y=alt.datum(-0.3),
-        text=alt.datum("🠃")  # Any unicode symbol could be used instead
+        text=alt.datum("↓")  # Use a symbol supported by the rendering font
     ),
     # Text
     alt.Chart().mark_text(size=14, align="center", baseline="bottom").encode(
