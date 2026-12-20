@@ -87,6 +87,30 @@ def test_sanitize_dataframe():
     assert df.equals(df2)
 
 
+@pytest.mark.parametrize("tz", [None, "UTC", "Europe/Berlin"])
+@pytest.mark.parametrize("ordered", [False, True])
+def test_sanitize_dataframe_categorical_datetimes(tz, ordered):
+    dates = pd.Series(
+        [pd.Timestamp("2020-01-01"), pd.NaT, pd.Timestamp("2020-01-03 04:05:06")]
+    )
+    if tz:
+        dates = dates.dt.tz_localize(tz)
+    df = pd.DataFrame({"c": pd.Categorical(dates, ordered=ordered)})
+    records = sanitize_pandas_dataframe(df).to_dict(orient="records")
+    json.dumps(records)
+    expected = sanitize_pandas_dataframe(pd.DataFrame({"c": dates})).to_dict(
+        orient="records"
+    )
+    assert records == expected
+
+
+def test_sanitize_dataframe_categorical_timedeltas():
+    deltas = pd.to_timedelta([1, 2], unit="D")
+    df = pd.DataFrame({"c": pd.Series(deltas).astype("category")})
+    records = sanitize_pandas_dataframe(df).to_dict(orient="records")
+    assert records == [{"c": d} for d in deltas]
+
+
 @pytest.mark.filterwarnings("ignore:'H' is deprecated.*:FutureWarning")
 @skip_requires_pyarrow
 def test_sanitize_dataframe_arrow_columns():

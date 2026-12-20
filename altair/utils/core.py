@@ -416,6 +416,13 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
         # let us assign it to the col_name variable which is already of type str.
         col_name = cast("str", dtype_item[0])
         dtype = dtype_item[1]
+        if (
+            isinstance(dtype, pd.CategoricalDtype)
+            and dtype.categories.dtype.kind == "M"
+        ):
+            # Sanitize categoricals of datetimes like a plain datetime column.
+            dtype = dtype.categories.dtype
+            df[col_name] = df[col_name].astype(dtype)
         dtype_name = str(dtype)
         if dtype_name == "category":
             # Work around bug in to_json for categorical types in older versions
