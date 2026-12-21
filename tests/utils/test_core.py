@@ -378,3 +378,16 @@ def test_invalid_data_type():
         ValueError, match=r'"\(fd " is not one of the valid encoding data types'
     ):
         parse_shorthand(r"blah:(fd ")
+
+
+def test_parse_shorthand_with_interval_categories() -> None:
+    # https://github.com/vega/altair/issues/4297
+    df = pd.DataFrame({"v": [1, 5]})
+    df["bin"] = pd.cut(df["v"], [0, 2, 10])
+    assert parse_shorthand("bin", df) == {
+        "field": "bin",
+        "type": "ordinal",
+        "sort": ["(0, 2]", "(2, 10]"],
+    }
+    chart = alt.Chart(df).mark_bar().encode(x="bin", y="v")
+    assert chart.to_dict()["encoding"]["x"]["sort"] == ["(0, 2]", "(2, 10]"]

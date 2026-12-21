@@ -265,6 +265,7 @@ def infer_vegalite_type_for_pandas(
     data: Any
     """
     # This is safe to import here, as this function is only called on pandas input.
+    import pandas as pd
     from pandas.api.types import infer_dtype
 
     typ = infer_dtype(data, skipna=False)
@@ -278,7 +279,17 @@ def infer_vegalite_type_for_pandas(
     }:
         return "quantitative"
     elif typ == "categorical" and hasattr(data, "cat") and data.cat.ordered:
-        return ("ordinal", data.cat.categories.tolist())
+        categories = data.cat.categories
+        if isinstance(categories.dtype, pd.IntervalDtype):
+            # Intervals are written as their string labels, see sanitize.
+            return ("ordinal", categories.astype(str).tolist())
+        return ("ordinal", categories.tolist())
+    elif typ == "interval":
+        # Intervals are ordered, keep that order for their string labels.
+        return (
+            "ordinal",
+            [str(interval) for interval in sorted(set(pd.Series(data).dropna()))],
+        )
     elif typ in {"string", "bytes", "categorical", "boolean", "mixed", "unicode"}:
         return "nominal"
     elif typ in {
@@ -370,6 +381,7 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
     * Raise ValueError if column names are not strings
     * Raise ValueError if it has a hierarchical index.
     * Convert categoricals to strings.
+    * Convert Interval values (e.g. from ``pd.cut``) to their string labels.
     * Convert np.bool_ dtypes to Python bool objects
     * Convert np.int dtypes to Python int objects
     * Convert floats to objects and replace NaNs/infs with None.
@@ -407,6 +419,8 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
     def to_list_if_array(val):
         if isinstance(val, np.ndarray):
             return val.tolist()
+        elif isinstance(val, pd.Interval):
+            return str(val)
         else:
             return val
 
@@ -422,6 +436,15 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             # of pandas as they do not properly convert NaN values to null in to_json.
             # We can probably remove this part once we require pandas >= 1.0
             col = df[col_name].astype(object)
+            if isinstance(dtype.categories.dtype, pd.IntervalDtype):
+                # Interval categories (e.g. from ``pd.cut``) are not JSON
+                # serializable: use their string labels.
+                col = col.where(col.isnull(), col.astype(str))
+            df[col_name] = col.where(col.notnull(), None)
+        elif isinstance(dtype, pd.IntervalDtype):
+            # Interval objects are not JSON serializable: use their string labels.
+            col = df[col_name].astype(object)
+            col = col.where(col.isnull(), col.astype(str))
             df[col_name] = col.where(col.notnull(), None)
         elif dtype_name in ("string", "str"):
             # dedicated string datatype (since 1.0)
@@ -492,8 +515,8 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             bad_values = col.isnull() | np.isinf(col)
             df[col_name] = col.astype(object).where(~bad_values, None)
         elif dtype == object:  # noqa: E721
-            # Convert numpy arrays saved as objects to lists
-            # Arrays are not JSON serializable
+            # Convert numpy arrays saved as objects to lists and Interval objects
+            # to their string labels, neither is JSON serializable
             col = df[col_name].astype(object).apply(to_list_if_array)
             df[col_name] = col.where(col.notnull(), None)
     return df
@@ -717,10 +740,10 @@ def parse_shorthand(  # noqa: C901
         schema = data_nw.schema
         if unescaped_field in schema:
             column = data_nw[unescaped_field]
-            if schema[unescaped_field] in {
-                nw.Object,
-                nw.Unknown,
-            } and is_pandas_dataframe(data_nw.to_native()):
+            if is_pandas_dataframe(data_nw.to_native()) and (
+                schema[unescaped_field] in {nw.Object, nw.Unknown}
+                or _has_interval_categories(column.to_native())
+            ):
                 attrs["type"] = infer_vegalite_type_for_pandas(column.to_native())
             else:
                 attrs["type"] = infer_vegalite_type_for_narwhals(column)
@@ -745,6 +768,15 @@ def parse_shorthand(  # noqa: C901
             + 'prefix it with a backslash; for example "column\\:name" instead of "column:name".'
         )
     return attrs
+
+
+def _has_interval_categories(column: Any) -> bool:
+    """Whether a pandas column is categorical with Interval categories (``pd.cut``)."""
+    import pandas as pd
+
+    return isinstance(column.dtype, pd.CategoricalDtype) and isinstance(
+        column.dtype.categories.dtype, pd.IntervalDtype
+    )
 
 
 def infer_vegalite_type_for_narwhals(
