@@ -327,6 +327,25 @@ TEMPLATES: dict[TemplateName, jinja2.Template] = {
 }
 
 
+def _json_for_script(value: Any, **json_kwds: Any) -> str:
+    # The templates place this JSON inside a <script> element, where the HTML
+    # parser ends the element at a literal "</script" even inside a JSON
+    # string. Chart data and titles are often not written by the person
+    # exporting the chart, so escape the characters that can break out of
+    # the element (or start a comment) as JSON unicode escapes. They only
+    # occur inside JSON strings, so the parsed value is unchanged.
+    # U+2028/U+2029 are included for ensure_ascii=False: they are line
+    # terminators in JavaScript source.
+    return (
+        json.dumps(value, **json_kwds)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 def spec_to_html(
     spec: dict[str, Any],
     mode: RenderMode,
@@ -420,8 +439,8 @@ def spec_to_html(
         raise ValueError(msg)
 
     return jinja_template.render(
-        spec=json.dumps(spec, **json_kwds),
-        embed_options=json.dumps(embed_options),
+        spec=_json_for_script(spec, **json_kwds),
+        embed_options=_json_for_script(embed_options),
         mode=mode,
         vega_version=vega_version,
         vegalite_version=vegalite_version,
