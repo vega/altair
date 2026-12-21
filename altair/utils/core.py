@@ -419,6 +419,8 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
     def to_list_if_array(val):
         if isinstance(val, np.ndarray):
             return val.tolist()
+        elif isinstance(val, pd.Interval):
+            return str(val)
         else:
             return val
 
@@ -513,8 +515,8 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             bad_values = col.isnull() | np.isinf(col)
             df[col_name] = col.astype(object).where(~bad_values, None)
         elif dtype == object:  # noqa: E721
-            # Convert numpy arrays saved as objects to lists
-            # Arrays are not JSON serializable
+            # Convert numpy arrays saved as objects to lists and Interval objects
+            # to their string labels, neither is JSON serializable
             col = df[col_name].astype(object).apply(to_list_if_array)
             df[col_name] = col.where(col.notnull(), None)
     return df

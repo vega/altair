@@ -213,6 +213,22 @@ def test_sanitize_dataframe_intervals() -> None:
     json.dumps(sanitized.to_dict("records"))
 
 
+def test_sanitize_dataframe_object_intervals() -> None:
+    # Interval objects in an object column, see the review of #4298
+    df = pd.DataFrame(
+        {"iv": pd.Series([pd.Interval(1, 2), pd.Interval(0, 1)], dtype=object)}
+    )
+
+    sanitized = sanitize_pandas_dataframe(df)
+
+    assert sanitized["iv"].tolist() == ["(1, 2]", "(0, 1]"]
+    json.dumps(sanitized.to_dict("records"))
+    assert infer_vegalite_type_for_pandas(df["iv"]) == (
+        "ordinal",
+        ["(0, 1]", "(1, 2]"],
+    )
+
+
 def test_infer_vegalite_type_intervals() -> None:
     # https://github.com/vega/altair/issues/4297
     cut = pd.cut(pd.Series([12, 1, 5]), [0, 2, 10, 20])
