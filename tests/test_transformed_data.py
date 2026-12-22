@@ -191,3 +191,57 @@ def test_transformed_data_exclude(to_reconstruct):
     assert "wheat_start" in _datasets[0]
     assert len(_datasets[1]) == 1
     assert "mean_wheat" in _datasets[1]
+
+
+@skip_requires_vegafusion
+@pytest.mark.parametrize("combine", [alt.layer, alt.hconcat])
+@pytest.mark.parametrize("names", [("a", "a_b"), ("a_b", "a"), ("a_1", "a_10")])
+def test_transformed_data_view_name_is_prefix_of_another(combine, names):
+    rows = dict(zip(names, (2, 5), strict=True))
+    charts = [
+        alt.Chart(alt.sequence(n, as_="x"), name=name).mark_point().encode(x="x:Q")
+        for name, n in rows.items()
+    ]
+    chart = combine(*charts)
+
+    def lengths(datasets) -> list[int]:
+        return [len(nw.from_native(d, eager_only=True)) for d in datasets]
+
+    assert lengths(chart.transformed_data()) == [2, 5]
+    for excluded in names:
+        expected = [n for name, n in rows.items() if name != excluded]
+        assert lengths(chart.transformed_data(exclude=[excluded])) == expected
+
+
+@skip_requires_vegafusion
+def test_transformed_data_reused_chart():
+    small, large = alt.sequence(2, as_="x"), alt.sequence(5, as_="x")
+    named = alt.Chart(large, name="a").mark_point().encode(x="x:Q")
+    line = alt.Chart(small).mark_line(point=True).encode(x="x:Q")
+
+    def lengths(chart) -> list[int]:
+        return [
+            len(nw.from_native(d, eager_only=True)) for d in chart.transformed_data()
+        ]
+
+    assert lengths(line | line) == [2, 2]
+    assert lengths(line + line) == [2, 2]
+    assert lengths((named | (named.properties(name="b") + line)) & line) == [5, 5, 2, 2]
+
+    # The same chart can also show different data, depending on where it is used.
+    # With a selection, it already gets a name when the charts are combined.
+    no_data = alt.Chart().mark_point().encode(x="x:Q")
+    for other in (no_data, no_data.add_params(alt.selection_interval())):
+        chart = alt.hconcat(no_data, data=small) & alt.hconcat(other, data=large)
+        assert lengths(chart) == [2, 5]
+
+
+@skip_requires_vegafusion
+@pytest.mark.parametrize("row", [alt.Undefined, "b:N"])
+def test_transformed_data_named_composite_mark(row):
+    # The Vega marks are named e.g. "view_child_layer_0_layer_1_marks"
+    source = alt.Data(values=[{"a": i, "b": "xy"[i % 2]} for i in range(8)])
+    chart = (
+        alt.Chart(source, name="view").mark_boxplot().encode(x="b:N", y="a:Q", row=row)
+    )
+    assert chart.transformed_data() is not None
