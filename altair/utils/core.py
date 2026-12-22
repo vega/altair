@@ -765,6 +765,10 @@ def infer_vegalite_type_for_narwhals(
         # unit and time zone. Prefer this over `dtype in {nw.Datetime, nw.Date}`,
         # see https://narwhals-dev.github.io/narwhals/backcompat.
         return "temporal"
+    elif dtype == nw.Unknown and column.is_null().all():
+        # Narwhals reports the all-null type of Polars and PyArrow as Unknown;
+        # pandas all-null columns are inferred as nominal too.
+        return "nominal"
     else:
         msg = f"Unexpected DtypeKind: {dtype}"
         raise ValueError(msg)

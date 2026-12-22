@@ -201,6 +201,14 @@ def test_parse_shorthand_for_arrow_timestamp():
     assert parse_shorthand("z", data) == {"field": "z", "type": "temporal"}
 
 
+@pytest.mark.parametrize("backend", ["polars", "pyarrow"])
+def test_parse_shorthand_all_null_column(backend: str):
+    mod = pytest.importorskip(backend)
+    make = mod.DataFrame if backend == "polars" else mod.table
+    data = make({"x": [None, None]})
+    assert parse_shorthand("x", data) == {"field": "x", "type": "nominal"}
+
+
 def test_parse_shorthand_all_aggregates():
     aggregates = alt.Root._schema["definitions"]["AggregateOp"]["enum"]
     for aggregate in aggregates:
