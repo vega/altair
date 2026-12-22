@@ -378,3 +378,13 @@ def test_invalid_data_type():
         ValueError, match=r'"\(fd " is not one of the valid encoding data types'
     ):
         parse_shorthand(r"blah:(fd ")
+
+
+def test_encode_invalid_positional_error_names_type():
+    import altair as alt
+
+    with pytest.raises(NotImplementedError, match="positional of type 'int'"):
+        alt.Chart().mark_point().encode(123)
+
+    with pytest.raises(NotImplementedError, match="positional of type 'TitleParams'"):
+        alt.Chart().mark_point().encode(alt.Title("hello"))

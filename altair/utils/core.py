@@ -929,7 +929,7 @@ class _ChannelCache:
     def get_encoding(self, tp: type[Any], /) -> str:
         if encoding := self.channel_to_name.get(tp):
             return encoding
-        msg = f"positional of type {type(tp).__name__!r}"
+        msg = f"positional of type {tp.__name__!r}"
         raise NotImplementedError(msg)
 
     def _wrap_in_channel(self, obj: Any, encoding: str, /):
