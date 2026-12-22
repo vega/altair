@@ -75,7 +75,7 @@ def test_spec_to_html_olli(spec):
     assert "olli-adapters@" not in html
 
 
-@pytest.mark.parametrize("template", ["standard", "universal", "olli"])
+@pytest.mark.parametrize("template", ["standard", "universal", "olli", "inline"])
 def test_spec_to_html_escapes_script_breakout(template):
     # Data values and titles may come from a dataset the person exporting
     # the chart did not write. A literal "</script>" in one must not end
