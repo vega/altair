@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
-from altair.utils.mimebundle import spec_to_mimebundle
+from altair.utils.mimebundle import preprocess_embed_options, spec_to_mimebundle
 from altair.vegalite.display import (
     Displayable,
     HTMLRenderer,
@@ -54,6 +54,8 @@ here = str(Path(__file__).parent)
 
 
 def mimetype_renderer(spec: dict, **metadata) -> DefaultRendererReturnType:
+    if embed_options := metadata.get("embed_options"):
+        metadata["embed_options"] = preprocess_embed_options(embed_options)
     return default_renderer_base(spec, VEGALITE_MIME_TYPE, DEFAULT_DISPLAY, **metadata)
 
 
@@ -100,6 +102,8 @@ def jupyter_renderer(spec: dict, **metadata):
 
     # propagate embed options
     embed_options = metadata.get("embed_options")
+    if embed_options:
+        embed_options = preprocess_embed_options(embed_options)
 
     return JupyterChart(
         chart=Chart.from_dict(spec), embed_options=embed_options
