@@ -305,6 +305,8 @@ you will need to escape the special characters using a raw string with a backsla
 As can be seen above,
 indicating the data type is optional
 just as for columns without escaped characters.
+For a literal backslash in a column name, use two backslashes in a raw
+string such as ``r'price\\usd'``.
 Note that the axes titles include the backslashes by default
 and you will need to manually set the title strings to remove them.
 If you are using the long form syntax for encodings,
