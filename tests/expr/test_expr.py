@@ -190,6 +190,37 @@ def test_json_reprs_numpy_array(value: Any, expected: str) -> None:
     assert repr(expr.inrange(datum.xxx, value)) == f"inrange(datum.xxx,{expected})"
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (
+            list(np.array(["2020-01-01", "2020-01-03"], dtype="datetime64[ns]")),
+            "[datetime(2020,0,1,0,0,0,0), datetime(2020,0,3,0,0,0,0)]",
+        ),
+        (
+            [np.datetime64("2020-01-02T03:04:05.006007008", "ns")],
+            "[datetime(2020,0,2,3,4,5,6)]",
+        ),
+        ([np.datetime64("2020-01-01", "D")], "[datetime(2020,0,1)]"),
+    ],
+)
+def test_json_reprs_numpy_datetime64(value: Any, expected: str) -> None:
+    assert repr(expr.inrange(datum.xxx, value)) == f"inrange(datum.xxx,{expected})"
+
+
+@pytest.mark.parametrize("value", [np.timedelta64(1, "ns"), np.timedelta64(1, "D")])
+def test_json_reprs_numpy_timedelta64_raises(value: Any) -> None:
+    with pytest.raises(TypeError, match="duration"):
+        repr(expr.inrange(datum.xxx, [value]))
+
+
+def test_inrange_accepts_sequences_and_arrays() -> None:
+    expected = "inrange(datum.xxx,[0, 1])"
+    assert repr(expr.inrange(datum.xxx, [0, 1])) == expected
+    assert repr(expr.inrange(datum.xxx, (0, 1))) == expected
+    assert repr(expr.inrange(datum.xxx, np.array([0, 1]))) == expected
+
+
 def test_to_dict():
     ex = datum.xxx * 2 > datum.yyy
     assert ex.to_dict() == repr(ex)

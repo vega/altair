@@ -8,7 +8,10 @@ from typing import TYPE_CHECKING, Any, Literal, Union
 from altair.utils import SchemaBase
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
     from typing import TypeAlias
+
+    import numpy as np
 
     from altair.vegalite.v6.schema._typing import Map, PrimitiveValue_T
 
@@ -64,7 +67,17 @@ def _js_repr(val) -> str:  # noqa: C901
 
 
 def _js_repr_numpy(val) -> str:
+    if val.dtype.kind == "m":
+        msg = (
+            f"Unsupported value {val!r}.\n"
+            "Vega expressions have no duration type; "
+            "convert timedelta64 values to a number (e.g. milliseconds) first."
+        )
+        raise TypeError(msg)
     unwrapped = val.item()
+    if val.dtype.kind == "M" and isinstance(unwrapped, int):
+        # datetime64 units finer than microseconds give an int, not a datetime
+        unwrapped = val.astype("datetime64[us]").item()
     if _is_numpy_generic(unwrapped):
         # Extended-precision floats have no equivalent Python scalar.
         if unwrapped.dtype.kind == "f":
@@ -315,5 +328,11 @@ class GetItemExpression(Expression):
 
 
 IntoExpression: TypeAlias = Union[
-    "PrimitiveValue_T", dt.date, dt.datetime, OperatorMixin, "Map"
+    "PrimitiveValue_T",
+    dt.date,
+    dt.datetime,
+    OperatorMixin,
+    "Map",
+    "Sequence[IntoExpression]",
+    "np.ndarray",
 ]
