@@ -660,7 +660,8 @@ But since ``mark_bar(size=10)`` only controls the width of the bars, it might be
       y='value:Q'
   )
 
-Therefore, it is often preferred to set the width of the entire chart relative to the number of distinct categories using :class:`Step`, which you can can see an example of a few charts down.
+To let the chart width grow with the number of distinct categories, use :class:`Step`.
+See :ref:`customization-chart-size` for an example using ``width=alt.Step(35)``.
 
 .. _customization-chart-size:
 

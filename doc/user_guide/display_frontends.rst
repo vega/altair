@@ -695,7 +695,7 @@ Notebook: VegaLite 3 object
 *If you are using JupyterLab rather than the Jupyter notebook, then refer to*
 :ref:`jupyterlab-vega-lite-3-object`
 
-If you are using the notebook (not JupyterLab) and see the the following output::
+If you are using the notebook (not JupyterLab) and see the following output::
 
     <Vegalite 3 object>
 
