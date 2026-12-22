@@ -639,7 +639,8 @@ def test_interactive_name_respected():
     # This ensures the hash is deterministic across different runs/OS
     # Note: The hash includes the data URL, ensuring charts with different data sources
     # get different hashes (fix for issue #3981)
-    expected_base_name = "view_0b0ae4c8600ec959"
+    # The default tooltip changes the mark, which is also part of the hash.
+    expected_base_name = "view_fe935864f7e14a4f"
     assert base_name_0 == expected_base_name, (
         f"Expected base name {expected_base_name}, got {base_name_0}"
     )
