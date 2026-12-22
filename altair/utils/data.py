@@ -392,7 +392,7 @@ def _data_to_csv_string(data: DataType) -> str:
     if isinstance(data, SupportsGeoInterface):
         msg = (
             f"to_csv does not yet work with data that "
-            f"is of type {type(SupportsGeoInterface).__name__!r}.\n"
+            f"is of type {type(data).__name__!r}.\n"
             f"See https://github.com/vega/altair/issues/3441"
         )
         raise NotImplementedError(msg)
