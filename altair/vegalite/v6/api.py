@@ -2459,10 +2459,10 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def repeat(
         self,
-        repeat: Optional[list[str]] = Undefined,
-        row: Optional[list[str]] = Undefined,
-        column: Optional[list[str]] = Undefined,
-        layer: Optional[list[str]] = Undefined,
+        repeat: Optional[Sequence[str]] = Undefined,
+        row: Optional[Sequence[str]] = Undefined,
+        column: Optional[Sequence[str]] = Undefined,
+        layer: Optional[Sequence[str]] = Undefined,
         columns: Optional[int] = Undefined,
         **kwargs: Any,
     ) -> RepeatChart:
@@ -2506,9 +2506,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             msg = "repeat argument cannot be combined with layer argument."
             raise ValueError(msg)
 
-        repeat_arg: list[str] | LayerRepeatMapping | RepeatMapping
-        if repeat_specified:
-            assert isinstance(repeat, list)
+        repeat_arg: Sequence[str] | LayerRepeatMapping | RepeatMapping
+        if not utils.is_undefined(repeat):
             repeat_arg = repeat
         elif layer_specified:
             repeat_arg = core.LayerRepeatMapping(layer=layer, row=row, column=column)
@@ -2545,10 +2544,12 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         type: Optional[
             ProjectionType_T | ProjectionType | ExprRef | Parameter
         ] = Undefined,
-        center: Optional[list[float] | Vector2number | ExprRef | Parameter] = Undefined,
+        center: Optional[
+            Sequence[float] | Vector2number | ExprRef | Parameter
+        ] = Undefined,
         clipAngle: Optional[float | ExprRef | Parameter] = Undefined,
         clipExtent: Optional[
-            list[list[float]] | Vector2Vector2number | ExprRef | Parameter
+            Sequence[Sequence[float]] | Vector2Vector2number | ExprRef | Parameter
         ] = Undefined,
         coefficient: Optional[float | ExprRef | Parameter] = Undefined,
         distance: Optional[float | ExprRef | Parameter] = Undefined,
@@ -2561,13 +2562,13 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         reflectX: Optional[bool | ExprRef | Parameter] = Undefined,
         reflectY: Optional[bool | ExprRef | Parameter] = Undefined,
         rotate: Optional[
-            list[float] | Vector2number | Vector3number | ExprRef | Parameter
+            Sequence[float] | Vector2number | Vector3number | ExprRef | Parameter
         ] = Undefined,
         scale: Optional[float | ExprRef | Parameter] = Undefined,
         spacing: Optional[float | Vector2number | ExprRef | Parameter] = Undefined,
         tilt: Optional[float | ExprRef | Parameter] = Undefined,
         translate: Optional[
-            list[float] | Vector2number | ExprRef | Parameter
+            Sequence[float] | Vector2number | ExprRef | Parameter
         ] = Undefined,
         **kwds: Any,
     ) -> Self:
@@ -2703,8 +2704,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def transform_aggregate(
         self,
-        aggregate: Optional[list[AggregatedFieldDef]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
+        aggregate: Optional[Sequence[AggregatedFieldDef]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
         **kwds: dict[str, Any] | str,
     ) -> Self:
         """
@@ -2764,8 +2765,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         alt.AggregateTransform : underlying transform object
 
         """
-        if aggregate is Undefined:
-            aggregate = []
+        aggregate_list: list[AggregatedFieldDef] = (
+            [] if utils.is_undefined(aggregate) else list(aggregate)
+        )
         for key, val in kwds.items():
             parsed = utils.parse_shorthand(val)
             dct = {
@@ -2773,15 +2775,14 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
                 "field": parsed.get("field", Undefined),
                 "op": parsed.get("aggregate", Undefined),
             }
-            assert isinstance(aggregate, list)
-            aggregate.append(core.AggregatedFieldDef(**dct))
+            aggregate_list.append(core.AggregatedFieldDef(**dct))
         return self._add_transform(
-            core.AggregateTransform(aggregate=aggregate, groupby=groupby)
+            core.AggregateTransform(aggregate=aggregate_list, groupby=groupby)
         )
 
     def transform_bin(
         self,
-        as_: Optional[str | FieldName | list[str | FieldName]] = Undefined,
+        as_: Optional[str | FieldName | Sequence[str | FieldName]] = Undefined,
         field: Optional[str | FieldName] = Undefined,
         bin: Literal[True] | BinParams = True,
         **kwargs: Any,
@@ -2911,12 +2912,12 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
     def transform_density(
         self,
         density: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
+        as_: Optional[Sequence[str | FieldName]] = Undefined,
         bandwidth: Optional[float] = Undefined,
         counts: Optional[bool] = Undefined,
         cumulative: Optional[bool] = Undefined,
-        extent: Optional[list[float]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
+        extent: Optional[Sequence[float]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
         maxsteps: Optional[int] = Undefined,
         minsteps: Optional[int] = Undefined,
         steps: Optional[int] = Undefined,
@@ -2990,9 +2991,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         self,
         impute: str | FieldName,
         key: str | FieldName,
-        frame: Optional[list[int | None]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        keyvals: Optional[list[Any] | ImputeSequence] = Undefined,
+        frame: Optional[Sequence[int | None]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
+        keyvals: Optional[Sequence[Any] | ImputeSequence] = Undefined,
         method: Optional[ImputeMethod_T | ImputeMethod] = Undefined,
         value: Optional[Any] = Undefined,
     ) -> Self:
@@ -3058,8 +3059,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def transform_joinaggregate(
         self,
-        joinaggregate: Optional[list[JoinAggregateFieldDef]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
+        joinaggregate: Optional[Sequence[JoinAggregateFieldDef]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
         **kwargs: str,
     ) -> Self:
         """
@@ -3097,8 +3098,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         --------
         alt.JoinAggregateTransform : underlying transform object
         """
-        if joinaggregate is Undefined:
-            joinaggregate = []
+        joinaggregate_list: list[JoinAggregateFieldDef] = (
+            [] if utils.is_undefined(joinaggregate) else list(joinaggregate)
+        )
         for key, val in kwargs.items():
             parsed = utils.parse_shorthand(val)
             dct = {
@@ -3106,10 +3108,11 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
                 "field": parsed.get("field", Undefined),
                 "op": parsed.get("aggregate", Undefined),
             }
-            assert isinstance(joinaggregate, list)
-            joinaggregate.append(core.JoinAggregateFieldDef(**dct))
+            joinaggregate_list.append(core.JoinAggregateFieldDef(**dct))
         return self._add_transform(
-            core.JoinAggregateTransform(joinaggregate=joinaggregate, groupby=groupby)
+            core.JoinAggregateTransform(
+                joinaggregate=joinaggregate_list, groupby=groupby
+            )
         )
 
     def transform_extent(
@@ -3243,8 +3246,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def transform_flatten(
         self,
-        flatten: list[str | FieldName],
-        as_: Optional[list[str | FieldName]] = Undefined,
+        flatten: Sequence[str | FieldName],
+        as_: Optional[Sequence[str | FieldName]] = Undefined,
     ) -> Self:
         """
         Add a :class:`FlattenTransform` to the schema.
@@ -3276,8 +3279,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def transform_fold(
         self,
-        fold: list[str | FieldName],
-        as_: Optional[list[str | FieldName]] = Undefined,
+        fold: Sequence[str | FieldName],
+        as_: Optional[Sequence[str | FieldName]] = Undefined,
     ) -> Self:
         """
         Add a :class:`FoldTransform` to the spec.
@@ -3306,9 +3309,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         self,
         on: str | FieldName,
         loess: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
+        as_: Optional[Sequence[str | FieldName]] = Undefined,
         bandwidth: Optional[float] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
     ) -> Self:
         """
         Add a :class:`LoessTransform` to the spec.
@@ -3349,7 +3352,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         self,
         lookup: Optional[str] = Undefined,
         from_: Optional[LookupData | LookupSelection] = Undefined,
-        as_: Optional[str | FieldName | list[str | FieldName]] = Undefined,
+        as_: Optional[str | FieldName | Sequence[str | FieldName]] = Undefined,
         default: Optional[str] = Undefined,
         **kwargs: Any,
     ) -> Self:
@@ -3403,7 +3406,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         self,
         pivot: str | FieldName,
         value: str | FieldName,
-        groupby: Optional[list[str | FieldName]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
         limit: Optional[int] = Undefined,
         op: Optional[AggregateOp_T | AggregateOp] = Undefined,
     ) -> Self:
@@ -3449,9 +3452,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
     def transform_quantile(
         self,
         quantile: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
-        probs: Optional[list[float]] = Undefined,
+        as_: Optional[Sequence[str | FieldName]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
+        probs: Optional[Sequence[float]] = Undefined,
         step: Optional[float] = Undefined,
     ) -> Self:
         """
@@ -3497,9 +3500,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         self,
         on: str | FieldName,
         regression: str | FieldName,
-        as_: Optional[list[str | FieldName]] = Undefined,
-        extent: Optional[list[float]] = Undefined,
-        groupby: Optional[list[str | FieldName]] = Undefined,
+        as_: Optional[Sequence[str | FieldName]] = Undefined,
+        extent: Optional[Sequence[float]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
         method: Optional[
             Literal["linear", "log", "exp", "pow", "quad", "poly"]
         ] = Undefined,
@@ -3583,11 +3586,11 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def transform_stack(
         self,
-        as_: str | FieldName | list[str],
+        as_: str | FieldName | Sequence[str | FieldName],
         stack: str | FieldName,
-        groupby: list[str | FieldName],
+        groupby: Sequence[str | FieldName],
         offset: Optional[StackOffset_T] = Undefined,
-        sort: Optional[list[SortField]] = Undefined,
+        sort: Optional[Sequence[SortField]] = Undefined,
     ) -> Self:
         """
         Add a :class:`StackTransform` to the schema.
@@ -3708,11 +3711,11 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
 
     def transform_window(
         self,
-        window: Optional[list[WindowFieldDef]] = Undefined,
-        frame: Optional[list[int | None]] = Undefined,
-        groupby: Optional[list[str]] = Undefined,
+        window: Optional[Sequence[WindowFieldDef]] = Undefined,
+        frame: Optional[Sequence[int | None]] = Undefined,
+        groupby: Optional[Sequence[str | FieldName]] = Undefined,
         ignorePeers: Optional[bool] = Undefined,
-        sort: Optional[list[SortField | dict[str, str]]] = Undefined,
+        sort: Optional[Sequence[SortField | Mapping[str, str]]] = Undefined,
         **kwargs: str,
     ) -> Self:
         """
@@ -3782,7 +3785,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         })
 
         """
-        w = window if isinstance(window, list) else []
+        w = list(window) if isinstance(window, Sequence) else []
         if kwargs:
             for as_, shorthand in kwargs.items():
                 kwds: dict[str, Any] = {"as": as_}
@@ -4383,7 +4386,9 @@ class RepeatChart(TopLevelMixin, core.TopLevelRepeatSpec):
 
     def __init__(
         self,
-        repeat: Optional[list[str] | LayerRepeatMapping | RepeatMapping] = Undefined,
+        repeat: Optional[
+            Sequence[str] | LayerRepeatMapping | RepeatMapping
+        ] = Undefined,
         spec: Optional[ChartType] = Undefined,
         align: Optional[dict[str, Any] | SchemaBase | LayoutAlign_T] = Undefined,
         autosize: Optional[dict[str, Any] | SchemaBase | AutosizeType_T] = Undefined,
@@ -5671,10 +5676,10 @@ def _combine_subchart_params(  # noqa: C901
 
 
 def _get_repeat_strings(
-    repeat: list[str] | LayerRepeatMapping | RepeatMapping,
-) -> list[str] | list:
-    if isinstance(repeat, list):
-        return repeat
+    repeat: Sequence[str] | LayerRepeatMapping | RepeatMapping,
+) -> list[str]:
+    if isinstance(repeat, Sequence):
+        return list(repeat)
 
     klist = ["row", "column"]  # RepeatMapping
     if isinstance(repeat, LayerRepeatMapping):
@@ -5704,7 +5709,7 @@ def _extend_view_name(v: str, r: str, spec: Chart | LayerChart) -> str:
 
 def _repeat_names(
     params: Optional[Sequence[_Parameter]],
-    repeat: list[str] | LayerRepeatMapping | RepeatMapping,
+    repeat: Sequence[str] | LayerRepeatMapping | RepeatMapping,
     spec: Chart | LayerChart,
 ) -> Optional[Sequence[_Parameter]]:
     if utils.is_undefined(params):

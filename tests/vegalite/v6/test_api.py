@@ -2350,3 +2350,84 @@ def test_concat_faceted_two_shared_params_both_views_issue_3954():
     view1 = _view_name_of_concat_cell(vconcat[1])
     for p in params:
         assert set(p["views"]) == {view0, view1}
+
+
+def test_toplevel_mixin_sequence_arguments() -> None:
+    """TopLevelMixin transform/repeat/project methods accept covariant Sequence inputs."""
+    cols: list[str] = ["g"]
+    cols_tuple: tuple[str, ...] = ("a", "b")
+    floats_tuple: tuple[float, ...] = (0.0, 1.0)
+    frame_tuple: tuple[int | None, ...] = (-1, 0)
+
+    agg_def = alt.AggregatedFieldDef(field="y", op="mean", **{"as": "mean_y"})
+    agg_list: list[alt.AggregatedFieldDef] = [agg_def]
+    join_def = alt.JoinAggregateFieldDef(field="y", op="sum", **{"as": "sum_y"})
+    join_list: list[alt.JoinAggregateFieldDef] = [join_def]
+    win_def = alt.WindowFieldDef.from_dict({"field": "y", "op": "sum", "as": "cum_y"})
+    win_list: list[alt.WindowFieldDef] = [win_def]
+    sort_tuple: tuple[alt.SortField, ...] = (alt.SortField("x"),)
+
+    base = alt.Chart("data.csv").mark_point()
+
+    # Non-list Sequence inputs and non-mutation of caller lists
+    agg_chart = base.transform_aggregate(
+        (agg_def,), groupby=cols, total="sum(z)"
+    ).to_dict()
+    assert len(agg_chart["transform"][0]["aggregate"]) == 2
+    base.transform_aggregate(agg_list, groupby=cols_tuple, total="sum(z)")
+    assert len(agg_list) == 1
+
+    join_chart = base.transform_joinaggregate(
+        (join_def,), groupby=cols, total="sum(z)"
+    ).to_dict()
+    assert len(join_chart["transform"][0]["joinaggregate"]) == 2
+    base.transform_joinaggregate(join_list, groupby=cols_tuple, total="sum(z)")
+    assert len(join_list) == 1
+
+    win_chart = base.transform_window(
+        window=(win_def,),
+        frame=frame_tuple,
+        groupby=cols,
+        sort=sort_tuple,
+        running="mean(z)",
+    ).to_dict()
+    assert len(win_chart["transform"][0]["window"]) == 2
+    base.transform_window(window=win_list, running="mean(z)")
+    assert len(win_list) == 1
+
+    # Remaining transforms accept covariant list[str] and tuple sequences
+    for chart in (
+        base.transform_bin(as_=cols_tuple, field="x"),
+        base.transform_density("x", as_=cols_tuple, extent=floats_tuple, groupby=cols),
+        base.transform_impute(
+            "y", "x", frame=frame_tuple, groupby=cols, keyvals=(1, 2, 3)
+        ),
+        base.transform_flatten(cols_tuple, as_=cols),
+        base.transform_fold(cols_tuple, as_=["key", "value"]),
+        base.transform_loess("x", "y", as_=cols_tuple, groupby=cols),
+        base.transform_lookup(
+            "k", from_=alt.LookupData("d2.csv", "k", ["v"]), as_=cols
+        ),
+        base.transform_pivot("p", "v", groupby=cols),
+        base.transform_quantile("x", as_=cols_tuple, groupby=cols, probs=(0.25, 0.75)),
+        base.transform_regression(
+            "x", "y", as_=cols_tuple, extent=floats_tuple, groupby=cols
+        ),
+        base.transform_stack(cols_tuple, "y", groupby=cols, sort=sort_tuple),
+        base.project(
+            type="mercator",
+            center=floats_tuple,
+            clipExtent=(floats_tuple, (10.0, 10.0)),
+            rotate=floats_tuple,
+            translate=floats_tuple,
+        ),
+    ):
+        assert isinstance(chart.to_dict(), dict)
+
+    # repeat() accepts Sequence[str] for repeat, row, column, and layer
+    repeated = base.add_params(alt.selection_point()).repeat(cols_tuple).to_dict()
+    assert repeated["repeat"] == ["a", "b"]
+    repeated_rc = base.repeat(row=cols_tuple, column=cols).to_dict()
+    assert repeated_rc["repeat"] == {"row": ["a", "b"], "column": ["g"]}
+    repeated_layer = base.repeat(layer=cols_tuple).to_dict()
+    assert repeated_layer["repeat"] == {"layer": ["a", "b"]}
