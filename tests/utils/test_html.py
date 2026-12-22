@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 
 import pytest
 
-from altair.utils.html import spec_to_html
+from altair.utils.html import _json_for_script, spec_to_html
 
 
 @pytest.fixture
@@ -76,6 +76,35 @@ def test_spec_to_html_olli(spec):
     assert "looksLikeFips" in html
     assert "enrichWithUSGeo" in html
     assert "olli-adapters@" not in html
+
+
+@pytest.mark.parametrize("template", ["standard", "universal", "olli", "inline"])
+def test_spec_to_html_escapes_script_breakout(template):
+    # Data values and titles may come from a dataset the person exporting
+    # the chart did not write. A literal "</script>" in one must not end
+    # the script element the spec is embedded in.
+    payload = "</script><script>alert(document.domain)</script>"
+    spec = {
+        "data": {"values": [{"x": 1, "label": payload}]},
+        "mark": "point",
+        "title": f"A & B {payload}",
+    }
+    html = spec_to_html(
+        spec,
+        mode="vega-lite",
+        vega_version="6",
+        vegalite_version="6",
+        vegaembed_version="7",
+        template=template,
+        embed_options={"mode": "vega-lite", "downloadFileName": payload},
+    )
+
+    assert payload not in html
+    assert "\\u003c/script\\u003e" in html
+    # The escapes are JSON unicode escapes, so the spec a browser parses
+    # still holds the original strings.
+    assert json.loads(_json_for_script(spec)) == spec
+    assert json.loads(_json_for_script(spec, ensure_ascii=False)) == spec
 
 
 class _TopLevelElements(HTMLParser):
