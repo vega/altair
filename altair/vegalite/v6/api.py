@@ -322,6 +322,39 @@ class LookupData(core.LookupData):
         return super(LookupData, copy).to_dict(*args, **kwargs)
 
 
+def _has_transform(chart: Any) -> bool:
+    """Whether ``chart``, or a chart in its ``spec`` or ``layer``, has a transform."""
+    if not isinstance(chart, SchemaBase):
+        return False
+    transform = chart._get("transform")
+    if not utils.is_undefined(transform) and transform:
+        return True
+    children = [chart._get("spec")]
+    layer = chart._get("layer")
+    if not utils.is_undefined(layer):
+        children.extend(layer)
+    return any(_has_transform(c) for c in children)
+
+
+def _parse_facet_shorthand(shorthand: str, context: dict[str, Any]) -> dict[str, Any]:
+    data = context.get("data")
+    parsed = utils.parse_shorthand(shorthand, data)
+    # A field made by a transform isn't a column of the data, so it stays untyped
+    if (
+        "type" not in parsed
+        and isinstance(data, nw.DataFrame)
+        and not context.get("has_transform", False)
+    ):
+        msg = (
+            f'Unable to determine data type for the field "{shorthand}";'
+            " verify that the field name is not misspelled."
+            " If you are referencing a field from a transform,"
+            " also confirm that the data type is specified correctly."
+        )
+        raise ValueError(msg)
+    return parsed
+
+
 class FacetMapping(core.FacetMapping):
     """
     FacetMapping schema wrapper.
@@ -347,11 +380,12 @@ class FacetMapping(core.FacetMapping):
     def to_dict(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         copy = self.copy(deep=False)
         context = kwargs.get("context", {})
-        data = context.get("data", None)
         if isinstance(self.row, str):
-            copy.row = core.FacetFieldDef(**utils.parse_shorthand(self.row, data))
+            copy.row = core.FacetFieldDef(**_parse_facet_shorthand(self.row, context))
         if isinstance(self.column, str):
-            copy.column = core.FacetFieldDef(**utils.parse_shorthand(self.column, data))
+            copy.column = core.FacetFieldDef(
+                **_parse_facet_shorthand(self.column, context)
+            )
         return super(FacetMapping, copy).to_dict(*args, **kwargs)
 
 
@@ -2095,6 +2129,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # - 'pre_transform' whether data transformations should be pre-evaluated
         #   if the current data transformer supports it (currently only used when
         #   the "vegafusion" transformer is enabled)
+        # - 'has_transform' whether this chart, a chart it holds or an outer chart
+        #   has a transform, so a field may not be a column of 'data'
 
         # note: not a deep copy because we want datasets and data arguments to
         # be passed by reference
@@ -2112,6 +2148,9 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
                 data = original_data
             copy.data = _prepare_data(data, context)
             context["data"] = data
+
+        if _has_transform(copy):
+            context["has_transform"] = True
 
         # remaining to_dict calls are not at top level
         context["top_level"] = False
