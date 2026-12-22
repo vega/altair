@@ -878,7 +878,7 @@ If you want to restore the default theme, use:
 .. altair-plot::
    :output: none
 
-   alt.themes.enable('default')
+   alt.theme.enable('default')
 
 When experimenting with your theme, you can use the code below to see how 
 it translates across a range of charts/marks:
@@ -889,6 +889,34 @@ it translates across a range of charts/marks:
 
 
 For more ideas on themes, see the `Vega Themes`_ repository.
+
+Using ``ThemeConfig`` in an Editor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Annotate a theme function with :class:`altair.theme.ThemeConfig` to get
+feedback while writing the theme. With a Python language server such as
+Pylance enabled, an editor can suggest keys such as ``labelFontSize`` inside
+``config.axis`` and flag a string where Vega-Lite expects a number. The
+function can still return an ordinary dictionary.
+
+.. code-block:: python
+
+    import altair as alt
+
+    @alt.theme.register("readable_axis_labels", enable=False)
+    def readable_axis_labels() -> alt.theme.ThemeConfig:
+        return {"config": {"axis": {"labelFontSize": 14}}}
+
+    source = alt.Data(values=[{"year": 2024, "value": 4}, {"year": 2025, "value": 7}])
+    chart = alt.Chart(source).mark_line().encode(x="year:O", y="value:Q")
+    with alt.theme.enable("readable_axis_labels"):
+        spec = chart.to_dict()
+
+If your editor suggests keyword arguments more readily than dictionary keys,
+you can also write the return value as
+``alt.theme.ThemeConfig(config={"axis": {"labelFontSize": 14}})``. Both forms
+return a dictionary. The annotation helps the editor check your code while
+Altair validates the chart specification when you call ``to_dict()``.
 
 Localization
 ------------
