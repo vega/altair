@@ -105,6 +105,26 @@ def _is_numpy_generic(obj: Any) -> bool:
     return (np := sys.modules.get("numpy")) is not None and isinstance(obj, np.generic)
 
 
+def _is_predicate(obj: Any) -> bool:
+    """
+    Check if an object is a selection parameter or a composition of predicates.
+
+    Vega-Lite resolves these itself, so they cannot be written into an expression string.
+    """
+    from altair.vegalite.v6.api import Parameter
+    from altair.vegalite.v6.schema.core import PredicateComposition
+
+    if isinstance(obj, Parameter):
+        return obj.param_type == "selection"
+    return isinstance(obj, PredicateComposition)
+
+
+def _to_predicate(obj: OperatorMixin) -> Any:
+    from altair.vegalite.v6.schema.core import PredicateComposition
+
+    return PredicateComposition(obj._to_expr())
+
+
 # Designed to work with Expression and VariableParameter
 class OperatorMixin:
     def _to_expr(self) -> str:
@@ -208,6 +228,8 @@ class OperatorMixin:
     # logical operators
 
     def __and__(self, other):
+        if _is_predicate(other):
+            return other & _to_predicate(self)
         comp_value = BinaryExpression("&&", self, other)
         return self._from_expr(comp_value)
 
@@ -216,6 +238,8 @@ class OperatorMixin:
         return self._from_expr(comp_value)
 
     def __or__(self, other):
+        if _is_predicate(other):
+            return other | _to_predicate(self)
         comp_value = BinaryExpression("||", self, other)
         return self._from_expr(comp_value)
 
