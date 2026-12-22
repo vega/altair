@@ -131,6 +131,42 @@ def test_unique_names_are_preserved_after_vegalite_normalization(base):
         assert _names(alt.vconcat(*panels).to_dict()) == names
 
 
+@pytest.mark.parametrize(
+    ("name", "kwargs"),
+    [
+        ("concat_1_child", {}),
+        ("dashboard_concat_1_child", {"name": "dashboard"}),
+    ],
+)
+def test_implicit_facet_view_name_yields_to_explicit_name(base, name, kwargs):
+    brush = alt.selection_point(fields=["x"])
+    left = _panel(base, "facet", name, brush)
+    right = base.facet(column="category:N")
+    original = right.to_dict()
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        chart = alt.hconcat(left, right, **kwargs)
+        spec = chart.to_dict()
+
+    assert _names(spec) == [name, f"{name}_0"]
+    assert spec["params"][0]["views"] == [name]
+    assert right.to_dict() == original
+    vlc = pytest.importorskip("vl_convert")
+    vlc.vegalite_to_svg(spec)
+
+
+def test_implicit_view_name_replacements_avoid_reserved_names(base):
+    left = base.properties(name="concat_1")
+    reserved = base.properties(name="concat_1_0")
+    spec = alt.hconcat(left, base, reserved).to_dict()
+
+    assert _names(spec) == ["concat_1", "concat_1_1", "concat_1_0"]
+    assert base.name is alt.Undefined
+    vlc = pytest.importorskip("vl_convert")
+    vlc.vegalite_to_svg(spec)
+
+
 @pytest.mark.parametrize("kind", ["layer", "tuple_layer", "facet"])
 def test_dictionary_subspec_names_are_allocated_without_mutating_sources(base, kind):
     unit = {"mark": "point", "name": "report"}

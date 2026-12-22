@@ -4530,13 +4530,17 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
         self.params: Optional[Sequence[_Parameter]]
         self.data: Optional[ChartDataType]
         self.data, self.concat = _combine_subchart_data(self.data, self.concat)
-        self.params, self.concat = _combine_subchart_params(self.params, self.concat)
+        self.params, self.concat = _combine_subchart_params(
+            self.params, self.concat, child_kind="concat", parent_name=self.name
+        )
 
     def __ior__(self, other: ChartType) -> Self:
         _check_if_valid_subspec(other, "ConcatChart")
         self.concat.append(other)
         self.data, self.concat = _combine_subchart_data(self.data, self.concat)
-        self.params, self.concat = _combine_subchart_params(self.params, self.concat)
+        self.params, self.concat = _combine_subchart_params(
+            self.params, self.concat, child_kind="concat", parent_name=self.name
+        )
         return self
 
     def __or__(self, other: ChartType) -> Self:
@@ -4604,7 +4608,9 @@ class ConcatChart(TopLevelMixin, core.TopLevelConcatSpec):
             return self
         copy = self.copy()
         copy.concat = [chart.add_params(*params) for chart in copy.concat]
-        copy.params, copy.concat = _combine_subchart_params(copy.params, copy.concat)
+        copy.params, copy.concat = _combine_subchart_params(
+            copy.params, copy.concat, child_kind="concat", parent_name=copy.name
+        )
         return copy
 
     @utils.deprecated(version="5.0.0", alternative="add_params")
@@ -4635,13 +4641,17 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
         self.params: Optional[Sequence[_Parameter]]
         self.data: Optional[ChartDataType]
         self.data, self.hconcat = _combine_subchart_data(self.data, self.hconcat)
-        self.params, self.hconcat = _combine_subchart_params(self.params, self.hconcat)
+        self.params, self.hconcat = _combine_subchart_params(
+            self.params, self.hconcat, child_kind="concat", parent_name=self.name
+        )
 
     def __ior__(self, other: ChartType) -> Self:
         _check_if_valid_subspec(other, "HConcatChart")
         self.hconcat.append(other)
         self.data, self.hconcat = _combine_subchart_data(self.data, self.hconcat)
-        self.params, self.hconcat = _combine_subchart_params(self.params, self.hconcat)
+        self.params, self.hconcat = _combine_subchart_params(
+            self.params, self.hconcat, child_kind="concat", parent_name=self.name
+        )
         return self
 
     def __or__(self, other: ChartType) -> Self:
@@ -4709,7 +4719,9 @@ class HConcatChart(TopLevelMixin, core.TopLevelHConcatSpec):
             return self
         copy = self.copy()
         copy.hconcat = [chart.add_params(*params) for chart in copy.hconcat]
-        copy.params, copy.hconcat = _combine_subchart_params(copy.params, copy.hconcat)
+        copy.params, copy.hconcat = _combine_subchart_params(
+            copy.params, copy.hconcat, child_kind="concat", parent_name=copy.name
+        )
         return copy
 
     @utils.deprecated(version="5.0.0", alternative="add_params")
@@ -4740,13 +4752,17 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
         self.params: Optional[Sequence[_Parameter]]
         self.data: Optional[ChartDataType]
         self.data, self.vconcat = _combine_subchart_data(self.data, self.vconcat)
-        self.params, self.vconcat = _combine_subchart_params(self.params, self.vconcat)
+        self.params, self.vconcat = _combine_subchart_params(
+            self.params, self.vconcat, child_kind="concat", parent_name=self.name
+        )
 
     def __iand__(self, other: ChartType) -> Self:
         _check_if_valid_subspec(other, "VConcatChart")
         self.vconcat.append(other)
         self.data, self.vconcat = _combine_subchart_data(self.data, self.vconcat)
-        self.params, self.vconcat = _combine_subchart_params(self.params, self.vconcat)
+        self.params, self.vconcat = _combine_subchart_params(
+            self.params, self.vconcat, child_kind="concat", parent_name=self.name
+        )
         return self
 
     def __and__(self, other: ChartType) -> Self:
@@ -4816,7 +4832,9 @@ class VConcatChart(TopLevelMixin, core.TopLevelVConcatSpec):
             return self
         copy = self.copy()
         copy.vconcat = [chart.add_params(*params) for chart in copy.vconcat]
-        copy.params, copy.vconcat = _combine_subchart_params(copy.params, copy.vconcat)
+        copy.params, copy.vconcat = _combine_subchart_params(
+            copy.params, copy.vconcat, child_kind="concat", parent_name=copy.name
+        )
         return copy
 
     @utils.deprecated(version="5.0.0", alternative="add_params")
@@ -4851,7 +4869,9 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
         self.data, self.layer = _combine_subchart_data(self.data, self.layer)
         # Currently (Vega-Lite 5.5) the same param can't occur on two layers
         self.layer = _remove_duplicate_params(self.layer)
-        self.params, self.layer = _combine_subchart_params(self.params, self.layer)
+        self.params, self.layer = _combine_subchart_params(
+            self.params, self.layer, child_kind="layer", parent_name=self.name
+        )
 
         # Some properties are not allowed within layer; we'll move to parent.
         layer_props = ("height", "width", "view")
@@ -4892,7 +4912,9 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
         _check_if_can_be_layered(other)
         self.layer.append(other)
         self.data, self.layer = _combine_subchart_data(self.data, self.layer)
-        self.params, self.layer = _combine_subchart_params(self.params, self.layer)
+        self.params, self.layer = _combine_subchart_params(
+            self.params, self.layer, child_kind="layer", parent_name=self.name
+        )
         return self
 
     def __add__(self, other: ChartType) -> Self:
@@ -5042,7 +5064,12 @@ class FacetChart(TopLevelMixin, core.TopLevelFacetSpec):
             raise TypeError(msg)
         _check_if_valid_subspec(spec, "FacetChart")
         _spec_as_list = [spec]
-        params, _spec_as_list = _combine_subchart_params(params, _spec_as_list)
+        params, _spec_as_list = _combine_subchart_params(
+            params,
+            _spec_as_list,
+            child_kind="child",
+            parent_name=kwargs.get("name", Undefined),
+        )
         spec = _spec_as_list[0]
         super().__init__(data=data, spec=spec, facet=facet, params=params, **kwargs)
         self.data: Optional[ChartDataType]
@@ -5305,6 +5332,7 @@ def _remove_duplicate_params(layer: list[ChartType]) -> list[ChartType]:
 
 
 _ViewSpec: TypeAlias = SchemaBase | dict[str, Any]
+_ChildViewKind: TypeAlias = Literal["concat", "layer", "child"]
 
 
 def _view_name_info(chart: _ViewSpec, name: str) -> tuple[str, bool]:
@@ -5326,6 +5354,42 @@ def _compiled_view_name_key(name: str) -> str:
         r"\W", lambda m: "__" if ord(m[0]) > 0xFFFF else "_", name, flags=re.ASCII
     )
     return f"_{key}" if key[:1].isdigit() else key
+
+
+def _allocate_implicit_view_names(
+    subcharts: Sequence[_ViewSpec],
+    used: set[str],
+    *,
+    child_kind: _ChildViewKind,
+    parent_name: str,
+) -> None:
+    """Name an otherwise unnamed view if its Vega-Lite default is already taken."""
+
+    def walk(children: Sequence[_ViewSpec], kind: _ChildViewKind, parent: str) -> None:
+        prefix = _compiled_view_name_key(f"{parent}_{kind}" if parent else kind)
+        for i, chart in enumerate(children):
+            get = chart.get if isinstance(chart, dict) else chart._get
+            name = get("name", Undefined)
+            if not isinstance(name, str):
+                implicit = prefix if kind == "child" else f"{prefix}_{i}"
+                name = implicit
+                if implicit in used:
+                    suffix = 0
+                    while (name := f"{implicit}_{suffix}") in used:
+                        suffix += 1
+                    _set_view_name(chart, name, implicit, True)
+                used.add(name)
+
+            # Repeated children have their own naming scheme during normalization.
+            if get("repeat", Undefined) is not Undefined:
+                continue
+            if isinstance(spec := get("spec", Undefined), (SchemaBase, dict)):
+                walk([spec], "child", name)
+            for key in ("layer", "concat", "hconcat", "vconcat"):
+                if isinstance(children_spec := get(key, Undefined), (list, tuple)):
+                    walk(children_spec, "layer" if key == "layer" else "concat", name)
+
+    walk(subcharts, child_kind, parent_name)
 
 
 def _warn_view_name_collision(message: str) -> None:
@@ -5379,7 +5443,11 @@ def _rename_view_references(  # noqa: C901
 
 
 def _allocate_view_names(  # noqa: C901
-    params: Sequence[_Parameter], subcharts: list[ChartType]
+    params: Sequence[_Parameter],
+    subcharts: list[ChartType],
+    *,
+    child_kind: _ChildViewKind | None,
+    parent_name: Optional[str],
 ) -> None:
     """Preserve explicit names and allocate collision-free names across a composition."""
     entries: list[tuple[_ViewSpec, int, str, str, bool]] = []
@@ -5445,6 +5513,16 @@ def _allocate_view_names(  # noqa: C901
         if not generated and name != old:
             renamed.setdefault(base, []).append((old, name))
 
+    # Compute defaults after allocation: renaming a parent changes its children's
+    # implicit names in Vega-Lite.
+    if child_kind is not None and used:
+        _allocate_implicit_view_names(
+            subcharts,
+            used,
+            child_kind=child_kind,
+            parent_name=parent_name if isinstance(parent_name, str) else "",
+        )
+
     for original, changes in renamed.items():
         names = [name for _, name in changes]
         if any(old != original for old, _ in changes):
@@ -5487,7 +5565,11 @@ def _view_names_for_param(subchart: ChartType, is_concat: bool) -> list[str]:
 
 
 def _combine_subchart_params(  # noqa: C901
-    params: Optional[Sequence[_Parameter]], subcharts: list[ChartType]
+    params: Optional[Sequence[_Parameter]],
+    subcharts: list[ChartType],
+    *,
+    child_kind: _ChildViewKind | None = None,
+    parent_name: Optional[str] = Undefined,
 ) -> tuple[Optional[Sequence[_Parameter]], list[ChartType]]:
     if utils.is_undefined(params):
         params = []
@@ -5498,7 +5580,9 @@ def _combine_subchart_params(  # noqa: C901
     )
     params = [_prepare_to_lift(param) for param in params]
     subcharts = [subchart.copy() for subchart in subcharts]
-    _allocate_view_names(params, subcharts)
+    _allocate_view_names(
+        params, subcharts, child_kind=child_kind, parent_name=parent_name
+    )
     # List of triples related to params, (param, dictionary minus views, views)
     param_info: list[tuple[_Parameter, dict[str, Any], list[str]]] = []
 
