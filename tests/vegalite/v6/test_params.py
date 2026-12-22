@@ -76,31 +76,35 @@ def test_param_expr():
     assert "((3 * height) / 4)" in expr_set
 
 
-def test_param_expr_in_transform_calculate():
-    scale = alt.param(name="scale", value=2)
+def test_param_expr_in_transform_calculate() -> None:
+    scale: alt.Parameter = alt.param(name="scale", value=2)
+    double: alt.ParameterExpression = scale * 2
+    shifted: alt.ParameterExpression = scale * 2 + alt.datum.a
     data = pd.DataFrame({"a": [1, 2, 3]})
-    base = alt.Chart(data).mark_point().encode(x="a:Q")
+    base: alt.Chart = alt.Chart(data).mark_point().encode(x="a:Q")
 
     expected = [
         {"calculate": "(scale * 2)", "as": "double"},
         {"calculate": "((scale * 2) + datum.a)", "as": "shifted"},
         {"calculate": "scale", "as": "plain"},
     ]
-    chart = base.transform_calculate(
-        double=scale * 2, shifted=scale * 2 + alt.datum.a, plain=scale
-    )
+    chart = base.transform_calculate(double=double, shifted=shifted, plain=scale)
     assert chart.add_params(scale).to_dict()["transform"] == expected
 
-    positional = base.transform_calculate("double", scale * 2)
+    positional = base.transform_calculate("double", double)
     assert positional.to_dict()["transform"] == [expected[0]]
 
 
-def test_selection_param_in_transform_calculate():
+def test_selection_param_in_transform_calculate() -> None:
     sel = alt.selection_point(name="sel", fields=["a"], value=[{"a": 2}])
+    field_value = sel.a
+    assert isinstance(field_value, alt.SelectionExpression)
     data = pd.DataFrame({"a": [1, 2, 3]})
-    base = alt.Chart(data).mark_point().encode(x="a:Q").add_params(sel)
+    base: alt.Chart = alt.Chart(data).mark_point().encode(x="a:Q").add_params(sel)
 
-    chart = base.transform_calculate(field_value=sel.a)
+    chart = base.transform_calculate(field_value=field_value)
+    assert chart.to_dict()["transform"] == [{"calculate": "sel.a", "as": "field_value"}]
+    chart = base.transform_calculate("field_value", field_value)
     assert chart.to_dict()["transform"] == [{"calculate": "sel.a", "as": "field_value"}]
 
     with pytest.raises(SchemaValidationError):
