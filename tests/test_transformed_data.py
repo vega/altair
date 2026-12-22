@@ -162,6 +162,17 @@ def test_compound_chart_examples(filename, all_rows, all_cols, to_reconstruct):
 
 
 @skip_requires_vegafusion
+def test_transformed_data_facet_in_concat():
+    source = data.barley()
+    bar = alt.Chart(source).mark_bar().encode(x="yield:Q", column="site:N")
+    mean = alt.Chart(source).mark_bar().encode(x="mean(yield):Q", y="site:N")
+
+    datasets = (bar | mean).transformed_data()
+
+    assert [len(df) for df in datasets] == [120, 6]
+
+
+@skip_requires_vegafusion
 @pytest.mark.parametrize("to_reconstruct", [True, False])
 def test_transformed_data_exclude(to_reconstruct):
     source = data.wheat()
