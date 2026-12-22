@@ -571,6 +571,25 @@ class SelectionExpression(_expr_core.OperatorMixin):
         return SelectionExpression(expr=expr)
 
 
+_CalculateType: TypeAlias = Union[
+    str, "Expr", "Expression", Parameter, ParameterExpression, SelectionExpression
+]
+"""
+Permitted types for ``calculate`` in ``transform_calculate``.
+
+A ``Parameter`` must be a variable parameter; a selection parameter raises at runtime.
+"""
+
+
+def _parameter_to_expr_str(obj: Any) -> Any:
+    """Convert a parameter-based expression into a Vega expression string."""
+    if isinstance(obj, (ParameterExpression, SelectionExpression)) or (
+        isinstance(obj, Parameter) and obj.param_type == "variable"
+    ):
+        return obj._to_expr()
+    return obj
+
+
 def check_fields_and_encodings(parameter: Parameter, field_name: str) -> bool:
     param = parameter.param
     if isinstance(param, core.VariableParameter):
@@ -2842,8 +2861,8 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
     def transform_calculate(
         self,
         as_: Optional[str | FieldName] = Undefined,
-        calculate: Optional[str | Expr | Expression] = Undefined,
-        **kwargs: str | Expr | Expression,
+        calculate: Optional[_CalculateType] = Undefined,
+        **kwargs: _CalculateType,
     ) -> Self:
         """
         Add a :class:`CalculateTransform` to the schema.
@@ -2852,9 +2871,13 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         ----------
         as_ : string
             The field for storing the computed formula value.
-        calculate : string or alt.expr.Expression
+        calculate : string, alt.expr.Expression, or parameter expression
             An `expression <https://vega.github.io/vega-lite/docs/types.html#expression>`__
             string. Use the variable ``datum`` to refer to the current data object.
+            Also accepts a variable parameter (e.g. ``alt.param(value=2)``), an
+            expression built from one (e.g. ``param * 2``), or a selection field
+            expression (e.g. ``selection.field``). A bare selection parameter is
+            not accepted, as it refers to the whole selection rather than a value.
         **kwargs
             transforms can also be passed by keyword argument; see Examples
 
@@ -2888,11 +2911,21 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         As the first form is easier to write and understand, that is the
         recommended method.
 
+        Variable parameters can be used in the expression as well:
+
+        >>> scale = alt.param(name="scale", value=2)
+        >>> chart = alt.Chart().transform_calculate(y=scale * datum.x)
+        >>> chart.transform[0]
+        CalculateTransform({
+          as: 'y',
+          calculate: '(scale * datum.x)'
+        })
+
         See Also
         --------
         alt.CalculateTransform : underlying transform object
         """
-        calc_as: Optional[str | FieldName | Expr | Expression]
+        calc_as: Optional[str | FieldName | _CalculateType]
         if as_ is Undefined:
             calc_as = kwargs.pop("as", Undefined)
         elif "as" in kwargs:
@@ -2901,10 +2934,13 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         else:
             calc_as = as_
         if calc_as is not Undefined or calculate is not Undefined:
-            dct: dict[str, Any] = {"as": calc_as, "calculate": calculate}
+            dct: dict[str, Any] = {
+                "as": calc_as,
+                "calculate": _parameter_to_expr_str(calculate),
+            }
             self = self._add_transform(core.CalculateTransform(**dct))
         for a, calculate in kwargs.items():
-            dct = {"as": a, "calculate": calculate}
+            dct = {"as": a, "calculate": _parameter_to_expr_str(calculate)}
             self = self._add_transform(core.CalculateTransform(**dct))
         return self
 
