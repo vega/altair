@@ -482,19 +482,19 @@ The format of the ``value`` parameter depends on the encodings used in the selec
 - For selections with `y` encoding: ``value={'y': [min, max]}``
 - For selections with both: ``value={'x': [xmin, xmax], 'y': [ymin, ymax]}``
 
-You can also set initial values of an interval selection with categorical data using a 2-element sequence specifying the boundary categories of the interval:
+You can also set initial values of an interval selection with categorical data using a 2-element sequence. On categorical scales, the sequence specifies the exact two categories to select, and categories between them stay unselected. For example, to initially select only cars with 4 or 6 cylinders:
 
 .. altair-plot::
 
     cylinder_select = alt.selection_interval(
         encodings=['x'],
-        value={"x": [4, 6]}
+        value={"x": [4, 6]}  # Select 4 and 6 (but not 5) cylinder cars
     )
     make_example(cylinder_select)
 
 .. note::
 
-    Interval selections always require a 2-element sequence ``[start, end]`` specifying the boundary extents. If you want to select a discrete set of individual categories (or more than two categories) rather than an interval range, use :func:`selection_point` instead.
+    Interval selections require a 2-element sequence in ``value``. On continuous scales, the pair sets the ``[min, max]`` range; on categorical scales, it selects those two categories. Use :func:`selection_point` to select a single category or more than two categories.
 
 
 Point Selections

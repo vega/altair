@@ -1417,11 +1417,13 @@ def _validate_selection_interval_value(value: Any) -> None:
                 and not isinstance(val, (str, bytes, Mapping))
                 and len(val) != 2
             ):
+                noun = "element" if len(val) == 1 else "elements"
                 msg = (
                     f"Invalid value for '{key}' in selection_interval: "
-                    f"expected a 2-element sequence [start, end], but got {len(val)} elements {val!r}. "
-                    "Interval selections require exactly two boundary values. "
-                    "To select multiple discrete categories, use alt.selection_point() instead."
+                    f"expected a 2-element sequence, got {len(val)} {noun} ({val!r}). "
+                    "The two values specify range endpoints on continuous scales, "
+                    "or the two initial categories on categorical scales. "
+                    "Use alt.selection_point() to select a single category or more than two categories."
                 )
                 raise ValueError(msg)
 
@@ -1672,10 +1674,12 @@ def selection_interval(
         The name of the parameter. If not specified, a unique name will be
         created.
     value : dict (optional)
-        A mapping from encoding channels (or fields) to 2-element sequences
-        ``[start, end]`` specifying the initial boundary extents of the interval.
-        To select multiple discrete categories rather than a continuous interval,
-        use :func:`selection_point`.
+        A mapping from encoding channels (or fields) to 2-element sequences.
+        On continuous scales, the two values set the ``[min, max]`` range
+        endpoints. On categorical scales, they select those exact two initial
+        categories, and categories between them stay unselected. Use
+        :func:`selection_point` to select a single category or more than two
+        categories.
     bind : :class:`Binding`, str (optional)
         Binds the parameter to an external input element such as a slider,
         selection list or radio button group.

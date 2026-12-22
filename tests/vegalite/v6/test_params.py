@@ -203,25 +203,30 @@ def test_selection_interval_value_typing() -> None:
 
 
 def test_selection_interval_value_validation() -> None:
-    """Ensure selection_interval raises a clear ValueError for non-2-element sequences (#3896)."""
+    """Check that selection_interval raises ValueError for non-2-element sequences (#3896)."""
     # 3-element sequence raises informative ValueError
     with pytest.raises(
         ValueError,
-        match=r"Invalid value for 'y' in selection_interval: expected a 2-element sequence \[start, end\], but got 3 elements \['A', 'B', 'C'\]",
+        match=(
+            r"Invalid value for 'y' in selection_interval: "
+            r"expected a 2-element sequence, got 3 elements \(\['A', 'B', 'C'\]\)\. "
+            r"The two values specify range endpoints on continuous scales, "
+            r"or the two initial categories on categorical scales\."
+        ),
     ):
         alt.selection_interval(encodings=["y"], value={"y": ["A", "B", "C"]})
 
     # 1-element sequence raises informative ValueError
     with pytest.raises(
         ValueError,
-        match=r"Invalid value for 'x' in selection_interval: expected a 2-element sequence \[start, end\], but got 1 elements \[55\]",
+        match=r"Invalid value for 'x' in selection_interval: expected a 2-element sequence, got 1 element \(\[55\]\)",
     ):
         alt.selection_interval(encodings=["x"], value={"x": [55]})
 
     # Empty sequence raises informative ValueError
     with pytest.raises(
         ValueError,
-        match=r"Invalid value for 'x' in selection_interval: expected a 2-element sequence \[start, end\], but got 0 elements \[\]",
+        match=r"Invalid value for 'x' in selection_interval: expected a 2-element sequence, got 0 elements \(\[\]\)",
     ):
         alt.selection_interval(encodings=["x"], value={"x": []})
 
