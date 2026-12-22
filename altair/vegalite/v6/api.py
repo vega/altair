@@ -2402,6 +2402,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             chart=self,
             fp=fp,
             format=format,
+            override_data_transformer=override_data_transformer,
             scale_factor=scale_factor,
             mode=mode,
             vegalite_version=vegalite_version,
@@ -2413,15 +2414,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
             inline=inline,
             **kwargs,
         )
-
-        # By default we override the data transformer. This makes it so
-        # that save() will succeed even for large datasets that would
-        # normally trigger a MaxRowsError
-        if override_data_transformer:
-            with data_transformers.disable_max_rows():
-                save(**kwds)
-        else:
-            save(**kwds)
+        save(**kwds)
 
     # Fallback for when rendering fails; the full repr is too long to be
     # useful in nearly all cases.
