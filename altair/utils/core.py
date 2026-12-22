@@ -277,8 +277,8 @@ def infer_vegalite_type_for_pandas(
         "complex",
     }:
         return "quantitative"
-    elif typ == "categorical" and hasattr(data, "cat") and data.cat.ordered:
-        return ("ordinal", data.cat.categories.tolist())
+    elif typ == "categorical" and data.dtype.ordered:
+        return ("ordinal", data.dtype.categories.tolist())
     elif typ in {"string", "bytes", "categorical", "boolean", "mixed", "unicode"}:
         return "nominal"
     elif typ in {

@@ -34,6 +34,14 @@ def test_infer_vegalite_type():
         _check([], "nominal")
 
 
+@pytest.mark.parametrize("container", [pd.Categorical, pd.CategoricalIndex, pd.Series])
+def test_infer_ordered_categorical(container):
+    categories = ["medium", "low", "high"]
+    values = pd.Categorical(["high", "low"], categories=categories, ordered=True)
+    assert infer_vegalite_type_for_pandas(container(values)) == ("ordinal", categories)
+    assert infer_vegalite_type_for_pandas(container(values.as_unordered())) == "nominal"
+
+
 def test_sanitize_dataframe():
     # create a dataframe with various types
     df = pd.DataFrame(
