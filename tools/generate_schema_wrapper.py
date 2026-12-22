@@ -106,7 +106,7 @@ def load_schema() -> dict:
 CHANNEL_MIXINS: Final = """
 class FieldChannelMixin:
     _encoding_name: str
-    def to_dict(
+    def to_dict(  # noqa: C901
         self,
         validate: bool = True,
         ignore: list[str] | None = None,
@@ -134,6 +134,40 @@ class FieldChannelMixin:
                 )
                 for sh in shorthand
             ]
+
+        shorthand_or_kwds = shorthand
+
+        if isinstance(shorthand_or_kwds, (_Expression, core.ExprRef)):
+            vega_expr = (
+                repr(shorthand_or_kwds)
+                if isinstance(shorthand_or_kwds, _Expression)
+                else shorthand_or_kwds.expr
+            )
+            calc_field_name = _register_inline_calc(vega_expr, context)
+
+            parsed: dict[str, Any] = {"field": calc_field_name}
+            explicit_type = self._get("type")  # type: ignore
+            deferred_types = None
+            if explicit_type is not Undefined:
+                parsed["type"] = explicit_type
+            elif "type" in self._kwds:  # type: ignore
+                if inferred := _infer_expr_type(shorthand_or_kwds):
+                    parsed["type"] = inferred
+                else:
+                    deferred_types = context.get("auto_calc_type_candidates")
+
+            explicit_title = self._get("title")  # type: ignore
+            if explicit_title is Undefined:
+                # Hide hash-based auto-calc field names by default.
+                parsed["title"] = None
+
+            context["parsed_shorthand"] = parsed
+            result = super(FieldChannelMixin, self).to_dict(  # ty: ignore
+                validate=validate, ignore=ignore, context=context
+            )
+            if deferred_types is not None:
+                deferred_types.append((result, shorthand_or_kwds))
+            return result
 
         if shorthand is Undefined:
             parsed = {}
@@ -189,8 +223,12 @@ class ValueChannelMixin(core.SchemaBase):
         if condition is not Undefined:
             if isinstance(condition, core.SchemaBase):
                 pass
-            elif "field" in condition and "type" not in condition:
-                kwds = parse_shorthand(condition["field"], context.get("data", None))
+            elif (
+                "field" in condition
+                and "type" not in condition
+                and isinstance(field := condition["field"], (str, dict))
+            ):
+                kwds = parse_shorthand(field, context.get("data", None))
                 copy = self.copy(deep=["condition"])
                 copy["condition"].update(kwds)
         return super(ValueChannelMixin, copy).to_dict(
@@ -210,6 +248,7 @@ class DatumChannelMixin(core.SchemaBase):
         ignore = ignore or []
         datum = self._get("datum", Undefined)  # noqa
         copy = self  # don't copy unless we need to
+
         return super(DatumChannelMixin, copy).to_dict(
             validate=validate, ignore=ignore, context=context
         )
@@ -882,9 +921,11 @@ def generate_vegalite_channel_wrappers(fp: Path, /) -> ModuleDef[list[str]]:
     imports = [
         "from typing import Any, cast, overload, Literal, Union, TypedDict",
         "import narwhals.stable.v1 as nw",
+        "from altair.expr.core import Expression as _Expression",
         "from altair.utils import infer_encoding_types as _infer_encoding_types",
         "from altair.utils import parse_shorthand",
-        "from altair.utils.schemapi import Undefined, with_property_setters",
+        "from altair.utils.core import _register_inline_calc",
+        "from altair.utils.schemapi import Undefined, _infer_expr_type, with_property_setters",
         "from . import core",
         "from ._typing import * # noqa: F403",
     ]
@@ -1333,19 +1374,24 @@ def generate_encoding_artifacts(
         names = list(info.all_names)
         it_rst_names: Iterator[str] = (rst_syntax_for_class(c) for c in info.all_names)
 
-        docstring_types: list[str] = ["str", next(it_rst_names), "Dict"]
+        docstring_types: list[str] = [
+            "str",
+            next(it_rst_names),
+            "Dict",
+            "Expression",
+            rst_syntax_for_class("ExprRef"),
+        ]
         if len(names) > 1:
             # NOTE: Another level of internal aliases are generated, for channels w/ 2-3 types.
             # These are represent only types defined in `channels.py` and not the full range accepted.
-            any_name = f"{PREFIX_INTERNAL}{channel_name}"
+            channel_type = f"{PREFIX_INTERNAL}{channel_name}"
             internal_aliases.append(
-                f"{any_name}: TypeAlias = Union[{', '.join(names)}]"
+                f"{channel_type}: TypeAlias = Union[{', '.join(names)}]"
             )
-            tp_inner: str = ", ".join(("str", any_name, f"{INTO_CONDITION!r}", "Map"))
         else:
-            tp_inner = ", ".join(("str", names[0], f"{INTO_CONDITION!r}", "Map"))
+            channel_type = names[0]
 
-        tp_inner = f"Union[{tp_inner}]"
+        tp_inner = f"Union[str, {channel_type}, _Expression, core.ExprRef, {INTO_CONDITION!r}, Map]"
 
         if info.supports_arrays:
             docstring_types.append("List")
