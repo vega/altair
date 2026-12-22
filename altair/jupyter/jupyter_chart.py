@@ -25,14 +25,19 @@ class Params(traitlets.HasTraits):
         super().__init__()
 
         for key, value in trait_values.items():
-            if isinstance(value, (int, float)):
-                traitlet_type = traitlets.Float()
+            # Vega signals can be set to null at any time, for example by a
+            # binding_select option of None, so every trait accepts None.
+            # bool is checked before int and float because it is a subclass of int.
+            if isinstance(value, bool):
+                traitlet_type = traitlets.Bool(allow_none=True)
+            elif isinstance(value, (int, float)):
+                traitlet_type = traitlets.Float(allow_none=True)
             elif isinstance(value, str):
-                traitlet_type = traitlets.Unicode()
+                traitlet_type = traitlets.Unicode(allow_none=True)
             elif isinstance(value, list):
-                traitlet_type = traitlets.List()
+                traitlet_type = traitlets.List(allow_none=True)
             elif isinstance(value, dict):
-                traitlet_type = traitlets.Dict()
+                traitlet_type = traitlets.Dict(allow_none=True)
             else:
                 traitlet_type = traitlets.Any()
 
