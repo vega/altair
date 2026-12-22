@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Any, overload
 
 from altair import (
@@ -158,12 +159,15 @@ def transformed_data(chart, row_limit=None, exclude=None):
 # a very consistent behavior for overloaded functions.
 # The same error appeared when trying it with Protocols for the concat and layer charts.
 # This function is only used internally and so we accept this inconsistency for now.
-def _assign_chart_name(chart: ChartType) -> None:
+def _assign_chart_name(chart: ChartType, i: int) -> None:
     """Assign a name to a chart if it doesn't have one."""
     if chart.name in {None, Undefined}:
-        # Use hash-based naming for Altair Chart objects
+        # Use hash-based naming for Altair Chart objects. A chart that is used more
+        # than once has the same hash each time, so add the index of the view.
+        # Otherwise the duplicated names would be changed when compiling the chart.
+        # "unnamed" avoids the "{hash}_{i}" names that are set when combining charts.
         if hasattr(chart, "_get_view_hash_name"):
-            chart.name = chart._get_view_hash_name()
+            chart.name = f"{chart._get_view_hash_name()}_unnamed_{i}"
         else:
             # For Vega-Lite schema objects (UnitSpec, FacetedUnitSpec, etc.),
             # use simple naming since these are already unique by design
@@ -231,7 +235,7 @@ def name_views(
         chart, (_chart_class_mapping[Chart], _chart_class_mapping[FacetChart])
     ):
         if chart.name not in exclude:
-            _assign_chart_name(chart)
+            _assign_chart_name(chart, i)
             return [chart.name]
         return []
 
@@ -572,7 +576,13 @@ def get_datasets_for_view_names(
             group_index += 1
         else:
             for vl_chart_name in vl_chart_names:
-                if name.startswith(vl_chart_name) and name.endswith("_marks"):
+                # Vega-Lite derives the names of nested marks from the view name with
+                # these infixes. Matching only the prefix would also find the marks of
+                # other views, e.g. "a_b_marks" for the view "a".
+                if re.fullmatch(
+                    rf"{re.escape(vl_chart_name)}(_child|_(layer|concat)_\d+)*_marks",
+                    name,
+                ):
                     data_name = mark.get("from", {}).get("data", None)
                     scoped_data = get_definition_scope_for_data_reference(
                         group, data_name, scope
