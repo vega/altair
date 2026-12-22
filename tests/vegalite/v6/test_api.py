@@ -234,6 +234,20 @@ def test_chart_data_types():
     assert dct["data"] == {"name": "Foo"}
 
 
+@pytest.mark.parametrize("columns", [pd.RangeIndex(2), pd.RangeIndex(8, 4, -2)])
+def test_chart_infer_types_for_range_index_columns(columns: pd.RangeIndex) -> None:
+    data = pd.DataFrame([[1, "A"]], columns=columns)
+    x, y = map(str, columns)
+    spec = alt.Chart(data).mark_point().encode(x=x, y=y).to_dict()
+
+    assert spec["encoding"] == {
+        "x": {"field": x, "type": "quantitative"},
+        "y": {"field": y, "type": "nominal"},
+    }
+    assert spec["datasets"][spec["data"]["name"]] == [{x: 1, y: "A"}]
+    assert data.columns.equals(columns)
+
+
 def test_chart_infer_types():
     try:
         x_dates = pd.date_range("2012", periods=10, freq="YE")
