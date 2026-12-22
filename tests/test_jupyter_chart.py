@@ -300,3 +300,27 @@ def test_param_updates(transformer):
         # Update param from python
         widget.params.size = 50
         assert widget.params.size == 50
+
+
+@skip_requires_anywidget
+def test_nested_selection_from_dict():
+    # Selections on a nested view stay there after from_dict (see #3200), so the
+    # widget has to look them up recursively.
+    spec = {
+        "data": {"values": [{"a": 1}, {"a": 2}]},
+        "hconcat": [
+            {
+                "mark": "point",
+                "encoding": {"x": {"field": "a", "type": "quantitative"}},
+                "params": [
+                    {"name": "pick", "select": {"type": "point", "fields": ["a"]}}
+                ],
+            }
+        ],
+    }
+    chart = alt.Chart.from_dict(spec)
+    widget = alt.JupyterChart(chart)
+
+    assert list(widget.selections.trait_values()) == ["pick"]
+    assert isinstance(widget.selections.pick, jupyter_chart.PointSelection)
+    assert widget._selection_types == {"pick": "point"}
