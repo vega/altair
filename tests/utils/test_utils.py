@@ -11,6 +11,7 @@ from altair.utils import (
     sanitize_narwhals_dataframe,
     sanitize_pandas_dataframe,
 )
+from altair.utils.data import to_csv, to_json
 from tests import skip_requires_polars, skip_requires_pyarrow
 
 
@@ -85,6 +86,81 @@ def test_sanitize_dataframe():
             df2[col] = df2[col].astype(df[col].dtype)
 
     assert df.equals(df2)
+
+
+def categorical_datetimes(values, backend, tz=None, ordered=False):
+    dates = pd.Series(pd.to_datetime(values))
+    if tz:
+        dates = dates.dt.tz_localize("UTC").dt.tz_convert(tz)
+    if backend == "pyarrow":
+        import pyarrow as pa
+
+        array = pa.array(dates, type=pa.timestamp("ns", tz))
+        dates = pd.arrays.ArrowExtensionArray(array)
+    return pd.Categorical(dates, ordered=ordered)
+
+
+BACKENDS = ["numpy", pytest.param("pyarrow", marks=skip_requires_pyarrow())]
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("tz", [None, "UTC", "Europe/Berlin"])
+@pytest.mark.parametrize("ordered", [False, True])
+def test_sanitize_dataframe_categorical_datetimes(backend, tz, ordered):
+    values = ["2020-01-03 04:05:06", None, "2020-01-01 00:00:00"]
+    cat = categorical_datetimes(values, backend, tz, ordered)
+    result = sanitize_pandas_dataframe(pd.DataFrame({"c": cat}))
+    offset = {None: "", "UTC": "+00:00", "Europe/Berlin": "+01:00"}[tz]
+    hour = "05" if tz == "Europe/Berlin" else "04"
+    midnight = "01" if tz == "Europe/Berlin" else "00"
+    assert result.to_dict(orient="records") == [
+        {"c": f"2020-01-03T{hour}:05:06{offset}"},
+        {"c": None},
+        {"c": f"2020-01-01T{midnight}:00:00{offset}"},
+    ]
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_sanitize_dataframe_categorical_datetimes_all_missing(backend):
+    cat = categorical_datetimes([None, None], backend)
+    result = sanitize_pandas_dataframe(pd.DataFrame({"c": cat}))
+    assert result.to_dict(orient="records") == [{"c": None}, {"c": None}]
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_sanitize_dataframe_categorical_datetimes_nanoseconds(backend):
+    # ``rename_categories`` needs unique labels
+    cat = categorical_datetimes(
+        [pd.Timestamp(1, unit="ns"), pd.Timestamp(2, unit="ns")], backend
+    )
+    result = sanitize_pandas_dataframe(pd.DataFrame({"c": cat}))
+    assert result["c"].tolist() == [
+        "1970-01-01T00:00:00.000000001",
+        "1970-01-01T00:00:00.000000002",
+    ]
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("transformer", [to_json, to_csv])
+@pytest.mark.parametrize("values", [["2020-01-01", None], [None, None]])
+def test_data_transformers_categorical_datetimes(
+    backend, transformer, values, tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    df = pd.DataFrame({"c": categorical_datetimes(values, backend), "i": [1, 2]})
+    path = transformer(df)["url"]
+    read = pd.read_json if transformer is to_json else pd.read_csv
+    kwargs = {"convert_dates": False} if transformer is to_json else {}
+    result = read(path, **kwargs)
+    expected = ["2020-01-01T00:00:00" if v else None for v in values]
+    assert [None if pd.isna(v) else v for v in result["c"]] == expected
+
+
+def test_sanitize_dataframe_categorical_timedeltas():
+    deltas = pd.to_timedelta([1, 2], unit="D")
+    df = pd.DataFrame({"c": pd.Series(deltas).astype("category")})
+    records = sanitize_pandas_dataframe(df).to_dict(orient="records")
+    assert records == [{"c": d} for d in deltas]
 
 
 @pytest.mark.filterwarnings("ignore:'H' is deprecated.*:FutureWarning")

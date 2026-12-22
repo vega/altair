@@ -416,6 +416,12 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
         # let us assign it to the col_name variable which is already of type str.
         col_name = cast("str", dtype_item[0])
         dtype = dtype_item[1]
+        if isinstance(dtype, pd.CategoricalDtype) and str(
+            dtype.categories.dtype
+        ).startswith(("datetime", "timestamp")):
+            # Format the labels as for a plain datetime column. A cast of the column
+            # fails on missing values of Arrow-backed timestamps.
+            df[col_name] = df[col_name].cat.rename_categories(lambda x: x.isoformat())
         dtype_name = str(dtype)
         if dtype_name == "category":
             # Work around bug in to_json for categorical types in older versions
