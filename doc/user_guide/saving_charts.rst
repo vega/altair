@@ -80,9 +80,8 @@ save a chart directly to an HTML file using
 This will create a simple HTML template page that loads Vega, Vega-Lite, and
 vegaEmbed, such that when opened in a browser the chart will be rendered.
 
-For example, saving the above scatter-plot to HTML creates a file with
-the following contents, which can be opened and rendered in any modern
-javascript-enabled web browser:
+For example, here is a simplified version of the HTML generated for the
+scatter plot above:
 
 .. code-block:: HTML
 
@@ -124,7 +123,7 @@ javascript-enabled web browser:
           "mark": {"type": "point"}
         };
         var opt = {"renderer": "canvas", "actions": false};
-        vegaEmbed("#vis", spec, opt);
+        vegaEmbed(document.currentScript.previousElementSibling, spec, opt);
       </script>
     </body>
     </html>
@@ -155,6 +154,30 @@ programmatically.
 
    This is not the same as ``alt.renderers.enable('svg')``, what renders the 
    chart as a static ``svg`` image within a Jupyter notebook.
+
+
+Embedding multiple charts on one page
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use ``fullhtml=False`` with :meth:`Chart.to_html` to generate HTML fragments
+that you can insert into the body of an existing page. Give each chart a
+distinct ``output_div`` so your page's CSS and JavaScript can target each
+chart by ID.
+
+.. code-block:: python
+
+    first_html = chart.properties(title="First chart").to_html(
+        fullhtml=False, output_div="first-chart"
+    )
+    second_html = chart.properties(title="Second chart").to_html(
+        fullhtml=False, output_div="second-chart"
+    )
+
+By default, the chart container has ``id="vis"``. The standard template renders
+each chart in the div immediately before its script, even when the default ID
+is repeated. If your HTML tooling moves a script away from its chart's div,
+the template falls back to looking up the div by ID. Use distinct IDs in that
+case to prevent the script from targeting the wrong chart container.
 
 
 Offline HTML support

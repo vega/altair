@@ -2,8 +2,8 @@ import os
 from typing import Set
 
 # Set of the names of examples that should have SVG static images.
-# This is for examples that VlConvert's PNG export does not support.
-SVG_EXAMPLES: Set[str] = {"isotype_emoji"}
+# This is for examples that VlConvert's PNG export cannot render reliably.
+SVG_EXAMPLES: Set[str] = {"isotype_emoji", "line_chart_with_arrows"}
 
 
 def iter_examples_arguments_syntax():
