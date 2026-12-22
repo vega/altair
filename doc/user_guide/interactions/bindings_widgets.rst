@@ -287,9 +287,11 @@ where the user can choose the colors of the chart interactively:
 Legend Binding
 ^^^^^^^^^^^^^^
 
-An interactive legend can often be helpful to assist in focusing in on groups of data.
-Instead of manually having to build a separate chart to use as a legend,
-Altair provides the ``bind='legend'`` option to facilitate the creation of clickable legends:
+Manual Legend Binding
+---------------------
+
+Use ``bind="legend"`` on a point selection to control how the legend affects
+your chart. This example fades unselected points instead of filtering them out:
 
 .. altair-plot::
 
@@ -304,10 +306,89 @@ Altair provides the ``bind='legend'`` option to facilitate the creation of click
         selection
     )
 
+.. _automatic-legend-filtering:
+
+Automatic Legend Filtering
+--------------------------
+
+:meth:`Chart.interactive` adds pan and zoom and makes eligible legends clickable.
+Click a legend label or symbol to filter the chart to that value.
+Shift-click to add or remove a value within the same legend.
+When you select values in more than one legend, a row must match each legend
+that has a selection. Double-click the chart to clear all legend filters.
+The legend entries keep their original order and visual mappings as you filter.
+
+Try clicking **Japan** in the Origin legend, then **4** and Shift-clicking
+**6** in the Cylinders legend. The chart shows Japanese cars with either four
+or six cylinders.
+
+.. altair-plot::
+
+    import altair as alt
+    from altair.datasets import data
+
+    alt.Chart(data.cars.url).mark_point().encode(
+        x="Horsepower:Q",
+        y=alt.Y("Miles_per_Gallon:Q", title="Miles per gallon"),
+        color="Origin:N",
+        size=alt.Size("Cylinders:O", scale=alt.Scale(range=[10, 100])),
+    ).interactive()
+
+Automatic binding works with nominal and ordinal field legends for ``color``,
+``fill``, ``shape``, ``stroke``, ``strokeDash``, and ``size`` on marks that
+support those channels. Hidden legends stay hidden, and continuous legends
+such as color gradients and quantitative size legends stay non-clickable.
+If the chart already has a legend-bound selection, ``.interactive()`` does not
+add automatic legend bindings.
+
+Use ``.interactive(legend=False)`` for pan and zoom without automatic legend
+filtering. To make only one eligible legend clickable, pass its encoding
+channel, for example ``.interactive(legend="size")``.
+
+.. _compound-legend-filtering:
+
+Filtering Across Views
+----------------------
+
+Call ``.interactive()`` on the combined chart to filter views that share
+data and compatible legend scales. A view can respond to the filter even
+if it doesn't display the legend. In this example, clicking an Origin or
+Cylinders entry filters both the scatterplot and the histogram.
+
+.. altair-plot::
+
+    import altair as alt
+    from altair.datasets import data
+
+    base = alt.Chart(data.cars.url).properties(width=240, height=180)
+
+    points = base.mark_point().encode(
+        x="Horsepower:Q",
+        y=alt.Y("Miles_per_Gallon:Q", title="Miles per gallon"),
+        color="Origin:N",
+        size=alt.Size("Cylinders:O", scale=alt.Scale(range=[10, 100])),
+    ).properties(width=180)
+    histogram = base.mark_bar().encode(
+        x=alt.X("Horsepower:Q", bin=alt.Bin(step=25)),
+        y="count():Q",
+    )
+
+    (points | histogram).interactive(bind_y=False)
+
+This works for shared legends in concatenated and layered charts, charts
+created with ``.facet()``, and charts repeated across rows or columns.
+Automatic binding does not link independent legend scales,
+views with different data sources, or layer repeats. For more control,
+define your own legend-bound selection.
+
 Scale Binding
 ^^^^^^^^^^^^^
 
-With interval selections, the ``bind`` property can be set to the value of ``"scales"``. In these cases, the binding will automatically respond to the panning and zooming along the chart:
+Manual Scale Binding
+--------------------
+
+Bind an interval selection to the scales with ``bind="scales"`` to enable
+panning and zooming:
 
 .. altair-plot::
 
@@ -321,9 +402,12 @@ With interval selections, the ``bind`` property can be set to the value of ``"sc
         selection
     )
 
-Because this is such a common pattern,
-Altair provides the :meth:`interactive` method
-which creates a scale-bound selection more concisely:
+Automatic Scale Binding
+-----------------------
+
+Use :meth:`Chart.interactive` to create a scale-bound selection more concisely.
+Pass ``legend=False`` to keep pan and zoom without the
+:ref:`automatic legend filtering <automatic-legend-filtering>` described above:
 
 .. altair-plot::
 
@@ -331,7 +415,7 @@ which creates a scale-bound selection more concisely:
         x='Horsepower:Q',
         y='Miles_per_Gallon:Q',
         color='Origin:N',
-    ).interactive()
+    ).interactive(legend=False)
 
 .. _encoding-channel-binding:
 
