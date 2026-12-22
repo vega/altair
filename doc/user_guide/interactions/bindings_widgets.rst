@@ -338,26 +338,15 @@ which creates a scale-bound selection more concisely:
 Encoding Channel Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-To update which columns are displayed in a chart
-based on the selection in a widget,
-we would need to bind the widget to an encoding channel.
-In contrast to legend and scale bindings,
-it is not possible to setup a binding to an encoding channel
-in the selection initialization
-(e.g. by typing ``bind='x'``).
-Instead,
-parameters can be used to pass the value of a selection
-to an encoding channel.
-This gives more flexibility,
-but requires the use of a separate calculation transform
-(as in the example below)
-until https://github.com/vega/vega-lite/issues/7365 is resolved.
+To let a widget choose which column a chart displays, bind a variable parameter
+to the widget and pass the parameter to an encoding channel. The parameter's
+value is a column name. Altair uses that name to look up the value for each row,
+as if you had passed ``alt.datum[xcol_param]``. Add the parameter to the chart
+with :meth:`Chart.add_params`.
 
-In this example,
-we access the parameter value by referencing the parameter by name.
-By indexing the data with the parameter value (via ``datum[]``)
-we can extract the data column that matches the selected value of the parameter,
-and populate the x-channel with the values from this data column.
+Use ``x=xcol_param`` when the default encoding type is suitable. In the example
+below, all the dropdown options refer to numeric columns, so we use
+``alt.X(xcol_param).type('quantitative')`` to set the type explicitly.
 
 .. altair-plot::
 
@@ -371,12 +360,9 @@ and populate the x-channel with the values from this data column.
     )
 
     alt.Chart(data.cars.url).mark_circle().encode(
-        x=alt.X('x:Q').title(''),
+        x=alt.X(xcol_param).type('quantitative').title(''),
         y='Miles_per_Gallon:Q',
         color='Origin:N'
-    ).transform_calculate(
-        x=alt.datum[xcol_param]
-        # x=f'datum[{xcol_param.name}]'  # Also works
     ).add_params(
         xcol_param
     )

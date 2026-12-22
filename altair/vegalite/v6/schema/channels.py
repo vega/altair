@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any, Literal, TypedDict, Union, cast, overload
 import narwhals.stable.v1 as nw
 
 from altair.expr.core import Expression as _Expression
+from altair.expr.core import GetItemExpression as _GetItemExpression
 from altair.utils import infer_encoding_types as _infer_encoding_types
 from altair.utils import parse_shorthand
 from altair.utils.core import _register_inline_calc
@@ -183,7 +184,15 @@ class FieldChannelMixin:
                 for sh in shorthand
             ]
 
-        shorthand_or_kwds = shorthand
+        from altair.vegalite.v6.api import Parameter
+
+        def _param_to_expr(val: Any) -> Any:
+            # Convert a VariableParameter to a datum[param] expression.
+            if isinstance(val, Parameter) and val.param_type == "variable":
+                return _GetItemExpression("datum", val)
+            return val
+
+        shorthand_or_kwds = _param_to_expr(shorthand)
 
         if isinstance(shorthand_or_kwds, (_Expression, core.ExprRef)):
             vega_expr = (
@@ -788,7 +797,9 @@ class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDef
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -814,7 +825,7 @@ class Angle(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDef
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -1608,7 +1619,9 @@ class Color(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -1634,7 +1647,7 @@ class Color(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -2288,7 +2301,9 @@ class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -2315,7 +2330,7 @@ class Column(FieldChannelMixin, core.RowColumnEncodingFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             align=align,
             bandPosition=bandPosition,
@@ -2633,7 +2648,9 @@ class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -2649,7 +2666,7 @@ class Description(FieldChannelMixin, core.StringFieldDefWithCondition):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -3014,7 +3031,9 @@ class Detail(FieldChannelMixin, core.FieldDefWithoutScale):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -3027,7 +3046,7 @@ class Detail(FieldChannelMixin, core.FieldDefWithoutScale):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -3436,7 +3455,9 @@ class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         align: Optional[SchemaBase | Map | LayoutAlign_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -3465,7 +3486,7 @@ class Facet(FieldChannelMixin, core.FacetEncodingFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             align=align,
             bandPosition=bandPosition,
@@ -3973,7 +3994,9 @@ class Fill(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -3999,7 +4022,7 @@ class Fill(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -4799,7 +4822,9 @@ class FillOpacity(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -4825,7 +4850,7 @@ class FillOpacity(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -5427,7 +5452,9 @@ class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -5443,7 +5470,7 @@ class Href(FieldChannelMixin, core.StringFieldDefWithCondition):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -5804,7 +5831,9 @@ class Key(FieldChannelMixin, core.FieldDefWithoutScale):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -5817,7 +5846,7 @@ class Key(FieldChannelMixin, core.FieldDefWithoutScale):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -6031,7 +6060,9 @@ class Latitude(FieldChannelMixin, core.LatLongFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6044,7 +6075,7 @@ class Latitude(FieldChannelMixin, core.LatLongFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -6317,7 +6348,9 @@ class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6329,7 +6362,7 @@ class Latitude2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -6689,7 +6722,9 @@ class Longitude(FieldChannelMixin, core.LatLongFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6702,7 +6737,7 @@ class Longitude(FieldChannelMixin, core.LatLongFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -6975,7 +7010,9 @@ class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -6987,7 +7024,7 @@ class Longitude2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -7637,7 +7674,9 @@ class Opacity(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -7663,7 +7702,7 @@ class Opacity(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -8185,7 +8224,9 @@ class Order(FieldChannelMixin, core.OrderFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -8199,7 +8240,7 @@ class Order(FieldChannelMixin, core.OrderFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -8640,7 +8681,9 @@ class Radius(FieldChannelMixin, core.PositionFieldDefBase):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -8665,7 +8708,7 @@ class Radius(FieldChannelMixin, core.PositionFieldDefBase):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -9069,7 +9112,9 @@ class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -9081,7 +9126,7 @@ class Radius2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -9581,7 +9626,9 @@ class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         align: Optional[SchemaBase | LayoutAlign_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -9608,7 +9655,7 @@ class Row(FieldChannelMixin, core.RowColumnEncodingFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             align=align,
             bandPosition=bandPosition,
@@ -10114,7 +10161,9 @@ class Shape(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -10140,7 +10189,7 @@ class Shape(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -10932,7 +10981,9 @@ class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefn
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -10958,7 +11009,7 @@ class Size(FieldChannelMixin, core.FieldOrDatumDefWithConditionMarkPropFieldDefn
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -11756,7 +11807,9 @@ class Stroke(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -11782,7 +11835,7 @@ class Stroke(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -12582,7 +12635,9 @@ class StrokeDash(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -12608,7 +12663,7 @@ class StrokeDash(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -13407,7 +13462,9 @@ class StrokeOpacity(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -13433,7 +13490,7 @@ class StrokeOpacity(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -14232,7 +14289,9 @@ class StrokeWidth(
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -14258,7 +14317,7 @@ class StrokeWidth(
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -14860,7 +14919,9 @@ class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefTex
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -14876,7 +14937,7 @@ class Text(FieldChannelMixin, core.FieldOrDatumDefWithConditionStringFieldDefTex
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -15565,7 +15626,9 @@ class Theta(FieldChannelMixin, core.PositionFieldDefBase):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -15590,7 +15653,7 @@ class Theta(FieldChannelMixin, core.PositionFieldDefBase):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -15994,7 +16057,9 @@ class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -16006,7 +16071,7 @@ class Theta2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -16510,7 +16575,9 @@ class Time(FieldChannelMixin, core.TimeDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -16535,7 +16602,7 @@ class Time(FieldChannelMixin, core.TimeDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -16851,7 +16918,9 @@ class Tooltip(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -16867,7 +16936,7 @@ class Tooltip(FieldChannelMixin, core.StringFieldDefWithCondition):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -17308,7 +17377,9 @@ class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Literal["binned"] | Map | None] = Undefined,
@@ -17324,7 +17395,7 @@ class Url(FieldChannelMixin, core.StringFieldDefWithCondition):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -17991,7 +18062,9 @@ class X(FieldChannelMixin, core.PositionFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         axis: Optional[SchemaBase | Map | None] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -18018,7 +18091,7 @@ class X(FieldChannelMixin, core.PositionFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             axis=axis,
             bandPosition=bandPosition,
@@ -18571,7 +18644,9 @@ class X2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -18583,7 +18658,7 @@ class X2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -18878,7 +18953,9 @@ class XError(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -18890,7 +18967,7 @@ class XError(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -19061,7 +19138,9 @@ class XError2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -19073,7 +19152,7 @@ class XError2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -19453,7 +19532,9 @@ class XOffset(FieldChannelMixin, core.ScaleFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -19477,7 +19558,7 @@ class XOffset(FieldChannelMixin, core.ScaleFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -20230,7 +20311,9 @@ class Y(FieldChannelMixin, core.PositionFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         axis: Optional[SchemaBase | Map | None] = Undefined,
         bandPosition: Optional[float] = Undefined,
@@ -20257,7 +20340,7 @@ class Y(FieldChannelMixin, core.PositionFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             axis=axis,
             bandPosition=bandPosition,
@@ -20810,7 +20893,9 @@ class Y2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -20822,7 +20907,7 @@ class Y2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -21117,7 +21202,9 @@ class YError(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -21129,7 +21216,7 @@ class YError(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -21300,7 +21387,9 @@ class YError2(FieldChannelMixin, core.SecondaryFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[None] = Undefined,
@@ -21312,7 +21401,7 @@ class YError2(FieldChannelMixin, core.SecondaryFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -21692,7 +21781,9 @@ class YOffset(FieldChannelMixin, core.ScaleFieldDef):
 
     def __init__(
         self,
-        shorthand: Optional[str | SchemaBase | Sequence[str] | Map] = Undefined,
+        shorthand: Optional[
+            str | Parameter | SchemaBase | Sequence[str] | Map
+        ] = Undefined,
         aggregate: Optional[SchemaBase | Map | NonArgAggregateOp_T] = Undefined,
         bandPosition: Optional[float] = Undefined,
         bin: Optional[bool | SchemaBase | Map | None] = Undefined,
@@ -21716,7 +21807,7 @@ class YOffset(FieldChannelMixin, core.ScaleFieldDef):
         **kwds,
     ):
         super().__init__(
-            shorthand=shorthand,
+            shorthand=cast("Any", shorthand),
             aggregate=aggregate,
             bandPosition=bandPosition,
             bin=bin,
@@ -21985,119 +22076,127 @@ AnyYError2: TypeAlias = YError2 | YError2Value
 AnyYOffset: TypeAlias = YOffset | YOffsetDatum | YOffsetValue
 
 ChannelAngle: TypeAlias = Union[
-    str, AnyAngle, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyAngle, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelColor: TypeAlias = Union[
-    str, AnyColor, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyColor, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelColumn: TypeAlias = Union[
-    str, Column, _Expression, core.ExprRef, "IntoCondition", Map
+    str, Column, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelDescription: TypeAlias = Union[
-    str, AnyDescription, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyDescription, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelDetail: TypeAlias = OneOrSeq[
-    Union[str, Detail, _Expression, core.ExprRef, "IntoCondition", Map]
+    Union[str, Detail, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map]
 ]
 ChannelFacet: TypeAlias = Union[
-    str, Facet, _Expression, core.ExprRef, "IntoCondition", Map
+    str, Facet, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelFill: TypeAlias = Union[
-    str, AnyFill, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyFill, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelFillOpacity: TypeAlias = Union[
-    str, AnyFillOpacity, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyFillOpacity, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelHref: TypeAlias = Union[
-    str, AnyHref, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyHref, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
-ChannelKey: TypeAlias = Union[str, Key, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelKey: TypeAlias = Union[
+    str, Key, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
+]
 ChannelLatitude: TypeAlias = Union[
-    str, AnyLatitude, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyLatitude, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelLatitude2: TypeAlias = Union[
-    str, AnyLatitude2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyLatitude2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelLongitude: TypeAlias = Union[
-    str, AnyLongitude, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyLongitude, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelLongitude2: TypeAlias = Union[
-    str, AnyLongitude2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyLongitude2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelOpacity: TypeAlias = Union[
-    str, AnyOpacity, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyOpacity, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelOrder: TypeAlias = OneOrSeq[
-    Union[str, AnyOrder, _Expression, core.ExprRef, "IntoCondition", Map]
+    Union[str, AnyOrder, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map]
 ]
 ChannelRadius: TypeAlias = Union[
-    str, AnyRadius, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyRadius, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelRadius2: TypeAlias = Union[
-    str, AnyRadius2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyRadius2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
-ChannelRow: TypeAlias = Union[str, Row, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelRow: TypeAlias = Union[
+    str, Row, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
+]
 ChannelShape: TypeAlias = Union[
-    str, AnyShape, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyShape, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelSize: TypeAlias = Union[
-    str, AnySize, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnySize, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelStroke: TypeAlias = Union[
-    str, AnyStroke, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyStroke, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelStrokeDash: TypeAlias = Union[
-    str, AnyStrokeDash, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyStrokeDash, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelStrokeOpacity: TypeAlias = Union[
-    str, AnyStrokeOpacity, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyStrokeOpacity, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelStrokeWidth: TypeAlias = Union[
-    str, AnyStrokeWidth, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyStrokeWidth, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelText: TypeAlias = Union[
-    str, AnyText, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyText, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelTheta: TypeAlias = Union[
-    str, AnyTheta, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyTheta, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelTheta2: TypeAlias = Union[
-    str, AnyTheta2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyTheta2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelTime: TypeAlias = Union[
-    str, Time, _Expression, core.ExprRef, "IntoCondition", Map
+    str, Time, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelTooltip: TypeAlias = OneOrSeq[
-    Union[str, AnyTooltip, _Expression, core.ExprRef, "IntoCondition", Map]
+    Union[str, AnyTooltip, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map]
 ]
 ChannelUrl: TypeAlias = Union[
-    str, AnyUrl, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyUrl, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
-ChannelX: TypeAlias = Union[str, AnyX, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelX: TypeAlias = Union[
+    str, AnyX, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
+]
 ChannelX2: TypeAlias = Union[
-    str, AnyX2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyX2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelXError: TypeAlias = Union[
-    str, AnyXError, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyXError, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelXError2: TypeAlias = Union[
-    str, AnyXError2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyXError2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelXOffset: TypeAlias = Union[
-    str, AnyXOffset, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyXOffset, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
-ChannelY: TypeAlias = Union[str, AnyY, _Expression, core.ExprRef, "IntoCondition", Map]
+ChannelY: TypeAlias = Union[
+    str, AnyY, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
+]
 ChannelY2: TypeAlias = Union[
-    str, AnyY2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyY2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelYError: TypeAlias = Union[
-    str, AnyYError, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyYError, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelYError2: TypeAlias = Union[
-    str, AnyYError2, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyYError2, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 ChannelYOffset: TypeAlias = Union[
-    str, AnyYOffset, _Expression, core.ExprRef, "IntoCondition", Map
+    str, AnyYOffset, _Expression, core.ExprRef, "Parameter", "IntoCondition", Map
 ]
 
 
@@ -22106,129 +22205,295 @@ class _EncodingMixin(core.SchemaBase):
         self,
         *args: Any,
         angle: Optional[
-            str | AnyAngle | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyAngle
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         color: Optional[
-            str | AnyColor | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyColor
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         column: Optional[
-            str | Column | _Expression | core.ExprRef | IntoCondition | Map
+            str | Column | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         description: Optional[
-            str | AnyDescription | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyDescription
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         detail: Optional[
-            OneOrSeq[str | Detail | _Expression | core.ExprRef | IntoCondition | Map]
+            OneOrSeq[
+                str
+                | Detail
+                | _Expression
+                | core.ExprRef
+                | Parameter
+                | IntoCondition
+                | Map
+            ]
         ] = Undefined,
         facet: Optional[
-            str | Facet | _Expression | core.ExprRef | IntoCondition | Map
+            str | Facet | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         fill: Optional[
-            str | AnyFill | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyFill | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         fillOpacity: Optional[
-            str | AnyFillOpacity | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyFillOpacity
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         href: Optional[
-            str | AnyHref | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyHref | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         key: Optional[
-            str | Key | _Expression | core.ExprRef | IntoCondition | Map
+            str | Key | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         latitude: Optional[
-            str | AnyLatitude | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyLatitude
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         latitude2: Optional[
-            str | AnyLatitude2 | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyLatitude2
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         longitude: Optional[
-            str | AnyLongitude | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyLongitude
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         longitude2: Optional[
-            str | AnyLongitude2 | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyLongitude2
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         opacity: Optional[
-            str | AnyOpacity | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyOpacity
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         order: Optional[
-            OneOrSeq[str | AnyOrder | _Expression | core.ExprRef | IntoCondition | Map]
+            OneOrSeq[
+                str
+                | AnyOrder
+                | _Expression
+                | core.ExprRef
+                | Parameter
+                | IntoCondition
+                | Map
+            ]
         ] = Undefined,
         radius: Optional[
-            str | AnyRadius | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyRadius
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         radius2: Optional[
-            str | AnyRadius2 | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyRadius2
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         row: Optional[
-            str | Row | _Expression | core.ExprRef | IntoCondition | Map
+            str | Row | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         shape: Optional[
-            str | AnyShape | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyShape
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         size: Optional[
-            str | AnySize | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnySize | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         stroke: Optional[
-            str | AnyStroke | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyStroke
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         strokeDash: Optional[
-            str | AnyStrokeDash | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyStrokeDash
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         strokeOpacity: Optional[
-            str | AnyStrokeOpacity | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyStrokeOpacity
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         strokeWidth: Optional[
-            str | AnyStrokeWidth | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyStrokeWidth
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         text: Optional[
-            str | AnyText | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyText | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         theta: Optional[
-            str | AnyTheta | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyTheta
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         theta2: Optional[
-            str | AnyTheta2 | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyTheta2
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         time: Optional[
-            str | Time | _Expression | core.ExprRef | IntoCondition | Map
+            str | Time | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         tooltip: Optional[
             OneOrSeq[
-                str | AnyTooltip | _Expression | core.ExprRef | IntoCondition | Map
+                str
+                | AnyTooltip
+                | _Expression
+                | core.ExprRef
+                | Parameter
+                | IntoCondition
+                | Map
             ]
         ] = Undefined,
         url: Optional[
-            str | AnyUrl | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyUrl | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         x: Optional[
-            str | AnyX | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyX | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         x2: Optional[
-            str | AnyX2 | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyX2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         xError: Optional[
-            str | AnyXError | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyXError
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         xError2: Optional[
-            str | AnyXError2 | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyXError2
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         xOffset: Optional[
-            str | AnyXOffset | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyXOffset
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         y: Optional[
-            str | AnyY | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyY | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         y2: Optional[
-            str | AnyY2 | _Expression | core.ExprRef | IntoCondition | Map
+            str | AnyY2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
         ] = Undefined,
         yError: Optional[
-            str | AnyYError | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyYError
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         yError2: Optional[
-            str | AnyYError2 | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyYError2
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
         yOffset: Optional[
-            str | AnyYOffset | _Expression | core.ExprRef | IntoCondition | Map
+            str
+            | AnyYOffset
+            | _Expression
+            | core.ExprRef
+            | Parameter
+            | IntoCondition
+            | Map
         ] = Undefined,
     ) -> Self:
         """
@@ -22236,9 +22501,9 @@ class _EncodingMixin(core.SchemaBase):
 
         Parameters
         ----------
-        angle : str, :class:`Angle`, Dict, Expression, :class:`ExprRef`, :class:`AngleDatum`, :class:`AngleValue`
+        angle : str, :class:`Angle`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`AngleDatum`, :class:`AngleValue`
             Rotation angle of point and text marks.
-        color : str, :class:`Color`, Dict, Expression, :class:`ExprRef`, :class:`ColorDatum`, :class:`ColorValue`
+        color : str, :class:`Color`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`ColorDatum`, :class:`ColorValue`
             Color of the marks - either fill or stroke color based on  the ``filled``
             property of mark definition. By default, ``color`` represents fill color for
             ``"area"``, ``"bar"``, ``"tick"``, ``"text"``, ``"trail"``, ``"circle"``,
@@ -22254,21 +22519,21 @@ class _EncodingMixin(core.SchemaBase):
             override the ``color`` encoding if conflicting encodings are specified. 2)
             See the scale documentation for more information about customizing `color
             scheme <https://vega.github.io/vega-lite/docs/scale.html#scheme>`__.
-        column : str, :class:`Column`, Dict, Expression, :class:`ExprRef`
+        column : str, :class:`Column`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`
             A field definition for the horizontal facet of trellis plots.
-        description : str, :class:`Description`, Dict, Expression, :class:`ExprRef`, :class:`DescriptionValue`
+        description : str, :class:`Description`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`DescriptionValue`
             A text description of this mark for ARIA accessibility (SVG output only).
             For SVG output the ``"aria-label"`` attribute will be set to this
             description.
-        detail : str, :class:`Detail`, Dict, Expression, :class:`ExprRef`, List
+        detail : str, :class:`Detail`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, List
             Additional levels of detail for grouping data in aggregate views and in
             line, trail, and area marks without mapping data to a specific visual
             channel.
-        facet : str, :class:`Facet`, Dict, Expression, :class:`ExprRef`
+        facet : str, :class:`Facet`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`
             A field definition for the (flexible) facet of trellis plots.
 
             If either ``row`` or ``column`` is specified, this channel will be ignored.
-        fill : str, :class:`Fill`, Dict, Expression, :class:`ExprRef`, :class:`FillDatum`, :class:`FillValue`
+        fill : str, :class:`Fill`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`FillDatum`, :class:`FillValue`
             Fill color of the marks. **Default value:** If undefined, the default color
             depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
@@ -22276,36 +22541,36 @@ class _EncodingMixin(core.SchemaBase):
 
             *Note:* The ``fill`` encoding has higher precedence than ``color``, thus may
             override the ``color`` encoding if conflicting encodings are specified.
-        fillOpacity : str, :class:`FillOpacity`, Dict, Expression, :class:`ExprRef`, :class:`FillOpacityDatum`, :class:`FillOpacityValue`
+        fillOpacity : str, :class:`FillOpacity`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`FillOpacityDatum`, :class:`FillOpacityValue`
             Fill opacity of the marks.
 
             **Default value:** If undefined, the default opacity depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``fillOpacity`` property.
-        href : str, :class:`Href`, Dict, Expression, :class:`ExprRef`, :class:`HrefValue`
+        href : str, :class:`Href`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`HrefValue`
             A URL to load upon mouse click.
-        key : str, :class:`Key`, Dict, Expression, :class:`ExprRef`
+        key : str, :class:`Key`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`
             A data field to use as a unique key for data binding. When a visualization's
             data is updated, the key value will be used to match data elements to
             existing mark instances. Use a key channel to enable object constancy for
             transitions over dynamic data.
-        latitude : str, :class:`Latitude`, Dict, Expression, :class:`ExprRef`, :class:`LatitudeDatum`
+        latitude : str, :class:`Latitude`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`LatitudeDatum`
             Latitude position of geographically projected marks.
-        latitude2 : str, :class:`Latitude2`, Dict, Expression, :class:`ExprRef`, :class:`Latitude2Datum`, :class:`Latitude2Value`
+        latitude2 : str, :class:`Latitude2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`Latitude2Datum`, :class:`Latitude2Value`
             Latitude-2 position for geographically projected ranged ``"area"``,
             ``"bar"``, ``"rect"``, and  ``"rule"``.
-        longitude : str, :class:`Longitude`, Dict, Expression, :class:`ExprRef`, :class:`LongitudeDatum`
+        longitude : str, :class:`Longitude`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`LongitudeDatum`
             Longitude position of geographically projected marks.
-        longitude2 : str, :class:`Longitude2`, Dict, Expression, :class:`ExprRef`, :class:`Longitude2Datum`, :class:`Longitude2Value`
+        longitude2 : str, :class:`Longitude2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`Longitude2Datum`, :class:`Longitude2Value`
             Longitude-2 position for geographically projected ranged ``"area"``,
             ``"bar"``, ``"rect"``, and  ``"rule"``.
-        opacity : str, :class:`Opacity`, Dict, Expression, :class:`ExprRef`, :class:`OpacityDatum`, :class:`OpacityValue`
+        opacity : str, :class:`Opacity`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`OpacityDatum`, :class:`OpacityValue`
             Opacity of the marks.
 
             **Default value:** If undefined, the default opacity depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``opacity`` property.
-        order : str, :class:`Order`, Dict, Expression, :class:`ExprRef`, List, :class:`OrderValue`
+        order : str, :class:`Order`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, List, :class:`OrderValue`
             Order of the marks.
 
             * For stacked marks, this ``order`` channel encodes `stack order
@@ -22320,13 +22585,13 @@ class _EncodingMixin(core.SchemaBase):
 
             **Note**: In aggregate plots, ``order`` field should be aggregated to avoid
             creating additional aggregation grouping.
-        radius : str, :class:`Radius`, Dict, Expression, :class:`ExprRef`, :class:`RadiusDatum`, :class:`RadiusValue`
+        radius : str, :class:`Radius`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`RadiusDatum`, :class:`RadiusValue`
             The outer radius in pixels of arc marks.
-        radius2 : str, :class:`Radius2`, Dict, Expression, :class:`ExprRef`, :class:`Radius2Datum`, :class:`Radius2Value`
+        radius2 : str, :class:`Radius2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`Radius2Datum`, :class:`Radius2Value`
             The inner radius in pixels of arc marks.
-        row : str, :class:`Row`, Dict, Expression, :class:`ExprRef`
+        row : str, :class:`Row`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`
             A field definition for the vertical facet of trellis plots.
-        shape : str, :class:`Shape`, Dict, Expression, :class:`ExprRef`, :class:`ShapeDatum`, :class:`ShapeValue`
+        shape : str, :class:`Shape`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`ShapeDatum`, :class:`ShapeValue`
             Shape of the mark.
 
             1. For ``point`` marks the supported values include:   - plotting shapes:
@@ -22345,7 +22610,7 @@ class _EncodingMixin(core.SchemaBase):
             **Default value:** If undefined, the default shape depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#point-config>`__'s
             ``shape`` property. (``"circle"`` if unset.)
-        size : str, :class:`Size`, Dict, Expression, :class:`ExprRef`, :class:`SizeDatum`, :class:`SizeValue`
+        size : str, :class:`Size`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`SizeDatum`, :class:`SizeValue`
             Size of the mark.
 
             * For ``"point"``, ``"square"`` and ``"circle"``, - the symbol size, or
@@ -22354,7 +22619,7 @@ class _EncodingMixin(core.SchemaBase):
             * For ``"text"`` - the text's font size.
             * Size is unsupported for ``"line"``, ``"area"``, and ``"rect"``. (Use
               ``"trail"`` instead of line with varying size)
-        stroke : str, :class:`Stroke`, Dict, Expression, :class:`ExprRef`, :class:`StrokeDatum`, :class:`StrokeValue`
+        stroke : str, :class:`Stroke`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`StrokeDatum`, :class:`StrokeValue`
             Stroke color of the marks. **Default value:** If undefined, the default
             color depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
@@ -22362,83 +22627,83 @@ class _EncodingMixin(core.SchemaBase):
 
             *Note:* The ``stroke`` encoding has higher precedence than ``color``, thus
             may override the ``color`` encoding if conflicting encodings are specified.
-        strokeDash : str, :class:`StrokeDash`, Dict, Expression, :class:`ExprRef`, :class:`StrokeDashDatum`, :class:`StrokeDashValue`
+        strokeDash : str, :class:`StrokeDash`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`StrokeDashDatum`, :class:`StrokeDashValue`
             Stroke dash of the marks.
 
             **Default value:** ``[1,0]`` (No dash).
-        strokeOpacity : str, :class:`StrokeOpacity`, Dict, Expression, :class:`ExprRef`, :class:`StrokeOpacityDatum`, :class:`StrokeOpacityValue`
+        strokeOpacity : str, :class:`StrokeOpacity`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`StrokeOpacityDatum`, :class:`StrokeOpacityValue`
             Stroke opacity of the marks.
 
             **Default value:** If undefined, the default opacity depends on `mark config
             <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``strokeOpacity`` property.
-        strokeWidth : str, :class:`StrokeWidth`, Dict, Expression, :class:`ExprRef`, :class:`StrokeWidthDatum`, :class:`StrokeWidthValue`
+        strokeWidth : str, :class:`StrokeWidth`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`StrokeWidthDatum`, :class:`StrokeWidthValue`
             Stroke width of the marks.
 
             **Default value:** If undefined, the default stroke width depends on `mark
             config <https://vega.github.io/vega-lite/docs/config.html#mark-config>`__'s
             ``strokeWidth`` property.
-        text : str, :class:`Text`, Dict, Expression, :class:`ExprRef`, :class:`TextDatum`, :class:`TextValue`
+        text : str, :class:`Text`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`TextDatum`, :class:`TextValue`
             Text of the ``text`` mark.
-        theta : str, :class:`Theta`, Dict, Expression, :class:`ExprRef`, :class:`ThetaDatum`, :class:`ThetaValue`
+        theta : str, :class:`Theta`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`ThetaDatum`, :class:`ThetaValue`
             * For arc marks, the arc length in radians if theta2 is not specified,
               otherwise the start arc angle. (A value of 0 indicates up or “north”,
               increasing values proceed clockwise.)
 
             * For text marks, polar coordinate angle in radians.
-        theta2 : str, :class:`Theta2`, Dict, Expression, :class:`ExprRef`, :class:`Theta2Datum`, :class:`Theta2Value`
+        theta2 : str, :class:`Theta2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`Theta2Datum`, :class:`Theta2Value`
             The end angle of arc marks in radians. A value of 0 indicates up or “north”,
             increasing values proceed clockwise.
-        time : str, :class:`Time`, Dict, Expression, :class:`ExprRef`
+        time : str, :class:`Time`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`
 
-        tooltip : str, :class:`Tooltip`, Dict, Expression, :class:`ExprRef`, List, :class:`TooltipValue`
+        tooltip : str, :class:`Tooltip`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, List, :class:`TooltipValue`
             The tooltip text to show upon mouse hover. Specifying ``tooltip`` encoding
             overrides `the tooltip property in the mark definition
             <https://vega.github.io/vega-lite/docs/mark.html#mark-def>`__.
 
             See the `tooltip <https://vega.github.io/vega-lite/docs/tooltip.html>`__
             documentation for a detailed discussion about tooltip in Vega-Lite.
-        url : str, :class:`Url`, Dict, Expression, :class:`ExprRef`, :class:`UrlValue`
+        url : str, :class:`Url`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`UrlValue`
             The URL of an image mark.
-        x : str, :class:`X`, Dict, Expression, :class:`ExprRef`, :class:`XDatum`, :class:`XValue`
+        x : str, :class:`X`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`XDatum`, :class:`XValue`
             X coordinates of the marks, or width of horizontal ``"bar"`` and ``"area"``
             without specified ``x2`` or ``width``.
 
             The ``value`` of this channel can be a number or a string ``"width"`` for
             the width of the plot.
-        x2 : str, :class:`X2`, Dict, Expression, :class:`ExprRef`, :class:`X2Datum`, :class:`X2Value`
+        x2 : str, :class:`X2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`X2Datum`, :class:`X2Value`
             X2 coordinates for ranged ``"area"``, ``"bar"``, ``"rect"``, and
             ``"rule"``.
 
             The ``value`` of this channel can be a number or a string ``"width"`` for
             the width of the plot.
-        xError : str, :class:`XError`, Dict, Expression, :class:`ExprRef`, :class:`XErrorValue`
+        xError : str, :class:`XError`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`XErrorValue`
             Error value of x coordinates for error specified ``"errorbar"`` and
             ``"errorband"``.
-        xError2 : str, :class:`XError2`, Dict, Expression, :class:`ExprRef`, :class:`XError2Value`
+        xError2 : str, :class:`XError2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`XError2Value`
             Secondary error value of x coordinates for error specified ``"errorbar"``
             and ``"errorband"``.
-        xOffset : str, :class:`XOffset`, Dict, Expression, :class:`ExprRef`, :class:`XOffsetDatum`, :class:`XOffsetValue`
+        xOffset : str, :class:`XOffset`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`XOffsetDatum`, :class:`XOffsetValue`
             Offset of x-position of the marks
-        y : str, :class:`Y`, Dict, Expression, :class:`ExprRef`, :class:`YDatum`, :class:`YValue`
+        y : str, :class:`Y`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`YDatum`, :class:`YValue`
             Y coordinates of the marks, or height of vertical ``"bar"`` and ``"area"``
             without specified ``y2`` or ``height``.
 
             The ``value`` of this channel can be a number or a string ``"height"`` for
             the height of the plot.
-        y2 : str, :class:`Y2`, Dict, Expression, :class:`ExprRef`, :class:`Y2Datum`, :class:`Y2Value`
+        y2 : str, :class:`Y2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`Y2Datum`, :class:`Y2Value`
             Y2 coordinates for ranged ``"area"``, ``"bar"``, ``"rect"``, and
             ``"rule"``.
 
             The ``value`` of this channel can be a number or a string ``"height"`` for
             the height of the plot.
-        yError : str, :class:`YError`, Dict, Expression, :class:`ExprRef`, :class:`YErrorValue`
+        yError : str, :class:`YError`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`YErrorValue`
             Error value of y coordinates for error specified ``"errorbar"`` and
             ``"errorband"``.
-        yError2 : str, :class:`YError2`, Dict, Expression, :class:`ExprRef`, :class:`YError2Value`
+        yError2 : str, :class:`YError2`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`YError2Value`
             Secondary error value of y coordinates for error specified ``"errorbar"``
             and ``"errorband"``.
-        yOffset : str, :class:`YOffset`, Dict, Expression, :class:`ExprRef`, :class:`YOffsetDatum`, :class:`YOffsetValue`
+        yOffset : str, :class:`YOffset`, Dict, Expression, :class:`ExprRef`, :class:`Parameter`, :class:`YOffsetDatum`, :class:`YOffsetValue`
             Offset of y-position of the marks
         """
         kwargs = {
@@ -22702,48 +22967,138 @@ class EncodeKwds(TypedDict, total=False):
         Offset of y-position of the marks
     """
 
-    angle: str | AnyAngle | _Expression | core.ExprRef | IntoCondition | Map
-    color: str | AnyColor | _Expression | core.ExprRef | IntoCondition | Map
-    column: str | Column | _Expression | core.ExprRef | IntoCondition | Map
-    description: str | AnyDescription | _Expression | core.ExprRef | IntoCondition | Map
-    detail: OneOrSeq[str | Detail | _Expression | core.ExprRef | IntoCondition | Map]
-    facet: str | Facet | _Expression | core.ExprRef | IntoCondition | Map
-    fill: str | AnyFill | _Expression | core.ExprRef | IntoCondition | Map
-    fillOpacity: str | AnyFillOpacity | _Expression | core.ExprRef | IntoCondition | Map
-    href: str | AnyHref | _Expression | core.ExprRef | IntoCondition | Map
-    key: str | Key | _Expression | core.ExprRef | IntoCondition | Map
-    latitude: str | AnyLatitude | _Expression | core.ExprRef | IntoCondition | Map
-    latitude2: str | AnyLatitude2 | _Expression | core.ExprRef | IntoCondition | Map
-    longitude: str | AnyLongitude | _Expression | core.ExprRef | IntoCondition | Map
-    longitude2: str | AnyLongitude2 | _Expression | core.ExprRef | IntoCondition | Map
-    opacity: str | AnyOpacity | _Expression | core.ExprRef | IntoCondition | Map
-    order: OneOrSeq[str | AnyOrder | _Expression | core.ExprRef | IntoCondition | Map]
-    radius: str | AnyRadius | _Expression | core.ExprRef | IntoCondition | Map
-    radius2: str | AnyRadius2 | _Expression | core.ExprRef | IntoCondition | Map
-    row: str | Row | _Expression | core.ExprRef | IntoCondition | Map
-    shape: str | AnyShape | _Expression | core.ExprRef | IntoCondition | Map
-    size: str | AnySize | _Expression | core.ExprRef | IntoCondition | Map
-    stroke: str | AnyStroke | _Expression | core.ExprRef | IntoCondition | Map
-    strokeDash: str | AnyStrokeDash | _Expression | core.ExprRef | IntoCondition | Map
-    strokeOpacity: (
-        str | AnyStrokeOpacity | _Expression | core.ExprRef | IntoCondition | Map
+    angle: str | AnyAngle | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    color: str | AnyColor | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    column: str | Column | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    description: (
+        str
+        | AnyDescription
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
     )
-    strokeWidth: str | AnyStrokeWidth | _Expression | core.ExprRef | IntoCondition | Map
-    text: str | AnyText | _Expression | core.ExprRef | IntoCondition | Map
-    theta: str | AnyTheta | _Expression | core.ExprRef | IntoCondition | Map
-    theta2: str | AnyTheta2 | _Expression | core.ExprRef | IntoCondition | Map
-    time: str | Time | _Expression | core.ExprRef | IntoCondition | Map
-    tooltip: OneOrSeq[
-        str | AnyTooltip | _Expression | core.ExprRef | IntoCondition | Map
+    detail: OneOrSeq[
+        str | Detail | _Expression | core.ExprRef | Parameter | IntoCondition | Map
     ]
-    url: str | AnyUrl | _Expression | core.ExprRef | IntoCondition | Map
-    x: str | AnyX | _Expression | core.ExprRef | IntoCondition | Map
-    x2: str | AnyX2 | _Expression | core.ExprRef | IntoCondition | Map
-    xError: str | AnyXError | _Expression | core.ExprRef | IntoCondition | Map
-    xError2: str | AnyXError2 | _Expression | core.ExprRef | IntoCondition | Map
-    xOffset: str | AnyXOffset | _Expression | core.ExprRef | IntoCondition | Map
-    y: str | AnyY | _Expression | core.ExprRef | IntoCondition | Map
-    y2: str | AnyY2 | _Expression | core.ExprRef | IntoCondition | Map
-    yError: str | AnyYError | _Expression | core.ExprRef | IntoCondition | Map
-    yError2: str | AnyYError2 | _Expression | core.ExprRef | IntoCondition | Map
-    yOffset: str | AnyYOffset | _Expression | core.ExprRef | IntoCondition | Map
+    facet: str | Facet | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    fill: str | AnyFill | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    fillOpacity: (
+        str
+        | AnyFillOpacity
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    href: str | AnyHref | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    key: str | Key | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    latitude: (
+        str | AnyLatitude | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    latitude2: (
+        str
+        | AnyLatitude2
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    longitude: (
+        str
+        | AnyLongitude
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    longitude2: (
+        str
+        | AnyLongitude2
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    opacity: (
+        str | AnyOpacity | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    order: OneOrSeq[
+        str | AnyOrder | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    ]
+    radius: (
+        str | AnyRadius | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    radius2: (
+        str | AnyRadius2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    row: str | Row | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    shape: str | AnyShape | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    size: str | AnySize | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    stroke: (
+        str | AnyStroke | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    strokeDash: (
+        str
+        | AnyStrokeDash
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    strokeOpacity: (
+        str
+        | AnyStrokeOpacity
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    strokeWidth: (
+        str
+        | AnyStrokeWidth
+        | _Expression
+        | core.ExprRef
+        | Parameter
+        | IntoCondition
+        | Map
+    )
+    text: str | AnyText | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    theta: str | AnyTheta | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    theta2: (
+        str | AnyTheta2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    time: str | Time | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    tooltip: OneOrSeq[
+        str | AnyTooltip | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    ]
+    url: str | AnyUrl | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    x: str | AnyX | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    x2: str | AnyX2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    xError: (
+        str | AnyXError | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    xError2: (
+        str | AnyXError2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    xOffset: (
+        str | AnyXOffset | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    y: str | AnyY | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    y2: str | AnyY2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    yError: (
+        str | AnyYError | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    yError2: (
+        str | AnyYError2 | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
+    yOffset: (
+        str | AnyYOffset | _Expression | core.ExprRef | Parameter | IntoCondition | Map
+    )
