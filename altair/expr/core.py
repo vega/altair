@@ -57,8 +57,11 @@ def _js_repr(val) -> str:  # noqa: C901
             return "NaN"
         # Vega expressions have no literal or constant for infinity
         return "(1/0)" if val > 0 else "(-1/0)"
-    # datetime64/timedelta64 .tolist() can give plain ints (e.g. ns unit)
-    elif _is_numpy_ndarray(val) and val.dtype.kind not in "mM":
+    elif _is_numpy_ndarray(val):
+        # datetime64/timedelta64 .tolist() can give plain ints (e.g. ns unit),
+        # so pass their NumPy scalars on one by one
+        if val.dtype.kind in "mM":
+            return _js_repr(list(val) if val.ndim else val[()])
         return _js_repr(val.tolist())
     elif isinstance(val, (list, tuple)):
         return "[" + ", ".join(_js_repr(v) for v in val) + "]"

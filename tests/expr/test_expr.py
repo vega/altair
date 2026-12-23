@@ -214,6 +214,55 @@ def test_json_reprs_numpy_timedelta64_raises(value: Any) -> None:
         repr(expr.inrange(datum.xxx, [value]))
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (
+            np.array(["2020-01-01", "2020-01-03"], dtype="datetime64[ns]"),
+            "[datetime(2020,0,1,0,0,0,0), datetime(2020,0,3,0,0,0,0)]",
+        ),
+        (
+            np.array(["2020-01-01", "2020-01-03"], dtype="datetime64[D]"),
+            "[datetime(2020,0,1), datetime(2020,0,3)]",
+        ),
+        (
+            np.array([["2020-01-01"], ["2020-01-03"]], dtype="datetime64[D]"),
+            "[[datetime(2020,0,1)], [datetime(2020,0,3)]]",
+        ),
+        (
+            np.array("2020-01-02T03:04:05.006007008", dtype="datetime64[ns]"),
+            "datetime(2020,0,2,3,4,5,6)",
+        ),
+        (
+            np.array(["NaT", "2020-01-01"], dtype="datetime64[ns]"),
+            "[null, datetime(2020,0,1,0,0,0,0)]",
+        ),
+    ],
+)
+def test_json_reprs_numpy_datetime64_array(value: Any, expected: str) -> None:
+    assert repr(expr.inrange(datum.xxx, value)) == f"inrange(datum.xxx,{expected})"
+
+
+def test_json_reprs_numpy_datetime64_array_matches_list() -> None:
+    arr = np.array(["2020-01-01", "NaT"], dtype="datetime64[ns]")
+    assert repr(expr.inrange(datum.xxx, arr)) == repr(
+        expr.inrange(datum.xxx, list(arr))
+    )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        np.array([1, 2], dtype="timedelta64[ns]"),
+        np.array([[1], [2]], dtype="timedelta64[D]"),
+        np.array(1, dtype="timedelta64[ns]"),
+    ],
+)
+def test_json_reprs_numpy_timedelta64_array_raises(value: Any) -> None:
+    with pytest.raises(TypeError, match="duration"):
+        repr(expr.inrange(datum.xxx, value))
+
+
 def test_inrange_accepts_sequences_and_arrays() -> None:
     expected = "inrange(datum.xxx,[0, 1])"
     assert repr(expr.inrange(datum.xxx, [0, 1])) == expected
