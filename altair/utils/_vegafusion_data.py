@@ -102,7 +102,7 @@ def vegafusion_data_transformer(
         # Use default transformer for geo interface objects
         # # (e.g. a geopandas GeoDataFrame)
         # Or if we don't recognize data type
-        return default_data_transformer(data)
+        return default_data_transformer(data, max_rows=max_rows)
 
 
 def get_inline_table_names(vega_spec: dict[str, Any]) -> set[str]:
