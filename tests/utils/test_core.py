@@ -177,6 +177,23 @@ def test_parse_shorthand_with_data(
     assert parse_shorthand(shorthand, pd_data) == expected
 
 
+@pytest.mark.parametrize("backend", ["pandas", "pandas-pyarrow", "polars", "pyarrow"])
+def test_parse_shorthand_nested_columns(backend: str) -> None:
+    rows = {"tags": [["a", "b"], ["c"]], "point": [{"x": 1}, {"x": 2}]}
+    data: Any
+    if backend == "pandas":
+        data = pd.DataFrame(rows)
+    elif backend == "polars":
+        data = pytest.importorskip("polars").DataFrame(rows)
+    else:
+        data = pytest.importorskip("pyarrow").table(rows)
+        if backend == "pandas-pyarrow":
+            data = data.to_pandas(types_mapper=pd.ArrowDtype)
+
+    for field in rows:
+        assert parse_shorthand(field, data) == {"field": field, "type": "nominal"}
+
+
 @pytest.mark.skipif(Version("1.0.0") > PANDAS_VERSION, reason="dtype unavailable")
 def test_parse_shorthand_with_data_pandas_v1(pd_data) -> None:
     pd_data["b"] = pd.Series([True, False, True, False, None], dtype="boolean")
