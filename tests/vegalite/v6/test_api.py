@@ -2350,3 +2350,121 @@ def test_concat_faceted_two_shared_params_both_views_issue_3954():
     view1 = _view_name_of_concat_cell(vconcat[1])
     for p in params:
         assert set(p["views"]) == {view0, view1}
+
+
+class ArrowStreamable:
+    """Only exposes the Arrow PyCapsule Interface, like e.g. a DataFusion DataFrame."""
+
+    def __init__(self, table: Any) -> None:
+        self._table = table
+
+    def __arrow_c_stream__(self, requested_schema: object | None = None) -> object:
+        return self._table.__arrow_c_stream__(requested_schema)
+
+
+@pytest.fixture
+def arrow_table() -> Any:
+    pa = pytest.importorskip("pyarrow", minversion="14.0.0")
+    return pa.table(
+        {
+            "a": ["x", "y", None],
+            "b": [1.5, None, 3.0],
+            "c": [datetime(2020, 1, day) for day in (1, 2, 3)],
+        }
+    )
+
+
+def _arrow_chart(data: Any) -> alt.Chart:
+    return alt.Chart(data).mark_point().encode(x="c", y="b", color="a")
+
+
+def test_arrow_c_stream_matches_pyarrow(arrow_table: Any) -> None:
+    chart = _arrow_chart(ArrowStreamable(arrow_table))
+    expected = _arrow_chart(arrow_table).to_dict()
+    assert chart.to_dict() == expected
+    # The data can be read again when the chart is displayed again
+    assert chart.to_dict() == expected
+
+
+def test_arrow_c_stream_layer_facet(arrow_table: Any) -> None:
+    def faceted(data: Any) -> dict[str, Any]:
+        base = alt.Chart(data).encode(x="c", y="b")
+        return alt.layer(base.mark_point(), base.mark_line()).facet("a").to_dict()
+
+    assert faceted(ArrowStreamable(arrow_table)) == faceted(arrow_table)
+
+
+def test_arrow_c_stream_lookup(arrow_table: Any) -> None:
+    def lookup(data: Any) -> dict[str, Any]:
+        from_ = alt.LookupData(data=data, key="a", fields=["b"])
+        return (
+            alt.Chart("data.csv")
+            .mark_point()
+            .encode(x="b:Q")
+            .transform_lookup(lookup="a", from_=from_)
+            .to_dict()
+        )
+
+    assert lookup(ArrowStreamable(arrow_table)) == lookup(arrow_table)
+
+
+def test_arrow_c_stream_vegafusion(arrow_table: Any) -> None:
+    pytest.importorskip("vegafusion")
+    with alt.data_transformers.enable("vegafusion"):
+        actual = _arrow_chart(ArrowStreamable(arrow_table)).to_dict(format="vega")
+        expected = _arrow_chart(arrow_table).to_dict(format="vega")
+    assert actual["data"][0]["values"] == expected["data"][0]["values"]
+
+
+def test_arrow_c_stream_vegafusion_subcharts(arrow_table: Any) -> None:
+    pytest.importorskip("vegafusion")
+
+    def concat(wrap: Any) -> list[Any]:
+        left, right = wrap(arrow_table), wrap(arrow_table.slice(1))
+        chart = _arrow_chart(left) | _arrow_chart(right)
+        spec = chart.to_dict(format="vega")
+        return [data["values"] for data in spec["data"] if "values" in data]
+
+    with alt.data_transformers.enable("vegafusion"):
+        actual = concat(ArrowStreamable)
+        assert actual
+        assert actual == concat(lambda table: table)
+
+
+def test_arrow_c_stream_vegafusion_no_weakref(arrow_table: Any) -> None:
+    pytest.importorskip("vegafusion")
+    expected = _arrow_chart(arrow_table).to_dict()["datasets"]
+
+    class Slotted:
+        __slots__ = ("__arrow_c_stream__",)
+
+        def __init__(self, table: Any) -> None:
+            self.__arrow_c_stream__ = table.__arrow_c_stream__
+
+    with alt.data_transformers.enable("vegafusion"):
+        chart = _arrow_chart(Slotted(arrow_table))
+        spec = chart.to_dict(format="vega-lite", context={"pre_transform": False})
+        # Inlined, rather than extracted as a "vegafusion+dataset://" url
+        assert spec["datasets"] == expected
+        assert chart.to_dict(format="vega")["data"]
+
+
+def test_arrow_c_stream_transformed_data(arrow_table: Any) -> None:
+    pytest.importorskip("vegafusion")
+    actual: Any = _arrow_chart(ArrowStreamable(arrow_table)).transformed_data()
+    expected: Any = _arrow_chart(arrow_table).transformed_data()
+    for name in ("a", "b"):
+        left = nw.from_native(actual, eager_only=True)[name].drop_nulls().to_list()
+        right = nw.from_native(expected, eager_only=True)[name].drop_nulls().to_list()
+        assert left == right
+
+
+def test_arrow_c_stream_read_once(arrow_table: Any) -> None:
+    with pytest.raises(TypeError, match="can only be read once"):
+        _arrow_chart(arrow_table.to_reader()).to_dict()
+
+
+def test_arrow_c_stream_series_not_supported() -> None:
+    # A Series also implements `__arrow_c_stream__`, but it isn't a table
+    with pytest.raises(SchemaValidationError):
+        alt.Chart(pl.Series([1, 2])).mark_point().to_dict()  # type: ignore[arg-type]
