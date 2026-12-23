@@ -185,6 +185,31 @@ def test_parse_shorthand_with_data_pandas_v1(pd_data) -> None:
     assert parse_shorthand(shorthand, pd_data) == expected
 
 
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"values": [{"x": 1, "y": 2}]},
+        {"url": "data.csv"},
+    ],
+)
+def test_parse_shorthand_with_non_dataframe_data(data: dict[str, Any]) -> None:
+    # Dict data is supported by Chart, but cannot be used to infer a type.
+    # It must not leak narwhals' "Unsupported dataframe type" TypeError.
+    assert parse_shorthand("x", data) == {"field": "x"}  # type: ignore[arg-type]
+    assert parse_shorthand("x:Q", data) == {  # type: ignore[arg-type]
+        "field": "x",
+        "type": "quantitative",
+    }
+
+
+def test_chart_with_dict_data_encoding_without_type() -> None:
+    chart = alt.Chart({"values": [{"x": 1, "y": 2}]}).mark_point()
+    with pytest.raises(ValueError, match="cannot be automatically inferred"):
+        chart.encode(x="x").to_dict()
+    spec = chart.encode(x="x:Q").to_dict()
+    assert spec["encoding"]["x"] == {"field": "x", "type": "quantitative"}
+
+
 @skip_requires_pyarrow
 def test_parse_shorthand_for_arrow_timestamp():
     import pyarrow as pa
