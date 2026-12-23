@@ -96,3 +96,26 @@ def import_pyarrow_interchange() -> ModuleType:
             f"ImportError: {err.args[0]}"
         )
         raise ImportError(msg) from err
+
+
+def import_pyarrow_for_c_stream() -> ModuleType:
+    # The first version where `pa.table` accepts `__arrow_c_stream__`
+    min_version = "14.0.0"
+    msg = (
+        f"Usage of the Arrow PyCapsule Interface requires\n"
+        f"version {min_version} or greater of the pyarrow package. \n"
+        f"This can be installed with pip using:\n"
+        f'   pip install "pyarrow>={min_version}"\n'
+        "or conda:\n"
+        f'   conda install -c conda-forge "pyarrow>={min_version}"\n\n'
+    )
+    try:
+        version = importlib_version("pyarrow")
+        import pyarrow as pa
+    except ImportError as err:
+        msg_0 = f"{msg}ImportError: {err.args[0]}"
+        raise ImportError(msg_0) from err
+    if Version(version) < Version(min_version):
+        msg_0 = f"{msg}Found version {version}"
+        raise RuntimeError(msg_0)
+    return pa
