@@ -228,6 +228,9 @@ def test_transformed_data_reused_chart():
     assert lengths(line + line) == [2, 2]
     assert lengths((named | (named.properties(name="b") + line)) & line) == [5, 5, 2, 2]
 
+    faceted = alt.Chart(small).mark_point().encode(x="x:Q", row="x:N")
+    assert lengths(faceted | faceted) == [2, 2]
+
     # The same chart can also show different data, depending on where it is used.
     # With a selection, it already gets a name when the charts are combined.
     no_data = alt.Chart().mark_point().encode(x="x:Q")
