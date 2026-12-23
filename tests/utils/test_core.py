@@ -209,6 +209,20 @@ def test_parse_shorthand_all_null_column(backend: str):
     assert parse_shorthand("x", data) == {"field": "x", "type": "nominal"}
 
 
+def test_parse_shorthand_unsupported_dtype_pyarrow():
+    pa = pytest.importorskip("pyarrow")
+    data = pa.table({"x": pa.array([None, None], pa.binary(3))})
+    with pytest.raises(ValueError, match="Unexpected DtypeKind: Unknown"):
+        parse_shorthand("x", data)
+
+
+def test_parse_shorthand_unsupported_dtype_duckdb():
+    duckdb = pytest.importorskip("duckdb")
+    data = duckdb.sql("SELECT map(['a'], [1]) AS x")
+    with pytest.raises(ValueError, match="Unexpected DtypeKind: Unknown"):
+        parse_shorthand("x", data)
+
+
 def test_parse_shorthand_all_aggregates():
     aggregates = alt.Root._schema["definitions"]["AggregateOp"]["enum"]
     for aggregate in aggregates:
