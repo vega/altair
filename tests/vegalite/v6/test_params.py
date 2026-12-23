@@ -752,3 +752,23 @@ def test_vconcat_layered_charts_include_all_views_for_selection_params():
     param_views = spec["params"][0]["views"]
 
     assert param_views == line_names
+
+
+@pytest.mark.parametrize("compose", ["layer", "hconcat"])
+def test_from_dict_keeps_selection_on_its_own_view(compose):
+    unit = {
+        "mark": "point",
+        "encoding": {"x": {"field": "a", "type": "quantitative"}},
+    }
+    param = {"name": "hover", "select": {"type": "point", "on": "pointerover"}}
+    spec = {
+        "data": {"values": [{"a": 1}]},
+        compose: [dict(unit), dict(unit, mark="rule", params=[param])],
+    }
+    out = alt.Chart.from_dict(spec).to_dict()
+
+    # The selection must stay tied to the second view, not be lifted with
+    # an empty ``views`` list (which Vega-Lite binds to the first view).
+    for top_param in out.get("params", []):
+        assert top_param.get("views") != []
+    assert out[compose][1]["params"] == [param]

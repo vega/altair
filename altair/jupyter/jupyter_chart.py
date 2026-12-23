@@ -13,6 +13,7 @@ from altair.utils._vegafusion_data import (
     compile_to_vegafusion_chart_state,
     using_vegafusion,
 )
+from altair.utils.schemapi import is_undefined
 from altair.utils.selection import IndexSelection, IntervalSelection, PointSelection
 
 _here = pathlib.Path(__file__).parent
@@ -235,10 +236,11 @@ class JupyterChart(anywidget.AnyWidget):
                 self._params = initial_params
             return
 
-        params = getattr(new_chart, "params", [])
+        # Include selections that stay on nested views (e.g. from ``from_dict``)
+        params = collect_params(new_chart)
 
-        if params is not alt.Undefined:
-            for param in new_chart.params:
+        if params:
+            for param in params:
                 if isinstance(param.name, alt.ParameterName):
                     clean_name = param.name.to_json().strip('"')
                 else:
@@ -373,6 +375,48 @@ class JupyterChart(anywidget.AnyWidget):
                         selection_name, signal=value, store=store
                     ),
                 )
+
+
+def collect_params(chart: TopLevelSpec) -> list[Any]:
+    """
+    Collect the params of a chart and of its nested views.
+
+    Selections defined on a nested view (for example in a chart built with
+    ``Chart.from_dict``) stay on that view instead of being lifted to the top
+    level, so they are looked up recursively. A name seen earlier wins.
+
+    Parameters
+    ----------
+    chart: Chart from which to extract params
+
+    Returns
+    -------
+    list of params
+    """
+    params = []
+    seen = set()
+
+    def visit(spec: Any) -> None:
+        spec_params = getattr(spec, "params", alt.Undefined)
+        if not is_undefined(spec_params):
+            for param in spec_params:
+                name = param.name
+                if isinstance(name, alt.ParameterName):
+                    name = name.to_json().strip('"')
+                if name not in seen:
+                    seen.add(name)
+                    params.append(param)
+        for prop in ("layer", "concat", "hconcat", "vconcat"):
+            children = getattr(spec, prop, alt.Undefined)
+            if not is_undefined(children):
+                for child in children:
+                    visit(child)
+        child = getattr(spec, "spec", alt.Undefined)
+        if not is_undefined(child):
+            visit(child)
+
+    visit(chart)
+    return params
 
 
 def collect_transform_params(chart: TopLevelSpec) -> set[str]:
