@@ -1256,6 +1256,41 @@ def test_selection_empty_property_preservation():
     assert mixed_result == expected_mixed
 
 
+@pytest.mark.parametrize(("op", "key"), [(operator.and_, "and"), (operator.or_, "or")])
+def test_selection_empty_property_preservation_in_compositions(op, key):
+    """Test that a composition preserves the empty property of its right operand."""
+    a = alt.selection_point("a")
+    b = alt.selection_point("b", empty=True)
+    hover = alt.selection_point("hover", empty=False)
+    hover_dict = {"param": "hover", "empty": False}
+
+    for composition in (a & b, a | b, ~a):
+        actual = op(composition, hover).to_dict()
+        assert actual == {key: [composition.to_dict(), hover_dict]}
+
+    # A property that was not specified is still left out
+    assert op(~b, a).to_dict() == {
+        key: [{"not": {"param": "b", "empty": True}}, {"param": "a"}]
+    }
+
+
+def test_when_and_transform_filter_preserve_empty_property():
+    a = alt.selection_point("a")
+    b = alt.selection_point("b")
+    hover = alt.selection_point("hover", empty=False)
+    expected = {
+        "and": [
+            {"and": [{"param": "a"}, {"param": "b"}]},
+            {"param": "hover", "empty": False},
+        ]
+    }
+    condition = alt.when(a, b, hover).then(alt.value(1)).to_dict()["condition"]
+    assert condition[0]["test"].to_dict() == expected
+
+    chart = alt.Chart().transform_filter(a, b, hover)
+    assert chart.transform[0].to_dict() == {"filter": expected}
+
+
 def test_transforms():
     # aggregate transform
     agg1 = alt.AggregatedFieldDef(op="mean", field="y", **{"as": "x1"})

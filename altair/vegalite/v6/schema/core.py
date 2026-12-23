@@ -16313,10 +16313,12 @@ class PredicateComposition(VegaLiteSchema):
         return PredicateComposition({"not": self.to_dict()})
 
     def __and__(self, other: SchemaBase) -> PredicateComposition:
-        return PredicateComposition({"and": [self.to_dict(), other.to_dict()]})
+        to_dict = getattr(other, "_to_predicate", other.to_dict)
+        return PredicateComposition({"and": [self.to_dict(), to_dict()]})
 
     def __or__(self, other: SchemaBase) -> PredicateComposition:
-        return PredicateComposition({"or": [self.to_dict(), other.to_dict()]})
+        to_dict = getattr(other, "_to_predicate", other.to_dict)
+        return PredicateComposition({"or": [self.to_dict(), to_dict()]})
 
 
 class LogicalAndPredicate(PredicateComposition):
