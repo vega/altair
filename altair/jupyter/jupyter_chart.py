@@ -13,6 +13,7 @@ from altair.utils._vegafusion_data import (
     compile_to_vegafusion_chart_state,
     using_vegafusion,
 )
+from altair.utils.schemapi import is_undefined
 from altair.utils.selection import IndexSelection, IntervalSelection, PointSelection
 
 _here = pathlib.Path(__file__).parent
@@ -397,7 +398,7 @@ def collect_params(chart: TopLevelSpec) -> list[Any]:
 
     def visit(spec: Any) -> None:
         spec_params = getattr(spec, "params", alt.Undefined)
-        if spec_params is not alt.Undefined:
+        if not is_undefined(spec_params):
             for param in spec_params:
                 name = param.name
                 if isinstance(name, alt.ParameterName):
@@ -407,11 +408,11 @@ def collect_params(chart: TopLevelSpec) -> list[Any]:
                     params.append(param)
         for prop in ("layer", "concat", "hconcat", "vconcat"):
             children = getattr(spec, prop, alt.Undefined)
-            if children is not alt.Undefined:
+            if not is_undefined(children):
                 for child in children:
                     visit(child)
         child = getattr(spec, "spec", alt.Undefined)
-        if child is not alt.Undefined:
+        if not is_undefined(child):
             visit(child)
 
     visit(chart)
