@@ -747,6 +747,22 @@ def parse_shorthand(  # noqa: C901
     return attrs
 
 
+def _is_native_null_dtype(column: nw.Series) -> bool:
+    """
+    Whether ``column`` has the null dtype of Polars or PyArrow.
+
+    Narwhals reports it as ``Unknown``, like every other dtype it doesn't support.
+    """
+    if column.dtype != nw.Unknown or nw.get_level(column) == "interchange":
+        return False
+    native = nw.to_native(column)
+    if column.implementation.is_polars():
+        return native.dtype == column.implementation.to_native_namespace().Null
+    if column.implementation.is_pyarrow():
+        return native.type == column.implementation.to_native_namespace().null()
+    return False
+
+
 def infer_vegalite_type_for_narwhals(
     column: nw.Series,
 ) -> InferredVegaLiteType | tuple[InferredVegaLiteType, list]:
@@ -765,6 +781,9 @@ def infer_vegalite_type_for_narwhals(
         # unit and time zone. Prefer this over `dtype in {nw.Datetime, nw.Date}`,
         # see https://narwhals-dev.github.io/narwhals/backcompat.
         return "temporal"
+    elif _is_native_null_dtype(column):
+        # pandas all-null columns are inferred as nominal too.
+        return "nominal"
     else:
         msg = f"Unexpected DtypeKind: {dtype}"
         raise ValueError(msg)
