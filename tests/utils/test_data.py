@@ -19,7 +19,7 @@ from altair.utils.data import (
 from tests import skip_requires_pyarrow
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, MutableMapping
 
 T = TypeVar("T")
 
@@ -56,6 +56,31 @@ def test_limit_rows():
     assert data is result
     with pytest.raises(MaxRowsError):
         limit_rows(data, max_rows=5)
+
+
+def test_vegafusion_transformer_geo_interface_max_rows():
+    """Geo data falls back to the default transformer but keeps ``max_rows``."""
+    from altair.utils._vegafusion_data import vegafusion_data_transformer
+
+    class Geo:
+        __geo_interface__: MutableMapping[str, Any]
+
+    geo = Geo()
+    geo.__geo_interface__ = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [i, 0]},
+                "properties": {"v": i},
+            }
+            for i in range(6)
+        ],
+    }
+
+    assert "values" in vegafusion_data_transformer(geo, max_rows=10)
+    with pytest.raises(MaxRowsError):
+        vegafusion_data_transformer(geo, max_rows=5)
 
 
 def test_sample():
