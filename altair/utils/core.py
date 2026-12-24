@@ -389,6 +389,10 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
     if isinstance(df.columns, pd.RangeIndex):
         df.columns = df.columns.astype(str)
 
+    if isinstance(df.index, pd.MultiIndex) or isinstance(df.columns, pd.MultiIndex):
+        msg = "Hierarchical indices not supported"
+        raise ValueError(msg)
+
     for col_name in df.columns:
         if not isinstance(col_name, str):
             msg = (
@@ -396,13 +400,6 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
                 "Column names must be strings"
             )
             raise ValueError(msg)
-
-    if isinstance(df.index, pd.MultiIndex):
-        msg = "Hierarchical indices not supported"
-        raise ValueError(msg)
-    if isinstance(df.columns, pd.MultiIndex):
-        msg = "Hierarchical indices not supported"
-        raise ValueError(msg)
 
     def to_list_if_array(val):
         if isinstance(val, np.ndarray):
