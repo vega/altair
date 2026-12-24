@@ -337,7 +337,7 @@ def test_jupyter_dataset_replacement_validation() -> None:
     with pytest.raises(KeyError, match="missing"):
         widget.datasets["missing"] = []
     with pytest.raises(TypeError, match="list of records"):
-        widget.datasets["source"] = [1]
+        widget.datasets["source"] = [1]  # type: ignore[list-item]
     with pytest.raises(ValueError, match="JSON-compatible"):
         widget.datasets["source"] = [{"x": float("nan")}]
     assert widget._dataset_updates == {}
