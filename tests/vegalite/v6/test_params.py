@@ -324,6 +324,32 @@ def test_shared_selection_does_not_warn(concat, selection, add_before_concat):
     assert base.to_dict() == original
 
 
+@pytest.mark.parametrize("selection", ["point", "interval", "scales"])
+@pytest.mark.parametrize("method", ["add", "iadd", "add_layers", "nested"])
+def test_shared_selection_is_kept_in_one_layer(selection, method):
+    """Vega fails with "Duplicate signal name" if two layers have the selection."""
+    if selection == "scales":
+        param = alt.selection_interval(bind="scales")
+    else:
+        param = getattr(alt, f"selection_{selection}")()
+    base = alt.Chart().encode(x="x:Q", y="y:Q").add_params(param)
+    line, point, text = base.mark_line(), base.mark_point(), base.mark_text()
+
+    chart = line + point
+    if method == "add":
+        chart = chart + text
+    elif method == "iadd":
+        chart += text
+    elif method == "add_layers":
+        chart = chart.add_layers(text)
+    else:
+        chart = chart + (point + text)
+
+    expected = alt.layer(line, point, text).to_dict()["params"]
+    assert len(expected[0]["views"]) == 1
+    assert chart.to_dict()["params"] == expected
+
+
 @pytest.mark.parametrize(
     "copy_mode", ["shallow", "deep", "partial", "python", "python_deep", "pickle"]
 )
