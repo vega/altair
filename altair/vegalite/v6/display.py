@@ -89,6 +89,12 @@ def svg_renderer(spec: dict, **metadata) -> dict[str, str]:
     )
 
 
+def inline_svg_renderer(spec: dict, **metadata) -> dict[str, str]:
+    """Render the SVG as HTML so its elements are part of the output document."""
+    bundle = svg_renderer(spec, **metadata)
+    return {"text/html": bundle["image/svg+xml"]}
+
+
 def jupyter_renderer(spec: dict, **metadata):
     """Render chart using the JupyterChart Jupyter Widget."""
     from altair import Chart, JupyterChart
@@ -155,6 +161,7 @@ renderers.register("nteract", mimetype_renderer)
 renderers.register("json", json_renderer)
 renderers.register("png", png_renderer)
 renderers.register("svg", svg_renderer)
+renderers.register("inline_svg", inline_svg_renderer)
 # FIXME: Caused by upstream # type: ignore[unreachable]
 # https://github.com/manzt/anywidget/blob/b7961305a7304f4d3def1fafef0df65db56cf41e/anywidget/widget.py#L80-L81
 renderers.register("jupyter", jupyter_renderer)
