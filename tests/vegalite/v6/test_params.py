@@ -1,6 +1,7 @@
 """Tests for variable parameters and selection parameters."""
 
 import copy
+import json
 import pickle
 import re
 import warnings
@@ -11,6 +12,7 @@ import pytest
 
 import altair.vegalite.v6 as alt
 from altair.utils.deprecation import AltairDeprecationWarning
+from tests import skip_requires_vl_convert
 
 
 def test_variable_param():
@@ -250,6 +252,58 @@ def test_creation_views_params_layered_repeat_chart():
 
     dct = c.to_dict()
     assert "child__column_distance_view_" in dct["params"][0]["views"][0]
+
+
+@pytest.mark.parametrize(
+    ("repeat", "suffixes"),
+    [
+        ({"repeat": ["a b", "1c"]}, ["a_b", "_1c"]),
+        ({"row": ["a b"], "column": ["1c", "d.e"]}, ["row_a_bcolumn__1c", "row_a_bcolumn_d_e"]),
+        ({"layer": ["a b", "1c"]}, ["layer_a_b"]),
+        ({"column": ["1c", "d.e"], "layer": ["a b", "1c"]}, ["column__1cchild__layer_a_b", "column_d_echild__layer_a_b"]),
+    ],
+)  # fmt: skip
+@pytest.mark.parametrize("add_before_repeat", [True, False])
+def test_repeat_selection_views(repeat, suffixes, add_before_repeat):
+    """The views of a selection must match the names that Vega-Lite generates."""
+    brush = alt.selection_interval(name="brush")
+    base = alt.Chart(name="view").mark_point().encode(x="x:Q", y="y:Q")
+    if add_before_repeat:
+        chart = base.add_params(brush).repeat(**repeat)
+    else:
+        chart = base.repeat(**repeat).add_params(brush)
+
+    params = chart.to_dict()["params"]
+    assert params[0]["views"] == [f"view_child__{suffix}" for suffix in suffixes]
+
+
+@skip_requires_vl_convert
+@pytest.mark.parametrize(
+    ("repeat", "n_views"),
+    [
+        ({"repeat": ["a b", "1c"]}, 2),
+        ({"row": ["a b", "1c"], "column": ["a b", "1c"]}, 4),
+        ({"layer": ["x", "y"]}, 1),
+        ({"layer": ["a b", "1c"]}, 1),
+        ({"column": ["a b", "1c"], "layer": ["a b", "1c"]}, 2),
+    ],
+)
+@pytest.mark.parametrize("layered_spec", [True, False])
+def test_repeat_selection_is_compiled(repeat, n_views, layered_spec):
+    """Each repeated view gets the selection once, and the chart can be rendered."""
+    import vl_convert as vlc
+
+    data = pd.DataFrame({"x": [1, 2], "y": [3, 4], "a b": [5, 6], "1c": [7, 8]})
+    field = alt.repeat(next(reversed(repeat)))
+    base = alt.Chart(data).mark_point().encode(x=alt.X(field, type="quantitative"))
+    chart = base.add_params(alt.selection_interval(name="brush"))
+    if layered_spec:
+        chart += base.mark_line()
+
+    spec = chart.repeat(**repeat).to_dict()
+    compiled = json.dumps(vlc.vegalite_to_vega(spec))
+    assert compiled.count('"name": "brush_tuple"') == n_views
+    assert vlc.vegalite_to_svg(spec)
 
 
 def test_parameter_deduplication():
