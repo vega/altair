@@ -218,3 +218,34 @@ def test_dict_to_csv():
 
     assert result1 == result2
     assert data == {"values": output}
+
+
+@pytest.mark.parametrize("transformer", [to_json, to_csv])
+@pytest.mark.parametrize(
+    ("urlpath", "expected_prefix"),
+    [
+        ("", ""),
+        ("data", "data/"),
+        ("data/", "data/"),
+        ("/files", "/files/"),
+        ("/files/", "/files/"),
+        ("/", "/"),
+        ("https://example.com", "https://example.com/"),
+        ("https://example.com/data", "https://example.com/data/"),
+        ("https://example.com/data/", "https://example.com/data/"),
+        ("http://localhost:8000/files/", "http://localhost:8000/files/"),
+    ],
+)
+def test_to_text_urlpath(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    transformer: Callable[..., Any],
+    urlpath: str,
+    expected_prefix: str,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    data = _create_dataframe(3)
+    result = transformer(data, urlpath=urlpath)
+    written = list(tmp_path.iterdir())
+    assert len(written) == 1
+    assert result["url"] == f"{expected_prefix}{written[0].name}"
