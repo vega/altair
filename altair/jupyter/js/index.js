@@ -8,6 +8,28 @@ import lodashDebounce from "https://esm.sh/lodash-es@4.17.21/debounce";
 // in order to preserve offline support.
 async function render({ model, el }) {
     let finalize;
+    let currentView;
+    let originalDatasets = {};
+    let appliedDatasets = {};
+
+    async function updateDatasets() {
+        if (!currentView) return;
+        const updates = model.get("_dataset_updates") ?? {};
+        for (const name of Object.keys(appliedDatasets)) {
+            if (!(name in updates) && name in originalDatasets) {
+                setDataValue(currentView, name, [], originalDatasets[name]);
+            }
+        }
+        for (const [name, value] of Object.entries(updates)) {
+            if (JSON.stringify(appliedDatasets[name]) !== JSON.stringify(value)) {
+                setDataValue(currentView, name, [], value);
+            }
+        }
+        appliedDatasets = structuredClone(updates);
+        await currentView.runAsync();
+    }
+
+    model.on('change:_dataset_updates', updateDatasets);
 
     function showError(error){
         el.innerHTML = (
@@ -20,6 +42,7 @@ async function render({ model, el }) {
     }
 
     const reembed = async () => {
+        currentView = null;
         if (finalize != null) {
           finalize();
         }
@@ -46,6 +69,10 @@ async function render({ model, el }) {
         }
 
         finalize = api.finalize;
+        currentView = api.view;
+        originalDatasets = structuredClone(spec.datasets ?? {});
+        appliedDatasets = {};
+        await updateDatasets();
 
         // Debounce config
         const wait = model.get("debounce_wait") ?? 10;
