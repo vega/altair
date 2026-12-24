@@ -69,6 +69,28 @@ will immediately be displayed in place of the old one.
       Your browser does not support the video tag.
     </video>
 
+Replacing a Named Dataset
+~~~~~~~~~~~~~~~~~~~~~~~~~
+For charts using the default data transformer, ``datasets`` exposes the named
+datasets used as chart data sources. Assign a list of JSON-compatible records
+to an existing name to replace its contents without re-embedding the chart.
+
+.. code-block:: python
+
+    chart = alt.Chart(alt.Data(name="measurements")).mark_point().encode(
+        x="time:Q", y="value:Q"
+    ).properties(datasets={"measurements": [{"time": 0, "value": 2}]})
+
+    jchart = alt.JupyterChart(chart)
+    jchart
+
+    # In a later cell
+    jchart.datasets["measurements"] = [{"time": 1, "value": 4}]
+
+Use ``list(jchart.datasets)`` to inspect the available names. Reading a dataset
+returns a copy, so assign the updated records back to apply changes. Replacement
+is unavailable with the VegaFusion transformer.
+
 Params: Variables and Selections
 --------------------------------
 As described in :ref:`user-guide-interactions`, Vega-Altair's rich grammar of interactivity

@@ -300,3 +300,86 @@ def test_param_updates(transformer):
         # Update param from python
         widget.params.size = 50
         assert widget.params.size == 50
+
+
+@skip_requires_anywidget
+def test_jupyter_dataset_replacement() -> None:
+    first = alt.Chart(alt.Data(name="first")).mark_point().encode(x="x:Q")
+    second = alt.Chart(alt.Data(name="second")).mark_line().encode(x="x:Q")
+    chart = alt.layer(first, second).properties(
+        datasets={"first": [{"x": 1}], "second": [{"x": 2}], "unused": []}
+    )
+    widget = alt.JupyterChart(chart)
+
+    assert list(widget.datasets) == ["first", "second"]
+    assert widget.datasets["first"] == [{"x": 1}]
+    original_spec = widget.spec
+
+    records = [{"x": 3}]
+    widget.datasets["first"] = records
+    records[0]["x"] = 99
+    widget.datasets["second"] = []
+    assert widget.datasets["first"] == [{"x": 3}]
+    assert widget._dataset_updates == {"first": [{"x": 3}], "second": []}
+    assert widget.spec is original_spec
+
+    result = widget.datasets["first"]
+    result[0]["x"] = 42
+    assert widget.datasets["first"] == [{"x": 3}]
+
+
+@skip_requires_anywidget
+def test_jupyter_dataset_replacement_validation() -> None:
+    chart = alt.Chart(alt.Data(name="source")).mark_point().encode(x="x:Q")
+    chart = chart.properties(datasets={"source": [{"x": 1}]})
+    widget = alt.JupyterChart(chart)
+
+    with pytest.raises(KeyError, match="missing"):
+        widget.datasets["missing"] = []
+    with pytest.raises(TypeError, match="list of records"):
+        widget.datasets["source"] = [1]  # type: ignore[list-item]
+    with pytest.raises(ValueError, match="JSON-compatible"):
+        widget.datasets["source"] = [{"x": float("nan")}]
+    assert widget._dataset_updates == {}
+    assert widget.datasets["source"] == [{"x": 1}]
+
+
+@skip_requires_anywidget
+def test_jupyter_dataset_replacement_on_chart_change() -> None:
+    chart = alt.Chart(alt.Data(name="source")).mark_point().encode(x="x:Q")
+    chart = chart.properties(datasets={"source": [{"x": 1}]})
+    widget = alt.JupyterChart(chart)
+    previous = widget.datasets
+    previous["source"] = [{"x": 2}]
+
+    widget.chart = (
+        alt.Chart(alt.Data(name="other"))
+        .mark_point()
+        .encode(x="x:Q")
+        .properties(datasets={"other": [{"x": 4}]})
+    )
+    assert list(widget.datasets) == ["other"]
+    assert widget._dataset_updates == {}
+    with pytest.raises(RuntimeError, match="previous chart"):
+        previous["source"] = []
+    widget.chart = None
+    assert not widget.datasets
+
+
+@skip_requires_anywidget
+def test_jupyter_dataset_replacement_with_vegafusion(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(jupyter_chart, "using_vegafusion", lambda: True)
+    widget = alt.JupyterChart(alt.Chart().mark_point())
+    with pytest.raises(ValueError, match="VegaFusion"):
+        widget.datasets["source"] = []
+
+
+@skip_requires_anywidget
+def test_jupyter_dataset_from_dataframe() -> None:
+    chart = alt.Chart(pd.DataFrame({"x": [1, 2]})).mark_point().encode(x="x:Q")
+    widget = alt.JupyterChart(chart)
+    (name,) = widget.datasets
+    widget.datasets[name] = [{"x": 3}]
+    assert widget._dataset_updates == {name: [{"x": 3}]}
