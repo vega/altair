@@ -55,6 +55,18 @@ def test_html_renderer_embed_options(chart):
             assert_has_options(chart, mode="vega-lite", actions=True)
 
 
+def test_set_embed_options_keeps_renderer_options():
+    original = {"scale_factor": 2, "embed_options": {"actions": False}}
+    with alt.renderers.enable("png", **original):
+        with alt.renderers.set_embed_options(format_locale="it-IT"):
+            assert alt.renderers.active == "png"
+            assert alt.renderers.options == {
+                "scale_factor": 2,
+                "embed_options": {"formatLocale": "it-IT"},
+            }
+        assert alt.renderers.options == original
+
+
 @pytest.mark.parametrize("renderer", ["mimetype", "jupyterlab", "nteract"])
 def test_mimetype_renderer_embed_options(chart, renderer):
     mimetype = "application/vnd.vegalite.v6+json"
