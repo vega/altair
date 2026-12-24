@@ -5673,15 +5673,20 @@ def _combine_subchart_params(  # noqa: C901
 def _get_repeat_strings(
     repeat: list[str] | LayerRepeatMapping | RepeatMapping,
 ) -> list[str] | list:
+    # Vega-Lite normalizes the field names when it names the repeated views.
     if isinstance(repeat, list):
-        return repeat
+        return [_compiled_view_name_key(v) for v in repeat]
 
-    klist = ["row", "column"]  # RepeatMapping
-    if isinstance(repeat, LayerRepeatMapping):
-        klist = ["row", "column", "layer"]
-    rclist = [k for k in klist if repeat[k] is not Undefined]
-    rcstrings = [[f"{k}_{v}" for v in repeat[k]] for k in rclist]
+    rclist = [k for k in ("row", "column") if repeat[k] is not Undefined]
+    rcstrings = [
+        [f"{k}_{_compiled_view_name_key(v)}" for v in repeat[k]] for k in rclist
+    ]
     retstr: list[str] = ["".join(s) for s in itertools.product(*rcstrings)]
+    if isinstance(repeat, LayerRepeatMapping):
+        # The same selection can't occur on two layers, so only use the first one.
+        layers = [f"layer_{_compiled_view_name_key(v)}" for v in repeat.layer[:1]]
+        # Vega-Lite nests a layer repeat inside of the row and column repeat.
+        retstr = [f"{s}child__{v}" if s else v for s in retstr for v in layers]
     return retstr
 
 
