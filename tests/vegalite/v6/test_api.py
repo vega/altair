@@ -908,6 +908,37 @@ def test_save_respects_data_transformer_override(basic_chart: alt.Chart) -> None
         assert alt.data_transformers.options["max_rows"] == 1
 
 
+@skip_requires_vegafusion
+def test_save_json_vegafusion_includes_data() -> None:
+    source = pd.DataFrame({"x": range(6000)})
+    chart = alt.Chart(source).mark_bar().encode(x="x:Q", y="count()")
+
+    output = io.StringIO()
+    with alt.data_transformers.enable("vegafusion", max_rows=10):
+        chart.save(output, format="json")
+        assert alt.data_transformers.active == "vegafusion"
+        assert alt.data_transformers.options == {"max_rows": 10}
+
+    spec = json.loads(output.getvalue())
+    assert "schema/vega-lite/" in spec["$schema"]
+    assert spec["datasets"][spec["data"]["name"]] == source.to_dict(orient="records")
+
+
+@skip_requires_vegafusion
+def test_save_json_vegafusion_without_override(basic_chart, tmp_path) -> None:
+    fp = tmp_path / "chart.json"
+    with alt.data_transformers.enable("vegafusion"):
+        with pytest.raises(ValueError, match="cannot be saved as Vega-Lite JSON"):
+            basic_chart.save(fp, override_data_transformer=False)
+        assert not fp.exists()
+
+        # Data that is already at a url does not go through the transformer
+        url = "https://example.com/data.json"
+        chart = alt.Chart(url).mark_point().encode(x="x:Q")
+        chart.save(fp, override_data_transformer=False)
+    assert json.loads(fp.read_text())["data"] == {"url": url}
+
+
 @pytest.mark.parametrize("inline", [False, pytest.param(True, marks=slow)])
 @skip_requires_vl_convert
 def test_save_html(basic_chart, inline):
