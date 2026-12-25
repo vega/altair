@@ -332,9 +332,7 @@ class Reader(Generic[IntoDataFrameT, IntoLazyFrameT]):
     @property
     def _metadata_frame(self) -> nw.LazyFrame[IntoLazyFrameT]:
         fp = self._metadata_path
-        frame = cast(
-            "nw.DataFrame | nw.LazyFrame", nw.from_native(self.scan_fn(fp)(fp))
-        )
+        frame = cast("nw.LazyFrame", nw.from_native(self.scan_fn(fp)(fp)))
         return frame.lazy()
 
     def _scan_metadata(

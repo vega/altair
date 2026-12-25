@@ -1,5 +1,6 @@
 import io
 import json
+from typing import cast
 
 import narwhals.stable.v1 as nw
 import numpy as np
@@ -153,7 +154,9 @@ def test_sanitize_pyarrow_table_columns() -> None:
             )
         ),
     )
-    sanitized = sanitize_narwhals_dataframe(nw.from_native(pa_table, eager_only=True))
+    sanitized = sanitize_narwhals_dataframe(
+        cast("nw.DataFrame", nw.from_native(pa_table, eager_only=True))
+    )
     values = sanitized.rows(named=True)
 
     assert values[0] == {
@@ -184,7 +187,9 @@ def test_sanitize_polars_datetime_timezone_preserved() -> None:
         }
     )
 
-    sanitized = sanitize_narwhals_dataframe(nw.from_native(df, eager_only=True))
+    sanitized = sanitize_narwhals_dataframe(
+        cast("nw.DataFrame", nw.from_native(df, eager_only=True))
+    )
 
     assert sanitized.rows(named=True) == [
         {"datetime": "2023-11-05T00:00:00-0600", "value": 10},
