@@ -259,6 +259,19 @@ def test_sanitize_nullable_float_infs(dtype: str) -> None:
     json.dumps(df_clean.to_dict(orient="records"), allow_nan=False)
 
 
+def test_sanitize_categorical_float_infs() -> None:
+    df = pd.DataFrame({"x": pd.Categorical([1.0, np.inf, -np.inf, None])})
+    df_clean = sanitize_pandas_dataframe(df)
+    assert list(df_clean.dtypes) == [object]
+    assert list(df_clean["x"]) == [1.0, None, None, None]
+    json.dumps(df_clean.to_dict(orient="records"), allow_nan=False)
+
+    # String categories that merely look like infinities are left alone.
+    df = pd.DataFrame({"x": pd.Categorical(["inf", "-inf", None])})
+    df_clean = sanitize_pandas_dataframe(df)
+    assert list(df_clean["x"]) == ["inf", "-inf", None]
+
+
 @pytest.mark.skipif(
     not hasattr(pd, "StringDtype"),
     reason=f"dedicated String dtype not supported in pandas v{pd.__version__}",
