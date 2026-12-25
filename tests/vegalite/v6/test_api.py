@@ -30,6 +30,7 @@ from altair.utils.schemapi import Optional, SchemaValidationError, Undefined
 from tests import (
     skip_requires_duckdb,
     skip_requires_pyarrow,
+    skip_requires_vegafusion,
     skip_requires_vl_convert,
     slow,
 )
@@ -399,11 +400,11 @@ def test_when() -> None:
     assert when_constraint._condition["test"] == expected_constraint
     assert when_constraints._condition["test"] == expected_constraints
     with pytest.raises((NotImplementedError, TypeError), match="list"):
-        alt.when([1, 2, 3])  # type: ignore
+        alt.when([1, 2, 3])  # type: ignore[arg-type]
     with pytest.raises(TypeError, match="Undefined"):
         alt.when()
     with pytest.raises(TypeError, match="int"):
-        alt.when(select, alt.datum.Name == "Name_1", 99, TestCon=5.901)  # type: ignore
+        alt.when(select, alt.datum.Name == "Name_1", 99, TestCon=5.901)  # type: ignore[arg-type]
 
 
 def test_when_then() -> None:
@@ -420,7 +421,7 @@ def test_when_then() -> None:
         when.then(pathlib.Path("some"))  # type: ignore
 
     with pytest.raises(TypeError, match="float"):
-        when_then.when(select, alt.datum.Name != "Name_2", 86.123, empty=True)  # type: ignore
+        when_then.when(select, alt.datum.Name != "Name_2", 86.123, empty=True)  # type: ignore[arg-type]
 
 
 def test_when_then_only(basic_chart) -> None:
@@ -594,7 +595,7 @@ def test_when_labels_position_based_on_condition() -> None:
         param_width < 200, alt.value("red"), alt.value("black")
     )
     with pytest.raises(SchemaValidationError, match="invalid value for `expr`"):
-        alt.param(expr=fail_condition)  # type: ignore
+        alt.param(expr=fail_condition)  # type: ignore[arg-type]
 
 
 def test_when_expressions_inside_parameters() -> None:
@@ -894,6 +895,19 @@ def test_save(format, engine, basic_chart):
             pathlib.Path(fp).unlink()
 
 
+def test_save_respects_data_transformer_override(basic_chart: alt.Chart) -> None:
+    with alt.data_transformers.enable("default", max_rows=1):
+        with pytest.raises(alt.MaxRowsError):
+            basic_chart.save(
+                io.StringIO(), format="json", override_data_transformer=False
+            )
+
+        output = io.StringIO()
+        basic_chart.save(output, format="json")
+        assert json.loads(output.getvalue())["datasets"]
+        assert alt.data_transformers.options["max_rows"] == 1
+
+
 @pytest.mark.parametrize("inline", [False, pytest.param(True, marks=slow)])
 @skip_requires_vl_convert
 def test_save_html(basic_chart, inline):
@@ -910,6 +924,110 @@ def test_save_html(basic_chart, inline):
         assert 'src="https://cdn.jsdelivr.net/npm/vega@6' in content
         assert 'src="https://cdn.jsdelivr.net/npm/vega-lite@6' in content
         assert 'src="https://cdn.jsdelivr.net/npm/vega-embed@7' in content
+
+
+@pytest.mark.parametrize("requirejs", [False, True])
+@pytest.mark.parametrize("fullhtml", [False, True])
+@pytest.mark.parametrize(
+    "transformer",
+    [
+        "default",
+        pytest.param(
+            "vegafusion", marks=[skip_requires_vegafusion, skip_requires_vl_convert]
+        ),
+    ],
+)
+def test_to_html(transformer, fullhtml, requirejs, basic_chart):
+    with alt.data_transformers.enable(transformer):
+        content = basic_chart.to_html(
+            fullhtml=fullhtml,
+            requirejs=requirejs,
+            output_div="custom-chart",
+            base_url="https://example.com",
+            embed_options={"actions": False},
+            json_kwds={"indent": 2},
+        )
+
+    assert content.startswith("<!DOCTYPE html>") == fullhtml
+    assert ("require(" in content) == requirejs
+    assert 'id="custom-chart"' in content
+    assert "https://example.com/vega@" in content
+    assert '"actions": false' in content
+    mode = "vega" if transformer == "vegafusion" else "vega-lite"
+    assert f'"mode": "{mode}"' in content
+    assert f"schema/{mode}/" in content
+    assert '\n  "$schema":' in content
+    assert "vegafusion+dataset://" not in content
+
+
+@skip_requires_vl_convert
+@skip_requires_vegafusion
+@pytest.mark.parametrize("chart_type", ["chart", "layer", "facet"])
+def test_to_html_vegafusion_aggregates(chart_type):
+    source = pd.DataFrame({"group": ["A", "B"] * 3000, "unused": range(6000)})
+    chart = alt.Chart(source).mark_bar().encode(x="group:N", y="count()")
+    if chart_type == "layer":
+        chart = chart + chart.mark_point()
+    elif chart_type == "facet":
+        chart = chart.facet("group:N")
+
+    with alt.data_transformers.enable("vegafusion", max_rows=10):
+        content = chart.to_html()
+        assert alt.data_transformers.active == "vegafusion"
+        assert alt.data_transformers.options == {"max_rows": 10}
+
+    spec = json.JSONDecoder().raw_decode(content.split("var spec = ", 1)[1])[0]
+    assert "schema/vega/" in spec["$schema"]
+    values = [row for data in spec["data"] for row in data.get("values", [])]
+    assert len(values) < 10
+    assert all("unused" not in row for row in values)
+    assert any(row.get("__count") == 3000 for row in values)
+
+    import vl_convert as vlc
+
+    assert "role-mark" in vlc.vega_to_svg(spec)
+
+
+@skip_requires_vl_convert
+@skip_requires_vegafusion
+def test_to_html_vegafusion_inline(basic_chart):
+    with alt.data_transformers.enable("vegafusion"):
+        content = basic_chart.to_html(inline=True)
+    assert content.startswith("<!DOCTYPE html>")
+    assert '<script type="text/javascript">' in content
+    assert '<script src="https://cdn.jsdelivr.net/' not in content
+    assert "schema/vega/" in content
+    assert "vegafusion+dataset://" not in content
+
+
+@pytest.mark.parametrize(
+    "transformer",
+    [
+        "default",
+        pytest.param(
+            "vegafusion", marks=[skip_requires_vegafusion, skip_requires_vl_convert]
+        ),
+    ],
+)
+def test_to_html_preserves_row_limit(transformer):
+    chart = alt.Chart(pd.DataFrame({"x": range(5)})).mark_point().encode(x="x:Q")
+    with alt.data_transformers.enable(transformer, max_rows=2):
+        with pytest.raises(alt.MaxRowsError):
+            chart.to_html()
+        assert alt.data_transformers.active == transformer
+        assert alt.data_transformers.options == {"max_rows": 2}
+
+
+def test_to_html_preserves_data_transformer(tmp_path, basic_chart):
+    prefix = str(tmp_path / "chart-data")
+    with alt.data_transformers.enable("json", prefix=prefix):
+        content = basic_chart.to_html()
+        assert alt.data_transformers.active == "json"
+        assert alt.data_transformers.options == {"prefix": prefix}
+
+    spec = json.JSONDecoder().raw_decode(content.split("var spec = ", 1)[1])[0]
+    assert spec["data"]["url"].startswith(prefix)
+    assert pathlib.Path(spec["data"]["url"]).is_file()
 
 
 @skip_requires_vl_convert
@@ -1143,7 +1261,7 @@ def test_transforms():
     agg1 = alt.AggregatedFieldDef(op="mean", field="y", **{"as": "x1"})
     agg2 = alt.AggregatedFieldDef(op="median", field="z", **{"as": "x2"})
     chart = alt.Chart().transform_aggregate([agg1], ["foo"], x2="median(z)")
-    kwds = {"aggregate": [agg1, agg2], "groupby": ["foo"]}
+    kwds: dict[str, Any] = {"aggregate": [agg1, agg2], "groupby": ["foo"]}  # type: ignore[annotation-unchecked]
     assert chart.transform == [alt.AggregateTransform(**kwds)]
 
     # bin transform
@@ -1456,9 +1574,7 @@ def test_add_selection():
 def test_repeat_add_selections():
     base = alt.Chart("data.csv").mark_point()
     selection = alt.selection_point()
-    alt.Chart._counter = 0
     chart1 = base.add_params(selection).repeat(list("ABC"))
-    alt.Chart._counter = 0
     chart2 = base.repeat(list("ABC")).add_params(selection)
     assert chart1.to_dict() == chart2.to_dict()
 
@@ -1466,9 +1582,7 @@ def test_repeat_add_selections():
 def test_facet_add_selections():
     base = alt.Chart("data.csv").mark_point()
     selection = alt.selection_point()
-    alt.Chart._counter = 0
     chart1 = base.add_params(selection).facet("val:Q")
-    alt.Chart._counter = 0
     chart2 = base.facet("val:Q").add_params(selection)
     assert chart1.to_dict() == chart2.to_dict()
 
@@ -1476,9 +1590,7 @@ def test_facet_add_selections():
 def test_layer_add_selection():
     base = alt.Chart("data.csv").mark_point()
     selection = alt.selection_point()
-    alt.Chart._counter = 0
     chart1 = alt.layer(base.add_params(selection), base)
-    alt.Chart._counter = 0
     chart2 = alt.layer(base, base).add_params(selection)
     assert chart1.to_dict() == chart2.to_dict()
 
@@ -1487,9 +1599,7 @@ def test_layer_add_selection():
 def test_compound_add_selections(charttype):
     base = alt.Chart("data.csv").mark_point()
     selection = alt.selection_point()
-    alt.Chart._counter = 0
     chart1 = charttype(base.add_params(selection), base.add_params(selection))
-    alt.Chart._counter = 0
     chart2 = charttype(base, base).add_params(selection)
     assert chart1.to_dict() == chart2.to_dict()
 
@@ -2172,7 +2282,7 @@ def test_binding() -> None:
 
     # NOTE: Both type checkers can detect the issue on the new signature
     with pytest.raises(TypeError, match=MISSING_INPUT):
-        alt.binding(placeholder="Country", name="Search")  # type: ignore[call-arg]
+        alt.binding(placeholder="Country", name="Search")  # type: ignore
 
 
 def _view_name_of_concat_cell(cell: dict) -> str:

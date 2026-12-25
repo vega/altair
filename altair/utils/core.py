@@ -356,7 +356,7 @@ def numpy_is_subtype(dtype: Any, subtype: Any) -> bool:
     import numpy as np
 
     try:
-        return cast("bool", np.issubdtype(dtype, subtype))
+        return np.issubdtype(dtype, subtype)
     except (NotImplementedError, TypeError):
         return False
 
@@ -384,7 +384,7 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
     import numpy as np
     import pandas as pd
 
-    df = cast("_PandasDataFrameT", df.copy())
+    df = df.copy()
 
     if isinstance(df.columns, pd.RangeIndex):
         df.columns = df.columns.astype(str)
@@ -475,7 +475,13 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
         ):  # nullable integer datatypes (since 24.0) and nullable float datatypes (since 1.2.0)
             # https://pandas.pydata.org/pandas-docs/version/0.25/whatsnew/v0.24.0.html#optional-integer-na-support
             col = df[col_name].astype(object)
-            df[col_name] = col.where(col.notnull(), None)
+            bad_values = col.isnull()
+            if dtype_name in {"Float32", "Float64"}:
+                # Also convert inf values to null, as in the numpy float branch below
+                bad_values |= ~np.isfinite(
+                    df[col_name].to_numpy(dtype="float64", na_value=np.nan)
+                )
+            df[col_name] = col.where(~bad_values, None)
         elif numpy_is_subtype(dtype, np.integer):
             # convert integers to objects; np.int is not JSON serializable
             df[col_name] = df[col_name].astype(object)
@@ -535,7 +541,7 @@ def sanitize_narwhals_dataframe(
     return data.select(columns)
 
 
-def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame[Any]:
+def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame:
     """
     Wrap `data` in `narwhals.DataFrame`.
 
@@ -549,8 +555,8 @@ def to_eager_narwhals_dataframe(data: IntoDataFrame) -> nw.DataFrame[Any]:
         # use the interchange protocol to convert to a PyArrow Table.
         from altair.utils.data import arrow_table_from_dfi_dataframe
 
-        pa_table = arrow_table_from_dfi_dataframe(data)  # type: ignore[arg-type]
-        data_nw = nw.from_native(pa_table, eager_only=True)
+        pa_table = arrow_table_from_dfi_dataframe(data)  # type: ignore
+        data_nw = cast("nw.DataFrame", nw.from_native(pa_table, eager_only=True))
     return data_nw
 
 
@@ -687,7 +693,7 @@ def parse_shorthand(  # noqa: C901
         attrs = shorthand
     else:
         attrs = next(
-            exp.match(shorthand).groupdict()  # type: ignore[union-attr]
+            exp.match(shorthand).groupdict()  # type: ignore
             for exp in regexps
             if exp.match(shorthand) is not None
         )
@@ -923,7 +929,7 @@ class _ChannelCache:
     def get_encoding(self, tp: type[Any], /) -> str:
         if encoding := self.channel_to_name.get(tp):
             return encoding
-        msg = f"positional of type {type(tp).__name__!r}"
+        msg = f"positional of type {tp.__name__!r}"
         raise NotImplementedError(msg)
 
     def _wrap_in_channel(self, obj: Any, encoding: str, /):

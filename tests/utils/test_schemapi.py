@@ -13,7 +13,7 @@ import warnings
 from collections import deque
 from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import jsonschema
 import jsonschema.exceptions
@@ -282,22 +282,26 @@ def test_from_dict():
 
 
 def test_simple_type():
-    assert SimpleUnion(4).to_dict() == 4
+    # Non-object schemas share the dictionary-oriented to_dict annotation.
+    assert cast("int", SimpleUnion(4).to_dict()) == 4
 
 
 def test_simple_array():
-    assert SimpleArray([4, 5, "six"]).to_dict() == [4, 5, "six"]
-    assert SimpleArray.from_dict(list("abc")).to_dict() == list("abc")  # pyright: ignore[reportArgumentType]
+    obj = SimpleArray.from_json('["a", "b", "c"]')
+    assert cast("list[str]", obj.to_dict()) == list("abc")
+
+    obj = SimpleArray([4, 5, "six"])
+    assert cast("list[int | str]", obj.to_dict()) == [4, 5, "six"]
 
 
 def test_definition_union():
-    obj = DefinitionUnion.from_dict("A")  # pyright: ignore[reportArgumentType]
+    obj = DefinitionUnion.from_json('"A"')
     assert isinstance(obj, Bar)
-    assert obj.to_dict() == "A"
+    assert cast("str", obj.to_dict()) == "A"
 
-    obj = DefinitionUnion.from_dict("B")  # pyright: ignore[reportArgumentType]
+    obj = DefinitionUnion.from_json('"B"')
     assert isinstance(obj, Bar)
-    assert obj.to_dict() == "B"
+    assert cast("str", obj.to_dict()) == "B"
 
     obj = DefinitionUnion.from_dict({"d": "yo"})
     assert isinstance(obj, Foo)
@@ -503,7 +507,7 @@ def chart_error_example__hconcat():
         alt.Chart(source)
         .mark_text()
         .encode(
-            alt.Text("Horsepower:N", title={"text": "Horsepower", "align": "right"})  # pyright: ignore[reportArgumentType]
+            alt.Text("Horsepower:N", title={"text": "Horsepower", "align": "right"})  # pyright: ignore
         )
     )
 
@@ -518,7 +522,7 @@ def chart_error_example__invalid_y_option_value_unknown_x_option():
         .mark_bar()
         .encode(
             x=alt.X("variety", unknown=2),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
         )
     )
 
@@ -530,7 +534,7 @@ def chart_error_example__invalid_y_option_value():
         .mark_bar()
         .encode(
             x=alt.X("variety"),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
         )
     )
 
@@ -544,7 +548,7 @@ def chart_error_example__invalid_y_option_value_with_condition():
         .mark_bar()
         .encode(
             x="variety",
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
             opacity=alt.condition("datum.yield > 0", alt.value(1), alt.value(0.2)),
         )
     )
@@ -552,7 +556,7 @@ def chart_error_example__invalid_y_option_value_with_condition():
 
 def chart_error_example__invalid_timeunit_value():
     # Error: Invalid value for Angle.timeUnit
-    return alt.Chart().encode(alt.Angle().timeUnit("invalid_value"))  # pyright: ignore[reportArgumentType]
+    return alt.Chart().encode(alt.Angle().timeUnit("invalid_value"))  # pyright: ignore
 
 
 def chart_error_example__invalid_sort_value():
@@ -565,13 +569,13 @@ def chart_error_example__invalid_bandposition_value():
     return (
         alt.Chart(data.cars())
         .mark_text(align="right")
-        .encode(alt.Text("Horsepower:N", bandPosition="4"))  # pyright: ignore[reportArgumentType]
+        .encode(alt.Text("Horsepower:N", bandPosition="4"))  # pyright: ignore
     )
 
 
 def chart_error_example__invalid_type():
     # Error: Invalid value for type
-    return alt.Chart().encode(alt.X(type="unknown"))  # pyright: ignore[reportArgumentType]
+    return alt.Chart().encode(alt.X(type="unknown"))  # pyright: ignore
 
 
 def chart_error_example__additional_datum_argument():
@@ -700,7 +704,7 @@ def chart_error_example__two_errors_with_one_in_nested_layered_chart():
 
     blue_bars = (
         alt.Chart(source)
-        .encode(alt.X("Day:O").scale(invalidOption=10), alt.Y("Value:Q"))  # pyright: ignore[reportCallIssue]
+        .encode(alt.X("Day:O").scale(invalidOption=10), alt.Y("Value:Q"))  # pyright: ignore  # ty: ignore
         .mark_bar()
     )
     red_bars = (
@@ -740,7 +744,7 @@ def chart_error_example__four_errors_hide_fourth():
         .mark_bar()
         .encode(
             x=alt.X("variety", unknown=2),
-            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore[reportArgumentType]
+            y=alt.Y("sum(yield)", stack="asdf"),  # pyright: ignore
             color=alt.Color("variety", another_unknown=2),
             opacity=alt.Opacity("variety", fourth_error=1),
         )
@@ -1258,7 +1262,7 @@ def test_to_dict_iterables(
 def test_to_dict_range(tp) -> None:
     expected = [0, 1, 2, 3, 4]
     x_dict = alt.X("x:O", sort=tp(0, 5)).to_dict()
-    actual = x_dict["sort"]  # type: ignore
+    actual = x_dict["sort"]  # type: ignore[call-overload]
     assert actual == expected
 
 

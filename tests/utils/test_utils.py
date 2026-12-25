@@ -51,10 +51,10 @@ def test_sanitize_dataframe():
     )
 
     # add some nulls
-    df.iloc[0, df.columns.get_loc("s")] = None
-    df.iloc[0, df.columns.get_loc("f")] = np.nan
-    df.iloc[0, df.columns.get_loc("d")] = pd.NaT
-    df.iloc[0, df.columns.get_loc("o")] = np.array(np.nan)
+    df.loc[0, "s"] = None
+    df.loc[0, "f"] = np.nan
+    df.loc[0, "d"] = pd.NaT
+    df.loc[0, "o"] = np.array(np.nan)
 
     # JSON serialize. This will fail on non-sanitized dataframes
     print(df[["s", "c2"]])
@@ -71,7 +71,7 @@ def test_sanitize_dataframe():
     df2 = df2[df.columns]
 
     # pandas doesn't properly recognize np.array(np.nan); use float64 so df matches read_json
-    df.iloc[0, df.columns.get_loc("o")] = np.nan
+    df.loc[0, "o"] = np.nan
     df["o"] = df["o"].astype(np.float64)
 
     # Re-apply original types
@@ -248,6 +248,15 @@ def test_sanitize_nullable_integers():
         "float_null": [1.0, 2.0, None, 4.0, 5.0],
         "float_inf": [1.0, 2.0, None, 4.0, None],
     }
+
+
+@pytest.mark.parametrize("dtype", ["Float32", "Float64"])
+def test_sanitize_nullable_float_infs(dtype: str) -> None:
+    df = pd.DataFrame({"x": pd.Series([1.0, np.inf, -np.inf, None], dtype=dtype)})
+    df_clean = sanitize_pandas_dataframe(df)
+    assert list(df_clean.dtypes) == [object]
+    assert list(df_clean["x"]) == [1.0, None, None, None]
+    json.dumps(df_clean.to_dict(orient="records"), allow_nan=False)
 
 
 @pytest.mark.skipif(

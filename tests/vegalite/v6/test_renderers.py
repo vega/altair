@@ -7,13 +7,13 @@ import pytest
 from packaging.version import Version
 
 import altair.vegalite.v6 as alt
-from tests import skip_requires_vl_convert
+from tests import skip_requires_vegafusion, skip_requires_vl_convert
 
 try:
     import anywidget
 
 except ImportError:
-    anywidget = None  # type: ignore
+    anywidget = None  # type: ignore[assignment]
 
 
 skip_requires_anywidget = pytest.mark.skipif(
@@ -55,13 +55,11 @@ def test_html_renderer_embed_options(chart):
             assert_has_options(chart, mode="vega-lite", actions=True)
 
 
-def test_mimetype_renderer_embed_options(chart):
-    # check that metadata is passed appropriately
-    from altair.vegalite.v6.display import VEGALITE_MIME_TYPE
-
-    mimetype = VEGALITE_MIME_TYPE
+@pytest.mark.parametrize("renderer", ["mimetype", "jupyterlab", "nteract"])
+def test_mimetype_renderer_embed_options(chart, renderer):
+    mimetype = "application/vnd.vegalite.v6+json"
     spec = chart.to_dict()
-    with alt.renderers.enable("mimetype"):
+    with alt.renderers.enable(renderer):
         # Sanity check: no metadata specified
         bundle, metadata = chart._repr_mimebundle_(None, None)
         assert bundle[mimetype] == spec
@@ -71,6 +69,21 @@ def test_mimetype_renderer_embed_options(chart):
             assert set(bundle.keys()) == {mimetype, "text/plain"}
             assert bundle[mimetype] == spec
             assert metadata == {mimetype: {"embed_options": {"actions": False}}}
+
+
+@skip_requires_vegafusion
+@skip_requires_vl_convert
+def test_mimetype_renderer_with_vegafusion():
+    chart = alt.Chart(alt.Data(values=[{"a": 1}])).mark_point().encode(x="a:Q")
+    with (
+        alt.renderers.enable("mimetype"),
+        alt.data_transformers.enable("vegafusion"),
+    ):
+        result = chart._repr_mimebundle_(None, None)
+
+    assert isinstance(result, tuple)
+    bundle, _ = result
+    assert set(bundle) == {"application/vnd.vega.v6+json", "text/plain"}
 
 
 def test_json_renderer_embed_options(chart):
