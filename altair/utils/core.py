@@ -26,6 +26,7 @@ from typing import (
 import jsonschema
 import narwhals.stable.v1 as nw
 from narwhals.stable.v1.dependencies import is_pandas_dataframe, is_polars_dataframe
+from narwhals.stable.v1.typing import IntoDataFrame  # noqa: TC002
 
 from altair.utils.schemapi import SchemaBase, SchemaLike, Undefined
 
@@ -36,14 +37,14 @@ else:
 
 if TYPE_CHECKING:
     import pandas as pd
-    from narwhals.stable.v1.typing import IntoDataFrame, IntoExpr
+    from narwhals.stable.v1.typing import IntoExpr
 
     from altair.utils._dfi_types import DataFrame as DfiDataFrame
     from altair.vegalite.v6.schema._typing import StandardType_T as InferredVegaLiteType
 
     _PandasDataFrameT = TypeVar("_PandasDataFrameT", bound="pd.DataFrame")
 
-DataFrameT = TypeVar("DataFrameT", bound=Any)
+DataFrameT = TypeVar("DataFrameT", bound="nw.DataFrame")
 T = TypeVar("T")
 P = ParamSpec("P")
 R = TypeVar("R")
