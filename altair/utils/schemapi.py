@@ -907,7 +907,7 @@ See the help for `{altair_cls.__name__}` to read the full description of these p
             ("maxItems", "at most"),
         ):
             if errs_length := errors_by_validator.get(validator, None):
-                limits = sorted({err.validator_value for err in errs_length})
+                limits = sorted({cast("int", err.validator_value) for err in errs_length})
                 bullet_points.extend(
                     f"of type `Sequence` with {comparison} {limit} items"
                     for limit in limits
