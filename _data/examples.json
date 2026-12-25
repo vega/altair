@@ -373,6 +373,28 @@
       }
     },
     {
+      "name": "bar_chart_with_negatives_and_labels",
+      "title": "Horizontal Bar Chart with Negative Values and Labels",
+      "url": "https://altair-viz.github.io/gallery/bar_chart_with_negatives_and_labels.html",
+      "path": "examples/arguments_syntax/bar_chart_with_negatives_and_labels.py",
+      "description": "This example shows a horizontal bar chart with positive and negative values,\nwhere each text label is placed to the left of the bar for negative values\nand to the right of the bar for positive values.",
+      "categories": [
+        "bar charts"
+      ],
+      "datasets": [],
+      "related_docs": {
+        "explicit": [],
+        "inferred": [
+          "user_guide/marks/bar",
+          "user_guide/marks/text",
+          "user_guide/encodings/index#encoding-data-types",
+          "user_guide/encodings/index#datum-and-value",
+          "user_guide/interactions/index",
+          "user_guide/interactions/parameters#understanding-when"
+        ]
+      }
+    },
+    {
       "name": "bar_chart_with_range",
       "title": "Bar Chart with Range",
       "url": "https://altair-viz.github.io/gallery/bar_chart_with_range.html",
