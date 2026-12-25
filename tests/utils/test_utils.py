@@ -213,6 +213,25 @@ def test_sanitize_dataframe_timedelta():
         sanitize_pandas_dataframe(df)
 
 
+def test_sanitize_nested_non_finite_values() -> None:
+    df = pd.DataFrame(
+        {
+            "lists": pd.Series(
+                [[1.0, np.nan, np.inf], [np.array([2.0, -np.inf])], (3.0, np.nan)],
+                dtype=object,
+            ),
+            "dicts": pd.Series(
+                [{"a": np.nan}, {"a": [pd.NA, 1.0]}, None],
+                dtype=object,
+            ),
+        }
+    )
+    df_clean = sanitize_pandas_dataframe(df)
+    assert list(df_clean["lists"]) == [[1.0, None, None], [[2.0, None]], (3.0, None)]
+    assert list(df_clean["dicts"]) == [{"a": None}, {"a": [None, 1.0]}, None]
+    json.dumps(df_clean.to_dict(orient="records"), allow_nan=False)
+
+
 def test_sanitize_dataframe_infs():
     df = pd.DataFrame({"x": [0, 1, 2, np.inf, -np.inf, np.nan]})
     df_clean = sanitize_pandas_dataframe(df)
