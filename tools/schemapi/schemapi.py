@@ -295,6 +295,12 @@ def _subset_to_most_specific_json_paths(
             json_path, list(errors_by_json_path.keys())
         ):
             errors_by_json_path_specific[json_path] = errors
+        elif length_errors := [
+            err for err in errors if err.validator in {"minItems", "maxItems"}
+        ]:
+            # A length error applies to the sequence itself, so it is not made
+            # redundant by a more specific error about one of its items.
+            errors_by_json_path_specific[json_path] = length_errors
     return errors_by_json_path_specific
 
 
@@ -894,6 +900,16 @@ See the help for `{altair_cls.__name__}` to read the full description of these p
             )
         if errs_type := errors_by_validator.get("type", None):
             bullet_points.append(self._format_type_reprs(errs_type))
+        for validator, comparison in (
+            ("minItems", "at least"),
+            ("maxItems", "at most"),
+        ):
+            if errs_length := errors_by_validator.get(validator, None):
+                limits = sorted({cast("int", err.validator_value) for err in errs_length})
+                bullet_points.extend(
+                    f"of type `Sequence` with {comparison} {limit} items"
+                    for limit in limits
+                )
 
         # It should not matter which error is specifically used as they are all
         # about the same offending instance (i.e. invalid value), so we can just
@@ -924,7 +940,7 @@ See the help for `{altair_cls.__name__}` to read the full description of these p
         it = (
             "\n".join(e.message for e in errors)
             for validator, errors in errors_by_validator.items()
-            if validator not in {"enum", "type"}
+            if validator not in {"enum", "type", "minItems", "maxItems"}
         )
         message += "".join(it)
         return message
