@@ -83,6 +83,21 @@ def test_sample():
     assert len(result) == 10
 
 
+@pytest.mark.parametrize("n", [0, 1])
+def test_sample_preserves_inline_data_metadata(n):
+    data = _create_data_with_values(2)
+    data["name"] = "source"
+    data["format"] = {"type": "json", "parse": {"x": "number"}}
+
+    result = sample(data, n=n)
+
+    assert isinstance(result, dict)
+    assert result["name"] == data["name"]
+    assert result["format"] == data["format"]
+    assert len(result["values"]) == n
+    assert len(data["values"]) == 2
+
+
 @pytest.mark.parametrize("rows", [0, 4])
 @pytest.mark.parametrize("curried", [False, True])
 @pytest.mark.parametrize("kwargs", [{"n": 0}, {"frac": 0}])
