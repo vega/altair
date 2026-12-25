@@ -26,7 +26,7 @@ from typing import (
 import jsonschema
 import narwhals.stable.v1 as nw
 from narwhals.stable.v1.dependencies import is_pandas_dataframe, is_polars_dataframe
-from narwhals.stable.v1.typing import IntoDataFrame
+from narwhals.stable.v1.typing import IntoDataFrame  # noqa: TC002
 
 from altair.utils.schemapi import SchemaBase, SchemaLike, Undefined
 
@@ -44,7 +44,7 @@ if TYPE_CHECKING:
 
     _PandasDataFrameT = TypeVar("_PandasDataFrameT", bound="pd.DataFrame")
 
-TIntoDataFrame = TypeVar("TIntoDataFrame", bound=IntoDataFrame)
+DataFrameT = TypeVar("DataFrameT", bound="nw.DataFrame")
 T = TypeVar("T")
 P = ParamSpec("P")
 R = TypeVar("R")
@@ -500,8 +500,8 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
 
 
 def sanitize_narwhals_dataframe(
-    data: nw.DataFrame[TIntoDataFrame],
-) -> nw.DataFrame[TIntoDataFrame]:
+    data: DataFrameT,
+) -> DataFrameT:
     """Sanitize narwhals.DataFrame for JSON serialization."""
     schema = data.schema
     columns: list[IntoExpr] = []
@@ -782,7 +782,8 @@ def _wrap_and_copy_doc(tp: Callable[..., Any], cb: Callable[..., Any]) -> None:
     cb.__wrapped__ = getattr(tp, "__init__", tp)  # type: ignore
 
     if doc_in := tp.__doc__:
-        line_1 = f"{cb.__doc__ or f'Refer to :class:`{tp.__name__}`'}\n"
+        name = getattr(tp, "__name__", repr(tp))
+        line_1 = f"{cb.__doc__ or f'Refer to :class:`{name}`'}\n"
         cb.__doc__ = "".join((line_1, *doc_in.splitlines(keepends=True)[1:]))
     else:
         msg = f"Found no doc for {tp!r}"

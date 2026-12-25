@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import narwhals.stable.v1 as nw
 import pandas as pd
@@ -69,7 +69,7 @@ def test_nonfinite_float_columns(
             }
         )
 
-    frame = nw.from_native(data, eager_only=True)
+    frame = cast("nw.DataFrame", nw.from_native(data, eager_only=True))
     expected_records = [
         {"value": value, "row": row} for row, value in enumerate(expected)
     ]
