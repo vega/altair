@@ -710,6 +710,14 @@ def parse_shorthand(  # noqa: C901
     if "timeUnit" in attrs and "type" not in attrs:
         attrs["type"] = "temporal"
 
+    # these aggregates return numbers whatever the type of the input column
+    if (
+        attrs.get("aggregate") in {"count", "valid", "missing", "distinct"}
+        and "type" not in attrs
+        and is_data_type(data)
+    ):
+        attrs["type"] = "quantitative"
+
     # if data is specified and type is not, infer type from data
     if "type" not in attrs and is_data_type(data):
         unescaped_field = attrs["field"].replace("\\", "")
