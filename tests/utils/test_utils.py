@@ -213,6 +213,19 @@ def test_sanitize_dataframe_timedelta():
         sanitize_pandas_dataframe(df)
 
 
+def test_sanitize_sparse_float_columns() -> None:
+    df = pd.DataFrame(
+        {
+            "x": pd.arrays.SparseArray([1.0, np.nan, np.inf, -np.inf, 2.0]),
+            "y": pd.arrays.SparseArray([1, 0, 3, 0, 4], fill_value=0),
+        }
+    )
+    df_clean = sanitize_pandas_dataframe(df)
+    assert list(df_clean["x"]) == [1.0, None, None, None, 2.0]
+    assert list(df_clean["y"]) == [1, 0, 3, 0, 4]
+    json.dumps(df_clean.to_dict(orient="records"), allow_nan=False)
+
+
 def test_sanitize_dataframe_infs():
     df = pd.DataFrame({"x": [0, 1, 2, np.inf, -np.inf, np.nan]})
     df_clean = sanitize_pandas_dataframe(df)
