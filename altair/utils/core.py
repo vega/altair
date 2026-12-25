@@ -422,7 +422,12 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             # of pandas as they do not properly convert NaN values to null in to_json.
             # We can probably remove this part once we require pandas >= 1.0
             col = df[col_name].astype(object)
-            df[col_name] = col.where(col.notnull(), None)
+            bad_values = col.isnull()
+            if df[col_name].cat.categories.dtype.kind == "f":
+                # Also convert inf values to null, as in the float branches below,
+                # since Infinity is not valid JSON.
+                bad_values |= col.isin([np.inf, -np.inf])
+            df[col_name] = col.where(~bad_values, None)
         elif dtype_name in ("string", "str"):
             # dedicated string datatype (since 1.0)
             # https://pandas.pydata.org/pandas-docs/version/1.0.0/whatsnew/v1.0.0.html#dedicated-string-data-type
