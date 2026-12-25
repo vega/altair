@@ -388,3 +388,23 @@ def test_encode_invalid_positional_error_names_type():
 
     with pytest.raises(NotImplementedError, match="positional of type 'TitleParams'"):
         alt.Chart().mark_point().encode(alt.Title("hello"))
+
+
+@pytest.mark.parametrize("aggregate", ["count", "valid", "missing", "distinct"])
+@pytest.mark.parametrize(
+    "values",
+    [
+        ["a", "b", "a"],
+        pd.date_range("2020-01-01", periods=3),
+        pd.Categorical(["a", "b", "a"], ordered=True),
+    ],
+)
+def test_parse_shorthand_counting_aggregates_are_quantitative(
+    aggregate, values
+) -> None:
+    data = pd.DataFrame({"c": values})
+    assert parse_shorthand(f"{aggregate}(c)", data) == {
+        "aggregate": aggregate,
+        "field": "c",
+        "type": "quantitative",
+    }
