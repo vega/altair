@@ -145,6 +145,14 @@ rather than the Vega-Lite specifications produced by Altair. When the VegaFusion
 data transformer is enabled, the `vl-convert`_
 library is used to perform the conversion from Vega-Lite to Vega.
 
+``chart.save("chart.json")`` still writes a Vega-Lite specification. The file contains the
+whole dataset, because VegaFusion's transformations are not applied to it. To save the
+smaller, pre-transformed Vega specification instead, set the format here as well:
+
+.. code-block:: python
+
+    chart.save("chart.json", format="vega")
+
 Local Timezone Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Some Altair transformations (e.g. :ref:`user-guide-timeunit-transform`) are based on
