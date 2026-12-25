@@ -15,6 +15,7 @@ from typing import (
     ParamSpec,
     TypedDict,
     TypeVar,
+    cast,
     overload,
 )
 
@@ -191,7 +192,7 @@ def sample(
     elif isinstance(data, dict):
         if "values" in data:
             values = data["values"]
-            if not n:
+            if n is None:
                 if frac is None:
                     msg = "frac cannot be None if n is None and data is a dictionary"
                     raise ValueError(msg)
@@ -201,14 +202,14 @@ def sample(
         else:
             # Maybe this should raise an error or return something useful?
             return None
-    data = nw.from_native(data, eager_only=True)
-    if not n:
+    data_nw = cast("nw.DataFrame", nw.from_native(data, eager_only=True))
+    if n is None:
         if frac is None:
             msg = "frac cannot be None if n is None with this data input type"
             raise ValueError(msg)
-        n = int(frac * len(data))
-    indices = random.sample(range(len(data)), n)
-    return data[indices].to_native()
+        n = int(frac * len(data_nw))
+    indices = random.sample(range(len(data_nw)), n)
+    return data_nw[indices].to_native()
 
 
 _FormatType = Literal["csv", "json"]
@@ -377,7 +378,7 @@ def _data_to_json_string(data: DataType) -> str:
             raise KeyError(msg)
         return json.dumps(data["values"], sort_keys=True)
     try:
-        data_nw = nw.from_native(data, eager_only=True)
+        data_nw = cast("nw.DataFrame", nw.from_native(data, eager_only=True))
     except TypeError as exc:
         msg = "to_json only works with data expressed as a DataFrame or as a dict"
         raise NotImplementedError(msg) from exc
@@ -409,7 +410,7 @@ def _data_to_csv_string(data: DataType) -> str:
             raise ImportError(msg) from exc
         return pd.DataFrame.from_dict(data["values"]).to_csv(index=False)
     try:
-        data_nw = nw.from_native(data, eager_only=True)
+        data_nw = cast("nw.DataFrame", nw.from_native(data, eager_only=True))
     except TypeError as exc:
         msg = "to_csv only works with data expressed as a DataFrame or as a dict"
         raise NotImplementedError(msg) from exc
