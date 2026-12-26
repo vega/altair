@@ -1632,6 +1632,32 @@
       }
     },
     {
+      "name": "interactive_inventory_quantile",
+      "title": "Find a Quantile with a Slider",
+      "url": "https://altair-viz.github.io/gallery/interactive_inventory_quantile.html",
+      "path": "examples/arguments_syntax/interactive_inventory_quantile.py",
+      "description": "How much stock covers at least 90% of four-week demand scenarios?\nMove the slider to choose a coverage target. Each scenario draws four\nweeks independently, with replacement, from twelve sample sales counts.\n\nThe first filter keeps the steps at or above the target. A join aggregate\nfinds the smallest remaining stock level while preserving its actual\ncoverage. The second filter picks that point for the label.",
+      "categories": [
+        "interactive charts"
+      ],
+      "datasets": [],
+      "related_docs": {
+        "explicit": [],
+        "inferred": [
+          "user_guide/marks/line",
+          "user_guide/marks/point",
+          "user_guide/marks/text",
+          "user_guide/transform/filter",
+          "user_guide/transform/joinaggregate",
+          "user_guide/transform/index#accessing-transformed-data",
+          "user_guide/encodings/index#encoding-aggregates",
+          "user_guide/encodings/index#encoding-data-types",
+          "user_guide/encodings/index#datum-and-value",
+          "user_guide/interactions/index"
+        ]
+      }
+    },
+    {
       "name": "interactive_layered_crossfilter",
       "title": "Interactive Crossfilter",
       "url": "https://altair-viz.github.io/gallery/interactive_layered_crossfilter.html",
