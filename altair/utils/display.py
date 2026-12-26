@@ -143,7 +143,8 @@ class Displayable:
     def __init__(self, spec: dict[str, Any], validate: bool = False) -> None:
         self.spec = spec
         self.validate = validate
-        self._validate()
+        if self.validate:
+            self._validate()
 
     def _validate(self) -> None:
         """Validate the spec against the schema."""
