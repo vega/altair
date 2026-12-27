@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import re
+import time
 from html import unescape
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 from urllib import request
+from urllib.error import HTTPError
 
 import mistune.util
 from mistune import InlineParser as _InlineParser
@@ -162,6 +164,24 @@ class InlineParser(_InlineParser):
         )
 
 
+def read_url(url: Url, /, *, attempts: int = 4) -> bytes:
+    """
+    Download ``url``, waiting and trying again after a server error.
+
+    The hosts used during schema generation can answer with a 503 when many CI jobs ask at once.
+    """
+    for attempt in range(attempts - 1):
+        try:
+            with request.urlopen(url) as response:
+                return response.read()
+        except HTTPError as err:
+            if err.code < 500:
+                raise
+            time.sleep(2**attempt)
+    with request.urlopen(url) as response:
+        return response.read()
+
+
 def read_ast_tokens(source: Url | Path, /) -> list[Token]:
     """
     Read from ``source``, drop ``BlockState``.
@@ -172,8 +192,7 @@ def read_ast_tokens(source: Url | Path, /) -> list[Token]:
     if isinstance(source, Path):
         text = source.read_text()
     else:
-        with request.urlopen(source) as response:
-            text = response.read().decode("utf-8")
+        text = read_url(source).decode("utf-8")
 
     text = text.replace(*_PRE_PARSE_REPLACEMENTS)
     tokens: Any = markdown.parse(text)

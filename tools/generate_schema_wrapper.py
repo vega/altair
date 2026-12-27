@@ -13,7 +13,6 @@ from itertools import chain
 from operator import attrgetter
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, Generic, Literal, TypeVar
-from urllib import request
 
 if sys.version_info >= (3, 15):
     from typing import TypedDict
@@ -26,7 +25,7 @@ sys.path.insert(0, str(Path.cwd()))
 
 
 from tools.codemod import ruff
-from tools.markup import rst_syntax_for_class
+from tools.markup import read_url, rst_syntax_for_class
 from tools.schemapi import CodeSnippet, SchemaInfo, arg_kwds, arg_required_kwds, codegen
 from tools.schemapi.utils import (
     RemapContext,
@@ -566,7 +565,7 @@ def download_schemafile(
     schemadir.mkdir(parents=True, exist_ok=True)
     fp = schemadir / SCHEMA_FILE
     if not skip_download:
-        request.urlretrieve(url, fp)
+        fp.write_bytes(read_url(url))
     elif not fp.exists():
         msg = f"Cannot skip download: {fp!s} does not exist"
         raise ValueError(msg)
