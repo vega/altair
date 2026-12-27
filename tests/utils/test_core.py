@@ -428,10 +428,8 @@ def test_parse_shorthand_escapes_special_chars_in_column_name() -> None:
         "type": "quantitative",
     }
 
-    
-    def test_encode_invalid_positional_error_names_type():
-        import altair as alt
 
+def test_encode_invalid_positional_error_names_type():
     with pytest.raises(NotImplementedError, match="positional of type 'int'"):
         alt.Chart().mark_point().encode(123)
 
