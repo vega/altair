@@ -1382,6 +1382,40 @@ def test_transforms():
     )
 
 
+def test_transform_window_fieldless_ops() -> None:
+    chart = (
+        alt.Chart()
+        .mark_point()
+        .transform_window(
+            rank="rank()",
+            row="row_number()",
+            dense="dense_rank()",
+            pct="percent_rank()",
+            dist="cume_dist()",
+            bucket="ntile()",
+            cnt="count()",
+            total="sum(x)",
+            prev="lag(x)",
+        )
+    )
+    spec = chart.to_dict()
+    assert spec["transform"] == [
+        {
+            "window": [
+                {"as": "rank", "op": "rank"},
+                {"as": "row", "op": "row_number"},
+                {"as": "dense", "op": "dense_rank"},
+                {"as": "pct", "op": "percent_rank"},
+                {"as": "dist", "op": "cume_dist"},
+                {"as": "bucket", "op": "ntile"},
+                {"as": "cnt", "op": "count"},
+                {"as": "total", "field": "x", "op": "sum"},
+                {"as": "prev", "field": "x", "op": "lag"},
+            ]
+        }
+    ]
+
+
 def test_filter_transform_selection_predicates():
     selector1 = alt.selection_interval(name="s1")
     selector2 = alt.selection_interval(name="s2")
