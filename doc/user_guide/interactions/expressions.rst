@@ -17,7 +17,7 @@ As previously,
 we access the parameter values by referencing the parameters by name;
 in JavaScript that is done via ``f"{param_width.name}"``
 whereas in Python it is sufficient to just type the variable name.
-Using these two expressions defined inside parameters, we can connect them to an encoding channel option, such as the title color of the axis. If the width is below ``200``, then the color is ``red``; otherwise, the color is ``blue``.
+Using these two expressions defined inside parameters, we can connect them to an encoding channel option, such as the title color of the axis. If the width is below ``200``, then the color is ``red``; otherwise, the color is ``black``.
 
 .. altair-plot::
 
@@ -48,7 +48,7 @@ Using these two expressions defined inside parameters, we can connect them to an
     )
     chart
 
-In the example above, we used a JavaScript-style ternary operator ``f"{param_width.name} < 200 ? 'red' : 'blue'"`` which is equivalent to the Python function ``expr.if_(param_width < 200, 'red', 'blue')``.
+In the example above, we used a JavaScript-style ternary operator ``f"{param_width.name} < 200 ? 'red' : 'black'"`` which is equivalent to the Python function ``expr.if_(param_width < 200, 'red', 'black')``.
 The expressions defined as parameters also needed to be added to the chart within ``.add_params()``.
 
 Inline Expressions
@@ -73,7 +73,7 @@ via this alternate approach:
 
 .. altair-plot::
 
-    chart.encode(size=alt.value(param_width)
+    chart.encode(size=alt.value(param_width))
 
 `Some parameter names have special meaning in Vega-Lite <https://vega.github.io/vega-lite/docs/parameter.html#built-in-variable-parameters>`_, for example, naming a parameter ``width`` will automatically link it to the width of the chart.
 

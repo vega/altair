@@ -227,7 +227,7 @@ but the axis formatting is undesirable in both cases.
 To plot four digit integers as years with proper axis formatting,
 i.e. without thousands separator,
 we recommend converting the integers to strings first,
-and the specifying a temporal data type in Altair.
+and then specifying a temporal data type in Altair.
 While it is also possible to change the axis format with ``.axis(format='i')``,
 it is preferred to specify the appropriate data type to Altair.
 

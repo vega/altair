@@ -23,13 +23,14 @@ from sphinx import addnodes
 from sphinx.util.nodes import nested_parse_with_titles
 
 from altair.utils.execeval import eval_block
-from tests.examples_arguments_syntax import iter_examples_arguments_syntax
-from tests.examples_methods_syntax import iter_examples_methods_syntax
+from examples.arguments_syntax import iter_examples_arguments_syntax
+from examples.methods_syntax import iter_examples_methods_syntax
 
 from .utils import (
     create_generic_image,
     create_thumbnail,
     get_docstring_and_rest,
+    get_marimo_url,
     prev_this_next,
 )
 
@@ -39,7 +40,6 @@ if TYPE_CHECKING:
     from sphinx.environment import BuildEnvironment
 
 
-EXAMPLE_MODULE = "altair.examples"
 EXAMPLES_INDEX = Path(__file__).parents[1] / "_data" / "examples.json"
 GALLERY_NAME = "altair"
 GALLERY_REPOSITORY = "https://github.com/vega/altair"
@@ -179,27 +179,42 @@ EXAMPLE_TEMPLATE = jinja2.Template(
 
 {{ docstring }}
 
-.. altair-plot::
-    {% if code_below %}:remove-code:{% endif %}
-    {% if strict %}:strict:{% endif %}
+.. raw:: html
 
-{{ code | indent(4) }}
+    <button
+      type="button"
+      class="gallery-marimo-toggle"
+      title="Edit and run Python in your browser. Powered by marimo."
+      data-marimo-src="{{ marimo_url | e }}"
+    >Try this example</button>
 
-.. tab-set::
+.. container:: gallery-static-example
 
-    .. tab-item:: Method syntax
-        :sync: method
+    .. altair-plot::
+        {% if code_below %}:remove-code:{% endif %}
+        {% if strict %}:strict:{% endif %}
 
-        .. code:: python
+{{ code | indent(8) }}
 
-{{ method_code | indent(12) }}
+    .. tab-set::
 
-    .. tab-item:: Attribute syntax
-        :sync: attribute
+        .. tab-item:: Method syntax
+            :sync: method
 
-        .. code:: python
+            .. code:: python
 
-{{ code | indent(12) }}
+{{ method_code | indent(16) }}
+
+        .. tab-item:: Attribute syntax
+            :sync: attribute
+
+            .. code:: python
+
+{{ code | indent(16) }}
+
+.. raw:: html
+
+    <div class="gallery-marimo-example" hidden></div>
 """
 )
 
@@ -764,6 +779,9 @@ def main(app) -> None:
     src_dir = Path(app.builder.srcdir)
     target_dir: Path = src_dir / Path(app.builder.config.altair_gallery_dir)
     image_dir: Path = src_dir / "_images"
+    marimo_runtime_url = Path(
+        os.path.relpath(src_dir / "_static" / "gallery-marimo.html", target_dir)
+    ).as_posix()
 
     gallery_ref = app.builder.config.altair_gallery_ref
     gallery_title = app.builder.config.altair_gallery_title
@@ -819,7 +837,15 @@ def main(app) -> None:
         if next_ex:
             example["next_ref"] = "gallery_{name}".format(**next_ex)
         fp = target_dir / "".join((example["name"], ".rst"))
-        page_text = EXAMPLE_TEMPLATE.render(example)
+        # The syntax variants share script metadata; use the default method tab's code.
+        page_text = EXAMPLE_TEMPLATE.render(
+            example,
+            marimo_url=get_marimo_url(
+                example["filename"],
+                example["method_code"],
+                runtime_url=marimo_runtime_url,
+            ),
+        )
         if not fp.exists() or fp.read_text(encoding=encoding) != page_text:
             fp.write_text(page_text, encoding=encoding)
 
@@ -831,6 +857,7 @@ def setup(app) -> None:
     app.connect("env-purge-doc", _purge_gallery_backrefs)
     app.connect("env-updated", _write_examples_index)
     app.add_css_file("altair-gallery.css")
+    app.add_js_file("gallery-marimo.js")
     app.add_config_value("altair_gallery_dir", "gallery", "env")
     app.add_config_value("altair_gallery_ref", "example-gallery", "env")
     app.add_config_value("altair_gallery_title", "Example Gallery", "env")
