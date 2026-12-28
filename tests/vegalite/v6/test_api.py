@@ -1285,7 +1285,9 @@ def test_when_and_transform_filter_preserve_empty_property():
         ]
     }
     condition = alt.when(a, b, hover).then(alt.value(1)).to_dict()["condition"]
-    assert condition[0]["test"].to_dict() == expected
+    test = condition[0]["test"]
+    assert isinstance(test, alt.PredicateComposition)
+    assert test.to_dict() == expected
 
     chart = alt.Chart().transform_filter(a, b, hover)
     assert chart.transform[0].to_dict() == {"filter": expected}
