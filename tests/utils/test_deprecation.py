@@ -1,6 +1,7 @@
 # ruff: noqa: B018
 import re
 import threading
+from typing import LiteralString
 
 import pytest
 
@@ -72,7 +73,7 @@ def test_warn_once_is_thread_safe(monkeypatch: pytest.MonkeyPatch) -> None:
     both_checked = threading.Barrier(2)
     warned: list[str] = []
 
-    def paced_hit(self: deprecation._WarningsMonitor, key: str) -> None:
+    def paced_hit(self: deprecation._WarningsMonitor, key: LiteralString) -> None:
         try:
             both_checked.wait(timeout=2)
         except threading.BrokenBarrierError:
