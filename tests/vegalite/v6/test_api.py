@@ -771,6 +771,168 @@ def test_when_condition_parity(
         assert chart_condition == chart_when
 
 
+CONDITION_PREDICATES = [
+    pytest.param(alt.selection_interval(name="brush"), id="selection"),
+    pytest.param("datum.quantity > 1", id="string"),
+    pytest.param(alt.datum.quantity > 1, id="expression"),
+]
+
+
+@pytest.fixture
+def condition_data() -> dict[str, Any]:
+    return {
+        "quantity": [1, 2, 3],
+        "name": ["a", "b", "c"],
+        "date": [datetime(2020, 1, day) for day in (1, 2, 3)],
+        "flag": [True, False, True],
+    }
+
+
+@pytest.mark.parametrize("predicate", CONDITION_PREDICATES)
+@pytest.mark.parametrize(
+    "constructor", [pd.DataFrame, pl.DataFrame], ids=["pandas", "polars"]
+)
+@pytest.mark.parametrize(
+    ("shorthand", "expected"),
+    [
+        ("quantity", {"type": "quantitative"}),
+        ("name", {"type": "nominal"}),
+        ("date", {"type": "temporal"}),
+        ("max(date)", {"type": "temporal", "aggregate": "max"}),
+        ("quantity:O", {"type": "ordinal"}),
+        # Left to Vega-Lite, which treats these as quantitative
+        ("mean(flag)", {"aggregate": "mean"}),
+        ("distinct(name)", {"aggregate": "distinct"}),
+        # Could be created by a transform
+        ("missing_column", {}),
+    ],
+)
+def test_condition_field_type_inference(
+    condition_data, predicate, constructor, shorthand, expected
+) -> None:
+    then = alt.when(predicate).then(shorthand)
+    encodings = {
+        "color": then.otherwise(alt.value("gray")),
+        "size": then.otherwise(alt.value(10)),
+        "fill": then,
+    }
+    chart = alt.Chart(constructor(condition_data)).mark_point().encode(**encodings)
+
+    for channel in chart.to_dict()["encoding"].values():
+        condition = channel["condition"]
+        for key in ("param", "test", "field"):
+            condition.pop(key, None)
+        assert condition == expected
+
+
+@pytest.mark.parametrize("predicate", CONDITION_PREDICATES)
+def test_condition_ordered_categorical(predicate) -> None:
+    sizes = pd.Categorical(["S", "M"], categories=["S", "M", "L"], ordered=True)
+    data = pd.DataFrame({"quantity": [1, 2], "size": sizes})
+    when = alt.when(predicate)
+    gray = alt.value("gray")
+    chart = (
+        alt.Chart(data)
+        .mark_text()
+        .encode(
+            color=when.then("size").otherwise(gray),
+            fill=when.then("size", sort="descending").otherwise(gray),
+            text=when.then("size").otherwise(gray),
+        )
+    )
+    encoding = chart.to_dict()["encoding"]
+    conditions = {channel: encoding[channel]["condition"] for channel in encoding}
+
+    assert {condition["type"] for condition in conditions.values()} == {"ordinal"}
+    assert conditions["color"]["sort"] == ["S", "M", "L"]
+    assert conditions["fill"]["sort"] == "descending"
+    # Text does not support sorting
+    assert "sort" not in conditions["text"]
+
+
+def test_condition_field_type_is_not_stored(condition_data) -> None:
+    """The same chart can be used again with data of another type."""
+    brush = alt.selection_interval()
+    color = alt.when(brush).then("quantity").otherwise(alt.value("gray"))
+    chart = alt.Chart(pd.DataFrame(condition_data)).mark_point().encode(color=color)
+    other = chart.properties(data=pd.DataFrame({"quantity": ["low", "high"]}))
+
+    for c, expected in (chart, "quantitative"), (other, "nominal"):
+        assert c.to_dict()["encoding"]["color"]["condition"]["type"] == expected
+
+
+@pytest.mark.parametrize("predicate", CONDITION_PREDICATES)
+@pytest.mark.parametrize("name", ["mean(x)", "count()", "year(d)", "time: s"])
+def test_condition_literal_field_name(predicate, name) -> None:
+    """A field that is given by its name is not parsed as a shorthand."""
+    statements = {"field": name}, alt.Color(field=name)
+    for statement in statements:
+        color = alt.when(predicate).then(statement).otherwise(alt.value("gray"))
+        chart = alt.Chart(pd.DataFrame({name: [1, 2]})).mark_point().encode(color=color)
+        condition = chart.to_dict()["encoding"]["color"]["condition"]
+        assert condition["field"] == name
+        assert condition.keys().isdisjoint({"aggregate", "timeUnit"})
+
+
+@pytest.mark.parametrize("predicate", CONDITION_PREDICATES)
+@pytest.mark.parametrize(
+    ("field", "kwds", "expected"),
+    [
+        # Vega-Lite treats these as discrete
+        ("quantity", {"scale": alt.Scale(type="ordinal")}, None),
+        ("quantity", {"sort": [3, 1, 2]}, None),
+        ("quantity", {"scale": alt.Scale(type="log")}, "quantitative"),
+        ("quantity", {"bin": True}, "quantitative"),
+        ("name", {"sort": ["c", "a", "b"]}, "nominal"),
+        ("size", {"scale": alt.Scale(type="ordinal")}, "ordinal"),
+    ],
+)
+def test_condition_field_type_with_options(
+    condition_data, predicate, field, kwds, expected
+) -> None:
+    data = pd.DataFrame(condition_data).assign(
+        size=pd.Categorical(["S", "M", "L"], categories=["S", "M", "L"], ordered=True)
+    )
+    color = alt.when(predicate).then(field, **kwds).otherwise(alt.value("gray"))
+    chart = alt.Chart(data).mark_point().encode(color=color)
+    condition = chart.to_dict()["encoding"]["color"]["condition"]
+    assert condition.get("type") == expected
+
+
+@pytest.mark.parametrize("predicate", CONDITION_PREDICATES)
+@pytest.mark.parametrize(
+    ("channel", "values"),
+    [
+        ("shape", [1, 2]),
+        ("shape", [datetime(2020, 1, 1), datetime(2021, 1, 1)]),
+        ("color", [[1], [2]]),
+        ("color", [None, None]),
+    ],
+    ids=["numeric-shape", "date-shape", "list", "null"],
+)
+def test_condition_without_valid_type(predicate, channel, values) -> None:
+    """The chart is still valid, and Vega-Lite treats the field as nominal."""
+    then = alt.when(predicate).then("x")
+    chart = (
+        alt.Chart(pl.DataFrame({"x": values})).mark_point().encode(**{channel: then})
+    )
+    assert "type" not in chart.to_dict()["encoding"][channel]["condition"]
+
+
+@pytest.mark.parametrize("predicate", CONDITION_PREDICATES)
+def test_condition_field_without_type_inference(condition_data, predicate) -> None:
+    """Fields that cannot be looked up in a dataframe are left as they are."""
+    color = alt.when(predicate).then("x").otherwise(alt.value("gray"))
+    chart = alt.Chart({"values": [{"x": 1}]}).mark_point().encode(color=color)
+    assert "type" not in chart.to_dict()["encoding"]["color"]["condition"]
+
+    repeated = alt.Color(alt.repeat("repeat"))
+    color = alt.when(predicate).then(repeated).otherwise(alt.value("gray"))
+    chart = alt.Chart(pd.DataFrame(condition_data)).mark_point().encode(color=color)
+    spec = chart.repeat(["quantity"]).to_dict()["spec"]
+    assert spec["encoding"]["color"]["condition"]["field"] == {"repeat": "repeat"}
+
+
 def test_when_then_interactive() -> None:
     """Copy-related regression found in https://github.com/vega/altair/pull/3394#issuecomment-2302995453."""
     source = "https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/movies.json"
