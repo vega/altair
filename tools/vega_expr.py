@@ -982,7 +982,7 @@ def write_expr_module(version: str, output: Path, *, header: str) -> None:
     # Retrieve all of the links used in expr method docstrings,
     # so we can include them in the class docstrings, so that sphinx
     # will find them.
-    expr_defs = parse_expressions(url)
+    expr_defs = tuple(parse_expressions(url))
 
     links = {}
     rst_renderer = RSTRenderer()
@@ -1012,7 +1012,7 @@ def write_expr_module(version: str, output: Path, *, header: str) -> None:
     )
     contents = chain(
         content,
-        (expr_def.render() for expr_def in parse_expressions(url)),
+        (expr_def.render() for expr_def in expr_defs),
         [MODULE_POST],
     )
     print(f"Generating\n {url!s}\n  ->{output!s}")
