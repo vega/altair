@@ -166,3 +166,107 @@ def test_spec_to_html_snippets_render_into_own_div(requirejs, output_divs):
     )
 
     assert json.loads(result.stdout) == [["Chart A", divs[0]], ["Chart B", divs[1]]]
+
+
+# Runs the inline script the way a notebook does: on a loaded page, while the
+# <script src> elements have not run yet, or have run in the wrong order. Scripts
+# that the page appends load one after the other and act like the UMD builds, so
+# vega-embed only works if vega and vega-lite ran before it.
+_RUN_LATE_SCRIPT = """
+const vm = require("vm");
+const { code, broken, missing } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const loaded = [];
+const drawn = [];
+const vis = { id: "vis" };
+function load(src) {
+  const name = src.split("/").pop().split("@")[0];
+  if (name === missing) return false;
+  loaded.push(src);
+  if (name === "vega") context.vega = { version: "6" };
+  if (name === "vega-lite") context.vegaLite = context.vega ? { version: "6" } : {};
+  if (name === "vega-embed") {
+    const { vega, vegaLite } = context;
+    context.vegaEmbed = (el, spec) => {
+      drawn.push([spec.title, el === vis && !!vega && !!(vegaLite || {}).version]);
+      return Promise.resolve();
+    };
+    context.vegaEmbed.vega = { ...vega };
+    context.vegaEmbed.vegaLite = { ...vegaLite };
+  }
+  return true;
+}
+const context = vm.createContext({
+  document: {
+    currentScript: { previousElementSibling: vis },
+    createElement: () => ({}),
+    head: {
+      appendChild: (script) =>
+        setTimeout(() => (load(script.src) ? script.onload() : script.onerror())),
+    },
+  },
+});
+if (broken) {
+  ["vega-embed", "vega-lite", "vega"].forEach((name) => load(`cdn/${name}@0`));
+  loaded.length = 0;
+}
+vm.runInContext(code, context);
+setTimeout(
+  () => console.log(JSON.stringify({ loaded, drawn, text: vis.textContent })),
+  100
+);
+"""
+
+
+def _run_late_script(spec=None, mode="vega-lite", **run_options):
+    parser = _TopLevelElements()
+    parser.feed(
+        spec_to_html(
+            spec or {"mark": "point", "title": "Chart"},
+            mode=mode,
+            vegalite_version="6",
+            vegaembed_version="7",
+            vega_version="6",
+            base_url="cdn",
+            fullhtml=False,
+        )
+    )
+    result = subprocess.run(
+        ["node", "-e", _RUN_LATE_SCRIPT],
+        input=json.dumps({"code": parser.elements[-1]["code"], **run_options}),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(result.stdout)
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None, reason="runs the scripts with Node.js"
+)
+@pytest.mark.parametrize("broken", [False, True])
+def test_spec_to_html_loads_libraries_in_order_on_loaded_page(broken):
+    # https://github.com/vega/altair/issues/3435
+    result = _run_late_script(broken=broken)
+
+    assert result["loaded"] == ["cdn/vega@6", "cdn/vega-lite@6", "cdn/vega-embed@7"]
+    assert result["drawn"] == [["Chart", True]]
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None, reason="runs the scripts with Node.js"
+)
+def test_spec_to_html_loads_only_vega_for_vega_specs_on_loaded_page():
+    result = _run_late_script({"marks": [], "title": "Chart"}, mode="vega")
+
+    assert result["loaded"] == ["cdn/vega@6", "cdn/vega-embed@7"]
+    assert len(result["drawn"]) == 1
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None, reason="runs the scripts with Node.js"
+)
+def test_spec_to_html_reports_library_that_does_not_load():
+    result = _run_late_script(missing="vega-lite")
+
+    assert result["drawn"] == []
+    assert result["text"] == "Error loading script: cdn/vega-lite@6"

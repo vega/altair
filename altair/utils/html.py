@@ -72,10 +72,43 @@ requirejs.config({
       if (!el || el.id !== "{{ output_div }}") {
         el = document.getElementById("{{ output_div }}");
       }
+      {%- if not requirejs %}
+
+      // On a page that is still loading, the scripts above have run in order by now.
+      // Scripts added to a page later, such as notebook output, run in any order.
+      // If vega-embed is missing or ran before its dependencies, load all in order.
+      function withVegaEmbed(callback) {
+        const hasVersion = (lib) => lib === undefined || lib.version !== undefined;
+        if (typeof vegaEmbed !== "undefined" && hasVersion(vegaEmbed.vega)
+            {%- if mode == 'vega-lite' %} && hasVersion(vegaEmbed.vegaLite){% endif %}) {
+          callback(vegaEmbed);
+          return;
+        }
+        const urls = [
+          "{{ base_url }}/vega@{{ vega_version }}",
+          {%- if mode == 'vega-lite' %}
+          "{{ base_url }}/vega-lite@{{ vegalite_version }}",
+          {%- endif %}
+          "{{ base_url }}/vega-embed@{{ vegaembed_version }}",
+        ];
+        (function loadNext() {
+          if (urls.length === 0) {
+            callback(vegaEmbed);
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = urls.shift();
+          script.onload = loadNext;
+          script.onerror = () => { el.textContent = `Error loading script: ${script.src}`; };
+          document.head.appendChild(script);
+        })();
+      }
+      {%- endif %}
+
       {% if requirejs -%}
       require(['vega-embed'],
       {%- else -%}
-      (
+      withVegaEmbed(
       {%- endif -%}
       function(vegaEmbed) {
         var spec = {{ spec }};
@@ -91,7 +124,7 @@ requirejs.config({
         }
         vegaEmbed(el, spec, embedOpt)
           .catch(error => showError(el, error));
-      }){% if not requirejs %}(vegaEmbed){% endif %};
+      });
     })();
 
   </script>
