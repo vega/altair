@@ -556,10 +556,13 @@ def get_datasets_for_view_names(
         for vl_chart_name in vl_chart_names:
             if mark.get("name", "") == f"{vl_chart_name}_cell":
                 data_name = mark.get("from", {}).get("facet", None).get("data", None)
-                scoped_data_name = (data_name, scope)
-                datasets[vl_chart_name] = get_from_facet_mapping(
-                    scoped_data_name, facet_mapping
+                scoped_data = get_definition_scope_for_data_reference(
+                    group, data_name, scope
                 )
+                if scoped_data is not None:
+                    datasets[vl_chart_name] = get_from_facet_mapping(
+                        (data_name, scoped_data), facet_mapping
+                    )
                 break
 
         name = mark.get("name", "")
