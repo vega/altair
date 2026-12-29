@@ -54,6 +54,9 @@ def _js_repr(val) -> str:
             return "NaN"
         # Vega expressions have no literal or constant for infinity
         return "(1/0)" if val > 0 else "(-1/0)"
+    elif isinstance(val, dict):
+        items = ", ".join(f"{_js_repr(k)}: {_js_repr(v)}" for k, v in val.items())
+        return "{" + items + "}"
     else:
         return repr(val)
 

@@ -6,9 +6,11 @@ from inspect import classify_class_attrs, getmembers, signature
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 import numpy as np
+import pandas as pd
 import pytest
 from jsonschema.exceptions import ValidationError
 
+import altair as alt
 from altair import datum, expr, ExprRef, param
 from altair.expr import _ExprMeta
 from altair.expr.core import Expression, GetAttrExpression
@@ -258,3 +260,26 @@ def test_expr_datetime_unsupported_timezone(tzinfo: dt.timezone) -> None:
 
     with pytest.raises(TypeError, match=r"Unsupported timezone.+\n.+UTC.+local"):
         datum.date == datetime.replace(tzinfo=tzinfo)  # noqa: B015
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ({"a": None}, "{'a': null}"),
+        ({"a": True, "b": False}, "{'a': true, 'b': false}"),
+        ({"a": float("nan")}, "{'a': NaN}"),
+        ({"a": float("inf")}, "{'a': (1/0)}"),
+        ({"a": np.int64(3)}, "{'a': 3}"),
+        ({"a": dt.date(2020, 1, 1)}, "{'a': datetime(2020,0,1)}"),
+        ({"a": {"b": None}}, "{'a': {'b': null}}"),
+        ({"a": 1, "b": "s"}, "{'a': 1, 'b': 's'}"),
+    ],
+)
+def test_js_repr_dict_values(value: Any, expected: str) -> None:
+    chart = (
+        alt.Chart(pd.DataFrame({"x": [1, 2]}))
+        .mark_point()
+        .encode(x="x")
+        .transform_calculate(c=datum.x == value)
+    )
+    assert chart.to_dict()["transform"][0]["calculate"] == f"(datum.x === {expected})"
