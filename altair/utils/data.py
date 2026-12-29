@@ -26,6 +26,7 @@ from narwhals.stable.v1.typing import IntoDataFrame
 from ._importers import import_pyarrow_interchange
 from .core import (
     DataFrameLike,
+    _replace_nested_missing,
     sanitize_geo_interface,
     sanitize_narwhals_dataframe,
     sanitize_pandas_dataframe,
@@ -332,7 +333,7 @@ def to_values(data: DataType) -> ToValuesReturnType:
         return data_native
     elif isinstance(data, nw.DataFrame):
         data = sanitize_narwhals_dataframe(data)
-        return {"values": data.rows(named=True)}
+        return {"values": _replace_nested_missing(data.rows(named=True))}
     else:
         # Should never reach this state as tested by check_data_type
         msg = f"Unrecognized data type: {type(data)}"
@@ -383,7 +384,7 @@ def _data_to_json_string(data: DataType) -> str:
         msg = "to_json only works with data expressed as a DataFrame or as a dict"
         raise NotImplementedError(msg) from exc
     data_nw = sanitize_narwhals_dataframe(data_nw)
-    return json.dumps(data_nw.rows(named=True))
+    return json.dumps(_replace_nested_missing(data_nw.rows(named=True)))
 
 
 def _data_to_csv_string(data: DataType) -> str:

@@ -361,6 +361,28 @@ def numpy_is_subtype(dtype: Any, subtype: Any) -> bool:
         return False
 
 
+def _replace_nested_missing(val: Any) -> Any:
+    """Replace NaN, inf and pd.NA inside lists, tuples and dicts with None."""
+    np = sys.modules.get("numpy")
+    if np is not None and isinstance(val, np.ndarray):
+        val = val.tolist()
+    if isinstance(val, dict):
+        return {k: _replace_nested_missing(v) for k, v in val.items()}
+    if isinstance(val, tuple):
+        return tuple(_replace_nested_missing(v) for v in val)
+    if isinstance(val, list):
+        return [_replace_nested_missing(v) for v in val]
+    if isinstance(val, float):
+        # np.floating values are instances of float
+        return None if val != val or val in (float("inf"), float("-inf")) else val
+    val_type = type(val)
+    if val_type.__name__ in {"NAType", "NaTType"} and val_type.__module__.startswith(
+        "pandas"
+    ):
+        return None
+    return val
+
+
 def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # noqa: C901
     """
     Sanitize a DataFrame to prepare it for serialization.
@@ -496,6 +518,12 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
             # Arrays are not JSON serializable
             col = df[col_name].astype(object).apply(to_list_if_array)
             df[col_name] = col.where(col.notnull(), None)
+            # NaN, inf and pd.NA nested in lists or dicts are not valid JSON
+            df[col_name] = pd.Series(
+                [_replace_nested_missing(v) for v in df[col_name]],
+                index=df.index,
+                dtype=object,
+            )
     return df
 
 

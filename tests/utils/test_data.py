@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, SupportsIndex, TypeVar
 
@@ -218,3 +219,21 @@ def test_dict_to_csv():
 
     assert result1 == result2
     assert data == {"values": output}
+
+
+def test_chart_nested_non_finite_polars() -> None:
+    import altair as alt
+
+    df = pl.DataFrame(
+        {
+            "lists": [[1.0, float("nan")], [2.0, float("inf")]],
+            "structs": [{"a": float("nan")}, {"a": 1.0}],
+        }
+    )
+    spec = alt.Chart(df).mark_point().to_dict()
+    values = next(iter(spec["datasets"].values()))
+    assert values == [
+        {"lists": [1.0, None], "structs": {"a": None}},
+        {"lists": [2.0, None], "structs": {"a": 1.0}},
+    ]
+    json.dumps(values, allow_nan=False)
