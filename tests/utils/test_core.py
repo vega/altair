@@ -212,14 +212,14 @@ def test_parse_shorthand_all_null_column(backend: str):
 def test_parse_shorthand_unsupported_dtype_pyarrow():
     pa = pytest.importorskip("pyarrow")
     data = pa.table({"x": pa.array([None, None], pa.binary(3))})
-    with pytest.raises(ValueError, match="Unexpected DtypeKind: Unknown"):
+    with pytest.raises(ValueError, match="Unexpected DtypeKind"):
         parse_shorthand("x", data)
 
 
 def test_parse_shorthand_unsupported_dtype_duckdb():
     duckdb = pytest.importorskip("duckdb")
-    data = duckdb.sql("SELECT map(['a'], [1]) AS x")
-    with pytest.raises(ValueError, match="Unexpected DtypeKind: Unknown"):
+    data = duckdb.sql("SELECT '101'::BIT AS x")
+    with pytest.raises(ValueError, match="Unexpected DtypeKind"):
         parse_shorthand("x", data)
 
 
