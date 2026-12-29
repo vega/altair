@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 import operator
+from enum import IntEnum, StrEnum
 from inspect import classify_class_attrs, getmembers, signature
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -138,6 +139,17 @@ def test_json_reprs():
     assert repr(datum.xxx == False) == "(datum.xxx === false)"  # noqa: E712
     assert repr(datum.xxx == True) == "(datum.xxx === true)"  # noqa: E712
     assert repr(datum.xxx == np.int64(0)) == "(datum.xxx === 0)"
+
+
+def test_expr_enum_values() -> None:
+    class Region(StrEnum):
+        WEST = "West"
+
+    class Priority(IntEnum):
+        HIGH = 3
+
+    result = expr.if_(datum.region == Region.WEST, Priority.HIGH, 0)
+    assert result.to_dict() == "if((datum.region === 'West'),3,0)"
 
 
 @pytest.mark.parametrize(

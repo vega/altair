@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import math
 import sys
+from enum import Enum
 from typing import TYPE_CHECKING, Any, Literal, Union
 
 from altair.utils import SchemaBase
@@ -43,6 +44,8 @@ def _js_repr(val) -> str:
         return "false"
     elif val is None:
         return "null"
+    elif isinstance(val, Enum):
+        return _js_repr(val.value)
     elif isinstance(val, OperatorMixin):
         return val._to_expr()
     elif isinstance(val, dt.date):
