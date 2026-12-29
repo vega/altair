@@ -13,6 +13,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      max-parallel: 8  # run all 8 in parallel
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
         required-dependencies: ["minimum", "latest"]
