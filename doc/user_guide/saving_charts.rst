@@ -37,7 +37,7 @@ The contents of the resulting file will look something like this:
 .. code-block:: json
 
     {
-      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
       "config": {
         "view": {
           "continuousHeight": 300,
@@ -83,50 +83,8 @@ vegaEmbed, such that when opened in a browser the chart will be rendered.
 For example, here is a simplified version of the HTML generated for the
 scatter plot above:
 
-.. code-block:: HTML
-
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
-      <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
-      <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
-    </head>
-    <body>
-      <div id="vis"></div>
-      <script type="text/javascript">
-        var spec = {
-          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-          "config": {
-            "view": {
-              "continuousHeight": 300,
-              "continuousWidth": 300
-            }
-          },
-          "data": {
-            "url": "https://vega.github.io/vega-datasets/data/cars.json"
-          },
-          "encoding": {
-            "color": {
-              "field": "Origin",
-              "type": "nominal"
-            },
-            "x": {
-              "field": "Horsepower",
-              "type": "quantitative"
-            },
-            "y": {
-              "field": "Miles_per_Gallon",
-              "type": "quantitative"
-            }
-          },
-          "mark": {"type": "point"}
-        };
-        var opt = {"renderer": "canvas", "actions": false};
-        vegaEmbed(document.currentScript.previousElementSibling, spec, opt);
-      </script>
-    </body>
-    </html>
+.. literalinclude:: /_static/chart.html
+   :language: html
 
 You can view the result here: `chart.html </_static/chart.html>`_.
 

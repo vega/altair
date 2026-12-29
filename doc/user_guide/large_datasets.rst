@@ -59,12 +59,15 @@ simple chart made from a dataframe with three rows of data:
 
 .. code-block:: none
 
-    {'$schema': 'https://vega.github.io/schema/vega-lite/v2.4.1.json',
-     'config': {'view': {'height': 300, 'width': 300}},
-     'data': {'values': [{'x': 1, 'y': 2}, {'x': 2, 'y': 1}, {'x': 3, 'y': 2}]},
+    {'$schema': 'https://vega.github.io/schema/vega-lite/v6.4.1.json',
+     'config': {'view': {'continuousHeight': 300, 'continuousWidth': 300}},
+     'data': {'name': 'data-3b3ab9ca60eff2d203a5f5ed1d8f8aab'},
+     'datasets': {'data-3b3ab9ca60eff2d203a5f5ed1d8f8aab': [{'x': 1, 'y': 2},
+                                                           {'x': 2, 'y': 1},
+                                                           {'x': 3, 'y': 2}]},
      'encoding': {'x': {'field': 'x', 'type': 'quantitative'},
                   'y': {'field': 'y', 'type': 'quantitative'}},
-     'mark': 'line'}
+     'mark': {'type': 'line'}}
 
 The resulting specification includes a representation of the data converted
 to JSON format, and this specification is embedded in the notebook or web page
@@ -233,12 +236,12 @@ You can also persist the data to disk and then pass the path to Altair:
 
 .. code-block:: none
 
-    {'$schema': 'https://vega.github.io/schema/vega-lite/v2.4.1.json',
-     'config': {'view': {'height': 300, 'width': 300}},
+    {'$schema': 'https://vega.github.io/schema/vega-lite/v6.4.1.json',
+     'config': {'view': {'continuousHeight': 300, 'continuousWidth': 300}},
      'data': {'url': 'data.json'},
      'encoding': {'x': {'field': 'x', 'type': 'quantitative'},
                   'y': {'field': 'y', 'type': 'quantitative'}},
-     'mark': 'line'}
+     'mark': {'type': 'line'}}
 
 
 Altair also has a ``JSON`` data transformer that will do this

@@ -2,14 +2,14 @@
 <html>
 <head>
   <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
 </head>
 <body>
   <div id="vis"></div>
   <script type="text/javascript">
     var spec = {
-      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
       "config": {
         "view": {
           "continuousHeight": 300,
@@ -33,7 +33,7 @@
           "type": "quantitative"
         }
       },
-      "mark": "point"
+      "mark": {"type": "point"}
     };
     var opt = {"renderer": "canvas", "actions": false};
     vegaEmbed("#vis", spec, opt);

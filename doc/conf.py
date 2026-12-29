@@ -408,6 +408,6 @@ numpydoc_show_class_members = False
 altairplot_links = {"editor": True, "source": True, "export": True}
 
 # Defaults for below are drawn from Altair; override here.
-# altairplot_vega_js_url = "https://cdn.jsdelivr.net/npm/vega@5"
-# altairplot_vegalite_js_url = "https://cdn.jsdelivr.net/npm/vega-lite@4"
-# altairplot_vegaembed_js_url = "https://cdn.jsdelivr.net/npm/vega-embed@7"
+# altairplot_vega_js_url = f"https://cdn.jsdelivr.net/npm/vega@{altair.VEGA_VERSION}"
+# altairplot_vegalite_js_url = f"https://cdn.jsdelivr.net/npm/vega-lite@{altair.VEGALITE_VERSION}"
+# altairplot_vegaembed_js_url = f"https://cdn.jsdelivr.net/npm/vega-embed@{altair.VEGAEMBED_VERSION}"
