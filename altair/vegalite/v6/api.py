@@ -644,6 +644,22 @@ def _get_predicate_expr(p: Parameter) -> Optional[_TestPredicateType]:
     return getattr(p.param, "expr", Undefined)
 
 
+def _override_empty(predicate: Any, empty: bool) -> Any:
+    """Return `predicate` with `empty` set on every parameter in it."""
+    if isinstance(predicate, core.PredicateComposition):
+        return core.PredicateComposition(_override_empty(predicate.to_dict(), empty))
+    if isinstance(predicate, Parameter):
+        predicate = predicate.to_dict()
+    if isinstance(predicate, (list, tuple)):
+        return [_override_empty(p, empty) for p in predicate]
+    if not isinstance(predicate, dict):
+        return predicate
+    if "param" in predicate:
+        return {**predicate, "empty": empty}
+    nested = predicate.keys() & {"and", "or", "not", "test"}
+    return predicate | {k: _override_empty(predicate[k], empty) for k in nested}
+
+
 def _predicate_to_condition(
     predicate: _PredicateType, *, empty: Optional[bool] = Undefined
 ) -> _Condition:
@@ -652,9 +668,7 @@ def _predicate_to_condition(
         predicate_expr = _get_predicate_expr(predicate)
         if predicate.param_type == "selection" or utils.is_undefined(predicate_expr):
             condition = {"param": predicate.name}
-            if isinstance(empty, bool):
-                condition["empty"] = empty
-            elif isinstance(predicate.empty, bool):
+            if isinstance(predicate.empty, bool):
                 condition["empty"] = predicate.empty
         else:
             condition = {"test": predicate_expr}
@@ -670,7 +684,7 @@ def _predicate_to_condition(
             f"From `predicate={predicate!r}`."
         )
         raise TypeError(msg)
-    return condition
+    return _override_empty(condition, empty) if isinstance(empty, bool) else condition
 
 
 def _condition_to_selection(

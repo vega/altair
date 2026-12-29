@@ -1531,6 +1531,52 @@ def test_filter_transform_errors(basic_chart) -> None:
     assert actual == expected
 
 
+@pytest.mark.parametrize("empty", [False, True])
+def test_empty_applies_to_every_parameter_in_a_composition(empty: bool) -> None:
+    brush = alt.selection_interval(name="brush", empty=not empty)
+    click = alt.selection_point(name="click")
+    composed = ~brush | click
+    original = composed.to_dict()
+
+    brush_dict = {"param": "brush", "empty": empty}
+    click_dict = {"param": "click", "empty": empty}
+    brush_in_europe = {"and": [brush_dict, "(datum.Origin === 'Europe')"]}
+    brush_and_click = {"and": [brush_dict, click_dict]}
+    not_brush_or_click = {"or": [{"not": brush_dict}, click_dict]}
+
+    chart = (
+        alt.Chart()
+        .transform_filter(brush, Origin="Europe", empty=empty)
+        .transform_filter(brush, click, empty=empty)
+        .transform_filter(composed, empty=empty)
+        .transform_filter({"param": "click"}, empty=empty)
+    )
+    assert [transform.to_dict()["filter"] for transform in chart.transform] == [
+        brush_in_europe,
+        brush_and_click,
+        not_brush_or_click,
+        click_dict,
+    ]
+
+    when = (
+        alt.when(brush, Origin="Europe", empty=empty)
+        .then(alt.value(1))
+        .when(brush, click, empty=empty)
+        .then(alt.value(2))
+    )
+    size = alt.Chart().mark_point().encode(size=when).to_dict()["encoding"]["size"]
+    assert [condition["test"] for condition in size["condition"]] == [
+        brush_in_europe,
+        brush_and_click,
+    ]
+
+    condition = alt.condition(composed, alt.value(1), alt.value(0), empty=empty)
+    test = condition["condition"]["test"]
+    assert isinstance(test, alt.PredicateComposition)
+    assert test.to_dict() == not_brush_or_click
+    assert composed.to_dict() == original
+
+
 def test_resolve_methods():
     chart = alt.LayerChart().resolve_axis(x="shared", y="independent")
     assert chart.resolve == alt.Resolve(
