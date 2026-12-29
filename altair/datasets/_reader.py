@@ -173,9 +173,9 @@ class Reader(Generic[IntoDataFrameT, IntoLazyFrameT]):
         return self._solve(meta, self._read)
 
     def scan_fn(self, meta: Metadata | Path | str, /) -> Callable[..., IntoLazyFrameT]:
-        if isinstance(meta, (str, Path)):
+        if not isinstance(meta, Mapping):
             meta = {"suffix": _into_suffix(meta)}
-        return self._solve(meta, self._scan)
+        return self._solve(cast("Metadata", meta), self._scan)
 
     @property
     def cache(self) -> DatasetCache:
