@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import csv
+import datetime as dt
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, SupportsIndex, TypeVar
 
@@ -196,6 +198,36 @@ def test_dataframe_to_csv(tp: type[Any]) -> None:
 
     assert result1 == result2
     assert output.equals(data)
+
+
+@pytest.mark.parametrize(
+    "to_native",
+    [
+        lambda df: df,
+        pytest.param(lambda df: df.to_arrow(), marks=skip_requires_pyarrow()),
+    ],
+    ids=["polars", "pyarrow"],
+)
+def test_dataframe_to_csv_sanitizes(
+    to_native: Callable[[pl.DataFrame], Any], tmp_path: Path
+) -> None:
+    """Non-pandas dataframes are sanitized the same way as in ``to_json``."""
+    data = to_native(
+        pl.DataFrame(
+            {
+                "date": [dt.date(2020, 1, 1), dt.date(2020, 1, 2), None],
+                "value": [1.5, float("nan"), float("inf")],
+            }
+        )
+    )
+    result = to_csv(data, filename=str(tmp_path / "data.csv"))
+    with Path(result["url"]).open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert rows == [
+        {"date": "2020-01-01T00:00:00", "value": "1.5"},
+        {"date": "2020-01-02T00:00:00", "value": ""},
+        {"date": "", "value": ""},
+    ]
 
 
 def test_dict_to_csv():

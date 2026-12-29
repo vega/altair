@@ -414,6 +414,7 @@ def _data_to_csv_string(data: DataType) -> str:
     except TypeError as exc:
         msg = "to_csv only works with data expressed as a DataFrame or as a dict"
         raise NotImplementedError(msg) from exc
+    data_nw = sanitize_narwhals_dataframe(data_nw)
     return data_nw.write_csv()
 
 
