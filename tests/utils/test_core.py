@@ -232,16 +232,35 @@ def test_parse_shorthand_all_timeunits():
         }
 
 
-def test_parse_shorthand_window_count():
-    shorthand = "count()"
+@pytest.mark.parametrize(
+    "op",
+    ["count", "row_number", "rank", "dense_rank", "percent_rank", "cume_dist", "ntile"],
+)
+def test_parse_shorthand_fieldless_window_ops(op: str, pd_data: pd.DataFrame) -> None:
     dct = parse_shorthand(
-        shorthand,
+        f"{op}()",
+        data=pd_data,
         parse_aggregates=False,
         parse_window_ops=True,
         parse_timeunits=False,
         parse_types=False,
     )
-    assert dct == {"op": "count"}
+    assert dct == {"op": op}
+
+
+def test_parse_shorthand_window_ops_with_data() -> None:
+    data = pd.DataFrame({"rank()": ["a"], "count()": ["b"]})
+    assert parse_shorthand("rank()", data) == {"field": "rank()", "type": "nominal"}
+    assert parse_shorthand("rank()", data, parse_window_ops=True) == {"op": "rank"}
+    assert parse_shorthand({"op": "rank"}, data) == {"op": "rank"}
+    assert parse_shorthand("rank():Q", data, parse_window_ops=True) == {
+        "op": "rank",
+        "type": "quantitative",
+    }
+    assert parse_shorthand("count()", data, parse_window_ops=True) == {
+        "aggregate": "count",
+        "type": "quantitative",
+    }
 
 
 def test_parse_shorthand_all_window_ops():

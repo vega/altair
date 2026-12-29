@@ -1382,6 +1382,18 @@ def test_transforms():
     )
 
 
+def test_transform_window_fieldless_ops(basic_chart: alt.Chart) -> None:
+    chart = basic_chart.transform_window(
+        position="rank()", n="count()", previous="lag(b)", first="first_value(b)"
+    )
+    assert chart.to_dict(validate=True)["transform"][0]["window"] == [
+        {"op": "rank", "as": "position"},
+        {"op": "count", "as": "n"},
+        {"op": "lag", "field": "b", "as": "previous"},
+        {"op": "first_value", "field": "b", "as": "first"},
+    ]
+
+
 def test_filter_transform_selection_predicates():
     selector1 = alt.selection_interval(name="s1")
     selector2 = alt.selection_interval(name="s2")
