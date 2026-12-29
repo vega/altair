@@ -5,7 +5,7 @@ import pathlib
 import warnings
 from typing import IO, TYPE_CHECKING, Any, Literal
 
-from altair.utils._vegafusion_data import using_vegafusion
+from altair.utils._vegafusion_data import VEGAFUSION_PREFIX, using_vegafusion
 from altair.utils.deprecation import deprecated_warn
 from altair.vegalite.v6.data import data_transformers
 
@@ -253,6 +253,15 @@ def save(
 
         if format == "json":
             json_spec = json.dumps(spec, **json_kwds)
+            if VEGAFUSION_PREFIX in json_spec:
+                # Only this Python session can resolve the reference to the data.
+                msg = (
+                    'When the "vegafusion" data transformer is active, a chart '
+                    "cannot be saved as Vega-Lite JSON.\n"
+                    'Use `format="vega"` to save the compiled Vega specification, or '
+                    "`override_data_transformer=True` to include the data."
+                )
+                raise ValueError(msg)
             write_file_or_filename(fp, json_spec, mode="w", encoding=encoding)
         elif format in {"html", "png", "svg", "pdf", "vega"}:
             _save_mimebundle_format(
@@ -277,7 +286,7 @@ def save(
 
     if not override_data_transformer:
         perform_save()
-    elif using_vegafusion():
+    elif using_vegafusion() and format != "json":
         # When the vegafusion data transformer is enabled, transforms will be
         # evaluated during save and the resulting data will be included in the
         # vega specification that is saved.
@@ -286,8 +295,9 @@ def save(
     else:
         # Temporarily turn off any data transformers so that all data is inlined
         # when calling chart.to_dict. This is relevant for vl-convert which cannot access
-        # local json files which could be created by a json data transformer. Furthermore,
-        # we don't exit the with statement until this function completed due to the issue
-        # described at https://github.com/vega/vl-convert/issues/31
+        # local json files which could be created by a json data transformer. It also
+        # keeps references to data that only VegaFusion can access out of json files.
+        # Furthermore, we don't exit the with statement until this function completed
+        # due to the issue described at https://github.com/vega/vl-convert/issues/31
         with data_transformers.enable("default"), data_transformers.disable_max_rows():
             perform_save()
