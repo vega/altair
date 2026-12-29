@@ -389,7 +389,7 @@ def spec_to_html(
     output : string
         an HTML string for rendering the chart.
     """
-    embed_options = embed_options or {}
+    embed_options = (embed_options or {}).copy()
     json_kwds = json_kwds or {}
 
     mode = embed_options.setdefault("mode", mode)
