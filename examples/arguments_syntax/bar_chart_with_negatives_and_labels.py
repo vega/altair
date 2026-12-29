@@ -23,29 +23,22 @@ source = pd.DataFrame(
     }
 )
 
-bars = (
-    alt.Chart(source)
-    .mark_bar()
-    .encode(
-        alt.Y("a:N"),
-        alt.X("b:Q", scale=alt.Scale(padding=20)),
-        color=alt.when(alt.datum.b > 0)
-        .then(alt.value("#003865"))
-        .otherwise(alt.value("#5E8AB4")),
-    )
+base = alt.Chart(source).encode(
+    alt.Y("a:N"),
+    alt.X("b:Q", scale=alt.Scale(padding=20)),
 )
 
-text = (
-    alt.Chart(source)
-    .mark_text(
-        align=alt.ExprRef(expr="datum.b < 0 ? 'right' : 'left'"),
-        dx=alt.ExprRef(expr="datum.b < 0 ? -2 : 2"),
-    )
-    .encode(
-        alt.Y("a:N"),
-        alt.X("b:Q"),
-        text="b:Q",
-    )
+bars = base.mark_bar().encode(
+    color=alt.when(alt.datum.b > 0)
+    .then(alt.value("#003865"))
+    .otherwise(alt.value("#5E8AB4")),
+)
+
+text = base.mark_text(
+    align=alt.expr("datum.b < 0 ? 'right' : 'left'"),
+    dx=alt.expr("datum.b < 0 ? -2 : 2"),
+).encode(
+    text="b:Q",
 )
 
 bars + text
