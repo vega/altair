@@ -263,7 +263,7 @@ in the ``spec`` Javascript variable:
   <html>
     <head>
       <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
-      <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+      <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
       <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
     </head>
     <body>
