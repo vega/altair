@@ -4184,6 +4184,24 @@
       }
     },
     {
+      "name": "vector_field",
+      "title": "Vector Field with Trails",
+      "url": "https://altair-viz.github.io/gallery/vector_field.html",
+      "path": "examples/arguments_syntax/vector_field.py",
+      "description": "The vector at (x, y) points in the direction (-y, x), giving a\ncounterclockwise rotation. Longer vectors indicate greater speed.\n\nEach vector is a separate trail with two rows. The detail channel groups\nthe endpoints, order connects them from tail to tip, and size tapers the\ntrail so that its thin end points in the direction of motion.",
+      "categories": [
+        "advanced calculations"
+      ],
+      "datasets": [],
+      "related_docs": {
+        "explicit": [],
+        "inferred": [
+          "user_guide/marks/trail",
+          "user_guide/encodings/index#encoding-data-types"
+        ]
+      }
+    },
+    {
       "name": "violin_plot",
       "title": "Violin Plot",
       "url": "https://altair-viz.github.io/gallery/violin_plot.html",
