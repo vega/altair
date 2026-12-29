@@ -158,14 +158,25 @@ def test_parse_shorthand(shorthand: str, expected: dict[str, Any]) -> None:
     assert parse_shorthand(shorthand) == expected
 
 
-def test_parse_shorthand_does_not_mutate_mapping() -> None:
-    shorthand = {"field": "x", "timeUnit": "year"}
-    assert parse_shorthand(shorthand) == {
-        "field": "x",
-        "timeUnit": "year",
-        "type": "temporal",
-    }
-    assert shorthand == {"field": "x", "timeUnit": "year"}
+@pytest.mark.parametrize(
+    ("shorthand", "expected"),
+    [
+        (
+            {"field": "x", "timeUnit": "year"},
+            {"field": "x", "timeUnit": "year", "type": "temporal"},
+        ),
+        (
+            {"field": "y", "type": "Q"},
+            {"field": "y", "type": "quantitative"},
+        ),
+    ],
+)
+def test_parse_shorthand_does_not_mutate_mapping(
+    shorthand: dict[str, Any], expected: dict[str, Any]
+) -> None:
+    original = shorthand.copy()
+    assert parse_shorthand(shorthand) == expected
+    assert shorthand == original
 
 
 @pytest.mark.parametrize(
