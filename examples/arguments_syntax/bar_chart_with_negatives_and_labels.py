@@ -12,6 +12,7 @@ This example shows a horizontal bar chart with positive and negative values,
 where each text label is placed to the left of the bar for negative values
 and to the right of the bar for positive values.
 """
+
 # category: bar charts
 import altair as alt
 import pandas as pd
@@ -35,8 +36,8 @@ bars = base.mark_bar().encode(
 )
 
 text = base.mark_text(
-    align=alt.expr("datum.b < 0 ? 'right' : 'left'"),
-    dx=alt.expr("datum.b < 0 ? -2 : 2"),
+    align=alt.expr.when(alt.datum.b < 0).then("right").otherwise("left"),
+    dx=alt.expr.when(alt.datum.b < 0).then(-2).otherwise(2),
 ).encode(
     text="b:Q",
 )

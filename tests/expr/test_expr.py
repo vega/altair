@@ -258,3 +258,50 @@ def test_expr_datetime_unsupported_timezone(tzinfo: dt.timezone) -> None:
 
     with pytest.raises(TypeError, match=r"Unsupported timezone.+\n.+UTC.+local"):
         datum.date == datetime.replace(tzinfo=tzinfo)  # noqa: B015
+
+
+@pytest.mark.parametrize(
+    ("true_value", "false_value", "expected"),
+    [
+        ("right", "left", "if((datum.b < 0),'right','left')"),
+        (-2, 2, "if((datum.b < 0),-2,2)"),
+        (True, False, "if((datum.b < 0),true,false)"),
+    ],
+)
+def test_expr_when(true_value, false_value, expected):
+    result = expr.when(datum.b < 0).then(true_value).otherwise(false_value)
+
+    assert isinstance(result, ExprRef)
+    assert result.to_dict() == {"expr": expected}
+
+
+def test_expr_when_chained():
+    result = (
+        expr.when(datum.b < 0)
+        .then("negative")
+        .when(datum.b == 0)
+        .then("zero")
+        .otherwise("positive")
+    )
+
+    assert result.to_dict() == {
+        "expr": "if((datum.b < 0),'negative',if((datum.b === 0),'zero','positive'))"
+    }
+
+
+def test_expr_when_expression_result():
+    result = expr.when(datum.b < 0).then(-datum.b).otherwise(datum.b)
+
+    assert result.to_dict() == {"expr": "if((datum.b < 0),(-datum.b),datum.b)"}
+
+
+def test_expr_when_reuse():
+    condition = expr.when(datum.b < 0).then("negative")
+
+    assert condition.otherwise("positive").to_dict() == {
+        "expr": "if((datum.b < 0),'negative','positive')"
+    }
+
+    assert condition.otherwise("other").to_dict() == {
+        "expr": "if((datum.b < 0),'negative','other')"
+    }

@@ -96,7 +96,7 @@ from __future__ import annotations
 import sys
 from typing import Any, TYPE_CHECKING
 
-from altair.expr.core import {const}, {func}
+from altair.expr.core import {const}, {func}, _ExprWhen
 from altair.vegalite.v6.schema.core import ExprRef as _ExprRef
 
 if sys.version_info >= (3, 12):
@@ -219,6 +219,19 @@ class expr({base}, metaclass={metaclass}):
     @override
     def __new__(cls: type[{base}], expr: str) -> {base}:  {type_ignore}
         return {base}(expr=expr)
+
+
+    @staticmethod
+    def when(test: IntoExpression, /) -> _ExprWhen:
+        """
+        Start a conditional expression for mark properties.
+
+        Use ``then()`` to specify the result when the condition is true
+        and ``otherwise()`` to specify the fallback result.
+        Additional conditions can be added with another ``when()`` call.
+        """
+        return _ExprWhen(test)
+
 '''
 
 METHOD_SIGNATURE = (

@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from typing import TypeAlias
 
     from altair.vegalite.v6.schema._typing import Map, PrimitiveValue_T
+    from altair.vegalite.v6.schema.core import ExprRef
 
 
 class DatumType:
@@ -303,3 +304,40 @@ class GetItemExpression(Expression):
 IntoExpression: TypeAlias = Union[
     "PrimitiveValue_T", dt.date, dt.datetime, OperatorMixin, "Map"
 ]
+
+
+class _ExprWhen:
+    def __init__(
+        self,
+        test: IntoExpression,
+        branches: tuple[tuple[IntoExpression, IntoExpression], ...] = (),
+    ) -> None:
+        self._test = test
+        self._branches = branches
+
+    def then(self, value: IntoExpression, /) -> _ExprThen:
+        """Specify the result when the condition is true."""
+        return _ExprThen((*self._branches, (self._test, value)))
+
+
+class _ExprThen:
+    def __init__(
+        self,
+        branches: tuple[tuple[IntoExpression, IntoExpression], ...],
+    ) -> None:
+        self._branches = branches
+
+    def when(self, test: IntoExpression, /) -> _ExprWhen:
+        """Add another condition."""
+        return _ExprWhen(test, self._branches)
+
+    def otherwise(self, value: IntoExpression, /) -> ExprRef:
+        """Specify the fallback result and return an expression reference."""
+        from altair.vegalite.v6.schema.core import ExprRef
+
+        result: IntoExpression = value
+
+        for test, then_value in reversed(self._branches):
+            result = FunctionExpression("if", (test, then_value, result))
+
+        return ExprRef(expr=_js_repr(result))
