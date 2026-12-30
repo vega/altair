@@ -206,6 +206,15 @@ def test_parse_shorthand_with_data_pandas_v1(pd_data) -> None:
     assert parse_shorthand(shorthand, pd_data) == expected
 
 
+def test_parse_shorthand_for_polars_time():
+    import datetime
+
+    import polars as pl
+
+    data = pl.DataFrame({"x": [datetime.time(1, 2, 3), datetime.time(4, 5, 6)]})
+    assert parse_shorthand("x", data) == {"field": "x", "type": "temporal"}
+
+
 @skip_requires_pyarrow
 def test_parse_shorthand_for_arrow_timestamp():
     import pyarrow as pa
