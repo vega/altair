@@ -1384,6 +1384,15 @@ def test_property_setter_rejects_multiple_positional_arguments(setter: str) -> N
         method(["M", "F"], ["#1FC3AA", "#8624F5"])
 
 
+def test_property_setter_keeps_its_object() -> None:
+    first, second = X("a:Q"), X("b:Q")
+    # As if another thread used the same property before the first call
+    first_title, second_title = first.title, second.title
+
+    assert first_title("A").shorthand == "a:Q"
+    assert second_title("B").shorthand == "b:Q"
+
+
 @pytest.mark.parametrize("setter", ["scale", "axis", "sort"])
 def test_property_setter_rejects_positional_and_keyword_arguments(setter: str) -> None:
     method = getattr(alt.X("field:Q"), setter)

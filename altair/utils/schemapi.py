@@ -1690,6 +1690,9 @@ class _PropertySetter:
     def __get__(self, obj, cls):
         from altair import vegalite
 
+        # The descriptor is shared by every instance of the class, also in other
+        # threads, so the object must not be stored in it.
+        self = copy.copy(self)
         self.obj = obj
         self.cls = cls
         # The docs from the encoding class parameter (e.g. `bin` in X, Color,
