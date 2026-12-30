@@ -416,6 +416,11 @@ def sanitize_pandas_dataframe(df: _PandasDataFrameT) -> _PandasDataFrameT:  # no
         # let us assign it to the col_name variable which is already of type str.
         col_name = cast("str", dtype_item[0])
         dtype = dtype_item[1]
+        if isinstance(dtype, pd.SparseDtype):
+            # Sparse columns skip the checks below, so NaN/inf in a sparse
+            # float column would be written as bare NaN/Infinity.
+            df[col_name] = df[col_name].sparse.to_dense()
+            dtype = df[col_name].dtype
         dtype_name = str(dtype)
         if dtype_name == "category":
             # Work around bug in to_json for categorical types in older versions
