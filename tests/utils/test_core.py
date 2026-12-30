@@ -209,7 +209,11 @@ def test_parse_shorthand_with_data_pandas_v1(pd_data) -> None:
 def test_parse_shorthand_for_polars_time():
     import datetime
 
+    import narwhals.stable.v1 as nw
     import polars as pl
+
+    if not hasattr(nw, "Time"):
+        pytest.skip("narwhals.stable.v1.Time is unavailable in this version")
 
     data = pl.DataFrame({"x": [datetime.time(1, 2, 3), datetime.time(4, 5, 6)]})
     assert parse_shorthand("x", data) == {"field": "x", "type": "temporal"}
