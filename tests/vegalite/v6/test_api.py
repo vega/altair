@@ -496,6 +496,16 @@ def test_when_then_when_then_otherwise() -> None:
     chart.to_dict()
 
 
+def test_chained_when_reuse_does_not_leak_conditions() -> None:
+    """Reusing a ``ChainedWhen`` must not mutate earlier results (#4320)."""
+    chained = alt.when(alt.datum.x > 10).then(alt.value("red")).when(alt.datum.x > 5)
+    first = chained.then(alt.value("orange"))
+    second = chained.then(alt.value("gold"))
+
+    assert [c["value"] for c in first.to_dict()["condition"]] == ["red", "orange"]
+    assert [c["value"] for c in second.to_dict()["condition"]] == ["red", "gold"]
+
+
 def test_when_multi_channel_param(cars):
     """Adapted from [2236376458](https://github.com/vega/altair/pull/3427#issuecomment-2236376458)."""
     brush = alt.selection_interval()
