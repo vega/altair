@@ -329,6 +329,15 @@ def test_dataset_not_found(backend: _Backend) -> None:
         load.url(real_name, incorrect_suffix)
 
 
+@backends
+@pytest.mark.parametrize("meta", [123, b".csv", None, 1.5])
+def test_scan_fn_unexpected_type(backend: _Backend, meta: Any) -> None:
+    """Anything other than ``Metadata | Path | str`` raises a clear ``TypeError``."""
+    load = Loader.from_backend(backend)
+    with pytest.raises(TypeError, match=r"Unexpected type"):
+        load._reader.scan_fn(meta)
+
+
 def test_reader_missing_dependencies() -> None:
     from altair.datasets._reader import _import_guarded
 
