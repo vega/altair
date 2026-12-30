@@ -223,7 +223,7 @@ def scan(
 def into_scan(impl: Read[IntoDataFrameT], /) -> Scan[Any]:
     def scan_fn(fn: Callable[..., IntoDataFrameT], /) -> Callable[..., Any]:
         @wraps(_unwrap_partial(fn))
-        def wrapper(*args: Any, **kwds: Any) -> nw.LazyFrame[Any]:
+        def wrapper(*args: Any, **kwds: Any) -> nw.LazyFrame:
             frame = cast("nw.LazyFrame", nw.from_native(fn(*args, **kwds)))
             return frame.lazy()
 

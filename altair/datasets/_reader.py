@@ -330,14 +330,14 @@ class Reader(Generic[IntoDataFrameT, IntoLazyFrameT]):
         return kwds
 
     @property
-    def _metadata_frame(self) -> nw.LazyFrame[IntoLazyFrameT]:
+    def _metadata_frame(self) -> nw.LazyFrame:
         fp = self._metadata_path
         frame = cast("nw.LazyFrame", nw.from_native(self.scan_fn(fp)(fp)))
         return frame.lazy()
 
     def _scan_metadata(
         self, *predicates: OneOrSeq[IntoExpr], **constraints: Unpack[Metadata]
-    ) -> nw.LazyFrame[IntoLazyFrameT]:
+    ) -> nw.LazyFrame:
         if predicates or constraints:
             return self._metadata_frame.filter(*predicates, **constraints)
         return self._metadata_frame
@@ -385,7 +385,7 @@ class _NoParquetReader(Reader[IntoDataFrameT]):
         return self._csv_cache
 
     @property
-    def _metadata_frame(self) -> nw.LazyFrame[Any]:
+    def _metadata_frame(self) -> nw.LazyFrame:
         data = self.csv_cache.rotated
         impl = self._implementation
         return nw.maybe_convert_dtypes(nw.from_dict(data, backend=impl)).lazy()

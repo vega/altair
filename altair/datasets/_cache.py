@@ -293,7 +293,7 @@ class _SupportsScanMetadata(Protocol):
 
     def _scan_metadata(
         self, *predicates: OneOrSeq[IntoExpr], **constraints: Unpack[Metadata]
-    ) -> nw.LazyFrame[Any]: ...
+    ) -> nw.LazyFrame: ...
 
 
 class DatasetCache:
