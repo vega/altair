@@ -26,6 +26,8 @@ from typing import (
 import jsonschema
 import narwhals.stable.v1 as nw
 from narwhals.stable.v1.dependencies import is_pandas_dataframe, is_polars_dataframe
+
+# Keep `IntoDataFrame` for runtime introspection using `inspect.signature`
 from narwhals.stable.v1.typing import IntoDataFrame  # noqa: TC002
 
 from altair.utils.schemapi import SchemaBase, SchemaLike, Undefined
@@ -52,7 +54,7 @@ R = TypeVar("R")
 WrapsFunc = TypeAliasType("WrapsFunc", Callable[..., R], type_params=(R,))
 WrappedFunc = TypeAliasType("WrappedFunc", Callable[P, R], type_params=(P, R))
 # NOTE: Requires stringized form to avoid `< (3, 11)` issues
-# See: https://github.com/vega/altair/actions/runs/10667859416/job/29567290871?pr=3565
+# See: https://github.com/vega/altair/pull/3565
 WrapsMethod = TypeAliasType(
     "WrapsMethod", "Callable[Concatenate[T, ...], R]", type_params=(T, R)
 )
