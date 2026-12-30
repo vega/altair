@@ -921,8 +921,7 @@ def _parse_then(
         statement = statement.to_dict()
     elif not isinstance(statement, dict):
         statement = _parse_literal(statement)
-    statement.update(kwds)
-    return statement
+    return {**statement, **kwds}
 
 
 def _parse_otherwise(
