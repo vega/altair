@@ -1419,7 +1419,7 @@ def _make_param_obj(
     temp_name: str,
     value: Optional[Any],
     bind: Optional[Binding],
-    expr: Optional[str | Expr | Expression],
+    expr: Optional[str | Expr | _expr_core.OperatorMixin],
     kwds: dict[str, Any],
 ) -> tuple[
     VariableParameter | TopLevelSelectionParameter | SelectionParameter,
@@ -1437,6 +1437,8 @@ def _make_param_obj(
         param_obj = core.TopLevelSelectionParameter(name=temp_name, value=value, **kwds)
         param_type = "selection"
     else:
+        if isinstance(expr, _expr_core.OperatorMixin):
+            expr = expr._to_expr()
         param_obj = core.VariableParameter(
             name=temp_name, value=value, bind=bind, expr=expr, **kwds
         )
@@ -1450,7 +1452,7 @@ def param(
     value: Optional[Any] = Undefined,
     bind: Optional[Binding] = Undefined,
     empty: Optional[bool] = Undefined,
-    expr: Optional[str | Expr | Expression] = Undefined,
+    expr: Optional[str | Expr | _expr_core.OperatorMixin] = Undefined,
     **kwds: Any,
 ) -> Parameter:
     """
