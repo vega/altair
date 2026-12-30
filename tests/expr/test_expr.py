@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 from jsonschema.exceptions import ValidationError
 
+import altair as alt
 from altair import datum, expr, ExprRef, param
 from altair.expr import _ExprMeta
 from altair.expr.core import Expression, GetAttrExpression
@@ -130,6 +131,31 @@ def test_expr_consts_immutable(constname: str):
     pattern = f"property {constname!r}.+has no setter"
     with pytest.raises(AttributeError, match=pattern):
         setattr(expr, constname, 2)
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "\U0001f3f4\U000e0067\U000e0062\U000e0073\U000e0063\U000e0074\U000e007f",
+        "\U000f0001",
+    ],
+    ids=["scotland-flag", "private-use-icon"],
+)
+def test_filter_on_nonprintable_astral_string(label: str) -> None:
+    vlc = pytest.importorskip("vl_convert")
+    chart = (
+        alt.Chart(alt.InlineData(values=[{"label": label, "marker": "matched row"}]))
+        .transform_filter(datum.label == label)
+        .mark_text()
+        .encode(text="marker:N")
+    )
+    assert ">matched row</text>" in vlc.vegalite_to_svg(chart.to_dict())
+
+
+def test_astral_escape_preserves_other_escapes() -> None:
+    label = r"\U000e0067" + "\x01\\\U000e0067\n"
+    expected = r"'\\U000e0067\x01\\\udb40\udc67\n'"
+    assert repr(datum.label == label) == f"(datum.label === {expected})"
 
 
 def test_json_reprs():
