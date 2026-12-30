@@ -793,7 +793,7 @@ class _Value(TypedDict, closed=True, total=False):
 
 def _reveal_parsed_shorthand(obj: Map, /) -> dict[str, Any]:
     # Helper for producing error message on multiple field collision.
-    return {k: v for k, v in obj.items() if k in utils.SHORTHAND_KEYS}
+    return {k: v for k, v in obj.items() if k in {"datum", *utils.SHORTHAND_KEYS}}
 
 
 def _is_extra(*objs: Any, kwds: Map) -> Iterator[bool]:
@@ -1021,7 +1021,7 @@ class When(_BaseWhen):
             )
         """
         condition = self._when_then(statement, kwds)
-        if _is_condition_extra(condition, statement, kwds=kwds):
+        if "datum" in condition or _is_condition_extra(condition, statement, kwds=kwds):
             return Then(_Conditional(condition=condition))
         else:
             return Then(_Conditional(condition=[condition]))

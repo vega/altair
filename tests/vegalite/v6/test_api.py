@@ -535,6 +535,22 @@ def test_when_multi_channel_param(cars):
     chart_3.to_dict()
 
 
+@pytest.mark.parametrize("statement", [alt.datum("b"), alt.ColorDatum("b")])
+def test_when_then_datum(basic_chart, statement) -> None:
+    """A conditional datum is a single condition, like a conditional field."""
+    predicate = alt.datum.a > 1
+    grey = alt.value("grey")
+    when_then = alt.when(predicate).then(statement)
+    when = when_then.otherwise(grey)
+
+    assert when == alt.condition(predicate, statement, grey)
+    basic_chart.encode(color=when_then).to_dict()
+    basic_chart.encode(color=when).to_dict()
+
+    with pytest.raises(TypeError, match=r"Additional conditions.+'datum': 'b'"):
+        when_then.when(predicate)
+
+
 def test_when_labels_position_based_on_condition() -> None:
     """
     Test for [2144026368-1](https://github.com/vega/altair/pull/3427#issuecomment-2144026368).
