@@ -2,6 +2,7 @@ import json
 import shutil
 import subprocess
 from html.parser import HTMLParser
+from types import SimpleNamespace
 
 import pytest
 
@@ -138,9 +139,24 @@ setTimeout(() => console.log(JSON.stringify(drawn)));
 @pytest.mark.skipif(
     shutil.which("node") is None, reason="runs the scripts with Node.js"
 )
-@pytest.mark.parametrize("requirejs", [False, True])
-@pytest.mark.parametrize("output_divs", [("vis", "vis"), ("chart-a", "chart-b")])
-def test_spec_to_html_snippets_render_into_own_div(requirejs, output_divs):
+@pytest.mark.parametrize(
+    ("template", "requirejs", "output_divs"),
+    [
+        ("standard", False, ("vis", "vis")),
+        ("standard", False, ("chart-a", "chart-b")),
+        ("standard", True, ("vis", "vis")),
+        ("standard", True, ("chart-a", "chart-b")),
+        ("inline", False, ("chart-a", "chart-b")),
+    ],
+)
+def test_spec_to_html_snippets_render_into_own_div(
+    template, requirejs, output_divs, monkeypatch
+):
+    # Like the real bundle, declare a top-level name
+    vlc = SimpleNamespace(javascript_bundle=lambda **_: "const bundled = true;")
+    monkeypatch.setattr("altair.utils.html.import_vl_convert", lambda: vlc)
+    monkeypatch.setattr("altair.utils.html.vl_version_for_vl_convert", lambda: "6.4")
+
     parser = _TopLevelElements()
     for title, output_div in zip(("Chart A", "Chart B"), output_divs, strict=True):
         parser.feed(
@@ -153,6 +169,7 @@ def test_spec_to_html_snippets_render_into_own_div(requirejs, output_divs):
                 output_div=output_div,
                 fullhtml=False,
                 requirejs=requirejs,
+                template=template,
             )
         )
     divs = [i for i, element in enumerate(parser.elements) if element["tag"] == "div"]
