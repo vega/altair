@@ -2043,6 +2043,18 @@ def _top_schema_base(  # noqa: ANN202
         raise TypeError(msg)
 
 
+def _update_resolve_map(
+    old: Optional[SchemaBase | dict[str, Any]], new: SchemaBase, /
+) -> SchemaBase:
+    """Add the channels that are only set in ``old`` to ``new``."""
+    if not utils.is_undefined(old):
+        channels = old if isinstance(old, dict) else old._kwds
+        for channel, mode in channels.items():
+            if new._get(channel) is Undefined:
+                new[channel] = mode
+    return new
+
+
 class TopLevelMixin(mixins.ConfigMethodMixin):
     """Mixin for top-level chart objects such as Chart, LayeredChart, etc."""
 
@@ -3917,8 +3929,10 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         copy = _top_schema_base(self).copy(deep=["resolve"])
         if copy.resolve is Undefined:
             copy.resolve = core.Resolve()
+        resolve = copy.resolve
         for key, val in kwargs.items():
-            copy.resolve[key] = val
+            get = resolve.get if isinstance(resolve, dict) else resolve._get
+            resolve[key] = _update_resolve_map(get(key, Undefined), val)
         return copy
 
     @utils.use_signature(core.AxisResolveMap)

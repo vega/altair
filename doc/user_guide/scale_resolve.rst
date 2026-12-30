@@ -45,6 +45,14 @@ This default can be changed by setting the scale resolution for the color to
        color='independent'
    )
 
+To change more channels, pass them together or call the function again. A later
+call only changes the channels it names, so these two charts are the same:
+
+.. code-block:: python
+
+   chart.resolve_scale(color='independent', y='independent')
+   chart.resolve_scale(color='independent').resolve_scale(y='independent')
+
 Dual Y Axis
 ~~~~~~~~~~~
 

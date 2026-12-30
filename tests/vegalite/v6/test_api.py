@@ -1548,6 +1548,46 @@ def test_resolve_methods():
     )
 
 
+@pytest.mark.parametrize(
+    ("kind", "first", "second"),
+    [("axis", "x", "y"), ("legend", "color", "size"), ("scale", "color", "y")],
+)
+def test_resolve_methods_keep_earlier_channels(basic_chart, kind, first, second):
+    chart = basic_chart | basic_chart
+    method = f"resolve_{kind}"
+    one = getattr(chart, method)(**{first: "independent"})
+    two = getattr(one, method)(**{second: "independent"})
+    three = getattr(two, method)(**{first: "shared"})
+
+    assert one.to_dict()["resolve"] == {kind: {first: "independent"}}
+    assert two.to_dict()["resolve"] == {
+        kind: {first: "independent", second: "independent"}
+    }
+    # The last call wins for a channel that is set twice
+    assert three.to_dict()["resolve"] == {
+        kind: {first: "shared", second: "independent"}
+    }
+
+
+@pytest.mark.parametrize(
+    "resolve",
+    [
+        {"scale": {"color": "independent"}},
+        alt.Resolve(scale={"color": "independent"}),
+        alt.Resolve(scale=alt.ScaleResolveMap(color="independent")),
+    ],
+)
+def test_resolve_methods_keep_resolve_argument(basic_chart, resolve):
+    chart = alt.hconcat(basic_chart, basic_chart, resolve=resolve)
+    actual = chart.resolve_scale(y="independent").resolve_axis(x="independent")
+
+    assert actual.to_dict()["resolve"] == {
+        "axis": {"x": "independent"},
+        "scale": {"color": "independent", "y": "independent"},
+    }
+    assert chart.to_dict()["resolve"] == {"scale": {"color": "independent"}}
+
+
 def test_layer_encodings():
     chart = alt.LayerChart().encode(x="column:Q")
     assert chart.encoding.x == alt.X(shorthand="column:Q")
