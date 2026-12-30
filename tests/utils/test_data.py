@@ -199,7 +199,9 @@ def test_dataframe_to_csv(tp: type[Any]) -> None:
     assert output.equals(data)
 
 
-def test_to_csv_preserves_newlines(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_to_csv_preserves_newlines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     write_text = Path.write_text
 
     def windows_write_text(
