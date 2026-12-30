@@ -377,6 +377,33 @@ def test_chart_operations():
     assert len(chart.vconcat) == 4
 
 
+@pytest.mark.parametrize(
+    "field",
+    ["col:N", {"field": "col", "type": "nominal"}, alt.Color("col:N")],
+    ids=["shorthand", "dict", "channel"],
+)
+def test_condition_kwds(basic_chart, field) -> None:
+    """Keyword arguments apply to the field, however it is specified."""
+    original = repr(field)
+    predicate = alt.datum.a > 1
+    red = alt.value("red")
+    expected = {"field": "col", "type": "nominal", "legend": None}
+
+    if_true = basic_chart.encode(
+        color=alt.condition(predicate, field, red, legend=None)
+    ).to_dict()["encoding"]["color"]
+    assert if_true["condition"].items() >= expected.items()
+    assert if_true["value"] == "red"
+
+    if_false = basic_chart.encode(
+        color=alt.condition(predicate, red, field, legend=None)
+    ).to_dict()["encoding"]["color"]
+    assert if_false.items() >= expected.items()
+    assert "legend" not in if_false["condition"]
+
+    assert repr(field) == original
+
+
 def test_when() -> None:
     select = alt.selection_point(name="select", on="click")
     condition = alt.condition(select, alt.value(1), "two", empty=False)["condition"]
