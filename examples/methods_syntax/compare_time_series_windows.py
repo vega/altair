@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["altair"]
+# dependencies = ["altair", "pandas"]
 #
 # [tool.marimo.display]
 # cell_output = "above"
@@ -15,12 +15,13 @@ sample index in the tooltip to trace each value back to the series.
 # :new:
 # category: line charts
 import altair as alt
+import pandas as pd
 
 values = [2, 4, 7, 4, 1, 0, 5, 8, 6, 3, 2, 4, 6, 4, 2]
 window_size = 5
 windows = {"Query": 0, "Match": 10}
-source = alt.Data(
-    values=[
+source = pd.DataFrame(
+    [
         {"offset": offset, "sample": start + offset, "value": value, "window": label}
         for label, start in windows.items()
         for offset, value in enumerate(values[start : start + window_size])
@@ -37,3 +38,5 @@ chart = (
         tooltip=["window:N", "offset:Q", "sample:Q", "value:Q"],
     )
 )
+
+chart
