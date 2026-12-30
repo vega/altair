@@ -1877,6 +1877,35 @@ def facet_layer_data():
     )
 
 
+def test_facet_channel_layout_options(facet_layer_data):
+    """Layout options of the facet channels belong to the facet chart."""
+    base = alt.Chart(facet_layer_data).mark_point().encode(x="x:Q", y="y:Q")
+
+    facet = alt.Facet("row:N", columns=2, spacing=5)
+    expected = base.facet("row:N", columns=2, spacing=5).to_dict()
+    assert base.facet(facet).to_dict() == expected
+    assert facet.to_dict() == {
+        "field": "row",
+        "type": "nominal",
+        "columns": 2,
+        "spacing": 5,
+    }
+    assert base.facet(facet, columns=3).to_dict()["columns"] == 3
+
+    row, column = alt.Row("row:N", spacing=5), alt.Column("col:N", align="each")
+    expected = base.facet(
+        row="row:N", column="col:N", spacing={"row": 5}, align={"column": "each"}
+    ).to_dict()
+    assert base.facet(row=row, column=column).to_dict() == expected
+
+
+def test_layer_hoist_facet_layout_options(facet_layer_data):
+    base = alt.Chart(facet_layer_data).encode(x="x:Q", y="y:Q")
+    faceted = base.encode(facet=alt.Facet("row:N").columns(2))
+    expected = (base.mark_line() + base.mark_point()).facet("row:N", columns=2)
+    assert (faceted.mark_line() + faceted.mark_point()).to_dict() == expected.to_dict()
+
+
 def test_layer_hoist_row_returns_facetchart(facet_layer_data):
     """Layering charts that share a row encoding produces a FacetChart."""
     base = alt.Chart(facet_layer_data).encode(x="x:Q", row="row:N")
