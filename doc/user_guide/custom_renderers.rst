@@ -3,6 +3,23 @@
 
 Customizing Renderers
 =====================
+
+Inline SVG output
+-----------------
+
+To render a chart as inline SVG in notebook HTML, install
+``vl-convert-python`` and enable the ``inline_svg`` renderer::
+
+    alt.renderers.enable("inline_svg")
+    chart
+
+The SVG elements become part of the output document, allowing them to
+reference SVG definitions elsewhere in the document. The renderer uses
+Vega-Lite conversion locally and does not load JavaScript from a CDN.
+
+Renderer functions
+------------------
+
 A renderer, as introduced in :ref:`renderers`, is a function that accepts a Vega-Lite or Vega
 visualization specification as a Python ``dict``, and returns a Python ``dict``
 in Jupyter's `MIME Bundle format

@@ -35,6 +35,30 @@ def chart():
     return alt.Chart("data.csv").mark_point()
 
 
+def test_inline_svg_renderer(monkeypatch, chart):
+    from altair.vegalite.v6 import display
+
+    svg = '<svg xmlns="http://www.w3.org/2000/svg"><circle /></svg>'
+
+    def render(spec, **metadata):
+        assert spec == chart.to_dict()
+        assert metadata == {"engine": "vl-convert"}
+        return {"image/svg+xml": svg}
+
+    monkeypatch.setattr(display, "svg_renderer", render)
+    with alt.renderers.enable("inline_svg", engine="vl-convert"):
+        assert chart._repr_mimebundle_(None, None) == {"text/html": svg}
+
+
+@skip_requires_vl_convert
+def test_inline_svg_renderer_conversion():
+    chart = alt.Chart(alt.Data(values=[{"x": 1}])).mark_point().encode(x="x:Q")
+    with alt.renderers.enable("inline_svg"):
+        html = chart._repr_mimebundle_(None, None)["text/html"]
+    assert html.startswith("<svg")
+    assert "</svg>" in html
+
+
 def test_html_renderer_embed_options(chart):
     """Test that embed_options in renderer metadata are correctly manifest in html."""
     # Short of parsing the javascript, it's difficult to parse out the
