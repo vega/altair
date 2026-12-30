@@ -103,7 +103,51 @@ def load_schema() -> dict:
 '''
 
 
-CHANNEL_MIXINS: Final = """
+CHANNEL_MIXINS: Final = '''
+def _infer_condition_type(
+    definition: dict[str, Any], encoding_name: str, context: dict[str, Any]
+) -> None:
+    """
+    Add the type of a field in a condition to a serialized channel ``definition``.
+
+    The type is left out if it cannot be inferred, or if it does not fit the other
+    properties of the condition. Vega-Lite then uses its own default.
+    """
+    condition, data = definition.get("condition"), context.get("data", None)
+    if (
+        not isinstance(data, nw.DataFrame)
+        or not isinstance(condition, dict)
+        or not isinstance(condition.get("field"), str)
+        or "type" in condition
+    ):
+        return
+    aggregate = condition.get("aggregate")
+    # The field is already parsed. As a dict, it is not read as a shorthand again.
+    parsed = {k: condition[k] for k in ("field", "aggregate", "timeUnit") if k in condition}
+    try:
+        parsed = parse_shorthand(parsed, data)
+    except ValueError:
+        # For example a column of lists
+        return
+    if parsed.get("type") in ("nominal", "ordinal"):
+        # The result is a number, for example the mean of a boolean column
+        skip = isinstance(aggregate, str) and aggregate not in ("min", "max")
+    else:
+        # A number or date where separate values are needed, or a count of dates
+        skip = (
+            encoding_name == "shape"
+            or isinstance(condition.get("sort"), list)
+            or (condition.get("scale") or {}).get("type") in ("ordinal", "point", "band")
+            or aggregate in ("count", "distinct", "missing", "valid")
+        )
+    if skip:
+        return
+    if encoding_name == "text":
+        # Text conditions do not support sorting
+        parsed.pop("sort", None)
+    condition.update({**parsed, **condition})
+
+
 class FieldChannelMixin:
     _encoding_name: str
     def to_dict(
@@ -169,9 +213,11 @@ class FieldChannelMixin:
             parsed = {"field": shorthand}
         context["parsed_shorthand"] = parsed
 
-        return super(FieldChannelMixin, self).to_dict(  # ty: ignore
+        definition = super(FieldChannelMixin, self).to_dict(  # ty: ignore
             validate=validate, ignore=ignore, context=context
         )
+        _infer_condition_type(definition, self._encoding_name, context)
+        return definition
 
 
 class ValueChannelMixin(core.SchemaBase):
@@ -184,18 +230,11 @@ class ValueChannelMixin(core.SchemaBase):
     ) -> dict:
         context = context or {}
         ignore = ignore or []
-        condition = self._get("condition", Undefined)
-        copy = self  # don't copy unless we need to
-        if condition is not Undefined:
-            if isinstance(condition, core.SchemaBase):
-                pass
-            elif "field" in condition and "type" not in condition:
-                kwds = parse_shorthand(condition["field"], context.get("data", None))
-                copy = self.copy(deep=["condition"])
-                copy["condition"].update(kwds)
-        return super(ValueChannelMixin, copy).to_dict(
+        definition = super(ValueChannelMixin, self).to_dict(
             validate=validate, ignore=ignore, context=context
         )
+        _infer_condition_type(definition, self._encoding_name, context)
+        return definition
 
 
 class DatumChannelMixin(core.SchemaBase):
@@ -213,7 +252,7 @@ class DatumChannelMixin(core.SchemaBase):
         return super(DatumChannelMixin, copy).to_dict(
             validate=validate, ignore=ignore, context=context
         )
-"""
+'''
 
 MARK_MIXIN: Final = '''
 class MarkMethodMixin(SchemaBase):
