@@ -2,11 +2,11 @@ import json
 import shutil
 import subprocess
 from html.parser import HTMLParser
-from types import SimpleNamespace
 
 import pytest
 
 from altair.utils.html import spec_to_html
+from tests import skip_requires_vl_convert
 
 
 @pytest.fixture
@@ -106,7 +106,9 @@ class _TopLevelElements(HTMLParser):
 # Runs each inline script in order with a minimal DOM: document.currentScript
 # points at the script's previous sibling, getElementById returns the first
 # match like browsers do for repeated ids, and require() calls back later, after
-# currentScript has been cleared. Prints which element each chart was drawn in.
+# currentScript has been cleared. With the "inline" argument, vegaEmbed is only
+# available once a script sets it on window. Prints which element each chart was
+# drawn in.
 _RUN_EMBED_SCRIPTS = """
 const vm = require("vm");
 const elements = JSON.parse(require("fs").readFileSync(0, "utf8"));
@@ -120,12 +122,18 @@ function vegaEmbed(el, spec) {
   drawn.push([spec.title, elements.indexOf(el)]);
   return Promise.resolve();
 }
+let loaded = process.argv[1] !== "inline";
 const context = vm.createContext({
   document,
-  vegaEmbed,
+  setTimeout,
+  setInterval,
+  structuredClone,
+  get vegaEmbed() { return loaded ? vegaEmbed : undefined; },
+  set vegaEmbed(value) { loaded = typeof value === "function"; },
   require: (deps, callback) => setTimeout(() => callback(vegaEmbed)),
   requirejs: { config() {} },
 });
+context.window = context;
 elements.forEach((element, i) => {
   if (element.tag !== "script" || element.src) return;
   document.currentScript = { previousElementSibling: elements[i - 1] };
@@ -146,17 +154,12 @@ setTimeout(() => console.log(JSON.stringify(drawn)));
         ("standard", False, ("chart-a", "chart-b")),
         ("standard", True, ("vis", "vis")),
         ("standard", True, ("chart-a", "chart-b")),
-        ("inline", False, ("chart-a", "chart-b")),
+        pytest.param(
+            "inline", False, ("chart-a", "chart-b"), marks=skip_requires_vl_convert
+        ),
     ],
 )
-def test_spec_to_html_snippets_render_into_own_div(
-    template, requirejs, output_divs, monkeypatch
-):
-    # Like the real bundle, declare a top-level name
-    vlc = SimpleNamespace(javascript_bundle=lambda **_: "const bundled = true;")
-    monkeypatch.setattr("altair.utils.html.import_vl_convert", lambda: vlc)
-    monkeypatch.setattr("altair.utils.html.vl_version_for_vl_convert", lambda: "6.4")
-
+def test_spec_to_html_snippets_render_into_own_div(template, requirejs, output_divs):
     parser = _TopLevelElements()
     for title, output_div in zip(("Chart A", "Chart B"), output_divs, strict=True):
         parser.feed(
@@ -175,7 +178,7 @@ def test_spec_to_html_snippets_render_into_own_div(
     divs = [i for i, element in enumerate(parser.elements) if element["tag"] == "div"]
 
     result = subprocess.run(
-        ["node", "-e", _RUN_EMBED_SCRIPTS],
+        ["node", "-e", _RUN_EMBED_SCRIPTS, template],
         input=json.dumps(parser.elements),
         capture_output=True,
         text=True,
