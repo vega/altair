@@ -3,17 +3,16 @@
 from __future__ import annotations
 
 import re
-import time
 from html import unescape
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
-from urllib import request
-from urllib.error import HTTPError
 
 import mistune.util
 from mistune import InlineParser as _InlineParser
 from mistune import Markdown as _Markdown
 from mistune.renderers.rst import RSTRenderer as _RSTRenderer
+
+from tools.downloads import read_url
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -162,24 +161,6 @@ class InlineParser(_InlineParser):
         super().process_text(
             _RE_LIQUID_INCLUDE.sub(r"", text), state, parse_emphasis=parse_emphasis
         )
-
-
-def read_url(url: Url, /, *, attempts: int = 4) -> bytes:
-    """
-    Download ``url``, waiting and trying again after a server error.
-
-    The hosts used during schema generation can answer with a 503 when many CI jobs ask at once.
-    """
-    for attempt in range(attempts - 1):
-        try:
-            with request.urlopen(url) as response:
-                return response.read()
-        except HTTPError as err:
-            if err.code < 500:
-                raise
-            time.sleep(2**attempt)
-    with request.urlopen(url) as response:
-        return response.read()
 
 
 def read_ast_tokens(source: Url | Path, /) -> list[Token]:

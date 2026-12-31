@@ -25,7 +25,8 @@ sys.path.insert(0, str(Path.cwd()))
 
 
 from tools.codemod import ruff
-from tools.markup import read_url, rst_syntax_for_class
+from tools.downloads import read_url
+from tools.markup import rst_syntax_for_class
 from tools.schemapi import CodeSnippet, SchemaInfo, arg_kwds, arg_required_kwds, codegen
 from tools.schemapi.utils import (
     RemapContext,

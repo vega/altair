@@ -2,16 +2,15 @@ from __future__ import annotations
 
 import json
 import string
-import urllib.request
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, NamedTuple
+from typing import TYPE_CHECKING, Any, Literal, NamedTuple
 from urllib.request import Request
 
 from tools.datasets import datapackage
+from tools.downloads import read_url
 
 if TYPE_CHECKING:
     from typing import LiteralString, TypeAlias
-    from urllib.request import OpenerDirector
 
     from tools.datasets import PathMap
     from tools.datasets.datapackage import DataPackage
@@ -29,8 +28,6 @@ class NpmUrl(NamedTuple):
 
 class Npm:
     """https://www.jsdelivr.com/docs/data.jsdelivr.com#overview."""
-
-    _opener: ClassVar[OpenerDirector] = urllib.request.build_opener()
 
     def __init__(
         self,
@@ -86,12 +83,11 @@ class Npm:
         suffix = Path(path).suffix
         if suffix == ".json":
             headers = {"Accept": "application/json"}
-            read_fn = json.load
+            read_fn = json.loads
         else:
             raise NotImplementedError(path, suffix)
         req = Request(f"{self._prefix(branch_or_tag)}{path}", headers=headers)
-        with self._opener.open(req) as response:
-            return read_fn(response)
+        return read_fn(read_url(req))
 
     def datapackage(self, *, tag: BranchOrTag) -> DataPackage:
         return datapackage.DataPackage(
