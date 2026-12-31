@@ -6,6 +6,7 @@ import datetime as dt
 import inspect
 import json
 import operator
+import re
 import sys
 import textwrap
 import zoneinfo
@@ -469,6 +470,226 @@ def _from_date_datetime(obj: dt.date | dt.datetime, /) -> dict[str, Any]:
                 )
                 raise TypeError(msg)
     return result
+
+
+def _standalone_expr_call_name(expr: str) -> str | None:
+    """Recognize a single function call without parsing arbitrary Vega expressions."""
+    name, opening, rest = expr.strip().partition("(")
+    name = name.rstrip()
+    if not opening or not name.isidentifier():
+        return None
+
+    # Match quoted strings as whole tokens so their parentheses do not count.
+    # A slash may start a regular expression or comment; don't guess in that case.
+    tokens = re.finditer(
+        r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|[()'"/`]""", rest, re.DOTALL
+    )
+    depth = 1
+    for token in tokens:
+        text = token[0]
+        if text == "(":
+            depth += 1
+        elif text == ")":
+            depth -= 1
+            if depth == 0:
+                return name if token.end() == len(rest) else None
+        elif len(text) == 1:
+            # Unsupported syntax (slash/backtick) or an unterminated string.
+            return None
+    return None
+
+
+def _infer_expr_type(expr: Any, rows: Sequence[Any] = ()) -> str | None:  # noqa: C901
+    """
+    Infer the Vega-Lite encoding type for a Python expression object.
+
+    Returns one of ``"quantitative"``, ``"nominal"``, ``"temporal"``, or
+    ``None`` when the type cannot be determined statically.
+    """
+    if isinstance(expr, bool):
+        return "nominal"
+    elif isinstance(expr, (int, float)):
+        return "quantitative"
+    elif isinstance(expr, str):
+        return "nominal"
+    elif isinstance(expr, (dt.date, dt.datetime)):
+        return "temporal"
+
+    from altair.expr.core import (
+        BinaryExpression,
+        ConstExpression,
+        FunctionExpression,
+        GetAttrExpression,
+        GetItemExpression,
+        UnaryExpression,
+    )
+
+    if isinstance(expr, ConstExpression):
+        return "quantitative"
+
+    if isinstance(expr, (GetAttrExpression, GetItemExpression)):
+        field = expr.name
+        if (
+            rows
+            and isinstance(expr.group, str)
+            and expr.group == "datum"
+            and isinstance(field, str)
+            and (isinstance(expr, GetItemExpression) or field.isidentifier())
+            and all(
+                isinstance(row, dict) and type(row.get(field)) in (int, float)
+                for row in rows
+            )
+        ):
+            return "quantitative"
+        return None
+
+    if isinstance(expr, UnaryExpression):
+        return "nominal" if expr.op == "!" else "quantitative"
+
+    if isinstance(expr, BinaryExpression):
+        op = expr.op
+        if op in ("-", "*", "/", "%", "**", "pow"):
+            return "quantitative"
+        elif op in ("===", "!==", "<", ">", "<=", ">="):
+            return "nominal"
+        left_type = _infer_expr_type(expr.lhs, rows)
+        right_type = _infer_expr_type(expr.rhs, rows)
+        if op == "+" and left_type == right_type == "quantitative":
+            return "quantitative"
+        elif op in ("&&", "||") and left_type == right_type:
+            return left_type
+        return None
+
+    def _infer_function_name_type(name: str) -> str | None:
+        if name in {
+            "abs",
+            "ceil",
+            "floor",
+            "max",
+            "min",
+            "pow",
+            "round",
+            "sqrt",
+            "exp",
+            "log",
+            "sin",
+            "cos",
+            "tan",
+            "acos",
+            "asin",
+            "atan",
+            "clamp",
+            "hypot",
+            "sampleNormal",
+            "cumulativeNormal",
+            "densityNormal",
+            "quantileNormal",
+            "sampleLogNormal",
+            "cumulativeLogNormal",
+            "densityLogNormal",
+            "quantileLogNormal",
+            "sampleUniform",
+            "cumulativeUniform",
+            "densityUniform",
+            "quantileUniform",
+            "lerp",
+            "span",
+            "toNumber",
+            "parseFloat",
+            "parseInt",
+            "length",
+            "indexof",
+            "lastindexof",
+            "random",
+            "timezoneoffset",
+            "year",
+            "month",
+            "day",
+            "date",
+            "hours",
+            "minutes",
+            "seconds",
+            "milliseconds",
+            "quarter",
+            "week",
+            "dayofyear",
+            "utcyear",
+            "utcmonth",
+            "utcday",
+            "utcdate",
+            "utchours",
+            "utcminutes",
+            "utcseconds",
+            "utcmilliseconds",
+            "utcquarter",
+            "utcweek",
+            "utcdayofyear",
+        }:
+            return "quantitative"
+        if name in {
+            "lower",
+            "upper",
+            "pad",
+            "replace",
+            "substring",
+            "trim",
+            "truncate",
+            "btoa",
+            "atob",
+            "join",
+            "slice",
+            "sort",
+            "reverse",
+            "toString",
+            "extent",
+            "split",
+            "format",
+            "dayFormat",
+            "dayAbbrevFormat",
+            "monthFormat",
+            "monthAbbrevFormat",
+            "isArray",
+            "isBoolean",
+            "isDate",
+            "isDefined",
+            "isNumber",
+            "isObject",
+            "isRegExp",
+            "isString",
+            "isValid",
+            "isNaN",
+            "isFinite",
+            "inrange",
+            "test",
+        }:
+            return "nominal"
+        if name in {
+            "now",
+            "time",
+            "datetime",
+            "utc",
+            "timeOffset",
+            "utcOffset",
+            "timeParse",
+            "utcParse",
+        }:
+            return "temporal"
+        return None
+
+    if isinstance(expr, FunctionExpression):
+        name = expr._kwds.get("name", "")
+        return _infer_function_name_type(name)
+
+    # `alt.expr("...")` returns an ExprRef rather than an Expression.
+    # We support lightweight type inference for the common function-call form.
+    expr_string = getattr(expr, "expr", None)
+    if (
+        isinstance(expr_string, str)
+        and (name := _standalone_expr_call_name(expr_string)) is not None
+    ):
+        return _infer_function_name_type(name)
+
+    return None
 
 
 def _todict(obj: Any, context: dict[str, Any] | None, np_opt: Any, pd_opt: Any) -> Any:  # noqa: C901
