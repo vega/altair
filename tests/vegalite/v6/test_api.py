@@ -1715,6 +1715,26 @@ def test_consolidate_datasets(basic_chart):
         assert spec["data"] == {"name": name}
 
 
+@pytest.mark.parametrize("data_cls", [dict, alt.InlineData])
+@pytest.mark.parametrize("text_first", [True, False])
+def test_consolidate_numpy_scalars(data_cls, text_first: bool) -> None:
+    import numpy as np
+
+    def chart(value):
+        return alt.Chart(data_cls(values=[{"id": value}])).mark_point()
+
+    left, right = ("7", np.int64(7)) if text_first else (np.int64(7), "7")
+    charts = chart(left) | chart(right) | chart(left)
+    with alt.data_transformers.enable(consolidate_datasets=True):
+        spec = json.loads(charts.to_json())
+
+    first, second, third = [view["data"]["name"] for view in spec["hconcat"]]
+    assert first == third
+    assert first != second
+    assert spec["datasets"][first] == [{"id": left}]
+    assert spec["datasets"][second] == [{"id": right}]
+
+
 def test_consolidate_InlineData():
     data = alt.InlineData(
         values=[{"a": 1, "b": 1}, {"a": 2, "b": 2}], format={"type": "csv"}

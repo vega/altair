@@ -212,27 +212,23 @@ _TSchemaBase = TypeVar("_TSchemaBase", bound=SchemaBase)
 
 # ------------------------------------------------------------------------
 # Data Utilities
-def _dataset_name(values: dict[str, Any] | list[str] | InlineDataset) -> str:
-    """
-    Generate a unique hash of the data.
-
-    Parameters
-    ----------
-    values : list, dict, core.InlineDataset
-        A representation of data values.
-
-    Returns
-    -------
-    name : string
-        A unique name generated from the hash of the values.
-    """
+def _prepare_dataset(
+    values: dict[str, Any] | Sequence[Any] | InlineDataset,
+) -> tuple[str, dict[str, Any] | Sequence[Any]]:
+    """Return the dataset name and the values used to compute it."""
     if isinstance(values, core.InlineDataset):
         values = values.to_dict()
     if values == [{}]:
-        return "empty"
-    values_json = json.dumps(values, sort_keys=True, default=str)
+        return "empty", values
+    try:
+        values_json = json.dumps(values, sort_keys=True)
+    except TypeError:
+        # Match inline serialization before hashing so e.g. np.int64(7)
+        # does not share a dataset with the string "7".
+        values = core.InlineDataset(values).to_dict(validate=False)
+        values_json = json.dumps(values, sort_keys=True, default=str)
     hsh = hashlib.sha256(values_json.encode()).hexdigest()[:32]
-    return "data-" + hsh
+    return f"data-{hsh}", values
 
 
 def _consolidate_data(
@@ -248,10 +244,7 @@ def _consolidate_data(
 
     if isinstance(data, core.InlineData):
         if utils.is_undefined(data.name) and not utils.is_undefined(data.values):
-            if isinstance(data.values, core.InlineDataset):
-                values = data.to_dict()["values"]
-            else:
-                values = data.values
+            values = data.values
             kwds = {"format": data.format}
 
     elif isinstance(data, dict) and ("name" not in data) and ("values" in data):
@@ -260,7 +253,7 @@ def _consolidate_data(
         kwds = {k: v for k, v in data.items() if k != "values"}
 
     if not utils.is_undefined(values):
-        name = _dataset_name(values)
+        name, values = _prepare_dataset(values)
         data = core.NamedData(name=name, **kwds)
         context.setdefault("datasets", {})[name] = values
 
