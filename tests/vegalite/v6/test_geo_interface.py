@@ -134,6 +134,16 @@ def test_geo_interface_empty_feature_collection() -> None:
     assert spec["data"]["values"] == []
 
 
+def test_disabled_row_limit_skips_geo_interface() -> None:
+    class GeoData:
+        @property
+        def __geo_interface__(self) -> dict[str, Any]:
+            pytest.fail("Counting rows would materialize the geometry")
+
+    data = GeoData()
+    assert alt.limit_rows(max_rows=None)(data) is data
+
+
 # Features in a FeatureCollection only keep properties and geometry
 def test_geo_interface_feature_collection() -> None:
     geom = {
