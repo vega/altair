@@ -760,9 +760,7 @@ def infer_vegalite_type_for_narwhals(
         return "nominal"
     elif dtype.is_numeric():
         return "quantitative"
-    elif (
-        dtype == nw.Datetime or dtype == nw.Date or dtype == getattr(nw, "Time", None)
-    ):  # noqa: PLR1714
+    elif dtype in (nw.Datetime, nw.Date) or dtype == getattr(nw, "Time", None):
         # We use `== nw.Datetime` to check for any kind of Datetime, regardless of time
         # unit and time zone. Prefer this over `dtype in {nw.Datetime, nw.Date}`,
         # see https://narwhals-dev.github.io/narwhals/backcompat.
