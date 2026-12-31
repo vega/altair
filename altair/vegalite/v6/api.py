@@ -214,19 +214,28 @@ _TSchemaBase = TypeVar("_TSchemaBase", bound=SchemaBase)
 # Data Utilities
 def _prepare_dataset(
     values: dict[str, Any] | Sequence[Any] | InlineDataset,
+    context: dict[str, Any],
 ) -> tuple[str, dict[str, Any] | Sequence[Any]]:
-    """Return the dataset name and the values used to compute it."""
+    """Return a dataset name and the values to store in the chart."""
     if isinstance(values, core.InlineDataset):
         values = values.to_dict()
-    if values == [{}]:
-        return "empty", values
     try:
         values_json = json.dumps(values, sort_keys=True)
     except TypeError:
-        # Match inline serialization before hashing so e.g. np.int64(7)
-        # does not share a dataset with the string "7".
-        values = core.InlineDataset(values).to_dict(validate=False)
-        values_json = json.dumps(values, sort_keys=True, default=str)
+        json_kwds = context.get("json_kwds")
+        if json_kwds and (
+            json_kwds.get("default") is not None or json_kwds.get("cls") is not None
+        ):
+            # Only the chart encoder knows how to serialize these values.
+            # Keep datasets separate since display strings can be truncated.
+            values_json = f"custom:{len(context.get('datasets', {}))}"
+        else:
+            # Match inline serialization before hashing so e.g. np.int64(7)
+            # does not share a dataset with the string "7".
+            values = core.InlineDataset(values).to_dict(validate=False)
+            values_json = json.dumps(values, sort_keys=True, default=str)
+    if values_json == "[{}]":
+        return "empty", values
     hsh = hashlib.sha256(values_json.encode()).hexdigest()[:32]
     return f"data-{hsh}", values
 
@@ -253,7 +262,7 @@ def _consolidate_data(
         kwds = {k: v for k, v in data.items() if k != "values"}
 
     if not utils.is_undefined(values):
-        name, values = _prepare_dataset(values)
+        name, values = _prepare_dataset(values, context)
         data = core.NamedData(name=name, **kwds)
         context.setdefault("datasets", {})[name] = values
 
@@ -2206,10 +2215,11 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         """
         if ignore is None:
             ignore = []
-        if context is None:
-            context = {}
         spec = self.to_dict(
-            validate=validate, format=format, ignore=ignore, context=context
+            validate=validate,
+            format=format,
+            ignore=ignore,
+            context={**(context or {}), "json_kwds": kwargs},
         )
         return json.dumps(
             spec,
@@ -2275,7 +2285,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # data transformer or its row limit. Compile with VegaFusion only once,
         # inside spec_to_mimebundle, where the embedding mode is also selected.
         bundle = spec_to_mimebundle(
-            self.to_dict(context={"pre_transform": False}),
+            self.to_dict(context={"pre_transform": False, "json_kwds": json_kwds}),
             format="html",
             mode="vega-lite",
             vegalite_version=VEGALITE_VERSION,
