@@ -1117,6 +1117,18 @@ def test_union_class_validation_errors(construct, expected_error_message):
         construct()
 
 
+def test_sequence_length_and_item_type_errors_are_both_reported():
+    with pytest.raises(SchemaValidationError) as excinfo:
+        alt.selection_interval(
+            resolve="global",
+            value={"x": ["Europe"], "y": [10, 20]},
+        )
+
+    message = str(excinfo.value)
+    assert "Valid values are of type `bool | float | Mapping[str, Any]`" in message
+    assert "Valid values are of type `Sequence` with at least 2 items" in message
+
+
 def test_multiple_field_strings_in_condition():
     selection = alt.selection_point()
     expected_error_message = "A field cannot be used for both the `if_true` and `if_false` values of a condition. One of them has to specify a `value` or `datum` definition."
