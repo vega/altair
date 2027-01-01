@@ -35,7 +35,7 @@ def set_inspect_format_argument(
     """Inspect the format argument in the save function."""
     if format is None:
         if isinstance(fp, (str, pathlib.Path)):
-            format = pathlib.Path(fp).suffix.lstrip(".")
+            format = pathlib.Path(fp).suffix.lstrip(".").lower()
         else:
             msg = (
                 "must specify file format: "
