@@ -478,7 +478,8 @@ def _todict(obj: Any, context: dict[str, Any] | None, np_opt: Any, pd_opt: Any) 
         if isinstance(obj, np.ndarray):
             return [_todict(v, context, np_opt, pd_opt) for v in obj]
         elif isinstance(obj, np.number):
-            return float(obj)
+            # Converting integers to float can round values beyond 2**53.
+            return int(obj) if obj.dtype.kind in "iu" else float(obj)
         elif isinstance(obj, np.datetime64):
             result = str(obj)
             if "T" not in result:

@@ -1157,6 +1157,16 @@ def test_serialize_numpy_types():
     }
 
 
+@pytest.mark.parametrize(
+    "value", [np.int64(2**53 + 1), np.int64(-(2**53) - 1), np.uint64(2**64 - 1)]
+)
+def test_serialize_numpy_integer_precision(value: np.int64 | np.uint64) -> None:
+    schema = MySchema(c=value, b2=np.array([value]))
+    expected = {"c": int(value), "b2": [int(value)]}
+    assert schema.to_dict() == expected
+    assert json.loads(schema.to_json()) == expected
+
+
 def test_to_dict_no_side_effects():
     # Tests that shorthands are expanded in returned dictionary when calling to_dict
     # but that they remain untouched in the chart object. Goal is to ensure that
