@@ -184,6 +184,15 @@ def sample(
     frac: float | None = None,
 ) -> partial | SampleReturnType:
     """Reduce the size of the data model by sampling without replacement."""
+    if n is not None and frac is not None:
+        msg = "Please enter a value for `frac` OR `n`, not both"
+        raise ValueError(msg)
+    if n is not None and n < 0:
+        msg = "A negative number of rows requested. Please provide `n` >= 0."
+        raise ValueError(msg)
+    if frac is not None and not 0 <= frac <= 1:
+        msg = "Please provide `frac` between 0 and 1."
+        raise ValueError(msg)
     if data is None:
         return partial(sample, n=n, frac=frac)
     check_data_type(data)

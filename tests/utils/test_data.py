@@ -218,3 +218,19 @@ def test_dict_to_csv():
 
     assert result1 == result2
     assert data == {"values": output}
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [{"n": 5, "frac": 0.5}, {"n": -1}, {"frac": -0.5}, {"frac": 1.5}],
+)
+@pytest.mark.parametrize("backend", ["dict", "pandas", "polars"])
+def test_sample_rejects_invalid_arguments(backend, kwargs):
+    if backend == "dict":
+        data = _create_data_with_values(20)
+    elif backend == "pandas":
+        data = _create_dataframe(20)
+    else:
+        data = pl.DataFrame({"x": range(20), "y": range(20)})
+    with pytest.raises(ValueError, match=r"`frac` OR `n`|negative|between 0 and 1"):
+        sample(data, **kwargs)
