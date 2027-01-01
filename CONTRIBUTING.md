@@ -59,7 +59,8 @@ cd altair/
 uv venv -p 3.12
 ```
 
-Activate your environment:
+Activate your environment if you plan to run commands directly. You can skip
+this step when using `uv run`.
 
 <details><summary>macOS/Linux</summary>
 <p>
@@ -74,8 +75,16 @@ source .venv/bin/activate
 <details><summary>Windows</summary>
 <p>
 
+PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Command Prompt:
+
 ```cmd
-.venv\Scripts\activate
+.venv\Scripts\activate.bat
 ```
 
 </p>
