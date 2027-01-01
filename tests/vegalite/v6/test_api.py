@@ -1715,6 +1715,94 @@ def test_consolidate_datasets(basic_chart):
         assert spec["data"] == {"name": name}
 
 
+@pytest.mark.parametrize("data_cls", [dict, alt.InlineData])
+@pytest.mark.parametrize("text_first", [True, False])
+def test_consolidate_numpy_scalars(data_cls, text_first: bool) -> None:
+    import numpy as np
+
+    def chart(value):
+        return alt.Chart(data_cls(values=[{"id": value}])).mark_point()
+
+    left, right = ("7", np.int64(7)) if text_first else (np.int64(7), "7")
+    charts = chart(left) | chart(right) | chart(left)
+    with alt.data_transformers.enable(consolidate_datasets=True):
+        spec = json.loads(charts.to_json())
+
+    first, second, third = [view["data"]["name"] for view in spec["hconcat"]]
+    assert first == third
+    assert first != second
+    assert spec["datasets"][first] == [{"id": left}]
+    assert spec["datasets"][second] == [{"id": right}]
+
+
+@pytest.mark.parametrize(
+    "value", [date(2026, 12, 1), datetime.fromisoformat("2026-12-01T14:30:00+01:00")]
+)
+def test_consolidate_custom_json_encoder(value) -> None:
+    chart = alt.Chart({"values": [{"date": value}]}).mark_point()
+    output = io.StringIO()
+    with alt.data_transformers.enable(consolidate_datasets=True):
+        spec = json.loads(chart.to_json(default=str))
+        chart.save(output, format="json", json_kwds={"default": str})
+        html = chart.to_html(json_kwds={"default": str})
+
+    assert spec["datasets"][spec["data"]["name"]] == [{"date": str(value)}]
+    assert json.loads(output.getvalue())["datasets"] == spec["datasets"]
+    assert str(value) in html
+
+
+@pytest.mark.parametrize("data_cls", [dict, alt.InlineData])
+@pytest.mark.parametrize("values", [[], [1, 2]])
+def test_consolidate_numpy_array(data_cls, values) -> None:
+    import numpy as np
+
+    chart = alt.Chart(data_cls(values=np.array(values, dtype=np.int64))).mark_point()
+    with alt.data_transformers.enable(consolidate_datasets=True):
+        spec = json.loads(chart.to_json())
+
+    assert spec["datasets"][spec["data"]["name"]] == values
+
+
+def test_consolidate_custom_numpy_arrays() -> None:
+    import numpy as np
+
+    left = np.arange(1100)
+    right = left.copy()
+    right[500] = -1
+
+    def chart(array):
+        return alt.Chart({"values": [{"v": array}]}).mark_point()
+
+    with alt.data_transformers.enable(consolidate_datasets=True):
+        spec = json.loads(
+            (chart(left) | chart(right)).to_json(default=np.ndarray.tolist)
+        )
+
+    first, second = [view["data"]["name"] for view in spec["hconcat"]]
+    assert spec["datasets"][first] == [{"v": left.tolist()}]
+    assert spec["datasets"][second] == [{"v": right.tolist()}]
+
+
+def test_consolidate_custom_chart_encoder() -> None:
+    import numpy as np
+
+    class ChartEncoder(json.JSONEncoder):
+        def encode(self, o):
+            return super().encode({**o, "description": "exported"})
+
+        def default(self, o):
+            return int(o)
+
+    number = alt.Chart({"values": [{"v": np.int64(7)}]}).mark_point()
+    text = alt.Chart({"values": [{"v": "7"}]}).mark_point()
+    with alt.data_transformers.enable(consolidate_datasets=True):
+        spec = json.loads((number | text).to_json(cls=ChartEncoder))
+    first, second = [view["data"]["name"] for view in spec["hconcat"]]
+    assert spec["description"] == "exported"
+    assert spec["datasets"][first] == [{"v": 7}]
+    assert spec["datasets"][second] == [{"v": "7"}]
+
+
 def test_consolidate_InlineData():
     data = alt.InlineData(
         values=[{"a": 1, "b": 1}, {"a": 2, "b": 2}], format={"type": "csv"}

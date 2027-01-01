@@ -212,27 +212,32 @@ _TSchemaBase = TypeVar("_TSchemaBase", bound=SchemaBase)
 
 # ------------------------------------------------------------------------
 # Data Utilities
-def _dataset_name(values: dict[str, Any] | list[str] | InlineDataset) -> str:
-    """
-    Generate a unique hash of the data.
-
-    Parameters
-    ----------
-    values : list, dict, core.InlineDataset
-        A representation of data values.
-
-    Returns
-    -------
-    name : string
-        A unique name generated from the hash of the values.
-    """
+def _prepare_dataset(
+    values: dict[str, Any] | Sequence[Any] | InlineDataset,
+    context: dict[str, Any],
+) -> tuple[str, dict[str, Any] | Sequence[Any]]:
+    """Return a dataset name and the values to store in the chart."""
     if isinstance(values, core.InlineDataset):
         values = values.to_dict()
-    if values == [{}]:
-        return "empty"
-    values_json = json.dumps(values, sort_keys=True, default=str)
+    try:
+        values_json = json.dumps(values, sort_keys=True)
+    except TypeError:
+        json_kwds = context.get("json_kwds")
+        if json_kwds and (
+            json_kwds.get("default") is not None or json_kwds.get("cls") is not None
+        ):
+            # Only the chart encoder knows how to serialize these values.
+            # Keep datasets separate since display strings can be truncated.
+            values_json = f"custom:{len(context.get('datasets', {}))}"
+        else:
+            # Match inline serialization before hashing so e.g. np.int64(7)
+            # does not share a dataset with the string "7".
+            values = core.InlineDataset(values).to_dict(validate=False)
+            values_json = json.dumps(values, sort_keys=True, default=str)
+    if values_json == "[{}]":
+        return "empty", values
     hsh = hashlib.sha256(values_json.encode()).hexdigest()[:32]
-    return "data-" + hsh
+    return f"data-{hsh}", values
 
 
 def _consolidate_data(
@@ -248,10 +253,7 @@ def _consolidate_data(
 
     if isinstance(data, core.InlineData):
         if utils.is_undefined(data.name) and not utils.is_undefined(data.values):
-            if isinstance(data.values, core.InlineDataset):
-                values = data.to_dict()["values"]
-            else:
-                values = data.values
+            values = data.values
             kwds = {"format": data.format}
 
     elif isinstance(data, dict) and ("name" not in data) and ("values" in data):
@@ -260,7 +262,7 @@ def _consolidate_data(
         kwds = {k: v for k, v in data.items() if k != "values"}
 
     if not utils.is_undefined(values):
-        name = _dataset_name(values)
+        name, values = _prepare_dataset(values, context)
         data = core.NamedData(name=name, **kwds)
         context.setdefault("datasets", {})[name] = values
 
@@ -2213,10 +2215,11 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         """
         if ignore is None:
             ignore = []
-        if context is None:
-            context = {}
         spec = self.to_dict(
-            validate=validate, format=format, ignore=ignore, context=context
+            validate=validate,
+            format=format,
+            ignore=ignore,
+            context={**(context or {}), "json_kwds": kwargs},
         )
         return json.dumps(
             spec,
@@ -2282,7 +2285,7 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         # data transformer or its row limit. Compile with VegaFusion only once,
         # inside spec_to_mimebundle, where the embedding mode is also selected.
         bundle = spec_to_mimebundle(
-            self.to_dict(context={"pre_transform": False}),
+            self.to_dict(context={"pre_transform": False, "json_kwds": json_kwds}),
             format="html",
             mode="vega-lite",
             vegalite_version=VEGALITE_VERSION,

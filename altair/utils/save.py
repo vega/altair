@@ -245,7 +245,7 @@ def save(
     format = set_inspect_format_argument(format, fp, inline)  # type: ignore
 
     def perform_save() -> None:
-        spec = chart.to_dict(context={"pre_transform": False})
+        spec = chart.to_dict(context={"pre_transform": False, "json_kwds": json_kwds})
 
         inner_mode = set_inspect_mode_argument(
             mode, embed_options or {}, spec, vegalite_version
