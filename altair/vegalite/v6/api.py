@@ -1296,8 +1296,9 @@ class ChainedWhen(_BaseWhen):
         """
         condition = self._when_then(statement, kwds)
         if _is_condition_closed(condition):
+            # Build a new list so a reused ``ChainedWhen`` doesn't change earlier results
             conditions = self._conditions.copy()
-            conditions["condition"].append(condition)
+            conditions["condition"] = [*conditions["condition"], condition]
             return Then(conditions)
         else:
             cond = _reveal_parsed_shorthand(condition)
