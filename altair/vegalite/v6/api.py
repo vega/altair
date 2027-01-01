@@ -692,18 +692,23 @@ def _condition_to_selection(
             raise ValueError(msg)
         else:
             if_true = utils.parse_shorthand(if_true)
-            if_true.update(kwargs)
     cond_mutable: Any = dict(condition)
     cond_mutable.update(if_true)
+    # The keyword arguments belong to the field or datum, not to a plain value.
+    if "value" not in if_true:
+        cond_mutable.update(kwargs)
     if isinstance(if_false, SchemaBase):
         # For the selection, the channel definitions all allow selections
         # already. So use this SchemaBase wrapper if possible.
         selection = if_false.copy()
         selection.condition = cond_mutable
+        if utils.is_undefined(if_false._get("value")):
+            selection._kwds.update(kwargs)
     elif isinstance(if_false, (str, dict)):
         if isinstance(if_false, str):
             if_false = utils.parse_shorthand(if_false)
-            if_false.update(kwargs)
+        if "value" not in if_false:
+            if_false = {**if_false, **kwargs}
         selection = _Conditional(condition=cond_mutable, **if_false)  # type: ignore[typeddict-item]
     else:
         raise TypeError(if_false)
