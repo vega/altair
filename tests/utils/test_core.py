@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 import types
 from importlib.metadata import version as importlib_version
 from typing import Any
@@ -204,6 +205,13 @@ def test_parse_shorthand_with_data_pandas_v1(pd_data) -> None:
     shorthand = "b"
     expected = dict(field="b", type="nominal")
     assert parse_shorthand(shorthand, pd_data) == expected
+
+
+def test_parse_shorthand_for_polars_time() -> None:
+    import polars as pl
+
+    data = pl.DataFrame({"x": [datetime.time(1, 2, 3), datetime.time(4, 5, 6)]})
+    assert parse_shorthand("x", data) == {"field": "x", "type": "temporal"}
 
 
 @skip_requires_pyarrow
