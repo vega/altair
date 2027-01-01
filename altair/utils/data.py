@@ -4,7 +4,7 @@ import hashlib
 import json
 import random
 import sys
-from collections.abc import Callable, MutableMapping, Sequence
+from collections.abc import Callable, MutableMapping
 from functools import partial
 from pathlib import Path
 from typing import (
@@ -64,7 +64,7 @@ TIntoDataFrame = TypeVar("TIntoDataFrame", bound=IntoDataFrame)
 
 VegaLiteDataDict: TypeAlias = dict[str, str | dict[Any, Any] | list[dict[Any, Any]]]
 ToValuesReturnType: TypeAlias = dict[str, dict[Any, Any] | list[dict[Any, Any]]]
-SampleReturnType = IntoDataFrame | dict[str, Sequence] | None
+SampleReturnType = IntoDataFrame | dict[Any, Any] | None
 
 
 def is_data_type(obj: Any) -> TypeIs[DataType]:
@@ -183,7 +183,7 @@ def sample(
     n: int | None = None,
     frac: float | None = None,
 ) -> partial | SampleReturnType:
-    """Reduce the size of the data model by sampling without replacement."""
+    """Sample rows without replacement, preserving metadata in inline data."""
     if data is None:
         return partial(sample, n=n, frac=frac)
     check_data_type(data)
@@ -197,8 +197,7 @@ def sample(
                     msg = "frac cannot be None if n is None and data is a dictionary"
                     raise ValueError(msg)
                 n = int(frac * len(values))
-            values = random.sample(values, n)
-            return {"values": values}
+            return {**data, "values": random.sample(values, n)}
         else:
             # Maybe this should raise an error or return something useful?
             return None
