@@ -6,6 +6,7 @@ from inspect import classify_class_attrs, getmembers, signature
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 import numpy as np
+import pandas as pd
 import pytest
 from jsonschema.exceptions import ValidationError
 
@@ -157,6 +158,14 @@ def test_json_reprs():
 )
 def test_json_reprs_numpy_bool_and_nonfinite(value: Any, expected: str) -> None:
     assert repr(expr.if_(datum.xxx, value, 0)) == f"if(datum.xxx,{expected},0)"
+
+
+@pytest.mark.parametrize("missing", [pd.NA, pd.NaT])
+def test_pandas_missing_expression(missing: Any) -> None:
+    assert (
+        repr(expr.if_(datum.show, datum.value, missing))
+        == "if(datum.show,datum.value,null)"
+    )
 
 
 def test_to_dict():

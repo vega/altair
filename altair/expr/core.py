@@ -5,6 +5,8 @@ import math
 import sys
 from typing import TYPE_CHECKING, Any, Literal, Union
 
+from narwhals.stable.v1.dependencies import get_pandas
+
 from altair.utils import SchemaBase
 
 if TYPE_CHECKING:
@@ -45,6 +47,8 @@ def _js_repr(val) -> str:
         return "null"
     elif isinstance(val, OperatorMixin):
         return val._to_expr()
+    elif (pd := get_pandas()) is not None and (val is pd.NA or val is pd.NaT):
+        return "null"
     elif isinstance(val, dt.date):
         return _from_date_datetime(val)
     elif _is_numpy_generic(val):
