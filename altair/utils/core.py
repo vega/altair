@@ -108,14 +108,18 @@ AGGREGATES = [
     "exponentialb",
 ]
 
-# window aggregates from vega-lite version 4.6.0
-WINDOW_AGGREGATES = [
+WINDOW_NO_FIELD_OPS = [
     "row_number",
     "rank",
     "dense_rank",
     "percent_rank",
     "cume_dist",
     "ntile",
+]
+
+# window aggregates from vega-lite version 4.6.0
+WINDOW_AGGREGATES = [
+    *WINDOW_NO_FIELD_OPS,
     "lag",
     "lead",
     "first_value",
@@ -244,6 +248,7 @@ SHORTHAND_UNITS = {
     "op_count": "(?P<op>count)",
     "aggregate": "(?P<aggregate>{})".format("|".join(AGGREGATES)),
     "window_op": "(?P<op>{})".format("|".join(AGGREGATES + WINDOW_AGGREGATES)),
+    "window_op_no_field": "(?P<op>{})".format("|".join(WINDOW_NO_FIELD_OPS)),
     "timeUnit": "(?P<timeUnit>{})".format("|".join(TIMEUNITS)),
 }
 
@@ -673,7 +678,7 @@ def parse_shorthand(  # noqa: C901
         patterns.extend([r"{agg_count}\(\)"])
         patterns.extend([r"{aggregate}\({field}\)"])
     if parse_window_ops:
-        patterns.extend([r"{op_count}\(\)"])
+        patterns.extend([r"{op_count}\(\)", r"{window_op_no_field}\(\)"])
         patterns.extend([r"{window_op}\({field}\)"])
     if parse_timeunits:
         patterns.extend([r"{timeUnit}\({field}\)"])
@@ -711,7 +716,7 @@ def parse_shorthand(  # noqa: C901
         attrs["type"] = "temporal"
 
     # if data is specified and type is not, infer type from data
-    if "type" not in attrs and is_data_type(data):
+    if "field" in attrs and "type" not in attrs and is_data_type(data):
         unescaped_field = attrs["field"].replace("\\", "")
         data_nw = nw.from_native(data, eager_or_interchange_only=True)
         schema = data_nw.schema

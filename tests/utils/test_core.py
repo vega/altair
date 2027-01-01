@@ -265,6 +265,43 @@ def test_parse_shorthand_window_count():
     assert dct == {"op": "count"}
 
 
+@pytest.mark.parametrize(
+    "op",
+    ["row_number", "rank", "dense_rank", "percent_rank", "cume_dist", "ntile"],
+)
+def test_parse_shorthand_window_fieldless_ops(op: str) -> None:
+    dct = parse_shorthand(
+        f"{op}()",
+        parse_aggregates=False,
+        parse_window_ops=True,
+        parse_timeunits=False,
+        parse_types=False,
+    )
+    assert dct == {"op": op}
+
+
+@pytest.mark.parametrize(
+    "op",
+    [
+        "count",
+        "row_number",
+        "rank",
+        "dense_rank",
+        "percent_rank",
+        "cume_dist",
+        "ntile",
+    ],
+)
+def test_parse_shorthand_window_fieldless_ops_with_data(pd_data, op: str) -> None:
+    dct = parse_shorthand(
+        f"{op}()",
+        data=pd_data,
+        parse_aggregates=False,
+        parse_window_ops=True,
+    )
+    assert dct == {"op": op}
+
+
 def test_parse_shorthand_all_window_ops():
     window_ops = alt.Root._schema["definitions"]["WindowOnlyOp"]["enum"]
     aggregates = alt.Root._schema["definitions"]["AggregateOp"]["enum"]
