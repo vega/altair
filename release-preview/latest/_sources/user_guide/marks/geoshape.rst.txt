@@ -648,3 +648,50 @@ Tile-based Maps
 
 To use tile-based maps (such as OpenStreetMap) as the background for ``mark_geoshape``,
 you can use the package `Altair Tiles <https://vega.github.io/altair_tiles/>`_ together with Altair.
+
+Aggregating Geoshapes by Region
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When each region has the same geometry across its rows, an aggregate encoding
+such as ``color="sum(count):Q"`` can produce a legend but no shapes: the
+aggregation drops the GeoJSON ``type`` and ``geometry`` fields. Use
+:meth:`~Chart.transform_aggregate` to group by a region identifier and keep
+``type`` and ``geometry`` so the aggregated rows still draw as GeoJSON features. The
+``type`` field comes from the serialized GeoJSON feature, so you do not need to
+add a ``type`` column to your ``GeoDataFrame``.
+
+The example below sums two observations per region into one colored shape.
+
+.. altair-plot::
+
+    import altair as alt
+
+    def observation(region, west, count):
+        east = west + 3
+        ring = [[west, -1], [west, 1], [east, 1], [east, -1], [west, -1]]
+        return {
+            "type": "Feature",
+            "geometry": {"type": "Polygon", "coordinates": [ring]},
+            "region": region,
+            "count": count,
+        }
+
+    observations = alt.Data(values=[
+        observation("West", -7, 2),
+        observation("West", -7, 5),
+        observation("East", 4, 3),
+        observation("East", 4, 9),
+    ])
+
+    (
+        alt.Chart(observations)
+        .mark_geoshape(stroke="white")
+        .transform_aggregate(
+            total="sum(count)", groupby=["region", "type", "geometry"]
+        )
+        .encode(
+            color=alt.Color("total:Q", title="Total count"),
+            tooltip=["region:N", "total:Q"],
+        )
+        .properties(width=240, height=120)
+    )

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Saving Altair Charts &#8212; Vega-Altair 6.4.0.post6+ga1141f67 documentation</title>
+    <title>Saving Altair Charts &#8212; Vega-Altair 6.4.0.post18+g50f573fe documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../_static/documentation_options.js?v=7a070adb"></script>
+    <script src="../_static/documentation_options.js?v=9babfb56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/gallery-marimo.js?v=30441977"></script>
@@ -64,7 +64,7 @@
     <link rel="prev" title="Top-Level Chart Configuration" href="configuration.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.4.0.post6+ga1141f67" />
+  <meta name="docsearch:version" content="6.4.0.post18+g50f573fe" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
-    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.4.0.post18+g50f573fe documentation - Home"/>
+    <img src="../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.4.0.post18+g50f573fe documentation - Home"/>
   
   
 </a></div>
@@ -449,6 +449,7 @@
 
 
 
+
 <li class="toctree-l2"><a class="reference internal" href="marks/image.html">Image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="marks/line.html">Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="marks/point.html">Point</a></li>
@@ -621,9 +622,8 @@ save a chart directly to an HTML file using</p>
 </div>
 <p>This will create a simple HTML template page that loads Vega, Vega-Lite, and
 vegaEmbed, such that when opened in a browser the chart will be rendered.</p>
-<p>For example, saving the above scatter-plot to HTML creates a file with
-the following contents, which can be opened and rendered in any modern
-javascript-enabled web browser:</p>
+<p>For example, here is a simplified version of the HTML generated for the
+scatter plot above:</p>
 <div class="highlight-HTML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
@@ -662,7 +662,7 @@ javascript-enabled web browser:</p>
 <span class="w">      </span><span class="s2">&quot;mark&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;point&quot;</span><span class="p">}</span>
 <span class="w">    </span><span class="p">};</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;renderer&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;canvas&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;actions&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">};</span>
-<span class="w">    </span><span class="nx">vegaEmbed</span><span class="p">(</span><span class="s2">&quot;#vis&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">spec</span><span class="p">,</span><span class="w"> </span><span class="nx">opt</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">vegaEmbed</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">currentScript</span><span class="p">.</span><span class="nx">previousElementSibling</span><span class="p">,</span><span class="w"> </span><span class="nx">spec</span><span class="p">,</span><span class="w"> </span><span class="nx">opt</span><span class="p">);</span>
 <span class="w">  </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
@@ -688,6 +688,26 @@ programmatically.</p>
 <p>This is not the same as <code class="docutils literal notranslate"><span class="pre">alt.renderers.enable('svg')</span></code>, what renders the
 chart as a static <code class="docutils literal notranslate"><span class="pre">svg</span></code> image within a Jupyter notebook.</p>
 </div>
+<section id="embedding-multiple-charts-on-one-page">
+<h3>Embedding multiple charts on one page<a class="headerlink" href="#embedding-multiple-charts-on-one-page" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">fullhtml=False</span></code> with <code class="xref py py-meth docutils literal notranslate"><span class="pre">Chart.to_html()</span></code> to generate HTML fragments
+that you can insert into the body of an existing page. Give each chart a
+distinct <code class="docutils literal notranslate"><span class="pre">output_div</span></code> so your page’s CSS and JavaScript can target each
+chart by ID.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">first_html</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;First chart&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span>
+    <span class="n">fullhtml</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">output_div</span><span class="o">=</span><span class="s2">&quot;first-chart&quot;</span>
+<span class="p">)</span>
+<span class="n">second_html</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Second chart&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span>
+    <span class="n">fullhtml</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">output_div</span><span class="o">=</span><span class="s2">&quot;second-chart&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>By default, the chart container has <code class="docutils literal notranslate"><span class="pre">id=&quot;vis&quot;</span></code>. The standard template renders
+each chart in the div immediately before its script, even when the default ID
+is repeated. If your HTML tooling moves a script away from its chart’s div,
+the template falls back to looking up the div by ID. Use distinct IDs in that
+case to prevent the script from targeting the wrong chart container.</p>
+</section>
 <section id="offline-html-support">
 <h3>Offline HTML support<a class="headerlink" href="#offline-html-support" title="Link to this heading">#</a></h3>
 <p>By default, an HTML file generated by <code class="docutils literal notranslate"><span class="pre">chart.save('chart.html')</span></code> loads the necessary JavaScript dependencies from an online CDN location. This results in a small HTML file, but it means that an active internet connection is required in order to display the chart.</p>
@@ -911,6 +931,7 @@ specification in the online Vega <a class="reference external" href="https://veg
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#json-format">JSON format</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#html-format">HTML format</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedding-multiple-charts-on-one-page">Embedding multiple charts on one page</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offline-html-support">Offline HTML support</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standalone-dashboard-as-an-html-file">Standalone dashboard as an HTML file</a></li>
 </ul>
@@ -950,7 +971,7 @@ specification in the online Vega <a class="reference external" href="https://veg
 
   <p class="copyright">
     
-      © Copyright 2015-2026, Vega-Altair Developers.
+      © Copyright 2015-2027, Vega-Altair Developers.
       <br/>
     
   </p>

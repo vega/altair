@@ -722,7 +722,7 @@ Line Charts
    <span
          class="image" alt="Line Chart with Arrows"
 
-        style="background-image: url(../_static/line_chart_with_arrows-thumb.png);"
+        style="background-image: url(../_static/line_chart_with_arrows-thumb.svg);"
 
     ></span>
 

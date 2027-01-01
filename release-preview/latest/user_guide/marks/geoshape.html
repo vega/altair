@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Geoshape &#8212; Vega-Altair 6.4.0.post6+ga1141f67 documentation</title>
+    <title>Geoshape &#8212; Vega-Altair 6.4.0.post18+g50f573fe documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
 
-    <script src="../../_static/documentation_options.js?v=7a070adb"></script>
+    <script src="../../_static/documentation_options.js?v=9babfb56"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/gallery-marimo.js?v=30441977"></script>
@@ -64,7 +64,7 @@
     <link rel="prev" title="Error Bar" href="errorbar.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.4.0.post6+ga1141f67" />
+  <meta name="docsearch:version" content="6.4.0.post18+g50f573fe" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
-    <img src="../../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.4.0.post6+ga1141f67 documentation - Home"/>
+    <img src="../../_static/altair-logo-light.png" class="logo__image only-light" alt="Vega-Altair 6.4.0.post18+g50f573fe documentation - Home"/>
+    <img src="../../_static/altair-logo-light.png" class="logo__image only-dark pst-js-only" alt="Vega-Altair 6.4.0.post18+g50f573fe documentation - Home"/>
   
   
 </a></div>
@@ -434,6 +434,7 @@
 <li class="toctree-l2"><a class="reference internal" href="errorband.html">Error Band</a></li>
 <li class="toctree-l2"><a class="reference internal" href="errorbar.html">Error Bar</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Geoshape</a></li>
+
 
 
 
@@ -1578,6 +1579,65 @@ the visible part of the world. A hover highlighting is added to get more insight
 <p>To use tile-based maps (such as OpenStreetMap) as the background for <code class="docutils literal notranslate"><span class="pre">mark_geoshape</span></code>,
 you can use the package <a class="reference external" href="https://vega.github.io/altair_tiles/">Altair Tiles</a> together with Altair.</p>
 </section>
+<section id="aggregating-geoshapes-by-region">
+<h1>Aggregating Geoshapes by Region<a class="headerlink" href="#aggregating-geoshapes-by-region" title="Link to this heading">#</a></h1>
+<p>When each region has the same geometry across its rows, an aggregate encoding
+such as <code class="docutils literal notranslate"><span class="pre">color=&quot;sum(count):Q&quot;</span></code> can produce a legend but no shapes: the
+aggregation drops the GeoJSON <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code> fields. Use
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">transform_aggregate()</span></code> to group by a region identifier and keep
+<code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code> so the aggregated rows still draw as GeoJSON features. The
+<code class="docutils literal notranslate"><span class="pre">type</span></code> field comes from the serialized GeoJSON feature, so you do not need to
+add a <code class="docutils literal notranslate"><span class="pre">type</span></code> column to your <code class="docutils literal notranslate"><span class="pre">GeoDataFrame</span></code>.</p>
+<p>The example below sums two observations per region into one colored shape.</p>
+<div class="highlight-python notranslate" id="geoshape-rst-altair-source-29"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">altair</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">observation</span><span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">west</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+    <span class="n">east</span> <span class="o">=</span> <span class="n">west</span> <span class="o">+</span> <span class="mi">3</span>
+    <span class="n">ring</span> <span class="o">=</span> <span class="p">[[</span><span class="n">west</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">west</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">east</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">east</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">west</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Feature&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;geometry&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Polygon&quot;</span><span class="p">,</span> <span class="s2">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">ring</span><span class="p">]},</span>
+        <span class="s2">&quot;region&quot;</span><span class="p">:</span> <span class="n">region</span><span class="p">,</span>
+        <span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="n">count</span><span class="p">,</span>
+    <span class="p">}</span>
+
+<span class="n">observations</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Data</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span>
+    <span class="n">observation</span><span class="p">(</span><span class="s2">&quot;West&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">observation</span><span class="p">(</span><span class="s2">&quot;West&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="n">observation</span><span class="p">(</span><span class="s2">&quot;East&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">observation</span><span class="p">(</span><span class="s2">&quot;East&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
+<span class="p">])</span>
+
+<span class="p">(</span>
+    <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">observations</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">mark_geoshape</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">transform_aggregate</span><span class="p">(</span>
+        <span class="n">total</span><span class="o">=</span><span class="s2">&quot;sum(count)&quot;</span><span class="p">,</span> <span class="n">groupby</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">&quot;total:Q&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Total count&quot;</span><span class="p">),</span>
+        <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;region:N&quot;</span><span class="p">,</span> <span class="s2">&quot;total:Q&quot;</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">properties</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+
+<div id="geoshape-rst-altair-plot-29">
+<script>
+  // embed when document is loaded, to ensure vega library is available
+  // this works on all modern browsers, except IE8 and older
+  document.addEventListener("DOMContentLoaded", function(event) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"values": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-7, -1], [-7, 1], [-4, 1], [-4, -1], [-7, -1]]]}, "region": "West", "count": 2}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-7, -1], [-7, 1], [-4, 1], [-4, -1], [-7, -1]]]}, "region": "West", "count": 5}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[4, -1], [4, 1], [7, 1], [7, -1], [4, -1]]]}, "region": "East", "count": 3}, {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[4, -1], [4, 1], [7, 1], [7, -1], [4, -1]]]}, "region": "East", "count": 9}]}, "mark": {"type": "geoshape", "stroke": "white"}, "encoding": {"color": {"field": "total", "title": "Total count", "type": "quantitative"}, "tooltip": [{"field": "region", "type": "nominal"}, {"field": "total", "type": "quantitative"}]}, "height": 120, "transform": [{"aggregate": [{"op": "sum", "field": "count", "as": "total"}], "groupby": ["region", "type", "geometry"]}], "width": 240, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"};
+      var opt = {
+        "mode": "vega-lite",
+        "renderer": "canvas",
+        "actions": {"editor": true, "source": true, "export": true}
+      };
+      vegaEmbed('#geoshape-rst-altair-plot-29', spec, opt).catch(console.err);
+  });
+</script>
+</div></section>
 
 
                 </article>
@@ -1642,6 +1702,7 @@ you can use the package <a class="reference external" href="https://vega.github.
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#interactions">Interactions</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#expressions">Expressions</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tile-based-maps">Tile-based Maps</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregating-geoshapes-by-region">Aggregating Geoshapes by Region</a></li>
 </ul>
 
   </nav></div>
@@ -1671,7 +1732,7 @@ you can use the package <a class="reference external" href="https://vega.github.
 
   <p class="copyright">
     
-      © Copyright 2015-2026, Vega-Altair Developers.
+      © Copyright 2015-2027, Vega-Altair Developers.
       <br/>
     
   </p>
