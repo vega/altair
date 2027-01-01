@@ -166,3 +166,42 @@ def test_spec_to_html_snippets_render_into_own_div(requirejs, output_divs):
     )
 
     assert json.loads(result.stdout) == [["Chart A", divs[0]], ["Chart B", divs[1]]]
+
+
+def test_spec_to_html_does_not_mutate_embed_options(spec):
+    embed_options = {"actions": False}
+
+    html_vl = spec_to_html(
+        spec,
+        mode="vega-lite",
+        vegalite_version="6.0",
+        vegaembed_version="7",
+        vega_version="6",
+        embed_options=embed_options,
+    )
+    assert embed_options == {"actions": False}
+    assert '"mode": "vega-lite"' in html_vl
+
+    # Reusing the same embed_options dict for a Vega spec must not inherit
+    # mode='vega-lite' from the previous call.
+    html_vg = spec_to_html(
+        spec,
+        mode="vega",
+        vegaembed_version="7",
+        vega_version="6",
+        embed_options=embed_options,
+    )
+    assert embed_options == {"actions": False}
+    assert '"mode": "vega"' in html_vg
+
+    # Explicit embed_options['mode'] still overrides the mode argument.
+    explicit_opts = {"mode": "vega", "actions": False}
+    html_override = spec_to_html(
+        spec,
+        mode="vega-lite",
+        vegaembed_version="7",
+        vega_version="6",
+        embed_options=explicit_opts,
+    )
+    assert explicit_opts == {"mode": "vega", "actions": False}
+    assert '"mode": "vega"' in html_override
