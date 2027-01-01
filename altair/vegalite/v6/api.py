@@ -4002,13 +4002,22 @@ class _EncodingMixin(channels._EncodingMixin):
             data, self.data = self.data, Undefined
 
         f: Facet | FacetMapping
+        layout: dict[str, Any] = {}
         if not utils.is_undefined(facet):
-            f = channels.Facet(facet) if isinstance(facet, str) else facet
+            f, layout = _split_facet_layout(
+                channels.Facet(facet) if isinstance(facet, str) else facet
+            )
         else:
-            r: Any = row
-            f = FacetMapping(row=r, column=column)
+            r, row_layout = _split_facet_layout(row)
+            c, column_layout = _split_facet_layout(column)
+            f = FacetMapping(row=r, column=c)
+            for name, options in ("row", row_layout), ("column", column_layout):
+                for key, value in options.items():
+                    layout.setdefault(key, {})[name] = value
 
-        return FacetChart(spec=self, facet=f, data=data, columns=columns, **kwargs)
+        if not utils.is_undefined(columns):
+            layout["columns"] = columns
+        return FacetChart(spec=self, facet=f, data=data, **(layout | kwargs))
 
 
 class Chart(
@@ -4994,6 +5003,19 @@ class LayerChart(TopLevelMixin, _EncodingMixin, core.TopLevelLayerSpec):
 
 
 _FACET_CHANNELS = ("row", "column", "facet")
+
+
+def _split_facet_layout(channel: Any) -> tuple[Any, dict[str, Any]]:
+    """Separate a facet channel from the options that belong to the facet chart."""
+    if not isinstance(channel, SchemaBase):
+        return channel, {}
+    names = "align", "bounds", "center", "columns", "spacing"
+    layout = {k: channel._get(k) for k in names if channel._get(k) is not Undefined}
+    if layout:
+        channel = channel.copy(deep=False)
+        for k in layout:
+            channel[k] = Undefined
+    return channel, layout
 
 
 def _get_facet_spec(chart: LayerType) -> dict[str, Any]:
