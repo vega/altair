@@ -1,9 +1,14 @@
 """Tests of functionality that should work in all vegalite versions."""
 
+from typing import TYPE_CHECKING, cast
+
 import pandas as pd
 import pytest
 
 from altair.vegalite import v6
+
+if TYPE_CHECKING:
+    from typing import LiteralString
 
 
 @pytest.fixture
@@ -88,7 +93,7 @@ def test_theme_enable(alt, basic_spec):
         assert dct == basic_spec
     finally:
         # reset the theme to its initial value
-        _themes.enable(active_theme)  # pyright: ignore
+        _themes.enable(cast("LiteralString", active_theme))
 
 
 @pytest.mark.parametrize("alt", [v6])

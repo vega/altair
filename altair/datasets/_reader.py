@@ -25,7 +25,7 @@ from importlib import import_module
 from importlib.util import find_spec
 from itertools import chain
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar, Generic, Literal, overload
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, Literal, cast, overload
 from urllib.request import build_opener as _build_opener
 
 from narwhals.stable import v1 as nw
@@ -173,8 +173,9 @@ class Reader(Generic[IntoDataFrameT, IntoLazyFrameT]):
         return self._solve(meta, self._read)
 
     def scan_fn(self, meta: Metadata | Path | str, /) -> Callable[..., IntoLazyFrameT]:
-        meta = meta if isinstance(meta, Mapping) else {"suffix": _into_suffix(meta)}
-        return self._solve(meta, self._scan)
+        if not isinstance(meta, Mapping):
+            meta = {"suffix": _into_suffix(meta)}
+        return self._solve(cast("Metadata", meta), self._scan)
 
     @property
     def cache(self) -> DatasetCache:
@@ -299,7 +300,7 @@ class Reader(Generic[IntoDataFrameT, IntoLazyFrameT]):
 
     def _query(
         self, name: Dataset | LiteralString, suffix: Extension | None = None, /
-    ) -> nw.DataFrame[IntoDataFrameT]:
+    ) -> nw.DataFrame:
         """
         Query a tabular version of `vega-datasets/datapackage.json`_.
 
@@ -329,13 +330,14 @@ class Reader(Generic[IntoDataFrameT, IntoLazyFrameT]):
         return kwds
 
     @property
-    def _metadata_frame(self) -> nw.LazyFrame[IntoLazyFrameT]:
+    def _metadata_frame(self) -> nw.LazyFrame:
         fp = self._metadata_path
-        return nw.from_native(self.scan_fn(fp)(fp)).lazy()
+        frame = cast("nw.LazyFrame", nw.from_native(self.scan_fn(fp)(fp)))
+        return frame.lazy()
 
     def _scan_metadata(
         self, *predicates: OneOrSeq[IntoExpr], **constraints: Unpack[Metadata]
-    ) -> nw.LazyFrame[IntoLazyFrameT]:
+    ) -> nw.LazyFrame:
         if predicates or constraints:
             return self._metadata_frame.filter(*predicates, **constraints)
         return self._metadata_frame
@@ -383,7 +385,7 @@ class _NoParquetReader(Reader[IntoDataFrameT]):
         return self._csv_cache
 
     @property
-    def _metadata_frame(self) -> nw.LazyFrame[Any]:
+    def _metadata_frame(self) -> nw.LazyFrame:
         data = self.csv_cache.rotated
         impl = self._implementation
         return nw.maybe_convert_dtypes(nw.from_dict(data, backend=impl)).lazy()
