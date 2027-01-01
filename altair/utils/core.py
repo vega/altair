@@ -942,6 +942,13 @@ class _ChannelCache:
         elif isinstance(obj, SchemaLike):
             obj = obj.to_dict()
         if channel := self.name_to_channel.get(encoding):
+            if not hasattr(obj, "__contains__"):
+                msg = (
+                    f"Unexpected type {type(obj).__name__!r} for the {encoding!r} "
+                    f"encoding.\nPass the name of a column, or `alt.value(...)` "
+                    f"for a constant value."
+                )
+                raise TypeError(msg)
             channel_type: _ChannelType = (
                 "value" if "value" in obj else "datum" if "datum" in obj else "field"
             )
