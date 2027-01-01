@@ -424,6 +424,19 @@ def test_when_then() -> None:
         when_then.when(select, alt.datum.Name != "Name_2", 86.123, empty=True)  # type: ignore[arg-type]
 
 
+def test_when_then_does_not_modify_reused_value() -> None:
+    brush = alt.selection_point(name="brush")
+    red = alt.value("red")
+    first = alt.when(brush).then(red, empty=False)
+    second = alt.when(brush).then(red)
+
+    assert first.to_dict()["condition"] == [
+        {"param": "brush", "value": "red", "empty": False}
+    ]
+    assert second.to_dict()["condition"] == [{"param": "brush", "value": "red"}]
+    assert red == alt.value("red")
+
+
 def test_when_then_only(basic_chart) -> None:
     """`Then` is an acceptable encode argument."""
     select = alt.selection_point(name="select", on="click")
