@@ -262,9 +262,9 @@ in the ``spec`` Javascript variable:
   <!DOCTYPE html>
   <html>
     <head>
-      <script src="https://cdn.jsdelivr.net/npm/vega@3"></script>
-      <script src="https://cdn.jsdelivr.net/npm/vega-lite@2"></script>
-      <script src="https://cdn.jsdelivr.net/npm/vega-embed@3"></script>
+      <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+      <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+      <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
     </head>
     <body>
       <div id="vis"></div>

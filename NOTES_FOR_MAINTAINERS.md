@@ -29,7 +29,10 @@ with identical copies.
 
 ## Updating Vega versions
 
-All versions are maintained in [pyproject.toml](pyproject.toml).
+Package requirements and code generation pins are maintained in
+[pyproject.toml](pyproject.toml). The CDN renderers use the generated Vega-Lite
+version and the Vega and Vega-Embed major versions defined in
+[display.py](altair/vegalite/v6/display.py).
 
 ### Python Packages
 
@@ -74,6 +77,12 @@ Some examples of where these propagate to:
 
 > [!IMPORTANT]
 > When updating **any** of these versions, be sure to [re-generate the python code](#auto-generating-the-python-code).
+
+When the renderer versions change, check the script URLs and schema examples in
+the [getting-started guide](doc/getting_started/starting.rst),
+[saving guide](doc/user_guide/saving_charts.rst), its
+[standalone chart](doc/_static/chart.html), and the
+[large datasets guide](doc/user_guide/large_datasets.rst).
 
 #### Updating the Vega-Lite version
 
