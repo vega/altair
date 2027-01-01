@@ -780,6 +780,20 @@ class TestDataObject:
 
         data.set_default_engine(original_engine)
 
+    def test_url_no_backend(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Test that only loading the data needs a dataframe library."""
+        from altair.datasets import url
+        from altair.datasets._data import DataObject
+
+        expected = url("cars")
+        for package in ("pandas", "polars", "pyarrow"):
+            monkeypatch.setitem(sys.modules, package, None)
+
+        data = DataObject()
+        assert data.cars.url == expected
+        with pytest.raises(ModuleNotFoundError, match="requires the 'pandas' package"):
+            data.cars()
+
     def test_nonexistent_dataset_attribute(self):
         from altair.datasets import data
 

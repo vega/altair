@@ -126,7 +126,10 @@ Examples
         >>> print(cars_url)
         https://cdn.jsdelivr.net/npm/vega-datasets@v3.3.1/data/cars.json
         """
-        return self._loader.url(self._name)
+        # Unlike loading the data, this doesn't need a dataframe library
+        from altair.datasets._cache import csv_cache
+
+        return csv_cache.url(self._name)
 
     def load(self, *, engine: _Backend | None = None, **kwds: t.Any) -> t.Any:
         """
