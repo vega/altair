@@ -180,13 +180,15 @@ HTML_TEMPLATE_UNIVERSAL = jinja2.Template(
 # so that the resulting file is not dependent on external resources. This was
 # ported over from altair_saver.
 #
-# implies requirejs=False and full_html=True
+# implies requirejs=False
 INLINE_HTML_TEMPLATE = jinja2.Template(
-    """\
+    """
+{%- if fullhtml -%}
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+{%- endif %}
   <style>
     #{{ output_div }}.vega-embed {
       width: 100%;
@@ -200,18 +202,23 @@ INLINE_HTML_TEMPLATE = jinja2.Template(
   </style>
   <script type="text/javascript">
     // vega-embed.js bundle with Vega-Lite version v{{ vegalite_version }}
+    // The function keeps the bundle's top-level names out of the global scope.
+    (function() {
     {{ vegaembed_script }}
+    })();
   </script>
+{%- if fullhtml %}
 </head>
 <body>
+{%- endif %}
 <div class="vega-visualization" id="{{ output_div }}"></div>
 <script type="text/javascript">
-  const spec = {{ spec }};
-  const embedOpt = {{ embed_options }};
-  vegaEmbed('#{{ output_div }}', spec, embedOpt).catch(console.error);
+  vegaEmbed('#{{ output_div }}', {{ spec }}, {{ embed_options }}).catch(console.error);
 </script>
+{%- if fullhtml %}
 </body>
 </html>
+{%- endif %}
 """
 )
 
