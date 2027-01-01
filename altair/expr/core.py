@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, Literal, Union
 from altair.utils import SchemaBase
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
     from typing import TypeAlias
 
     from altair.vegalite.v6.schema._typing import Map, PrimitiveValue_T
@@ -274,6 +275,15 @@ class FunctionExpression(Expression):
     def __repr__(self):
         args = ",".join(_js_repr(arg) for arg in self.args)
         return f"{self.name}({args})"
+
+
+class ArrayExpression(Expression):
+    def __init__(self, values: Sequence[IntoExpression]) -> None:
+        super().__init__(values=tuple(values))
+
+    def __repr__(self) -> str:
+        values = ",".join(_js_repr(value) for value in self.values)
+        return f"[{values}]"
 
 
 class ConstExpression(Expression):

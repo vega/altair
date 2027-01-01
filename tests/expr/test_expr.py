@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from jsonschema.exceptions import ValidationError
 
-from altair import datum, expr, ExprRef, param
+from altair import Chart, datum, expr, ExprRef, param
 from altair.expr import _ExprMeta
 from altair.expr.core import Expression, GetAttrExpression
 
@@ -194,6 +194,34 @@ def test_datum_getitem_param():
 def test_expression_getitem():
     x = datum.foo[0]
     assert repr(x) == "datum.foo[0]"
+
+
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        ([], "[]"),
+        ([datum.a, datum.b + 1], "[datum.a,(datum.b + 1)]"),
+        ([True, False, None, "text", 7], "[true,false,null,'text',7]"),
+        ([np.int64(3), float("nan")], "[3,NaN]"),
+    ],
+)
+def test_array_expression(values: list[Any], expected: str) -> None:
+    result = expr.array(values)
+    assert isinstance(result, Expression)
+    assert repr(result) == expected
+    assert result.to_dict() == expected
+
+
+def test_array_expression_in_calculate_transform() -> None:
+    p = param(name="offset", value=1)
+    result = expr.array([datum.a, p, expr.array([datum.b, None])])
+    assert repr(result[0]) == "[datum.a,offset,[datum.b,null]][0]"
+    chart = (
+        Chart("data.csv").mark_point().transform_calculate(group=result).add_params(p)
+    )
+    assert chart.to_dict()["transform"] == [
+        {"as": "group", "calculate": "[datum.a,offset,[datum.b,null]]"}
+    ]
 
 
 def test_expression_function_expr():

@@ -96,7 +96,7 @@ from __future__ import annotations
 import sys
 from typing import Any, TYPE_CHECKING
 
-from altair.expr.core import {const}, {func}
+from altair.expr.core import ArrayExpression, {const}, {func}
 from altair.vegalite.v6.schema.core import ExprRef as _ExprRef
 
 if sys.version_info >= (3, 12):
@@ -105,6 +105,8 @@ else:
     from typing_extensions import override
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from altair.expr.core import {return_ann}, {input_ann}
 
 
@@ -168,7 +170,7 @@ _ExprType = expr
 """
 
 CLS_DOC = """
-    Utility providing *constants* and *classmethods* to construct expressions.
+    Utility providing *constants* and *methods* to construct expressions.
 
     `Expressions`_ can be used to write basic formulas that enable custom interactions.
 
@@ -219,6 +221,11 @@ class expr({base}, metaclass={metaclass}):
     @override
     def __new__(cls: type[{base}], expr: str) -> {base}:  {type_ignore}
         return {base}(expr=expr)
+
+    @staticmethod
+    def array(values: Sequence[{input_ann}], /) -> {return_ann}:
+        """Construct an array literal from a sequence of values or expressions."""
+        return ArrayExpression(values)
 '''
 
 METHOD_SIGNATURE = (
@@ -1008,6 +1015,8 @@ def write_expr_module(version: str, output: Path, *, header: str) -> None:
             doc=CLS_DOC,
             links="\n".join(links_rst),
             type_ignore=IGNORE_MISC,
+            input_ann=INPUT_ANNOTATION,
+            return_ann=RETURN_ANNOTATION,
         ),
     )
     contents = chain(

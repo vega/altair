@@ -9,6 +9,21 @@ Altair allows custom interactions by utilizing the `expression language of Vega 
 To simplify building these expressions in Python, Altair provides the ``expr`` module, which offers constants and functions to construct expressions using Python syntax. Both JavaScript-syntax and Python-syntax are supported within Altair to define an expression
 and an introductory example of each is available in the :ref:`user-guide-calculate-transform` transform documentation so we recommend checking out that page before continuing.
 
+Array Expressions
+^^^^^^^^^^^^^^^^^
+
+Use ``alt.expr.array`` to construct a Vega array literal from Python values
+and expressions. For example, this calculation combines two fields into one
+array-valued field without writing a raw JavaScript expression:
+
+.. code-block:: python
+
+    chart.transform_calculate(
+        group=alt.expr.array([alt.datum.manufacturer, alt.datum.model])
+    )
+
+This produces the Vega expression ``[datum.manufacturer,datum.model]``.
+
 Expressions inside Parameters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
