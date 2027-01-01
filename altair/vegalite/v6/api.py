@@ -832,7 +832,12 @@ def _parse_when_constraints(
     ```
     """
     for name, value in constraints.items():
-        yield _expr_core.GetAttrExpression("datum", name) == value
+        # Keep nested field access, e.g. `a.b`, `a[0]` and `a['b']`
+        path = re.sub(r"""\[(\d+|'[^']*'|"[^"]*")\]""", "", name).replace("$", "_")
+        if all(part.isidentifier() for part in path.split(".")):
+            yield _expr_core.GetAttrExpression("datum", name) == value
+        else:
+            yield _expr_core.GetItemExpression("datum", name) == value
 
 
 def _validate_composables(

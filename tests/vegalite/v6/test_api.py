@@ -1487,6 +1487,22 @@ def test_filter_transform_constraints(basic_chart) -> None:
     assert actual == expected
 
 
+@pytest.mark.parametrize(
+    "name", ["IMDB Rating", "o-k", "it's", "2nd", "No. of votes", "Temp[C]", "CO₂"]
+)
+def test_constraints_special_column_names(basic_chart, name: str) -> None:
+    expected = (alt.datum[name] == 8).to_dict()
+    chart = basic_chart.transform_filter(**{name: 8})
+    assert chart.to_dict()["transform"] == [{"filter": expected}]
+    assert alt.when(**{name: 8})._condition["test"].to_dict() == expected
+
+
+@pytest.mark.parametrize("name", ["user.age", "items[0]", "user['first name']", "$a.b"])
+def test_constraints_nested_access(basic_chart, name: str) -> None:
+    chart = basic_chart.transform_filter(**{name: 8})
+    assert chart.to_dict()["transform"] == [{"filter": f"(datum.{name} === 8)"}]
+
+
 def test_filter_transform_predicates_constraints(basic_chart) -> None:
     from functools import reduce
     from operator import and_
