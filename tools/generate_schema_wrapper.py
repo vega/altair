@@ -9,6 +9,7 @@ import sys
 import textwrap
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from graphlib import TopologicalSorter
 from itertools import chain
 from operator import attrgetter
 from pathlib import Path
@@ -697,22 +698,13 @@ def toposort(graph: dict[str, list[str]]) -> list[str]:
     Returns
     -------
     order : list
-        topological order of input graph.
+        topological order of input graph, with parents before their children.
     """
-    # Once we drop support for Python 3.8, this can potentially be replaced
-    # with graphlib.TopologicalSorter from the standard library.
-    stack: list[str] = []
-    visited: dict[str, Literal[True]] = {}
-
-    def visit(nodes):
-        for node in sorted(nodes, reverse=True):
-            if not visited.get(node):
-                visited[node] = True
-                visit(graph.get(node, []))
-                stack.insert(0, node)
-
-    visit(graph)
-    return stack
+    # TopologicalSorter treats the values of ``graph`` as predecessors of
+    # each key, so it yields children before their parents. Reversing the
+    # order gives parents before their children, as the generated classes
+    # require.
+    return list(reversed(list(TopologicalSorter(graph).static_order())))
 
 
 def generate_vegalite_schema_wrapper(fp: Path, /) -> ModuleDef[str]:
