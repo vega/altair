@@ -8,7 +8,7 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING, Any
 
-from altair.expr.core import ConstExpression, FunctionExpression
+from altair.expr.core import ArrayExpression, ConstExpression, FunctionExpression
 from altair.vegalite.v6.schema.core import ExprRef as _ExprRef
 
 if sys.version_info >= (3, 12):
@@ -17,6 +17,8 @@ else:
     from typing_extensions import override
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from altair.expr.core import Expression, IntoExpression
 
 
@@ -75,7 +77,7 @@ class _ExprMeta(type):
 
 class expr(_ExprRef, metaclass=_ExprMeta):
     """
-    Utility providing *constants* and *classmethods* to construct expressions.
+    Utility providing *constants* and *methods* to construct expressions.
 
     `Expressions`_ can be used to write basic formulas that enable custom interactions.
 
@@ -241,6 +243,11 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     @override
     def __new__(cls: type[_ExprRef], expr: str) -> _ExprRef:  # type: ignore
         return _ExprRef(expr=expr)
+
+    @staticmethod
+    def array(values: Sequence[IntoExpression], /) -> Expression:
+        """Construct an array literal from a sequence of values or expressions."""
+        return ArrayExpression(values)
 
     @classmethod
     def isArray(cls, value: IntoExpression, /) -> Expression:
