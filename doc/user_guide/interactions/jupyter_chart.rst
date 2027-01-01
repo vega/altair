@@ -424,6 +424,76 @@ is used to combine the chart and HTML table in a column layout.
       Your browser does not support the video tag.
     </video>
 
+Build a small dashboard
+-----------------------
+
+A ``JupyterChart`` and its controls can share an ipywidgets layout. This
+dashboard places two controls beside a chart of study hours and quiz scores.
+The dropdown chooses a group and the slider sets the minimum study hours.
+Install ``anywidget`` and ``ipywidgets`` alongside Altair, then run this code
+in a notebook cell:
+
+.. code-block:: python
+
+    import altair as alt
+    from ipywidgets import Dropdown, HBox, IntSlider, Layout, VBox, link
+
+    source = alt.Data(values=[
+        {"group": "Morning", "hours": 1, "score": 65},
+        {"group": "Morning", "hours": 3, "score": 76},
+        {"group": "Morning", "hours": 5, "score": 88},
+        {"group": "Evening", "hours": 2, "score": 72},
+        {"group": "Evening", "hours": 4, "score": 81},
+        {"group": "Evening", "hours": 6, "score": 93},
+    ])
+
+    group = Dropdown(options=["Morning", "Evening"], description="Group")
+    hours = IntSlider(value=0, min=0, max=6, description="Min. hours")
+    selected_group = alt.param(name="selected_group", value=group.value)
+    minimum_hours = alt.param(name="minimum_hours", value=hours.value)
+
+    chart = (
+        alt.Chart(source)
+        .mark_circle(size=120)
+        .encode(
+            x=alt.X("hours:Q", title="Study hours", scale=alt.Scale(domain=[0, 6])),
+            y=alt.Y("score:Q", title="Quiz score", scale=alt.Scale(domain=[60, 100])),
+            tooltip=["group:N", "hours:Q", "score:Q"],
+        )
+        .add_params(selected_group, minimum_hours)
+        .transform_filter(
+            (alt.datum.group == selected_group) & (alt.datum.hours >= minimum_hours)
+        )
+        .properties(width=300, height=200)
+    )
+
+    chart_widget = alt.JupyterChart(chart)
+    link((group, "value"), (chart_widget.params, "selected_group"))
+    link((hours, "value"), (chart_widget.params, "minimum_hours"))
+    dashboard = HBox([VBox([group, hours]), chart_widget], layout=Layout(flex_flow="row wrap"))
+    dashboard
+
+Changing a control updates the corresponding chart parameter. The filter
+then applies both criteria to the same chart. For example, choosing
+``Evening`` and a minimum of 4 hours leaves the points at 4 and 6 hours.
+The fixed scale domains keep the axes steady as the filters change.
+
+To serve the same layout, install Panel 1.11 or later and
+``ipywidgets-bokeh``. Save the example as ``dashboard.py`` and replace
+the final line (``dashboard``) with the following code:
+
+.. code-block:: python
+
+    import panel as pn
+
+    pn.extension("ipywidgets")
+    pn.pane.IPyWidget(dashboard).servable()
+
+Run ``panel serve dashboard.py --show`` from a terminal. The layout and
+changes to the chart parameters work through the same widget links. See
+the `Panel IPyWidget documentation <https://panel.holoviz.org/reference/panes/IPyWidget.html>`_
+for details on serving widget layouts.
+
 .. _user-guide-jupyterchart-offline:
 
 Offline Usage
