@@ -409,3 +409,13 @@ def test_encode_invalid_positional_error_names_type():
 
     with pytest.raises(NotImplementedError, match="positional of type 'TitleParams'"):
         alt.Chart().mark_point().encode(alt.Title("hello"))
+
+
+@pytest.mark.parametrize("value", [30, 0.5, True, None, np.int64(30)])
+def test_encode_invalid_value_error_names_channel(value: Any):
+    pattern = rf"'{type(value).__name__}' for the 'size' encoding.\n.+`alt\.value\("
+    with pytest.raises(TypeError, match=pattern):
+        alt.Chart().mark_point().encode(size=value)
+
+    chart = alt.Chart().mark_point().encode(size=alt.value(30))
+    assert chart.to_dict()["encoding"] == {"size": {"value": 30}}
