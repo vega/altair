@@ -1830,6 +1830,36 @@ def test_subcharts_different_data(method, data):
     assert getattr(chart2, method)[0].data is data
 
 
+@pytest.mark.parametrize("compose", [alt.layer, alt.hconcat, alt.vconcat, alt.concat])
+def test_hoisting_data_does_not_change_later_view_names(compose):
+    base = alt.Chart("data.json").mark_point().encode(x="x:Q")
+    brush = alt.selection_point(name="brush")
+
+    def filtered_spec():
+        filtered = base.transform_filter(alt.datum.x > 1).add_params(brush)
+        return (filtered | filtered).to_dict()
+
+    expected = filtered_spec()
+    compose(base, base.mark_line())
+    assert filtered_spec() == expected
+
+
+@skip_requires_vl_convert
+@skip_requires_vegafusion
+def test_transformed_data_after_reusing_a_chart():
+    base = alt.Chart(alt.sequence(1, 4, as_="x")).mark_point().encode(x="x:Q")
+    # Hoisting the shared data must not give later filters the same view name.
+    alt.layer(base, base.mark_line())
+    left = base.transform_filter(alt.datum.x == 1)
+    right = base.transform_filter(alt.datum.x > 1)
+
+    datasets = (left | right).transformed_data()
+    assert [nw.from_native(d, eager_only=True)["x"].to_list() for d in datasets] == [
+        [1],
+        [2, 3],
+    ]
+
+
 def test_layer_facet(basic_chart):
     chart = (basic_chart + basic_chart).facet(row="row:Q")
     assert chart.data is not Undefined
