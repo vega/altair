@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
+import re
 import sys
 from typing import TYPE_CHECKING, Any, Literal, Union
 
@@ -49,6 +51,9 @@ def _js_repr(val) -> str:
         return _from_date_datetime(val)
     elif _is_numpy_generic(val):
         return _js_repr_numpy(val)
+    elif isinstance(val, str) and not val.isprintable():
+        # Vega accepts UTF-16 surrogate pairs but not Python's \UXXXXXXXX escapes.
+        return re.sub(r"\\\\|\\U([0-9a-f]{8})", _astral_escape, repr(val))
     elif isinstance(val, float) and not math.isfinite(val):
         if math.isnan(val):
             return "NaN"
@@ -66,6 +71,13 @@ def _js_repr_numpy(val) -> str:
             return _js_repr(float(unwrapped))
         return repr(unwrapped)
     return _js_repr(unwrapped)
+
+
+def _astral_escape(match: re.Match[str]) -> str:
+    # Keep escaped backslashes intact, including literal text like r"\U000e0067".
+    if match[1] is None:
+        return match[0]
+    return json.dumps(chr(int(match[1], 16)))[1:-1]
 
 
 def _from_date_datetime(obj: dt.date | dt.datetime, /) -> str:
