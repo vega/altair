@@ -1981,6 +1981,31 @@ def test_layer_hoist_wrapped_facet_vega_spec_matches_manual(facet_layer_data):
     assert auto.to_dict() == manual.to_dict()
 
 
+@pytest.mark.parametrize("backend", ["pandas", "polars"])
+@pytest.mark.parametrize("data_on_layer", [True, False])
+@pytest.mark.parametrize("facet", [{"facet": "row"}, {"row": "row", "column": "col"}])
+def test_layer_hoist_infers_facet_type(facet_layer_data, facet, data_on_layer, backend):
+    """Facets without an explicit type are hoisted like those that specify one."""
+    data = facet_layer_data if backend == "pandas" else pl.from_pandas(facet_layer_data)
+
+    def layered(encodings):
+        base = alt.Chart(Undefined if data_on_layer else data)
+        base = base.encode(x="x:Q", y="y:Q", **encodings)
+        kwds = {"data": data} if data_on_layer else {}
+        return alt.layer(base.mark_point(), base.mark_line(), **kwds)
+
+    explicit = {channel: f"{field}:N" for channel, field in facet.items()}
+    assert layered(facet).to_dict() == layered(explicit).to_dict()
+
+
+def test_layer_hoist_inferred_facet_partial_raises(facet_layer_data):
+    """The error for mismatched facets doesn't depend on specifying their type."""
+    base = alt.Chart(facet_layer_data).mark_point().encode(x="x", y="y")
+
+    with pytest.raises(TypeError, match=r"Faceted.+cannot be layered"):
+        base.encode(row="row") + base
+
+
 def test_layer_hoist_three_layers_all_matching(facet_layer_data):
     """Three layers that all share the same facet encoding are hoisted correctly."""
     base = alt.Chart(facet_layer_data).encode(x="x:Q", row="row:N")

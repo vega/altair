@@ -5010,7 +5010,7 @@ def _get_facet_spec(chart: LayerType) -> dict[str, Any]:
 
 
 def _hoist_facet_encodings(
-    subcharts: Sequence[LayerType],
+    subcharts: Sequence[LayerType], data: Optional[ChartDataType] = Undefined
 ) -> tuple[list[LayerType], dict[str, Any]]:
     """
     Extract common facet encodings from layers if all layers share them.
@@ -5020,6 +5020,8 @@ def _hoist_facet_encodings(
     the cleaned subcharts together with the common facet encoding dict.  Returns
     ``(list(subcharts), {})`` when there is nothing to hoist (no facet encodings,
     or the specs differ across layers).
+
+    ``data`` is used to infer facet types for the subcharts without their own data.
     """
     per_chart = [_get_facet_spec(c) for c in subcharts]
 
@@ -5028,11 +5030,23 @@ def _hoist_facet_encodings(
         return list(subcharts), {}
 
     # Use to_dict() for robust equality comparison of SchemaBase objects.
-    def _serialize(d: dict[str, Any]) -> dict[str, Any]:
-        return {k: v.to_dict() if hasattr(v, "to_dict") else v for k, v in d.items()}
+    def _serialize(chart: LayerType, d: dict[str, Any]) -> dict[str, Any]:
+        chart_data = chart._get("data")
+        if utils.is_undefined(chart_data):
+            chart_data = data
+        # The data is needed to infer the type of facets specified without one.
+        context = {
+            "data": nw.from_native(
+                chart_data, eager_or_interchange_only=True, pass_through=True
+            )
+        }
+        return {
+            k: v.to_dict(context=context) if hasattr(v, "to_dict") else v
+            for k, v in d.items()
+        }
 
-    first_cmp = _serialize(per_chart[0])
-    if not all(_serialize(d) == first_cmp for d in per_chart[1:]):
+    first_cmp, *others = map(_serialize, subcharts, per_chart)
+    if any(other != first_cmp for other in others):
         # Facet specs differ across layers; cannot hoist — fall through to error.
         return list(subcharts), {}
 
@@ -5060,7 +5074,9 @@ def layer(*charts: LayerType, **kwargs: Any) -> LayerChart | FacetChart:
     result is a :class:`FacetChart` equivalent to calling
     ``.facet(row=..., column=...)`` after layering.
     """
-    cleaned_charts, facet_kwargs = _hoist_facet_encodings(charts)
+    cleaned_charts, facet_kwargs = _hoist_facet_encodings(
+        charts, kwargs.get("data", Undefined)
+    )
     result = LayerChart(layer=cleaned_charts, **kwargs)
     if facet_kwargs:
         return result.facet(**facet_kwargs)
