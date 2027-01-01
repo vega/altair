@@ -662,8 +662,6 @@ def parse_shorthand(  # noqa: C901
     ... }
     True
     """
-    from altair.utils.data import is_data_type
-
     if not shorthand:
         return {}
 
@@ -710,10 +708,17 @@ def parse_shorthand(  # noqa: C901
     if "timeUnit" in attrs and "type" not in attrs:
         attrs["type"] = "temporal"
 
-    # if data is specified and type is not, infer type from data
-    if "type" not in attrs and is_data_type(data):
+    # if data is specified and type is not, infer type from data.
+    # Non-dataframe data supported by Altair (e.g. a dict of values or a
+    # __geo_interface__ object) cannot be used for inference; leave the
+    # type unset so the caller can raise an informative error.
+    data_nw = (
+        nw.from_native(data, eager_or_interchange_only=True, pass_through=True)
+        if "type" not in attrs and data is not None
+        else None
+    )
+    if "type" not in attrs and isinstance(data_nw, nw.DataFrame):
         unescaped_field = attrs["field"].replace("\\", "")
-        data_nw = nw.from_native(data, eager_or_interchange_only=True)
         schema = data_nw.schema
         if unescaped_field in schema:
             column = data_nw[unescaped_field]
