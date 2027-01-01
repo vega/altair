@@ -134,6 +134,16 @@ def test_geo_interface_empty_feature_collection() -> None:
     assert spec["data"]["values"] == []
 
 
+def test_disabled_row_limit_skips_geo_interface() -> None:
+    class GeoData:
+        @property
+        def __geo_interface__(self) -> dict[str, Any]:
+            pytest.fail("Counting rows would materialize the geometry")
+
+    data = GeoData()
+    assert alt.limit_rows(max_rows=None)(data) is data
+
+
 # Features in a FeatureCollection only keep properties and geometry
 def test_geo_interface_feature_collection() -> None:
     geom = {
@@ -179,7 +189,8 @@ def test_geo_interface_feature_collection() -> None:
 # notice that the index value is registered as a commonly used identifier
 # with the name "id" (in this case 49). Similar to serialization of a
 # pandas DataFrame is the index not included in the output
-def test_geo_interface_feature_collection_gdf() -> None:
+@pytest.mark.parametrize("max_rows", [5000, None])
+def test_geo_interface_feature_collection_gdf(max_rows: int | None) -> None:
     geom = {
         "bbox": (19.89, -26.82, 29.43, -17.66),
         "features": [
@@ -207,9 +218,10 @@ def test_geo_interface_feature_collection_gdf() -> None:
     }
     feat = geom_obj(geom)
 
-    with alt.data_transformers.enable(consolidate_datasets=False):
+    with alt.data_transformers.enable(consolidate_datasets=False, max_rows=max_rows):
         spec = alt.Chart(feat).mark_geoshape().to_dict()
     assert spec["data"]["values"][0]["id"] == "BWA"
+    assert spec["data"]["values"][0]["geometry"]["type"] == "Polygon"
 
 
 # the "csv" data transformer cannot serialize geo data yet (see #3441);

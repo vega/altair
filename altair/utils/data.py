@@ -145,6 +145,10 @@ def limit_rows(
         return partial(limit_rows, max_rows=max_rows)
     check_data_type(data)
 
+    # Reading GeoDataFrame.__geo_interface__ builds the entire feature collection.
+    if max_rows is None and isinstance(data, SupportsGeoInterface):
+        return data
+
     if isinstance(data, SupportsGeoInterface):
         if data.__geo_interface__["type"] == "FeatureCollection":
             values = data.__geo_interface__["features"]
