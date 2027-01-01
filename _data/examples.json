@@ -749,6 +749,24 @@
       }
     },
     {
+      "name": "compare_time_series_windows",
+      "title": "Compare two time-series windows by sample offset",
+      "url": "https://altair-viz.github.io/gallery/compare_time_series_windows.html",
+      "path": "examples/arguments_syntax/compare_time_series_windows.py",
+      "description": "Align two windows on the same sample offsets. Use the original\nsample index in the tooltip to trace each value back to the series.",
+      "categories": [
+        "line charts"
+      ],
+      "datasets": [],
+      "related_docs": {
+        "explicit": [],
+        "inferred": [
+          "user_guide/marks/line",
+          "user_guide/encodings/index#encoding-data-types"
+        ]
+      }
+    },
+    {
       "name": "cumulative_count_chart",
       "title": "Cumulative Count Chart",
       "url": "https://altair-viz.github.io/gallery/cumulative_count_chart.html",
