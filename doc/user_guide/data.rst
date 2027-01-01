@@ -19,6 +19,8 @@ There are many different ways of specifying a dataset:
   such as a pandas DataFrame, a Polars DataFrame, or a PyArrow Table.
   Objects implementing the DataFrame Interchange Protocol (``__dataframe__``)
   are also supported.
+  Other tables that implement the `Arrow PyCapsule Interface <https://arrow.apache.org/docs/format/CDataInterface/PyCapsuleInterface.html>`_
+  (``__arrow_c_stream__``), such as a DataFusion DataFrame, are converted with PyArrow.
 - as a :class:`Data` or related object (i.e. :class:`UrlData`, :class:`InlineData`, :class:`NamedData`)
 - as a Python dictionary with inline ``values`` records
 - as a URL string pointing to a data file

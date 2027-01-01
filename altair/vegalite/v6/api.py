@@ -37,6 +37,8 @@ from altair.utils._vegafusion_data import (
 )
 from altair.utils._vegafusion_data import using_vegafusion as _using_vegafusion
 from altair.utils.data import DataType
+from altair.utils.data import arrow_table_from_c_stream as _arrow_table_from_c_stream
+from altair.utils.data import is_arrow_c_stream as _is_arrow_c_stream
 from altair.utils.data import is_data_type as _is_data_type
 from altair.utils.schemapi import ConditionLike, _TypeMap
 
@@ -287,7 +289,11 @@ def _prepare_data(
         return data
 
     # convert dataframes  or objects with __geo_interface__ to dict
-    elif not isinstance(data, dict) and _is_data_type(data):
+    elif not isinstance(data, dict) and (
+        _is_data_type(data) or _is_arrow_c_stream(data)
+    ):
+        if _is_arrow_c_stream(data) and not _using_vegafusion():
+            data = _arrow_table_from_c_stream(data)
         if func := data_transformers.get():
             data = func(nw.to_native(data, pass_through=True))
 
@@ -2108,12 +2114,22 @@ class TopLevelMixin(mixins.ConfigMethodMixin):
         copy = _top_schema_base(self).copy(deep=False)
         original_data = getattr(copy, "data", Undefined)
         if not utils.is_undefined(original_data):
-            try:
-                data = nw.from_native(original_data, eager_or_interchange_only=True)
-            except TypeError:
-                # Non-narwhalifiable type supported by Altair, such as dict
-                data = original_data
-            copy.data = _prepare_data(data, context)
+            is_stream = _is_arrow_c_stream(original_data)
+            if is_stream:
+                data = nw.from_native(
+                    _arrow_table_from_c_stream(original_data), eager_only=True
+                )
+            else:
+                try:
+                    data = nw.from_native(original_data, eager_or_interchange_only=True)
+                except TypeError:
+                    # Non-narwhalifiable type supported by Altair, such as dict
+                    data = original_data
+            # VegaFusion reads streams itself. It only holds a weak reference to them,
+            # so it needs the object that the chart keeps alive, not our copy.
+            copy.data = _prepare_data(
+                original_data if is_stream and _using_vegafusion() else data, context
+            )
             context["data"] = data
 
         # remaining to_dict calls are not at top level

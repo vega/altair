@@ -4,7 +4,7 @@ import hashlib
 import json
 import random
 import sys
-from collections.abc import Callable, MutableMapping, Sequence
+from collections.abc import Callable, Iterator, MutableMapping, Sequence
 from functools import partial
 from pathlib import Path
 from typing import (
@@ -20,10 +20,10 @@ from typing import (
 )
 
 import narwhals.stable.v1 as nw
-from narwhals.stable.v1.dependencies import is_pandas_dataframe
+from narwhals.stable.v1.dependencies import is_into_series, is_pandas_dataframe
 from narwhals.stable.v1.typing import IntoDataFrame
 
-from ._importers import import_pyarrow_interchange
+from ._importers import import_pyarrow_for_c_stream, import_pyarrow_interchange
 from .core import (
     DataFrameLike,
     sanitize_geo_interface,
@@ -435,3 +435,35 @@ def arrow_table_from_dfi_dataframe(dfi_df: DataFrameLike) -> pa.Table:
 
     pi = import_pyarrow_interchange()
     return pi.from_dataframe(dfi_df)
+
+
+def is_arrow_c_stream(data: Any) -> bool:
+    """
+    Return True if only the Arrow PyCapsule Interface can read `data`.
+
+    Many supported DataFrames also implement ``__arrow_c_stream__``, as do Series.
+    """
+    return (
+        hasattr(data, "__arrow_c_stream__")
+        and not is_data_type(data)
+        and not is_into_series(data)
+    )
+
+
+def check_arrow_c_stream(data: Any) -> None:
+    """Raise if `data` is a stream that can only be read once."""
+    if isinstance(data, Iterator):
+        # A chart may be rendered many times, but e.g. `pyarrow.RecordBatchReader`
+        # is silently empty the second time it is read.
+        msg = (
+            f"{type(data).__name__!r} can only be read once, but a chart may need to "
+            "read its data several times.\n"
+            "Collect it into a table first, for example with `pyarrow.table(data)`."
+        )
+        raise TypeError(msg)
+
+
+def arrow_table_from_c_stream(data: Any) -> pa.Table:
+    """Convert an object for which ``is_arrow_c_stream`` is True to a PyArrow Table."""
+    check_arrow_c_stream(data)
+    return import_pyarrow_for_c_stream().table(data)

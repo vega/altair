@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 from importlib.metadata import version as importlib_version
-from typing import TYPE_CHECKING, Any, Final, TypedDict, overload
+from typing import TYPE_CHECKING, Any, Final, TypedDict, cast, overload
 from weakref import WeakValueDictionary
 
 from narwhals.stable.v1.dependencies import is_into_dataframe
@@ -15,6 +15,9 @@ from altair.utils.data import (
     MaxRowsError,
     SupportsGeoInterface,
     ToValuesReturnType,
+    arrow_table_from_c_stream,
+    check_arrow_c_stream,
+    is_arrow_c_stream,
 )
 from altair.vegalite.data import default_data_transformer
 
@@ -93,6 +96,16 @@ def vegafusion_data_transformer(
     """VegaFusion Data Transformer."""
     if data is None:
         return vegafusion_data_transformer
+
+    if is_arrow_c_stream(data):
+        check_arrow_c_stream(data)
+        table_name = f"table_{uuid.uuid4()}".replace("-", "_")
+        try:
+            extracted_inline_tables[table_name] = cast("Any", data)
+        except TypeError:
+            # `data` doesn't support weak references (e.g. `arro3.core.Table`)
+            return default_data_transformer(arrow_table_from_c_stream(data))
+        return {"url": VEGAFUSION_PREFIX + table_name}
 
     if is_supported_by_vf(data) and not isinstance(data, SupportsGeoInterface):
         table_name = f"table_{uuid.uuid4()}".replace("-", "_")
