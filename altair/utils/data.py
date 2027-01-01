@@ -306,7 +306,7 @@ def _to_text(
 ) -> _ToFormatReturnUrlDict:
     data_hash = _compute_data_hash(data)
     filename = filename.format(prefix=prefix, hash=data_hash, extension=extension)
-    Path(filename).write_text(data, encoding="utf-8")
+    Path(filename).write_text(data, encoding="utf-8", newline="")
     url = str(Path(urlpath, filename))
     return _ToFormatReturnUrlDict({"url": url, "format": format})
 
