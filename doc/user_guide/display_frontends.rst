@@ -510,7 +510,9 @@ The Vega-Lite grammar on which Altair is based allows for encoding names to use
 special characters to access nested properties (See Vega-Lite's Field_ documentation).
 
 This can lead to errors in Altair when trying to use such columns in your chart.
-For example, the following chart is invalid:
+When the field name exactly matches a column in your data, Altair escapes
+special characters such as ``"."``, ``"["``, ``"]"``, and ``"'"`` for you, so
+the following chart plots the ``x.value`` column directly:
 
 .. altair-plot::
 
@@ -521,7 +523,8 @@ For example, the following chart is invalid:
        x='x.value:Q',
    )
 
-To plot this data directly, you must escape the period in the field name:
+You can also escape the period in the field name yourself, which gives the
+same result:
 
 .. altair-plot::
 
