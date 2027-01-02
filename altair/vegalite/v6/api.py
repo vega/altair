@@ -5647,8 +5647,11 @@ def _combine_subchart_params(  # noqa: C901
             if found:
                 merge_idx = dlist.index(pd)
                 existing, _, old_views = param_info[merge_idx]
-                new_views = [v for v in views_after if v not in old_views]
-                old_views += new_views
+                # Vega-Lite does not allow the same selection in two layers,
+                # and one of them is enough for the whole layered chart.
+                if child_kind != "layer" or not old_views:
+                    new_views = [v for v in views_after if v not in old_views]
+                    old_views += new_views
 
                 _merge_selection_origins(
                     existing, p, known_groups=known_groups, stacklevel=6
