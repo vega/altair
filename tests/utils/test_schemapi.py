@@ -1157,6 +1157,18 @@ def test_serialize_numpy_types():
     }
 
 
+@pytest.mark.parametrize("value", [True, False])
+def test_numpy_bool_is_a_valid_property_value(value):
+    assert alt.Scale(zero=np.bool_(value)).to_dict() == {"zero": value}
+    assert alt.Scale(domain=np.array([value])).to_dict() == {"domain": [value]}
+
+    chart = alt.Chart().mark_point(filled=np.bool_(value))
+    chart = chart.add_params(alt.param(name="p", value=np.bool_(value)))
+    dct = json.loads(chart.to_json())
+    assert dct["mark"]["filled"] is value
+    assert dct["params"][0]["value"] is value
+
+
 def test_to_dict_no_side_effects():
     # Tests that shorthands are expanded in returned dictionary when calling to_dict
     # but that they remain untouched in the chart object. Goal is to ensure that

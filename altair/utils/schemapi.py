@@ -481,6 +481,8 @@ def _todict(obj: Any, context: dict[str, Any] | None, np_opt: Any, pd_opt: Any) 
             return [_todict(v, context, np_opt, pd_opt) for v in obj]
         elif isinstance(obj, np.number):
             return float(obj)
+        elif isinstance(obj, np.bool_):
+            return bool(obj)
         elif isinstance(obj, np.datetime64):
             result = str(obj)
             if "T" not in result:
