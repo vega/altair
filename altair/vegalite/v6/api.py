@@ -1420,11 +1420,13 @@ def _wrap_binding(bind: Any) -> Any:
     Wrap a raw ``bind=`` mapping in the matching :class:`Binding` class.
 
     The ``input`` value discriminates between the binding classes. A mapping
-    whose ``input`` matches no class (for example a typo such as ``"ragne"``
-    together with range-only keys) is wrapped in the generic
+    whose ``input`` matches no class (for example a typo such as ``"ragne"``,
+    with or without range-only keys) is wrapped in the generic
     :class:`Binding`, whose union schema preserves the existing validation
-    error for that case. Non-mapping values (a ``Binding`` instance, or
-    ``"legend"``/``"scales"`` for selections) are returned unchanged.
+    error for that case. :class:`BindInput` is therefore restricted to the
+    remaining legal HTML form input types. Non-mapping values (a
+    ``Binding`` instance, or ``"legend"``/``"scales"`` for selections) are
+    returned unchanged.
     """
     if not isinstance(bind, Mapping) or not all(isinstance(key, str) for key in bind):
         return bind
@@ -1438,7 +1440,28 @@ def _wrap_binding(bind: Any) -> Any:
         binding_cls = core.BindRange
     elif input_type is None and "element" in spec:
         binding_cls = core.BindDirect
-    elif isinstance(input_type, str) and set(spec) <= {
+    elif input_type in {
+        # Legal HTML form input types not handled above.
+        "button",
+        "color",
+        "date",
+        "datetime-local",
+        "email",
+        "file",
+        "hidden",
+        "image",
+        "month",
+        "number",
+        "password",
+        "reset",
+        "search",
+        "submit",
+        "tel",
+        "text",
+        "time",
+        "url",
+        "week",
+    } and set(spec) <= {
         "autocomplete",
         "debounce",
         "element",

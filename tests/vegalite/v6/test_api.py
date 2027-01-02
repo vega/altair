@@ -2303,14 +2303,17 @@ def test_param_wraps_raw_bind_dict(bind, binding_cls) -> None:
     assert param.param.to_dict()["bind"] == bind
 
 
-def test_param_bind_dict_typo_keeps_validation_error() -> None:
+@pytest.mark.parametrize(
+    "bind",
+    [
+        {"input": "ragne"},
+        {"input": "ragne", "min": 0, "max": 10},
+    ],
+)
+def test_param_bind_dict_typo_keeps_validation_error(bind) -> None:
     """An unmatched ``input`` typo keeps the existing validation error."""
     with pytest.raises(SchemaValidationError, match="'ragne' is an invalid value"):
-        alt.param(
-            name="threshold",
-            value=5,
-            bind={"input": "ragne", "min": 0, "max": 10},
-        )
+        alt.param(name="threshold", value=5, bind=bind)
 
 
 def test_param_bind_dict_unknown_key_names_binding_class() -> None:
