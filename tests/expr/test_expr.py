@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from jsonschema.exceptions import ValidationError
 
-from altair import datum, expr, ExprRef, param
+from altair import Chart, datum, expr, ExprRef, param
 from altair.expr import _ExprMeta
 from altair.expr.core import Expression, GetAttrExpression
 
@@ -177,6 +177,20 @@ def test_datum_getattr():
     magic_attr = "__magic__"
     with pytest.raises(AttributeError):
         getattr(datum, magic_attr)
+
+
+def test_datum_call_expression():
+    offset = param(name="offset", value=2)
+    expected = {"datum": {"expr": "pow(offset,2)"}, "type": "quantitative"}
+
+    encoding = datum(expr.pow(offset, 2), type="quantitative")
+    assert encoding == expected
+
+    chart = Chart().mark_rule().encode(y=encoding)
+    assert chart.to_dict()["encoding"]["y"] == expected
+
+    # A plain string is still a string
+    assert datum("pow(offset,2)") == {"datum": "pow(offset,2)"}
 
 
 def test_datum_getitem_param():
