@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 
 import altair.vegalite.v6 as alt
+from altair import expr
 from altair.utils.deprecation import AltairDeprecationWarning
 
 
@@ -752,3 +753,26 @@ def test_vconcat_layered_charts_include_all_views_for_selection_params():
     param_views = spec["params"][0]["views"]
 
     assert param_views == line_names
+
+
+@pytest.mark.parametrize("name", [None, "derived"])
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        (alt.param(name="source") * 2, "(source * 2)"),
+        (alt.param(name="source") > 0, "(source > 0)"),
+        (alt.param(name="source") * 0, "(source * 0)"),
+        (alt.param(name="source"), "source"),
+        (expr.abs(alt.param(name="source")), "abs(source)"),
+        ("source * 2", "source * 2"),
+    ],
+)
+def test_parameter_expression_value(name, expression, expected):
+    source = alt.param(name="source", value=2)
+    derived = alt.param(name=name, expr=expression)
+    chart = (
+        alt.Chart(alt.InlineData(values=[{}]))
+        .mark_point(size=derived)
+        .add_params(source, derived)
+    )
+    assert chart.to_dict()["params"][1]["expr"] == expected
