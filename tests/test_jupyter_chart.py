@@ -83,6 +83,18 @@ def test_chart_with_no_interactivity(transformer):
         assert len(widget.params.trait_values()) == 0
 
 
+@skip_requires_anywidget
+@pytest.mark.parametrize("select", ["point", "interval"])
+def test_selection_type_given_as_string(select):
+    base = alt.Chart().mark_point()
+    long_form = base.add_params(alt.param(name="sel", select={"type": select}))
+    expected = alt.JupyterChart(long_form).selections.sel
+
+    chart = base.add_params(alt.param(name="sel", select=select))
+    for c in (chart, alt.Chart.from_dict(chart.to_dict())):
+        assert alt.JupyterChart(c).selections.sel == expected
+
+
 @jupyter_marks
 def test_interval_selection_example(transformer):
     with alt.data_transformers.enable(transformer):

@@ -247,14 +247,15 @@ class JupyterChart(anywidget.AnyWidget):
                 select = getattr(param, "select", alt.Undefined)
 
                 if select != alt.Undefined:
-                    if not isinstance(select, dict):
+                    if not isinstance(select, (dict, str)):
                         select = select.to_dict()
+                    if isinstance(select, str):
+                        # `select="point"` is short for `select={"type": "point"}`
+                        select = {"type": select}
 
                     select_type = select["type"]
                     if select_type == "point":
-                        if not (
-                            select.get("fields", None) or select.get("encodings", None)
-                        ):
+                        if not (select.get("fields") or select.get("encodings")):
                             # Point selection with no associated fields or encodings specified.
                             # This is an index-based selection
                             selection_types[clean_name] = "index"
