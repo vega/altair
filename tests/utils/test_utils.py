@@ -207,6 +207,17 @@ def test_sanitize_dataframe_colnames():
         sanitize_pandas_dataframe(df)
 
 
+@pytest.mark.parametrize("axis", ["index", "columns"])
+def test_sanitize_dataframe_multiindex(axis: str) -> None:
+    df = pd.DataFrame({"sales": [1]})
+    labels = pd.MultiIndex.from_tuples([("sales", "sum")])
+    df.columns = labels
+    if axis == "index":
+        df = df.T
+    with pytest.raises(ValueError, match="Hierarchical indices not supported"):
+        sanitize_pandas_dataframe(df)
+
+
 def test_sanitize_dataframe_timedelta():
     df = pd.DataFrame({"r": pd.timedelta_range(start="1 day", periods=4)})
     with pytest.raises(ValueError, match='Field "r" has type "timedelta'):
