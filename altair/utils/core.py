@@ -714,6 +714,14 @@ def parse_shorthand(  # noqa: C901
     if "type" not in attrs and is_data_type(data):
         unescaped_field = attrs["field"].replace("\\", "")
         data_nw = nw.from_native(data, eager_or_interchange_only=True)
+        if nw.get_level(data_nw) == "full" and is_pandas_dataframe(
+            native := data_nw.to_native()
+        ):
+            import pandas as pd
+
+            # Match the field names emitted by sanitize_pandas_dataframe.
+            if isinstance(native.columns, pd.RangeIndex):
+                data_nw = data_nw.rename({col: str(col) for col in data_nw.columns})
         schema = data_nw.schema
         if unescaped_field in schema:
             column = data_nw[unescaped_field]
