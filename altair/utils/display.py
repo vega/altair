@@ -113,7 +113,8 @@ class RendererRegistry(PluginRegistry[RendererType, MimeBundleType]):
             "timeFormatLocale": time_format_locale,
         }
         kwargs.update({key: val for key, val in options.items() if val is not None})
-        return self.enable(None, embed_options=kwargs)
+        # Only replace the embed options, not e.g. `scale_factor` or `offline`
+        return self.enable(None, **{**self.options, "embed_options": kwargs})
 
 
 # ==============================================================================
