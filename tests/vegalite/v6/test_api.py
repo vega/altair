@@ -448,6 +448,29 @@ def test_when_then_otherwise() -> None:
     assert expected == when_then_otherwise
 
 
+@pytest.mark.parametrize(
+    "statement",
+    ["name:N", {"field": "name", "type": "nominal"}, alt.Color("name:N")],
+    ids=["shorthand", "dict", "channel"],
+)
+def test_when_then_otherwise_kwds(basic_chart, statement) -> None:
+    select = alt.selection_point(name="select")
+    color = (
+        alt.when(select)
+        .then(alt.value("red"))
+        .otherwise(statement, legend=None, title="Name")
+    )
+    chart = basic_chart.encode(color=color).add_params(select)
+    actual = chart.to_dict()["encoding"]["color"]
+    actual.pop("condition")
+    assert actual == {
+        "field": "name",
+        "type": "nominal",
+        "legend": None,
+        "title": "Name",
+    }
+
+
 def test_when_then_when_then_otherwise() -> None:
     """Test for [#3301](https://github.com/vega/altair/issues/3301)."""
     data = {

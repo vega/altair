@@ -931,7 +931,8 @@ def _parse_otherwise(
     selection: SchemaBase | _Conditional[Any]
     if isinstance(statement, SchemaBase):
         selection = statement.copy()
-        conditions.update(**kwds)  # type: ignore[call-arg]
+        for name, value in kwds.items():
+            setattr(selection, name, value)
         selection.condition = conditions["condition"]
     else:
         if not isinstance(statement, Mapping):
