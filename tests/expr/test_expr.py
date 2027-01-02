@@ -116,6 +116,24 @@ def test_expr_methods(
     assert repr(fn_call) == f"{veganame}({datum_args})"
 
 
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        (expr.join(datum.xxx), "join(datum.xxx)"),
+        (expr.slice(datum.xxx, 2), "slice(datum.xxx,2)"),
+        (expr.substring(datum.xxx, 2), "substring(datum.xxx,2)"),
+        (expr.regexp("^a"), "regexp('^a')"),
+        (expr.datetime(2024, 5), "datetime(2024,5)"),
+        (expr.datetime(2024, 5, 3), "datetime(2024,5,3)"),
+        (expr.if_(datum.xxx, 1, None), "if(datum.xxx,1,null)"),
+        (expr.zoomLinear(datum.xxx, None, 2), "zoomLinear(datum.xxx,null,2)"),
+    ],
+)
+def test_expr_optional_arguments(expression: Expression, expected: str) -> None:
+    """Omitted arguments are left out, as ``null`` has another meaning in Vega."""
+    assert repr(expression) == expected
+
+
 @pytest.mark.parametrize("constname", tuple(_get_property_names(_ExprMeta)))
 def test_expr_consts(constname: str):
     """Test all constants defined in expr.consts."""

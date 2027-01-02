@@ -81,7 +81,7 @@ CLS_META: LiteralString = "_ExprMeta"
 INPUT_ANNOTATION: LiteralString = "IntoExpression"
 
 # NOTE: `python`/`mypy` related literals
-NONE: Literal[r"None"] = r"None"
+UNDEFINED: Literal[r"Undefined"] = r"Undefined"
 STAR_ARGS: Literal["*args"] = "*args"
 DECORATOR: LiteralString = r"@classmethod"
 IGNORE_OVERRIDE: LiteralString = r"# type: ignore"
@@ -97,6 +97,7 @@ import sys
 from typing import Any, TYPE_CHECKING
 
 from altair.expr.core import {const}, {func}
+from altair.utils.schemapi import Undefined
 from altair.vegalite.v6.schema.core import ExprRef as _ExprRef
 
 if sys.version_info >= (3, 12):
@@ -106,6 +107,7 @@ else:
 
 if TYPE_CHECKING:
     from altair.expr.core import {return_ann}, {input_ann}
+    from altair.utils.schemapi import Optional
 
 
 class {metaclass}(type):
@@ -222,7 +224,7 @@ class expr({base}, metaclass={metaclass}):
 '''
 
 METHOD_SIGNATURE = (
-    """def {title}(cls{sep}{param_list}{marker}) -> {return_ann}:{type_ignore}"""
+    """def {title}({type_ignore}cls{sep}{param_list}{marker}) -> {return_ann}:"""
 )
 
 METHOD_TEMPLATE = '''\
@@ -493,7 +495,8 @@ class VegaExprDef:
             marker="" if (self.is_variadic() or self.is_no_parameters()) else ", /",
             return_ann=RETURN_ANNOTATION,
             type_ignore=(
-                f"  {IGNORE_OVERRIDE}" if self.is_incompatible_override() else ""
+                # On the first line, to keep it there when the signature is wrapped
+                f"  {IGNORE_OVERRIDE}\n" if self.is_incompatible_override() else ""
             ),
         )
         return self
@@ -842,7 +845,7 @@ class VegaExprParam:
         if self.required:
             return f"{self.name}: {INPUT_ANNOTATION}"
         elif not self.variadic:
-            return f"{self.name}: {INPUT_ANNOTATION} = {NONE}"
+            return f"{self.name}: Optional[{INPUT_ANNOTATION}] = {UNDEFINED}"
         else:
             return self.star_args()
 

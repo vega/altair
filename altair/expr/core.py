@@ -5,7 +5,7 @@ import math
 import sys
 from typing import TYPE_CHECKING, Any, Literal, Union
 
-from altair.utils import SchemaBase
+from altair.utils import SchemaBase, Undefined
 
 if TYPE_CHECKING:
     from typing import TypeAlias
@@ -272,7 +272,9 @@ class FunctionExpression(Expression):
         super().__init__(name=name, args=args)
 
     def __repr__(self):
-        args = ",".join(_js_repr(arg) for arg in self.args)
+        # Leave out optional arguments that were not given. Writing them as `null`
+        # is not the same: `slice('abc',1,null)` returns an empty string.
+        args = ",".join(_js_repr(arg) for arg in self.args if arg is not Undefined)
         return f"{self.name}({args})"
 
 

@@ -9,6 +9,7 @@ import sys
 from typing import TYPE_CHECKING, Any
 
 from altair.expr.core import ConstExpression, FunctionExpression
+from altair.utils.schemapi import Undefined
 from altair.vegalite.v6.schema.core import ExprRef as _ExprRef
 
 if sys.version_info >= (3, 12):
@@ -18,6 +19,7 @@ else:
 
 if TYPE_CHECKING:
     from altair.expr.core import Expression, IntoExpression
+    from altair.utils.schemapi import Optional
 
 
 class _ExprMeta(type):
@@ -619,7 +621,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def sampleNormal(
-        cls, mean: IntoExpression = None, stdev: IntoExpression = None, /
+        cls,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
+        /,
     ) -> Expression:
         """
         Returns a sample from a univariate `normal (Gaussian) probability distribution`_ with specified ``mean`` and standard deviation ``stdev``.
@@ -635,8 +640,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def cumulativeNormal(
         cls,
         value: IntoExpression,
-        mean: IntoExpression = None,
-        stdev: IntoExpression = None,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -653,8 +658,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def densityNormal(
         cls,
         value: IntoExpression,
-        mean: IntoExpression = None,
-        stdev: IntoExpression = None,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -671,8 +676,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def quantileNormal(
         cls,
         probability: IntoExpression,
-        mean: IntoExpression = None,
-        stdev: IntoExpression = None,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -687,7 +692,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def sampleLogNormal(
-        cls, mean: IntoExpression = None, stdev: IntoExpression = None, /
+        cls,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
+        /,
     ) -> Expression:
         """
         Returns a sample from a univariate `log-normal probability distribution`_ with specified log ``mean`` and log standard deviation ``stdev``.
@@ -704,8 +712,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def cumulativeLogNormal(
         cls,
         value: IntoExpression,
-        mean: IntoExpression = None,
-        stdev: IntoExpression = None,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -723,8 +731,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def densityLogNormal(
         cls,
         value: IntoExpression,
-        mean: IntoExpression = None,
-        stdev: IntoExpression = None,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -742,8 +750,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def quantileLogNormal(
         cls,
         probability: IntoExpression,
-        mean: IntoExpression = None,
-        stdev: IntoExpression = None,
+        mean: Optional[IntoExpression] = Undefined,
+        stdev: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -759,7 +767,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def sampleUniform(
-        cls, min: IntoExpression = None, max: IntoExpression = None, /
+        cls,
+        min: Optional[IntoExpression] = Undefined,
+        max: Optional[IntoExpression] = Undefined,
+        /,
     ) -> Expression:
         """
         Returns a sample from a univariate `continuous uniform probability distribution`_ over the interval [``min``, ``max``).
@@ -776,8 +787,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def cumulativeUniform(
         cls,
         value: IntoExpression,
-        min: IntoExpression = None,
-        max: IntoExpression = None,
+        min: Optional[IntoExpression] = Undefined,
+        max: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -795,8 +806,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def densityUniform(
         cls,
         value: IntoExpression,
-        min: IntoExpression = None,
-        max: IntoExpression = None,
+        min: Optional[IntoExpression] = Undefined,
+        max: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -814,8 +825,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def quantileUniform(
         cls,
         probability: IntoExpression,
-        min: IntoExpression = None,
-        max: IntoExpression = None,
+        min: Optional[IntoExpression] = Undefined,
+        max: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -839,11 +850,11 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         year: IntoExpression,
         month: IntoExpression,
-        day: IntoExpression = None,
-        hour: IntoExpression = None,
-        min: IntoExpression = None,
-        sec: IntoExpression = None,
-        millisec: IntoExpression = None,
+        day: Optional[IntoExpression] = Undefined,
+        hour: Optional[IntoExpression] = Undefined,
+        min: Optional[IntoExpression] = Undefined,
+        sec: Optional[IntoExpression] = Undefined,
+        millisec: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -928,7 +939,11 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def timeOffset(
-        cls, unit: IntoExpression, date: IntoExpression, step: IntoExpression = None, /
+        cls,
+        unit: IntoExpression,
+        date: IntoExpression,
+        step: Optional[IntoExpression] = Undefined,
+        /,
     ) -> Expression:
         """
         Returns a new ``Date`` instance that offsets the given ``date`` by the specified time `*unit*`_ in the local timezone.
@@ -947,7 +962,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         unit: IntoExpression,
         start: IntoExpression,
         stop: IntoExpression,
-        step: IntoExpression = None,
+        step: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -966,11 +981,11 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         year: IntoExpression,
         month: IntoExpression,
-        day: IntoExpression = None,
-        hour: IntoExpression = None,
-        min: IntoExpression = None,
-        sec: IntoExpression = None,
-        millisec: IntoExpression = None,
+        day: Optional[IntoExpression] = Undefined,
+        hour: Optional[IntoExpression] = Undefined,
+        min: Optional[IntoExpression] = Undefined,
+        sec: Optional[IntoExpression] = Undefined,
+        millisec: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1043,7 +1058,11 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def utcOffset(
-        cls, unit: IntoExpression, date: IntoExpression, step: IntoExpression = None, /
+        cls,
+        unit: IntoExpression,
+        date: IntoExpression,
+        step: Optional[IntoExpression] = Undefined,
+        /,
     ) -> Expression:
         """
         Returns a new ``Date`` instance that offsets the given ``date`` by the specified time `*unit*`_ in UTC time.
@@ -1062,7 +1081,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         unit: IntoExpression,
         start: IntoExpression,
         stop: IntoExpression,
-        step: IntoExpression = None,
+        step: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1107,7 +1126,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def join(
-        cls, array: IntoExpression, separator: IntoExpression = None, /
+        cls, array: IntoExpression, separator: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         """Returns a new string by concatenating all of the elements of the input ``array``, separated by commas or a specified ``separator`` string."""
         return FunctionExpression("join", (array, separator))
@@ -1175,7 +1194,11 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def slice(
-        cls, array: IntoExpression, start: IntoExpression, end: IntoExpression = None, /
+        cls,
+        array: IntoExpression,
+        start: IntoExpression,
+        end: Optional[IntoExpression] = Undefined,
+        /,
     ) -> Expression:
         """
         Returns a section of ``array`` between the ``start`` and ``end`` indices.
@@ -1210,8 +1233,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         string: IntoExpression,
         length: IntoExpression,
-        character: IntoExpression = None,
-        align: IntoExpression = None,
+        character: Optional[IntoExpression] = Undefined,
+        align: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1265,7 +1288,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         string: IntoExpression,
         start: IntoExpression,
-        end: IntoExpression = None,
+        end: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """Returns a section of ``string`` between the ``start`` and ``end`` indices."""
@@ -1281,8 +1304,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         string: IntoExpression,
         length: IntoExpression,
-        align: IntoExpression = None,
-        ellipsis: IntoExpression = None,
+        align: Optional[IntoExpression] = Undefined,
+        ellipsis: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1335,7 +1358,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def merge(
-        cls, object1: IntoExpression, object2: IntoExpression = None, *args: Any
+        cls,
+        object1: IntoExpression,
+        object2: Optional[IntoExpression] = Undefined,
+        *args: Any,
     ) -> Expression:
         """
         Merges the input objects ``object1``, ``object2``, etc into a new output object.
@@ -1397,7 +1423,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def timeUnitSpecifier(
-        cls, units: IntoExpression, specifiers: IntoExpression = None, /
+        cls, units: IntoExpression, specifiers: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         """
         Returns a time format specifier string for the given time `*units*`_.
@@ -1492,7 +1518,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def regexp(
-        cls, pattern: IntoExpression, flags: IntoExpression = None, /
+        cls, pattern: IntoExpression, flags: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         """
         Creates a regular expression instance from an input ``pattern`` string and optional ``flags``.
@@ -1506,7 +1532,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def test(
-        cls, regexp: IntoExpression, string: IntoExpression = None, /
+        cls, regexp: IntoExpression, string: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         r"""
         Evaluates a regular expression ``regexp`` against the input ``string``, returning ``true`` if the string matches the pattern, ``false`` otherwise.
@@ -1617,7 +1643,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         return FunctionExpression("item", ())
 
     @classmethod
-    def group(cls, name: IntoExpression = None, /) -> Expression:
+    def group(cls, name: Optional[IntoExpression] = Undefined, /) -> Expression:
         """
         Returns the scenegraph group mark item in which the current event has occurred.
 
@@ -1627,7 +1653,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         return FunctionExpression("group", (name,))
 
     @classmethod
-    def xy(cls, item: IntoExpression = None, /) -> Expression:
+    def xy(cls, item: Optional[IntoExpression] = Undefined, /) -> Expression:
         """
         Returns the x- and y-coordinates for the current event as a two-element array.
 
@@ -1638,7 +1664,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         return FunctionExpression("xy", (item,))
 
     @classmethod
-    def x(cls, item: IntoExpression = None, /) -> Expression:
+    def x(cls, item: Optional[IntoExpression] = Undefined, /) -> Expression:
         """
         Returns the x coordinate for the current event.
 
@@ -1649,7 +1675,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         return FunctionExpression("x", (item,))
 
     @classmethod
-    def y(cls, item: IntoExpression = None, /) -> Expression:
+    def y(cls, item: Optional[IntoExpression] = Undefined, /) -> Expression:
         """
         Returns the y coordinate for the current event.
 
@@ -1699,7 +1725,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         name: IntoExpression,
         value: IntoExpression,
-        group: IntoExpression = None,
+        group: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1715,7 +1741,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         name: IntoExpression,
         value: IntoExpression,
-        group: IntoExpression = None,
+        group: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1727,7 +1753,9 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         return FunctionExpression("invert", (name, value, group))
 
     @classmethod
-    def copy(cls, name: IntoExpression, group: IntoExpression = None, /) -> Expression:  # type: ignore
+    def copy(  # type: ignore
+        cls, name: IntoExpression, group: Optional[IntoExpression] = Undefined, /
+    ) -> Expression:
         """
         Returns a copy (a new cloned instance) of the named scale transform of projection, or ``undefined`` if no scale or projection is found.
 
@@ -1738,7 +1766,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def domain(
-        cls, name: IntoExpression, group: IntoExpression = None, /
+        cls, name: IntoExpression, group: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         """
         Returns the scale domain array for the named scale transform, or an empty array if the scale is not found.
@@ -1749,7 +1777,9 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         return FunctionExpression("domain", (name, group))
 
     @classmethod
-    def range(cls, name: IntoExpression, group: IntoExpression = None, /) -> Expression:
+    def range(
+        cls, name: IntoExpression, group: Optional[IntoExpression] = Undefined, /
+    ) -> Expression:
         """
         Returns the scale range array for the named scale transform, or an empty array if the scale is not found.
 
@@ -1760,7 +1790,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def bandwidth(
-        cls, name: IntoExpression, group: IntoExpression = None, /
+        cls, name: IntoExpression, group: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         """
         Returns the current band width for the named band scale transform, or zero if the scale is not found or is not a band scale.
@@ -1774,8 +1804,8 @@ class expr(_ExprRef, metaclass=_ExprMeta):
     def bandspace(
         cls,
         count: IntoExpression,
-        paddingInner: IntoExpression = None,
-        paddingOuter: IntoExpression = None,
+        paddingInner: Optional[IntoExpression] = Undefined,
+        paddingOuter: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1792,7 +1822,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         scale: IntoExpression,
         p0: IntoExpression,
         p1: IntoExpression,
-        count: IntoExpression = None,
+        count: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1924,7 +1954,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         projection: IntoExpression,
         feature: IntoExpression,
-        group: IntoExpression = None,
+        group: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1947,7 +1977,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         projection: IntoExpression,
         feature: IntoExpression,
-        group: IntoExpression = None,
+        group: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1973,7 +2003,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
         cls,
         projection: IntoExpression,
         feature: IntoExpression,
-        group: IntoExpression = None,
+        group: Optional[IntoExpression] = Undefined,
         /,
     ) -> Expression:
         """
@@ -1993,7 +2023,7 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def geoScale(
-        cls, projection: IntoExpression, group: IntoExpression = None, /
+        cls, projection: IntoExpression, group: Optional[IntoExpression] = Undefined, /
     ) -> Expression:
         """
         Returns the scale value for the named ``projection``.
@@ -2046,7 +2076,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def warn(
-        cls, value1: IntoExpression, value2: IntoExpression = None, *args: Any
+        cls,
+        value1: IntoExpression,
+        value2: Optional[IntoExpression] = Undefined,
+        *args: Any,
     ) -> Expression:
         """
         Logs a warning message and returns the last argument.
@@ -2058,7 +2091,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def info(
-        cls, value1: IntoExpression, value2: IntoExpression = None, *args: Any
+        cls,
+        value1: IntoExpression,
+        value2: Optional[IntoExpression] = Undefined,
+        *args: Any,
     ) -> Expression:
         """
         Logs an informative message and returns the last argument.
@@ -2070,7 +2106,10 @@ class expr(_ExprRef, metaclass=_ExprMeta):
 
     @classmethod
     def debug(
-        cls, value1: IntoExpression, value2: IntoExpression = None, *args: Any
+        cls,
+        value1: IntoExpression,
+        value2: Optional[IntoExpression] = Undefined,
+        *args: Any,
     ) -> Expression:
         """
         Logs a debugging message and returns the last argument.
