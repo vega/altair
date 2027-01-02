@@ -1382,6 +1382,35 @@ def test_transforms():
     )
 
 
+def test_transforms_accept_sequences():
+    agg1 = alt.AggregatedFieldDef(op="mean", field="y", **{"as": "x1"})
+    agg2 = alt.AggregatedFieldDef(op="median", field="z", **{"as": "x2"})
+    agg_in = [agg1]
+    chart = alt.Chart().transform_aggregate((agg1,), ("foo",), x2="median(z)")
+    assert chart.transform == [
+        alt.AggregateTransform(aggregate=[agg1, agg2], groupby=("foo",))
+    ]
+    # Caller-provided list is not mutated when shorthand kwargs are appended.
+    alt.Chart().transform_aggregate(agg_in, ("foo",), x2="median(z)")
+    assert agg_in == [agg1]
+
+    ja1 = alt.JoinAggregateFieldDef(field="x", op="min", **{"as": "min"})
+    ja2 = alt.JoinAggregateFieldDef(field="y", op="max", **{"as": "max"})
+    chart = alt.Chart().transform_joinaggregate((ja1,), ("key",), max="max(y)")
+    assert chart.transform == [
+        alt.JoinAggregateTransform(joinaggregate=[ja1, ja2], groupby=("key",))
+    ]
+
+    wf1 = alt.WindowFieldDef(field="x", op="sum", param=Undefined, **{"as": "xsum"})
+    wf2 = alt.WindowFieldDef(field="y", op="min", param=Undefined, **{"as": "ymin"})
+    chart = alt.Chart().transform_window(
+        (wf1,), frame=(None, 0), groupby=("g",), ymin="min(y)"
+    )
+    assert chart.transform == [
+        alt.WindowTransform(window=[wf1, wf2], frame=(None, 0), groupby=("g",))
+    ]
+
+
 def test_filter_transform_selection_predicates():
     selector1 = alt.selection_interval(name="s1")
     selector2 = alt.selection_interval(name="s2")
