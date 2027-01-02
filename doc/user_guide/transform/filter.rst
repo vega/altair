@@ -15,6 +15,7 @@ expressions and objects:
    :class:`~FieldRangePredicate`, :class:`~FieldEqualPredicate`,
    :class:`~FieldLTPredicate`, :class:`~FieldGTPredicate`,
    :class:`~FieldLTEPredicate`, :class:`~FieldGTEPredicate`,
+   :class:`~FieldValidPredicate`
 3. A Selection predicate or object created by :func:`selection`
 4. A Logical operand that combines any of the above
 
@@ -68,6 +69,7 @@ are:
   than or equal to a given value
 - :class:`~FieldGTEPredicate` evaluates whether a continuous field is greater
   than or equal to a given value
+- :class:`~FieldValidPredicate` selects rows with valid or invalid field values
 
 Here is an example of a :class:`~FieldEqualPredicate` used to select just the
 values from year 2000 as in the above chart:
@@ -103,7 +105,7 @@ of specific values:
         alt.FieldOneOfPredicate(field='year', oneOf=[1900, 1950, 2000])
     )
 
-Finally, a :meth:`~FieldRangePredicate` allows selecting values within a
+A :class:`~FieldRangePredicate` allows selecting values within a
 particular continuous range:
 
 .. altair-plot::
@@ -119,6 +121,36 @@ particular continuous range:
     ).transform_filter(
         alt.FieldRangePredicate(field='year', range=[1960, 2000])
     )
+
+Order B has a quantity but no shipping date (``NaT`` in pandas). Using the
+date only in a tooltip leaves its bar in the chart. To show just the
+shipped orders, filter on the date with :class:`~FieldValidPredicate`.
+Set ``valid=False`` to see only orders with missing dates.
+
+.. altair-plot::
+
+    import altair as alt
+    import pandas as pd
+
+    source = pd.DataFrame({
+        'order': ['A', 'B', 'C'],
+        'quantity': [4, 7, 5],
+        'shipped': pd.to_datetime(['2025-01-02', None, '2025-01-04'])
+    })
+
+    orders = alt.Chart(source, width=210).mark_bar().encode(
+        x='quantity:Q',
+        y='order:N',
+        tooltip=['order:N', 'shipped:T']
+    )
+    shipped = orders.transform_filter(
+        alt.FieldValidPredicate(field='shipped', valid=True)
+    )
+
+    alt.hconcat(
+        orders.properties(title='All orders'),
+        shipped.properties(title='Shipped orders')
+    ).resolve_scale(x='shared')
 
 Selection Predicates
 ^^^^^^^^^^^^^^^^^^^^
