@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from jsonschema.exceptions import ValidationError
 
-from altair import datum, expr, ExprRef, param
+from altair import datum, expr, ExprRef, param, selection_point
 from altair.expr import _ExprMeta
 from altair.expr.core import Expression, GetAttrExpression
 
@@ -96,6 +96,28 @@ def test_binary_operations():
 
         z3 = func(datum.xxx, datum.yyy)
         assert repr(z3) == f"(datum.xxx {op} datum.yyy)"
+
+
+@pytest.mark.parametrize(("op", "key"), [(operator.and_, "and"), (operator.or_, "or")])
+def test_logical_operations_with_selections(op: Any, key: str) -> None:
+    """Selections are predicates, so they can't be part of an expression string."""
+    click = selection_point(name="click", fields=["x"], empty=False)
+    brush = selection_point(name="brush", fields=["x"])
+    threshold = param(name="threshold", value=5)
+    click_dict = {"param": "click", "empty": False}
+
+    assert op(datum.x > 1, click).to_dict() == {key: [click_dict, "(datum.x > 1)"]}
+    assert op(datum.x > 1, click).to_dict() == op(click, datum.x > 1).to_dict()
+    assert op(threshold > 5, click).to_dict() == {key: [click_dict, "(threshold > 5)"]}
+    assert op(threshold, click).to_dict() == {key: [click_dict, "threshold"]}
+
+    for predicate in (~click, click & brush, click | brush):
+        actual = op(datum.x > 1, predicate).to_dict()
+        assert actual == {key: [predicate.to_dict(), "(datum.x > 1)"]}
+
+    # Variable parameters are still written into the expression
+    js_op = {"and": "&&", "or": "||"}[key]
+    assert repr(op(datum.x > 1, threshold)) == f"((datum.x > 1) {js_op} threshold)"
 
 
 def test_abs():
