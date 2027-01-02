@@ -71,6 +71,27 @@ def test_mimetype_renderer_embed_options(chart, renderer):
             assert metadata == {mimetype: {"embed_options": {"actions": False}}}
 
 
+@skip_requires_vl_convert
+@pytest.mark.parametrize("renderer", ["mimetype", "jupyterlab", "nteract"])
+def test_mimetype_renderer_locale_names(chart, renderer):
+    """Vega-Embed only accepts locale definitions, so names must be resolved."""
+    with (
+        alt.renderers.enable(renderer),
+        alt.renderers.set_embed_options(
+            format_locale="it-IT", time_format_locale="it-IT"
+        ),
+    ):
+        _, metadata = chart._repr_mimebundle_(None, None)
+        embed_options = metadata["application/vnd.vegalite.v6+json"]["embed_options"]
+        assert embed_options["formatLocale"]["currency"] == ["€", ""]
+        assert embed_options["timeFormatLocale"]["months"][0] == "Gennaio"
+        # The options set by the user are left as they were
+        assert alt.renderers.options["embed_options"] == {
+            "formatLocale": "it-IT",
+            "timeFormatLocale": "it-IT",
+        }
+
+
 @skip_requires_vegafusion
 @skip_requires_vl_convert
 def test_mimetype_renderer_with_vegafusion():
@@ -127,3 +148,27 @@ def test_jupyter_renderer_mimetype(chart) -> None:
             "application/vnd.jupyter.widget-view+json"
             in chart._repr_mimebundle_(None, None)[0]
         )
+
+
+@jupyter_marks
+@skip_requires_vl_convert
+def test_jupyter_renderer_locale_names(chart, monkeypatch) -> None:
+    """Vega-Embed only accepts locale definitions, so names must be resolved."""
+    widgets = []
+
+    def _repr_mimebundle_(self, **kwargs):
+        widgets.append(self)
+        return {}, {}
+
+    monkeypatch.setattr("altair.JupyterChart._repr_mimebundle_", _repr_mimebundle_)
+    with (
+        alt.renderers.enable("jupyter"),
+        alt.renderers.set_embed_options(
+            format_locale="it-IT", time_format_locale="it-IT"
+        ),
+    ):
+        chart._repr_mimebundle_(None, None)
+
+    (widget,) = widgets
+    assert widget.embed_options["formatLocale"]["currency"] == ["€", ""]
+    assert widget.embed_options["timeFormatLocale"]["months"][0] == "Gennaio"
