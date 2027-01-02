@@ -8,7 +8,10 @@ from typing import TYPE_CHECKING, Any, Literal, Union
 from altair.utils import SchemaBase
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
     from typing import TypeAlias
+
+    import numpy as np
 
     from altair.vegalite.v6.schema._typing import Map, PrimitiveValue_T
 
@@ -35,7 +38,7 @@ class DatumType:
 datum = DatumType()
 
 
-def _js_repr(val) -> str:
+def _js_repr(val) -> str:  # noqa: C901
     """Return a javascript-safe string representation of val."""
     if val is True:
         return "true"
@@ -54,12 +57,30 @@ def _js_repr(val) -> str:
             return "NaN"
         # Vega expressions have no literal or constant for infinity
         return "(1/0)" if val > 0 else "(-1/0)"
+    elif _is_numpy_ndarray(val):
+        # datetime64/timedelta64 .tolist() can give plain ints (e.g. ns unit),
+        # so pass their NumPy scalars on one by one
+        if val.dtype.kind in "mM":
+            return _js_repr(list(val) if val.ndim else val[()])
+        return _js_repr(val.tolist())
+    elif isinstance(val, (list, tuple)):
+        return "[" + ", ".join(_js_repr(v) for v in val) + "]"
     else:
         return repr(val)
 
 
 def _js_repr_numpy(val) -> str:
+    if val.dtype.kind == "m":
+        msg = (
+            f"Unsupported value {val!r}.\n"
+            "Vega expressions have no duration type; "
+            "convert timedelta64 values to a number (e.g. milliseconds) first."
+        )
+        raise TypeError(msg)
     unwrapped = val.item()
+    if val.dtype.kind == "M" and isinstance(unwrapped, int):
+        # datetime64 units finer than microseconds give an int, not a datetime
+        unwrapped = val.astype("datetime64[us]").item()
     if _is_numpy_generic(unwrapped):
         # Extended-precision floats have no equivalent Python scalar.
         if unwrapped.dtype.kind == "f":
@@ -103,6 +124,15 @@ def _is_numpy_generic(obj: Any) -> bool:
     This function can be used without importing numpy when it is not available.
     """
     return (np := sys.modules.get("numpy")) is not None and isinstance(obj, np.generic)
+
+
+def _is_numpy_ndarray(obj: Any) -> bool:
+    """
+    Check if an object is a numpy array.
+
+    This function can be used without importing numpy when it is not available.
+    """
+    return (np := sys.modules.get("numpy")) is not None and isinstance(obj, np.ndarray)
 
 
 # Designed to work with Expression and VariableParameter
@@ -301,5 +331,11 @@ class GetItemExpression(Expression):
 
 
 IntoExpression: TypeAlias = Union[
-    "PrimitiveValue_T", dt.date, dt.datetime, OperatorMixin, "Map"
+    "PrimitiveValue_T",
+    dt.date,
+    dt.datetime,
+    OperatorMixin,
+    "Map",
+    "Sequence[IntoExpression]",
+    "np.ndarray",
 ]
