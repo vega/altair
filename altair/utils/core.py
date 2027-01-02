@@ -756,7 +756,13 @@ def infer_vegalite_type_for_narwhals(
         and not (categories := column.cat.get_categories()).is_empty()
     ):
         return "ordinal", categories.to_list()
-    if dtype == nw.String or dtype == nw.Categorical or dtype == nw.Boolean:  # noqa: PLR1714
+    if (
+        dtype == nw.String  # noqa: PLR1714
+        or dtype == nw.Categorical
+        or dtype == nw.Boolean
+        # Lists and structs, which pandas stores as objects, are nominal there too
+        or dtype.is_nested()
+    ):
         return "nominal"
     elif dtype.is_numeric():
         return "quantitative"
