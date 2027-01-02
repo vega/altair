@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import pathlib
+from collections.abc import Iterator, Mapping
+from copy import deepcopy
 from typing import Any
 
 import anywidget
@@ -16,6 +18,84 @@ from altair.utils._vegafusion_data import (
 from altair.utils.selection import IndexSelection, IntervalSelection, PointSelection
 
 _here = pathlib.Path(__file__).parent
+
+
+def _referenced_datasets(spec: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """Return top-level datasets used as chart data sources."""
+    names: set[str] = set()
+
+    def collect(node: dict[str, Any]) -> None:
+        data = node.get("data")
+        if isinstance(data, dict) and isinstance(data.get("name"), str):
+            names.add(data["name"])
+        for key in ("layer", "concat", "hconcat", "vconcat"):
+            for child in node.get(key, []):
+                collect(child)
+        if isinstance(node.get("spec"), dict):
+            collect(node["spec"])
+
+    collect(spec)
+    return {
+        name: records
+        for name, records in spec.get("datasets", {}).items()
+        if name in names
+    }
+
+
+class Datasets(Mapping[str, list[dict[str, Any]]]):
+    """
+    Named datasets available for replacement in a JupyterChart.
+
+    Assign a list of JSON-compatible records to an existing name to update
+    the corresponding dataset without re-embedding the chart. Use
+    `widget.datasets[name] = records` after inspecting the available names.
+    """
+
+    def __init__(
+        self,
+        widget: JupyterChart,
+        values: dict[str, list[dict[str, Any]]],
+        *,
+        supported: bool,
+    ) -> None:
+        self._widget = widget
+        self._values = deepcopy(values)
+        self._supported = supported
+
+    def __getitem__(self, name: str) -> list[dict[str, Any]]:
+        return deepcopy(self._values[name])
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._values)
+
+    def __len__(self) -> int:
+        return len(self._values)
+
+    def __setitem__(self, name: str, records: list[dict[str, Any]]) -> None:
+        if self._widget.datasets is not self:
+            msg = "These datasets belong to a previous chart."
+            raise RuntimeError(msg)
+        if not self._supported:
+            msg = "Dataset replacement is unavailable with VegaFusion."
+            raise ValueError(msg)
+        if name not in self._values:
+            raise KeyError(name)
+        if not isinstance(records, list) or not all(
+            isinstance(record, dict) for record in records
+        ):
+            msg = "Dataset must be a list of records."
+            raise TypeError(msg)
+        try:
+            json.dumps(records, allow_nan=False)
+        except (TypeError, ValueError) as err:
+            msg = "Dataset records must be JSON-compatible."
+            raise ValueError(msg) from err
+        values = deepcopy(records)
+        self._values[name] = values
+        self._widget._dataset_updates = {
+            **self._widget._dataset_updates,
+            name: values,
+        }
 
 
 class Params(traitlets.HasTraits):
@@ -125,6 +205,7 @@ class JupyterChart(anywidget.AnyWidget):
     _js_watch_plan = traitlets.Any(allow_none=True).tag(sync=True)
     _js_to_py_updates = traitlets.Any(allow_none=True).tag(sync=True)
     _py_to_js_updates = traitlets.Any(allow_none=True).tag(sync=True)
+    _dataset_updates = traitlets.Dict().tag(sync=True)
 
     # Track whether charts are configured for offline use
     _is_offline = False
@@ -206,6 +287,7 @@ class JupyterChart(anywidget.AnyWidget):
              Options to pass to vega-embed.
              See https://github.com/vega/vega-embed?tab=readme-ov-file#options
         """
+        self.datasets = Datasets(self, {}, supported=True)
         self.params = Params({})
         self.selections = Selections({})
         super().__init__(
@@ -221,6 +303,7 @@ class JupyterChart(anywidget.AnyWidget):
     def _on_change_chart(self, change):  # noqa: C901
         """Updates the JupyterChart's internal state when the wrapped Chart instance changes."""
         new_chart = change.new
+        self.datasets = Datasets(self, {}, supported=not using_vegafusion())
         selection_watches = []
         selection_types = {}
         initial_params = {}
@@ -230,6 +313,7 @@ class JupyterChart(anywidget.AnyWidget):
         if new_chart is None:
             with self.hold_sync():
                 self.spec = None
+                self._dataset_updates = {}
                 self._selection_types = selection_types
                 self._vl_selections = initial_vl_selections
                 self._params = initial_params
@@ -311,6 +395,10 @@ class JupyterChart(anywidget.AnyWidget):
                     self._init_with_vegafusion(self.local_tz)
             else:
                 self.spec = new_chart.to_dict()
+                self.datasets = Datasets(
+                    self, _referenced_datasets(self.spec), supported=True
+                )
+            self._dataset_updates = {}
             self._selection_types = selection_types
             self._vl_selections = initial_vl_selections
             self._params = initial_params
