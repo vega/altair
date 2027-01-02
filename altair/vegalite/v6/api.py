@@ -1415,16 +1415,77 @@ def value(value: Any, **kwargs: Any) -> _Value:
     return _Value(value=value, **kwargs)  # type: ignore
 
 
+def _wrap_binding(bind: Any) -> Any:
+    """
+    Wrap a raw ``bind=`` mapping in the matching :class:`Binding` class.
+
+    The ``input`` value discriminates between the binding classes. A mapping
+    whose ``input`` matches no class (for example a typo such as ``"ragne"``,
+    with or without range-only keys) is wrapped in the generic
+    :class:`Binding`, whose union schema preserves the existing validation
+    error for that case. :class:`BindInput` is therefore restricted to the
+    remaining legal HTML form input types. Non-mapping values (a
+    ``Binding`` instance, or ``"legend"``/``"scales"`` for selections) are
+    returned unchanged.
+    """
+    if not isinstance(bind, Mapping) or not all(isinstance(key, str) for key in bind):
+        return bind
+    spec = dict(bind)
+    input_type = spec.get("input")
+    if input_type == "checkbox":
+        binding_cls: type[core.Binding] = core.BindCheckbox
+    elif input_type in {"radio", "select"}:
+        binding_cls = core.BindRadioSelect
+    elif input_type == "range":
+        binding_cls = core.BindRange
+    elif input_type is None and "element" in spec:
+        binding_cls = core.BindDirect
+    elif input_type in {
+        # Legal HTML form input types not handled above.
+        "button",
+        "color",
+        "date",
+        "datetime-local",
+        "email",
+        "file",
+        "hidden",
+        "image",
+        "month",
+        "number",
+        "password",
+        "reset",
+        "search",
+        "submit",
+        "tel",
+        "text",
+        "time",
+        "url",
+        "week",
+    } and set(spec) <= {
+        "autocomplete",
+        "debounce",
+        "element",
+        "input",
+        "name",
+        "placeholder",
+    }:
+        binding_cls = core.BindInput
+    else:
+        binding_cls = core.Binding
+    return binding_cls(**spec)
+
+
 def _make_param_obj(
     temp_name: str,
     value: Optional[Any],
-    bind: Optional[Binding],
+    bind: Optional[Binding | Mapping[str, Any]],
     expr: Optional[str | Expr | Expression],
     kwds: dict[str, Any],
 ) -> tuple[
     VariableParameter | TopLevelSelectionParameter | SelectionParameter,
     Literal["variable", "selection"],
 ]:
+    bind = _wrap_binding(bind)
     if "select" in kwds:
         select = kwds.pop("select")
         param_obj: (
@@ -1448,7 +1509,7 @@ def _make_param_obj(
 def param(
     name: str | None = None,
     value: Optional[Any] = Undefined,
-    bind: Optional[Binding] = Undefined,
+    bind: Optional[Binding | Mapping[str, Any]] = Undefined,
     empty: Optional[bool] = Undefined,
     expr: Optional[str | Expr | Expression] = Undefined,
     **kwds: Any,
@@ -1628,7 +1689,7 @@ You can use a ``tuple`` for type-checking each sequence has **two** elements:
 def selection_interval(
     name: str | None = None,
     value: Optional[_SelectionIntervalValueMap] = Undefined,
-    bind: Optional[Binding | str] = Undefined,
+    bind: Optional[Binding | Mapping[str, Any] | str] = Undefined,
     empty: Optional[bool] = Undefined,
     expr: Optional[str | Expr | Expression] = Undefined,
     encodings: Optional[Sequence[SingleDefUnitChannel_T]] = Undefined,
@@ -1741,7 +1802,7 @@ def selection_interval(
 def selection_point(
     name: str | None = None,
     value: Optional[_SelectionPointValue] = Undefined,
-    bind: Optional[Binding | str] = Undefined,
+    bind: Optional[Binding | Mapping[str, Any] | str] = Undefined,
     empty: Optional[bool] = Undefined,
     expr: Optional[str | Expr | Expression] = Undefined,
     encodings: Optional[Sequence[SingleDefUnitChannel_T]] = Undefined,

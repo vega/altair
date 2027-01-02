@@ -2285,6 +2285,52 @@ def test_binding() -> None:
         alt.binding(placeholder="Country", name="Search")  # type: ignore
 
 
+@pytest.mark.parametrize(
+    ("bind", "binding_cls"),
+    [
+        ({"input": "range", "min": 0, "max": 10}, alt.BindRange),
+        ({"input": "checkbox"}, alt.BindCheckbox),
+        ({"input": "radio", "options": [1, 2]}, alt.BindRadioSelect),
+        ({"input": "select", "options": ["a", "b"]}, alt.BindRadioSelect),
+        ({"input": "search", "placeholder": "Country"}, alt.BindInput),
+        ({"element": "#my-element"}, alt.BindDirect),
+    ],
+)
+def test_param_wraps_raw_bind_dict(bind, binding_cls) -> None:
+    """A raw ``bind=`` dict is wrapped in its discriminated Binding class."""
+    param = alt.param(name="threshold", value=5, bind=bind)
+    assert isinstance(param.param.bind, binding_cls)
+    assert param.param.to_dict()["bind"] == bind
+
+
+@pytest.mark.parametrize(
+    "bind",
+    [
+        {"input": "ragne"},
+        {"input": "ragne", "min": 0, "max": 10},
+    ],
+)
+def test_param_bind_dict_typo_keeps_validation_error(bind) -> None:
+    """An unmatched ``input`` typo keeps the existing validation error."""
+    with pytest.raises(SchemaValidationError, match="'ragne' is an invalid value"):
+        alt.param(name="threshold", value=5, bind=bind)
+
+
+def test_param_bind_dict_unknown_key_names_binding_class() -> None:
+    """Errors for a wrapped binding name the discriminated class."""
+    with pytest.raises(
+        SchemaValidationError, match="`BindRange` has no parameter named 'bogus'"
+    ):
+        alt.param(name="threshold", value=5, bind={"input": "range", "bogus": 1})
+
+
+def test_selection_bind_string_and_dict() -> None:
+    """Selection ``bind=`` strings pass through; dicts are wrapped."""
+    assert alt.selection_interval(bind="scales").param.bind == "scales"
+    selection = alt.selection_point(bind={"input": "checkbox"})
+    assert isinstance(selection.param.bind, alt.BindCheckbox)
+
+
 def _view_name_of_concat_cell(cell: dict) -> str:
     """View name used by a single vconcat/hconcat cell (facet spec)."""
     spec = cell.get("spec", {})
